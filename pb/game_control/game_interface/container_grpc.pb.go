@@ -19,9 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ContainerOpenAndCloseService_OpenContainer_FullMethodName  = "/emptydea.game_control.game_interface.ContainerOpenAndCloseService/OpenContainer"
-	ContainerOpenAndCloseService_OpenInventory_FullMethodName  = "/emptydea.game_control.game_interface.ContainerOpenAndCloseService/OpenInventory"
-	ContainerOpenAndCloseService_CloseContainer_FullMethodName = "/emptydea.game_control.game_interface.ContainerOpenAndCloseService/CloseContainer"
+	ContainerOpenAndCloseService_OpenContainer_FullMethodName  = "/redlader.game_control.game_interface.ContainerOpenAndCloseService/OpenContainer"
+	ContainerOpenAndCloseService_OpenInventory_FullMethodName  = "/redlader.game_control.game_interface.ContainerOpenAndCloseService/OpenInventory"
+	ContainerOpenAndCloseService_CloseContainer_FullMethodName = "/redlader.game_control.game_interface.ContainerOpenAndCloseService/CloseContainer"
 )
 
 // ContainerOpenAndCloseServiceClient is the client API for ContainerOpenAndCloseService service.
@@ -217,7 +217,7 @@ func _ContainerOpenAndCloseService_CloseContainer_Handler(srv interface{}, ctx c
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ContainerOpenAndCloseService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.game_interface.ContainerOpenAndCloseService",
+	ServiceName: "redlader.game_control.game_interface.ContainerOpenAndCloseService",
 	HandlerType: (*ContainerOpenAndCloseServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

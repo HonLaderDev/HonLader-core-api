@@ -403,7 +403,7 @@ var File_frame_proto protoreflect.FileDescriptor
 
 const file_frame_proto_rawDesc = "" +
 	"\n" +
-	"\vframe.proto\x12\x0eemptydea.frame\x1a\x1bgoogle/protobuf/empty.proto\"\x9e\x01\n" +
+	"\vframe.proto\x12\x0eredlader.frame\x1a\x1bgoogle/protobuf/empty.proto\"\x9e\x01\n" +
 	"\x16StartConnectionRequest\x12\x1e\n" +
 	"\n" +
 	"AuthServer\x18\x01 \x01(\tR\n" +
@@ -426,11 +426,11 @@ const file_frame_proto_rawDesc = "" +
 	"\vClosedEvent\x12\x16\n" +
 	"\x06Reason\x18\x01 \x01(\tR\x06Reason2\xb9\x03\n" +
 	"\fFrameService\x12b\n" +
-	"\x0fStartConnection\x12&.emptydea.frame.StartConnectionRequest\x1a'.emptydea.frame.StartConnectionResponse\x12_\n" +
-	"\x0eStopConnection\x12%.emptydea.frame.StopConnectionRequest\x1a&.emptydea.frame.StopConnectionResponse\x12`\n" +
-	"\x12GetConnectionState\x12).emptydea.frame.GetConnectionStateRequest\x1a\x1f.emptydea.frame.ConnectionState\x12<\n" +
-	"\x04Ping\x12\x16.google.protobuf.Empty\x1a\x1c.emptydea.frame.PingResponse\x12D\n" +
-	"\vWatchClosed\x12\x16.google.protobuf.Empty\x1a\x1b.emptydea.frame.ClosedEvent0\x01B6Z4github.com/EmptyDea-Team/EmptyDea-core-api/pb;api_pbb\x06proto3"
+	"\x0fStartConnection\x12&.redlader.frame.StartConnectionRequest\x1a'.redlader.frame.StartConnectionResponse\x12_\n" +
+	"\x0eStopConnection\x12%.redlader.frame.StopConnectionRequest\x1a&.redlader.frame.StopConnectionResponse\x12`\n" +
+	"\x12GetConnectionState\x12).redlader.frame.GetConnectionStateRequest\x1a\x1f.redlader.frame.ConnectionState\x12<\n" +
+	"\x04Ping\x12\x16.google.protobuf.Empty\x1a\x1c.redlader.frame.PingResponse\x12D\n" +
+	"\vWatchClosed\x12\x16.google.protobuf.Empty\x1a\x1b.redlader.frame.ClosedEvent0\x01B6Z4github.com/RedLaderDev/RedLader-core-api/pb;api_pbb\x06proto3"
 
 var (
 	file_frame_proto_rawDescOnce sync.Once
@@ -446,27 +446,27 @@ func file_frame_proto_rawDescGZIP() []byte {
 
 var file_frame_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_frame_proto_goTypes = []any{
-	(*StartConnectionRequest)(nil),    // 0: emptydea.frame.StartConnectionRequest
-	(*StartConnectionResponse)(nil),   // 1: emptydea.frame.StartConnectionResponse
-	(*StopConnectionRequest)(nil),     // 2: emptydea.frame.StopConnectionRequest
-	(*StopConnectionResponse)(nil),    // 3: emptydea.frame.StopConnectionResponse
-	(*GetConnectionStateRequest)(nil), // 4: emptydea.frame.GetConnectionStateRequest
-	(*ConnectionState)(nil),           // 5: emptydea.frame.ConnectionState
-	(*PingResponse)(nil),              // 6: emptydea.frame.PingResponse
-	(*ClosedEvent)(nil),               // 7: emptydea.frame.ClosedEvent
+	(*StartConnectionRequest)(nil),    // 0: redlader.frame.StartConnectionRequest
+	(*StartConnectionResponse)(nil),   // 1: redlader.frame.StartConnectionResponse
+	(*StopConnectionRequest)(nil),     // 2: redlader.frame.StopConnectionRequest
+	(*StopConnectionResponse)(nil),    // 3: redlader.frame.StopConnectionResponse
+	(*GetConnectionStateRequest)(nil), // 4: redlader.frame.GetConnectionStateRequest
+	(*ConnectionState)(nil),           // 5: redlader.frame.ConnectionState
+	(*PingResponse)(nil),              // 6: redlader.frame.PingResponse
+	(*ClosedEvent)(nil),               // 7: redlader.frame.ClosedEvent
 	(*emptypb.Empty)(nil),             // 8: google.protobuf.Empty
 }
 var file_frame_proto_depIdxs = []int32{
-	0, // 0: emptydea.frame.FrameService.StartConnection:input_type -> emptydea.frame.StartConnectionRequest
-	2, // 1: emptydea.frame.FrameService.StopConnection:input_type -> emptydea.frame.StopConnectionRequest
-	4, // 2: emptydea.frame.FrameService.GetConnectionState:input_type -> emptydea.frame.GetConnectionStateRequest
-	8, // 3: emptydea.frame.FrameService.Ping:input_type -> google.protobuf.Empty
-	8, // 4: emptydea.frame.FrameService.WatchClosed:input_type -> google.protobuf.Empty
-	1, // 5: emptydea.frame.FrameService.StartConnection:output_type -> emptydea.frame.StartConnectionResponse
-	3, // 6: emptydea.frame.FrameService.StopConnection:output_type -> emptydea.frame.StopConnectionResponse
-	5, // 7: emptydea.frame.FrameService.GetConnectionState:output_type -> emptydea.frame.ConnectionState
-	6, // 8: emptydea.frame.FrameService.Ping:output_type -> emptydea.frame.PingResponse
-	7, // 9: emptydea.frame.FrameService.WatchClosed:output_type -> emptydea.frame.ClosedEvent
+	0, // 0: redlader.frame.FrameService.StartConnection:input_type -> redlader.frame.StartConnectionRequest
+	2, // 1: redlader.frame.FrameService.StopConnection:input_type -> redlader.frame.StopConnectionRequest
+	4, // 2: redlader.frame.FrameService.GetConnectionState:input_type -> redlader.frame.GetConnectionStateRequest
+	8, // 3: redlader.frame.FrameService.Ping:input_type -> google.protobuf.Empty
+	8, // 4: redlader.frame.FrameService.WatchClosed:input_type -> google.protobuf.Empty
+	1, // 5: redlader.frame.FrameService.StartConnection:output_type -> redlader.frame.StartConnectionResponse
+	3, // 6: redlader.frame.FrameService.StopConnection:output_type -> redlader.frame.StopConnectionResponse
+	5, // 7: redlader.frame.FrameService.GetConnectionState:output_type -> redlader.frame.ConnectionState
+	6, // 8: redlader.frame.FrameService.Ping:output_type -> redlader.frame.PingResponse
+	7, // 9: redlader.frame.FrameService.WatchClosed:output_type -> redlader.frame.ClosedEvent
 	5, // [5:10] is the sub-list for method output_type
 	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

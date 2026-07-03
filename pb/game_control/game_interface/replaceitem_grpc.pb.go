@@ -19,8 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ReplaceitemService_ReplaceitemInInventory_FullMethodName      = "/emptydea.game_control.game_interface.ReplaceitemService/ReplaceitemInInventory"
-	ReplaceitemService_ReplaceitemInContainerAsync_FullMethodName = "/emptydea.game_control.game_interface.ReplaceitemService/ReplaceitemInContainerAsync"
+	ReplaceitemService_ReplaceitemInInventory_FullMethodName      = "/redlader.game_control.game_interface.ReplaceitemService/ReplaceitemInInventory"
+	ReplaceitemService_ReplaceitemInContainerAsync_FullMethodName = "/redlader.game_control.game_interface.ReplaceitemService/ReplaceitemInContainerAsync"
 )
 
 // ReplaceitemServiceClient is the client API for ReplaceitemService service.
@@ -180,7 +180,7 @@ func _ReplaceitemService_ReplaceitemInContainerAsync_Handler(srv interface{}, ct
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ReplaceitemService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.game_interface.ReplaceitemService",
+	ServiceName: "redlader.game_control.game_interface.ReplaceitemService",
 	HandlerType: (*ReplaceitemServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

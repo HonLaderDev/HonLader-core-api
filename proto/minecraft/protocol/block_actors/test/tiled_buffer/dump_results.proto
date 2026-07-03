@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.block_actors.test.tiled_buffer.dump_results;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors/test/tiled_buffer;tiled_buffer";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/test/tiled_buffer;tiled_buffer";
 
 // BlockNBTWithBuffer 描述一个带原始平铺型 __tag NBT 数据的方块实体测试样本。
 //

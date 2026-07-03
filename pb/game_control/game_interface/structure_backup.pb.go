@@ -7,7 +7,7 @@
 package game_interface_pb
 
 import (
-	protocol "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol"
+	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -311,7 +311,7 @@ var File_game_control_game_interface_structure_backup_proto protoreflect.FileDes
 
 const file_game_control_game_interface_structure_backup_proto_rawDesc = "" +
 	"\n" +
-	"2game_control/game_interface/structure_backup.proto\x12$emptydea.game_control.game_interface\x1a\x0fblock_pos.proto\"^\n" +
+	"2game_control/game_interface/structure_backup.proto\x12$redlader.game_control.game_interface\x1a\x0fblock_pos.proto\"^\n" +
 	"\x16BackupStructureRequest\x12D\n" +
 	"\x03Pos\x18\x01 \x01(\v22.mousetunnel.minecraft.protocol.block_pos.BlockPosR\x03Pos\"\xa7\x01\n" +
 	"\x13BackupOffsetRequest\x12D\n" +
@@ -326,10 +326,10 @@ const file_game_control_game_interface_structure_backup_proto_rawDesc = "" +
 	"\x04UUID\x18\x01 \x01(\tR\x04UUID\"\x19\n" +
 	"\x17StructureActionResponse2\xd6\x04\n" +
 	"\x16StructureBackupService\x12\x8e\x01\n" +
-	"\x0fBackupStructure\x12<.emptydea.game_control.game_interface.BackupStructureRequest\x1a=.emptydea.game_control.game_interface.BackupStructureResponse\x12\x88\x01\n" +
-	"\fBackupOffset\x129.emptydea.game_control.game_interface.BackupOffsetRequest\x1a=.emptydea.game_control.game_interface.BackupStructureResponse\x12\x8e\x01\n" +
-	"\x0fRevertStructure\x12<.emptydea.game_control.game_interface.RevertStructureRequest\x1a=.emptydea.game_control.game_interface.StructureActionResponse\x12\x8e\x01\n" +
-	"\x0fDeleteStructure\x12<.emptydea.game_control.game_interface.DeleteStructureRequest\x1a=.emptydea.game_control.game_interface.StructureActionResponseB]Z[github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"\x0fBackupStructure\x12<.redlader.game_control.game_interface.BackupStructureRequest\x1a=.redlader.game_control.game_interface.BackupStructureResponse\x12\x88\x01\n" +
+	"\fBackupOffset\x129.redlader.game_control.game_interface.BackupOffsetRequest\x1a=.redlader.game_control.game_interface.BackupStructureResponse\x12\x8e\x01\n" +
+	"\x0fRevertStructure\x12<.redlader.game_control.game_interface.RevertStructureRequest\x1a=.redlader.game_control.game_interface.StructureActionResponse\x12\x8e\x01\n" +
+	"\x0fDeleteStructure\x12<.redlader.game_control.game_interface.DeleteStructureRequest\x1a=.redlader.game_control.game_interface.StructureActionResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_structure_backup_proto_rawDescOnce sync.Once
@@ -345,27 +345,27 @@ func file_game_control_game_interface_structure_backup_proto_rawDescGZIP() []byt
 
 var file_game_control_game_interface_structure_backup_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_game_control_game_interface_structure_backup_proto_goTypes = []any{
-	(*BackupStructureRequest)(nil),  // 0: emptydea.game_control.game_interface.BackupStructureRequest
-	(*BackupOffsetRequest)(nil),     // 1: emptydea.game_control.game_interface.BackupOffsetRequest
-	(*BackupStructureResponse)(nil), // 2: emptydea.game_control.game_interface.BackupStructureResponse
-	(*RevertStructureRequest)(nil),  // 3: emptydea.game_control.game_interface.RevertStructureRequest
-	(*DeleteStructureRequest)(nil),  // 4: emptydea.game_control.game_interface.DeleteStructureRequest
-	(*StructureActionResponse)(nil), // 5: emptydea.game_control.game_interface.StructureActionResponse
+	(*BackupStructureRequest)(nil),  // 0: redlader.game_control.game_interface.BackupStructureRequest
+	(*BackupOffsetRequest)(nil),     // 1: redlader.game_control.game_interface.BackupOffsetRequest
+	(*BackupStructureResponse)(nil), // 2: redlader.game_control.game_interface.BackupStructureResponse
+	(*RevertStructureRequest)(nil),  // 3: redlader.game_control.game_interface.RevertStructureRequest
+	(*DeleteStructureRequest)(nil),  // 4: redlader.game_control.game_interface.DeleteStructureRequest
+	(*StructureActionResponse)(nil), // 5: redlader.game_control.game_interface.StructureActionResponse
 	(*protocol.BlockPos)(nil),       // 6: mousetunnel.minecraft.protocol.block_pos.BlockPos
 }
 var file_game_control_game_interface_structure_backup_proto_depIdxs = []int32{
-	6, // 0: emptydea.game_control.game_interface.BackupStructureRequest.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	6, // 1: emptydea.game_control.game_interface.BackupOffsetRequest.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	6, // 2: emptydea.game_control.game_interface.BackupOffsetRequest.Offset:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	6, // 3: emptydea.game_control.game_interface.RevertStructureRequest.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	0, // 4: emptydea.game_control.game_interface.StructureBackupService.BackupStructure:input_type -> emptydea.game_control.game_interface.BackupStructureRequest
-	1, // 5: emptydea.game_control.game_interface.StructureBackupService.BackupOffset:input_type -> emptydea.game_control.game_interface.BackupOffsetRequest
-	3, // 6: emptydea.game_control.game_interface.StructureBackupService.RevertStructure:input_type -> emptydea.game_control.game_interface.RevertStructureRequest
-	4, // 7: emptydea.game_control.game_interface.StructureBackupService.DeleteStructure:input_type -> emptydea.game_control.game_interface.DeleteStructureRequest
-	2, // 8: emptydea.game_control.game_interface.StructureBackupService.BackupStructure:output_type -> emptydea.game_control.game_interface.BackupStructureResponse
-	2, // 9: emptydea.game_control.game_interface.StructureBackupService.BackupOffset:output_type -> emptydea.game_control.game_interface.BackupStructureResponse
-	5, // 10: emptydea.game_control.game_interface.StructureBackupService.RevertStructure:output_type -> emptydea.game_control.game_interface.StructureActionResponse
-	5, // 11: emptydea.game_control.game_interface.StructureBackupService.DeleteStructure:output_type -> emptydea.game_control.game_interface.StructureActionResponse
+	6, // 0: redlader.game_control.game_interface.BackupStructureRequest.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	6, // 1: redlader.game_control.game_interface.BackupOffsetRequest.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	6, // 2: redlader.game_control.game_interface.BackupOffsetRequest.Offset:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	6, // 3: redlader.game_control.game_interface.RevertStructureRequest.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	0, // 4: redlader.game_control.game_interface.StructureBackupService.BackupStructure:input_type -> redlader.game_control.game_interface.BackupStructureRequest
+	1, // 5: redlader.game_control.game_interface.StructureBackupService.BackupOffset:input_type -> redlader.game_control.game_interface.BackupOffsetRequest
+	3, // 6: redlader.game_control.game_interface.StructureBackupService.RevertStructure:input_type -> redlader.game_control.game_interface.RevertStructureRequest
+	4, // 7: redlader.game_control.game_interface.StructureBackupService.DeleteStructure:input_type -> redlader.game_control.game_interface.DeleteStructureRequest
+	2, // 8: redlader.game_control.game_interface.StructureBackupService.BackupStructure:output_type -> redlader.game_control.game_interface.BackupStructureResponse
+	2, // 9: redlader.game_control.game_interface.StructureBackupService.BackupOffset:output_type -> redlader.game_control.game_interface.BackupStructureResponse
+	5, // 10: redlader.game_control.game_interface.StructureBackupService.RevertStructure:output_type -> redlader.game_control.game_interface.StructureActionResponse
+	5, // 11: redlader.game_control.game_interface.StructureBackupService.DeleteStructure:output_type -> redlader.game_control.game_interface.StructureActionResponse
 	8, // [8:12] is the sub-list for method output_type
 	4, // [4:8] is the sub-list for method input_type
 	4, // [4:4] is the sub-list for extension type_name

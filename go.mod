@@ -1,4 +1,4 @@
-module github.com/EmptyDea-Team/EmptyDea-core-api
+module github.com/RedLaderDev/RedLader-core-api
 
 go 1.26
 

@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.game.basic;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/game;game";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/game;game";
 
 // Basic 提供 game 事件共用的包名和模块名。
 //

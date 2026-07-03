@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.move.player_motion_control;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/move;move";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/move;move";
 
 import "py_rpc/mod_event/minecraft/move/basic.proto";
 

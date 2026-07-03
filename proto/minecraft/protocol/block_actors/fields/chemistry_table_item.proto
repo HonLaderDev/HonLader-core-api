@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.block_actors.fields.chemistry_table_item;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors/fields;fields";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/fields;fields";
 
 // ChemistryTableItem 描述化合物创建器存放的物品。
 //

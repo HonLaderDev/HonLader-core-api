@@ -462,7 +462,7 @@ func (x *TimeValue) GetValue() *timestamppb.Timestamp {
 	return nil
 }
 
-// Empty 是 EmptyDeaCore API 使用的空消息。
+// Empty 是 RedLaderCore API 使用的空消息。
 type Empty struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -503,7 +503,7 @@ var File_game_control_common_proto protoreflect.FileDescriptor
 
 const file_game_control_common_proto_rawDesc = "" +
 	"\n" +
-	"\x19game_control/common.proto\x12\x15emptydea.game_control\x1a\x1fgoogle/protobuf/timestamp.proto\"1\n" +
+	"\x19game_control/common.proto\x12\x15redlader.game_control\x1a\x1fgoogle/protobuf/timestamp.proto\"1\n" +
 	"\tBoolValue\x12\x0e\n" +
 	"\x02Ok\x18\x01 \x01(\bR\x02Ok\x12\x14\n" +
 	"\x05Value\x18\x02 \x01(\bR\x05Value\"3\n" +
@@ -530,7 +530,7 @@ const file_game_control_common_proto_rawDesc = "" +
 	"\tTimeValue\x12\x0e\n" +
 	"\x02Ok\x18\x01 \x01(\bR\x02Ok\x120\n" +
 	"\x05Value\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x05Value\"\a\n" +
-	"\x05EmptyBLZJgithub.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control;game_control_pbb\x06proto3"
+	"\x05EmptyBLZJgithub.com/RedLaderDev/RedLader-core-api/pb/game_control;game_control_pbb\x06proto3"
 
 var (
 	file_game_control_common_proto_rawDescOnce sync.Once
@@ -546,19 +546,19 @@ func file_game_control_common_proto_rawDescGZIP() []byte {
 
 var file_game_control_common_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_game_control_common_proto_goTypes = []any{
-	(*BoolValue)(nil),             // 0: emptydea.game_control.BoolValue
-	(*StringValue)(nil),           // 1: emptydea.game_control.StringValue
-	(*Int32Value)(nil),            // 2: emptydea.game_control.Int32Value
-	(*Int64Value)(nil),            // 3: emptydea.game_control.Int64Value
-	(*Uint64Value)(nil),           // 4: emptydea.game_control.Uint64Value
-	(*Uint32Value)(nil),           // 5: emptydea.game_control.Uint32Value
-	(*Float32Value)(nil),          // 6: emptydea.game_control.Float32Value
-	(*TimeValue)(nil),             // 7: emptydea.game_control.TimeValue
-	(*Empty)(nil),                 // 8: emptydea.game_control.Empty
+	(*BoolValue)(nil),             // 0: redlader.game_control.BoolValue
+	(*StringValue)(nil),           // 1: redlader.game_control.StringValue
+	(*Int32Value)(nil),            // 2: redlader.game_control.Int32Value
+	(*Int64Value)(nil),            // 3: redlader.game_control.Int64Value
+	(*Uint64Value)(nil),           // 4: redlader.game_control.Uint64Value
+	(*Uint32Value)(nil),           // 5: redlader.game_control.Uint32Value
+	(*Float32Value)(nil),          // 6: redlader.game_control.Float32Value
+	(*TimeValue)(nil),             // 7: redlader.game_control.TimeValue
+	(*Empty)(nil),                 // 8: redlader.game_control.Empty
 	(*timestamppb.Timestamp)(nil), // 9: google.protobuf.Timestamp
 }
 var file_game_control_common_proto_depIdxs = []int32{
-	9, // 0: emptydea.game_control.TimeValue.Value:type_name -> google.protobuf.Timestamp
+	9, // 0: redlader.game_control.TimeValue.Value:type_name -> google.protobuf.Timestamp
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

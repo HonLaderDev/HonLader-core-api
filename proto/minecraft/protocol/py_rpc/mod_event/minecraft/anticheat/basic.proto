@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.anticheat.basic;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/anticheat;anticheat";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/anticheat;anticheat";
 
 // Basic 提供 anticheat 事件共用的包名和模块名。
 //

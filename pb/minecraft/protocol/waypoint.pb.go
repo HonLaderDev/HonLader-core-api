@@ -7,7 +7,7 @@
 package protocol
 
 import (
-	mgl32 "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/mgl32"
+	mgl32 "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -548,7 +548,7 @@ const file_waypoint_proto_rawDesc = "" +
 	"\x15WaypointTextureSquare\x10\x02\x12\x19\n" +
 	"\x15WaypointTextureCircle\x10\x03\x12\x1e\n" +
 	"\x1aWaypointTextureSmallSquare\x10\x04\x12\x1c\n" +
-	"\x18WaypointTextureSmallStar\x10\x05BKZIgithub.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol;protocolb\x06proto3"
+	"\x18WaypointTextureSmallStar\x10\x05BKZIgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
 
 var (
 	file_waypoint_proto_rawDescOnce sync.Once

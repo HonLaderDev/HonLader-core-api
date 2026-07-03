@@ -7,7 +7,7 @@
 package block_actors
 
 import (
-	general_actors "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors/general_actors"
+	general_actors "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -100,7 +100,7 @@ const file_block_actors_beehive_proto_rawDesc = "" +
 	"BlockActor\x18\x01 \x01(\v2R.mousetunnel.minecraft.protocol.block_actors.general_actors.block_actor.BlockActorR\n" +
 	"BlockActor\x124\n" +
 	"\tOccupants\x18\x02 \x03(\v2\x16.google.protobuf.ValueR\tOccupants\x12(\n" +
-	"\x0fShouldSpawnBees\x18\x03 \x01(\rR\x0fShouldSpawnBeesB\\ZZgithub.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
+	"\x0fShouldSpawnBees\x18\x03 \x01(\rR\x0fShouldSpawnBeesB\\ZZgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
 
 var (
 	file_block_actors_beehive_proto_rawDescOnce sync.Once

@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.trim;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol;protocol";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocol";
 
 // TrimPattern 表示可与 TrimMaterial 组合应用到盔甲部件上的纹样。
 //

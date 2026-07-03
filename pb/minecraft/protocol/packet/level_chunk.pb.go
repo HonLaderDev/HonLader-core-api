@@ -7,7 +7,7 @@
 package packet
 
 import (
-	protocol "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol"
+	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -208,7 +208,7 @@ const file_packet_level_chunk_proto_rawDesc = "" +
 	"BlobHashes\x12\x1e\n" +
 	"\n" +
 	"RawPayload\x18\a \x01(\fR\n" +
-	"RawPayload:\x04\xc0\xc8\x05:BPZNgithub.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"RawPayload:\x04\xc0\xc8\x05:BPZNgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_level_chunk_proto_rawDescOnce sync.Once

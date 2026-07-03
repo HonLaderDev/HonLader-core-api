@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.blob_cache;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol;protocol";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocol";
 
 // CacheBlob 表示客户端侧 blob 缓存协议中使用的 blob。它保存数据的哈希和完整数据。
 //

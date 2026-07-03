@@ -7,7 +7,7 @@
 package protocol
 
 import (
-	mgl32 "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/mgl32"
+	mgl32 "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -457,7 +457,7 @@ const file_structure_proto_rawDesc = "" +
 	"\x11AnimationModeEnum\x12\x15\n" +
 	"\x11AnimationModeNone\x10\x00\x12\x17\n" +
 	"\x13AnimationModeLayers\x10\x01\x12\x17\n" +
-	"\x13AnimationModeBlocks\x10\x02BKZIgithub.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol;protocolb\x06proto3"
+	"\x13AnimationModeBlocks\x10\x02BKZIgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
 
 var (
 	file_structure_proto_rawDescOnce sync.Once

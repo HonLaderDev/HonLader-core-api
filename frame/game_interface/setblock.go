@@ -2,7 +2,7 @@ package game_interface
 
 import (
 	"context"
-	protocol_pb "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol"
+	protocol_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
 )
 
 // SetBlock 规定方块放置客户端的标准能力。

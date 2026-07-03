@@ -7,7 +7,7 @@
 package resources_control_pb
 
 import (
-	packet "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/packet"
+	packet "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -219,7 +219,7 @@ var File_game_control_resources_control_resources_proto protoreflect.FileDescrip
 
 const file_game_control_resources_control_resources_proto_rawDesc = "" +
 	"\n" +
-	".game_control/resources_control/resources.proto\x12'emptydea.game_control.resources_control\x1a\x13packet/packet.proto\"\x89\x01\n" +
+	".game_control/resources_control/resources.proto\x12'redlader.game_control.resources_control\x1a\x13packet/packet.proto\"\x89\x01\n" +
 	"\aBotInfo\x12\x18\n" +
 	"\aBotName\x18\x01 \x01(\tR\aBotName\x12\x12\n" +
 	"\x04XUID\x18\x02 \x01(\tR\x04XUID\x12&\n" +
@@ -231,8 +231,8 @@ const file_game_control_resources_control_resources_proto_rawDesc = "" +
 	"\x13WritePacketResponse2\x99\x02\n" +
 	"\x10ResourcesService\x12z\n" +
 	"\n" +
-	"GetBotInfo\x12:.emptydea.game_control.resources_control.GetBotInfoRequest\x1a0.emptydea.game_control.resources_control.BotInfo\x12\x88\x01\n" +
-	"\vWritePacket\x12;.emptydea.game_control.resources_control.WritePacketRequest\x1a<.emptydea.game_control.resources_control.WritePacketResponseBcZagithub.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
+	"GetBotInfo\x12:.redlader.game_control.resources_control.GetBotInfoRequest\x1a0.redlader.game_control.resources_control.BotInfo\x12\x88\x01\n" +
+	"\vWritePacket\x12;.redlader.game_control.resources_control.WritePacketRequest\x1a<.redlader.game_control.resources_control.WritePacketResponseBcZagithub.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
 
 var (
 	file_game_control_resources_control_resources_proto_rawDescOnce sync.Once
@@ -248,18 +248,18 @@ func file_game_control_resources_control_resources_proto_rawDescGZIP() []byte {
 
 var file_game_control_resources_control_resources_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_game_control_resources_control_resources_proto_goTypes = []any{
-	(*BotInfo)(nil),             // 0: emptydea.game_control.resources_control.BotInfo
-	(*GetBotInfoRequest)(nil),   // 1: emptydea.game_control.resources_control.GetBotInfoRequest
-	(*WritePacketRequest)(nil),  // 2: emptydea.game_control.resources_control.WritePacketRequest
-	(*WritePacketResponse)(nil), // 3: emptydea.game_control.resources_control.WritePacketResponse
+	(*BotInfo)(nil),             // 0: redlader.game_control.resources_control.BotInfo
+	(*GetBotInfoRequest)(nil),   // 1: redlader.game_control.resources_control.GetBotInfoRequest
+	(*WritePacketRequest)(nil),  // 2: redlader.game_control.resources_control.WritePacketRequest
+	(*WritePacketResponse)(nil), // 3: redlader.game_control.resources_control.WritePacketResponse
 	(*packet.Packet)(nil),       // 4: mousetunnel.minecraft.protocol.packet.packet.Packet
 }
 var file_game_control_resources_control_resources_proto_depIdxs = []int32{
-	4, // 0: emptydea.game_control.resources_control.WritePacketRequest.Packet:type_name -> mousetunnel.minecraft.protocol.packet.packet.Packet
-	1, // 1: emptydea.game_control.resources_control.ResourcesService.GetBotInfo:input_type -> emptydea.game_control.resources_control.GetBotInfoRequest
-	2, // 2: emptydea.game_control.resources_control.ResourcesService.WritePacket:input_type -> emptydea.game_control.resources_control.WritePacketRequest
-	0, // 3: emptydea.game_control.resources_control.ResourcesService.GetBotInfo:output_type -> emptydea.game_control.resources_control.BotInfo
-	3, // 4: emptydea.game_control.resources_control.ResourcesService.WritePacket:output_type -> emptydea.game_control.resources_control.WritePacketResponse
+	4, // 0: redlader.game_control.resources_control.WritePacketRequest.Packet:type_name -> mousetunnel.minecraft.protocol.packet.packet.Packet
+	1, // 1: redlader.game_control.resources_control.ResourcesService.GetBotInfo:input_type -> redlader.game_control.resources_control.GetBotInfoRequest
+	2, // 2: redlader.game_control.resources_control.ResourcesService.WritePacket:input_type -> redlader.game_control.resources_control.WritePacketRequest
+	0, // 3: redlader.game_control.resources_control.ResourcesService.GetBotInfo:output_type -> redlader.game_control.resources_control.BotInfo
+	3, // 4: redlader.game_control.resources_control.ResourcesService.WritePacket:output_type -> redlader.game_control.resources_control.WritePacketResponse
 	3, // [3:5] is the sub-list for method output_type
 	1, // [1:3] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

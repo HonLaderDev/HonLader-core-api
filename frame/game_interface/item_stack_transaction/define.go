@@ -3,11 +3,11 @@ package item_stack_transaction
 import (
 	"context"
 
-	item_stack_operation "github.com/EmptyDea-Team/EmptyDea-core-api/frame/game_interface/item_stack_operation"
-	resources_control "github.com/EmptyDea-Team/EmptyDea-core-api/frame/resources_control"
-	game_interface_pb "github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/game_interface"
-	protocol_pb "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol"
-	packet_pb "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/packet"
+	item_stack_operation "github.com/RedLaderDev/RedLader-core-api/frame/game_interface/item_stack_operation"
+	resources_control "github.com/RedLaderDev/RedLader-core-api/frame/resources_control"
+	game_interface_pb "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface"
+	protocol_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
+	packet_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
 )
 
 // ItemStackTransaction 规定单个物品堆栈事务的标准能力。

@@ -20,18 +20,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	FrameService_StartConnection_FullMethodName    = "/emptydea.frame.FrameService/StartConnection"
-	FrameService_StopConnection_FullMethodName     = "/emptydea.frame.FrameService/StopConnection"
-	FrameService_GetConnectionState_FullMethodName = "/emptydea.frame.FrameService/GetConnectionState"
-	FrameService_Ping_FullMethodName               = "/emptydea.frame.FrameService/Ping"
-	FrameService_WatchClosed_FullMethodName        = "/emptydea.frame.FrameService/WatchClosed"
+	FrameService_StartConnection_FullMethodName    = "/redlader.frame.FrameService/StartConnection"
+	FrameService_StopConnection_FullMethodName     = "/redlader.frame.FrameService/StopConnection"
+	FrameService_GetConnectionState_FullMethodName = "/redlader.frame.FrameService/GetConnectionState"
+	FrameService_Ping_FullMethodName               = "/redlader.frame.FrameService/Ping"
+	FrameService_WatchClosed_FullMethodName        = "/redlader.frame.FrameService/WatchClosed"
 )
 
 // FrameServiceClient is the client API for FrameService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// FrameService 管理 EmptyDeaCore 与 Minecraft 服务端之间的受管连接。
+// FrameService 管理 RedLaderCore 与 Minecraft 服务端之间的受管连接。
 type FrameServiceClient interface {
 	// StartConnection 使用登录参数启动连接。
 	StartConnection(ctx context.Context, in *StartConnectionRequest, opts ...grpc.CallOption) (*StartConnectionResponse, error)
@@ -116,7 +116,7 @@ type FrameService_WatchClosedClient = grpc.ServerStreamingClient[ClosedEvent]
 // All implementations must embed UnimplementedFrameServiceServer
 // for forward compatibility.
 //
-// FrameService 管理 EmptyDeaCore 与 Minecraft 服务端之间的受管连接。
+// FrameService 管理 RedLaderCore 与 Minecraft 服务端之间的受管连接。
 type FrameServiceServer interface {
 	// StartConnection 使用登录参数启动连接。
 	StartConnection(context.Context, *StartConnectionRequest) (*StartConnectionResponse, error)
@@ -261,7 +261,7 @@ type FrameService_WatchClosedServer = grpc.ServerStreamingServer[ClosedEvent]
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var FrameService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.frame.FrameService",
+	ServiceName: "redlader.frame.FrameService",
 	HandlerType: (*FrameServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

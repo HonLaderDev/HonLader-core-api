@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.bitset;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol;protocol";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocol";
 
 // Bitset 表示通过网络发送的 std::bitset<size>，允许在单个整数中存储超过 64 位。
 // Bitset 具有固定大小，该大小在创建时设置。

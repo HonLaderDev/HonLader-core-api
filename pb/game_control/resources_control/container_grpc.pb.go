@@ -19,8 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ContainerResourceService_GetContainerState_FullMethodName = "/emptydea.game_control.resources_control.ContainerResourceService/GetContainerState"
-	ContainerResourceService_GetContainerData_FullMethodName  = "/emptydea.game_control.resources_control.ContainerResourceService/GetContainerData"
+	ContainerResourceService_GetContainerState_FullMethodName = "/redlader.game_control.resources_control.ContainerResourceService/GetContainerState"
+	ContainerResourceService_GetContainerData_FullMethodName  = "/redlader.game_control.resources_control.ContainerResourceService/GetContainerData"
 )
 
 // ContainerResourceServiceClient is the client API for ContainerResourceService service.
@@ -175,7 +175,7 @@ func _ContainerResourceService_GetContainerData_Handler(srv interface{}, ctx con
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ContainerResourceService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.resources_control.ContainerResourceService",
+	ServiceName: "redlader.game_control.resources_control.ContainerResourceService",
 	HandlerType: (*ContainerResourceServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

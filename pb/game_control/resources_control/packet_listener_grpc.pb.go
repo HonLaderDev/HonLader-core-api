@@ -20,9 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PacketListenerService_CreatePacketListener_FullMethodName  = "/emptydea.game_control.resources_control.PacketListenerService/CreatePacketListener"
-	PacketListenerService_DestroyPacketListener_FullMethodName = "/emptydea.game_control.resources_control.PacketListenerService/DestroyPacketListener"
-	PacketListenerService_ListenPacketEvents_FullMethodName    = "/emptydea.game_control.resources_control.PacketListenerService/ListenPacketEvents"
+	PacketListenerService_CreatePacketListener_FullMethodName  = "/redlader.game_control.resources_control.PacketListenerService/CreatePacketListener"
+	PacketListenerService_DestroyPacketListener_FullMethodName = "/redlader.game_control.resources_control.PacketListenerService/DestroyPacketListener"
+	PacketListenerService_ListenPacketEvents_FullMethodName    = "/redlader.game_control.resources_control.PacketListenerService/ListenPacketEvents"
 )
 
 // PacketListenerServiceClient is the client API for PacketListenerService service.
@@ -189,7 +189,7 @@ type PacketListenerService_ListenPacketEventsServer = grpc.ServerStreamingServer
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var PacketListenerService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.resources_control.PacketListenerService",
+	ServiceName: "redlader.game_control.resources_control.PacketListenerService",
 	HandlerType: (*PacketListenerServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

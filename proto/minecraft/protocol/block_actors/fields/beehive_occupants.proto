@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.block_actors.fields.beehive_occupants;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors/fields;fields";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/fields;fields";
 
 import "google/protobuf/struct.proto";
 

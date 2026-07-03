@@ -19,8 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MovementService_StartFlying_FullMethodName = "/emptydea.game_control.game_interface.MovementService/StartFlying"
-	MovementService_StopFlying_FullMethodName  = "/emptydea.game_control.game_interface.MovementService/StopFlying"
+	MovementService_StartFlying_FullMethodName = "/redlader.game_control.game_interface.MovementService/StartFlying"
+	MovementService_StopFlying_FullMethodName  = "/redlader.game_control.game_interface.MovementService/StopFlying"
 )
 
 // MovementServiceClient is the client API for MovementService service.
@@ -152,7 +152,7 @@ func _MovementService_StopFlying_Handler(srv interface{}, ctx context.Context, d
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var MovementService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.game_interface.MovementService",
+	ServiceName: "redlader.game_control.game_interface.MovementService",
 	HandlerType: (*MovementServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

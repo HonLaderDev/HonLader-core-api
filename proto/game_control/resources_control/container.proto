@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package emptydea.game_control.resources_control;
+package redlader.game_control.resources_control;
 
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/resources_control;resources_control_pb";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control;resources_control_pb";
 
 import "packet/container_open.proto";
 

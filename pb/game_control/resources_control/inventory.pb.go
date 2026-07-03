@@ -7,7 +7,7 @@
 package resources_control_pb
 
 import (
-	protocol "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol"
+	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -596,7 +596,7 @@ var File_game_control_resources_control_inventory_proto protoreflect.FileDescrip
 
 const file_game_control_resources_control_inventory_proto_rawDesc = "" +
 	"\n" +
-	".game_control/resources_control/inventory.proto\x12'emptydea.game_control.resources_control\x1a\n" +
+	".game_control/resources_control/inventory.proto\x12'redlader.game_control.resources_control\x1a\n" +
 	"item.proto\"X\n" +
 	"\n" +
 	"WindowName\x12\x1a\n" +
@@ -604,19 +604,19 @@ const file_game_control_resources_control_inventory_proto_rawDesc = "" +
 	"\x12DynamicContainerID\x18\x02 \x01(\rR\x12DynamicContainerID\"{\n" +
 	"\fSlotLocation\x12S\n" +
 	"\n" +
-	"WindowName\x18\x01 \x01(\v23.emptydea.game_control.resources_control.WindowNameR\n" +
+	"WindowName\x18\x01 \x01(\v23.redlader.game_control.resources_control.WindowNameR\n" +
 	"WindowName\x12\x16\n" +
 	"\x06SlotID\x18\x02 \x01(\rR\x06SlotID\"j\n" +
 	"\x13GetInventoryRequest\x12S\n" +
 	"\n" +
-	"WindowName\x18\x01 \x01(\v23.emptydea.game_control.resources_control.WindowNameR\n" +
+	"WindowName\x18\x01 \x01(\v23.redlader.game_control.resources_control.WindowNameR\n" +
 	"WindowName\"u\n" +
 	"\x14GetInventoryResponse\x12\x14\n" +
 	"\x05Found\x18\x01 \x01(\bR\x05Found\x12G\n" +
-	"\x05Items\x18\x02 \x03(\v21.emptydea.game_control.resources_control.SlotItemR\x05Items\"\x82\x01\n" +
+	"\x05Items\x18\x02 \x03(\v21.redlader.game_control.resources_control.SlotItemR\x05Items\"\x82\x01\n" +
 	"\x13GetItemStackRequest\x12S\n" +
 	"\n" +
-	"WindowName\x18\x01 \x01(\v23.emptydea.game_control.resources_control.WindowNameR\n" +
+	"WindowName\x18\x01 \x01(\v23.redlader.game_control.resources_control.WindowNameR\n" +
 	"WindowName\x12\x16\n" +
 	"\x06SlotID\x18\x02 \x01(\rR\x06SlotID\"\xa3\x01\n" +
 	"\x14GetItemStackResponse\x12&\n" +
@@ -625,22 +625,22 @@ const file_game_control_resources_control_inventory_proto_rawDesc = "" +
 	"\x04Item\x18\x03 \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\x04Item\"n\n" +
 	"\x17GetAllItemStacksRequest\x12S\n" +
 	"\n" +
-	"WindowName\x18\x01 \x01(\v23.emptydea.game_control.resources_control.WindowNameR\n" +
+	"WindowName\x18\x01 \x01(\v23.redlader.game_control.resources_control.WindowNameR\n" +
 	"WindowName\"\x8b\x01\n" +
 	"\x18GetAllItemStacksResponse\x12&\n" +
 	"\x0eInventoryFound\x18\x01 \x01(\bR\x0eInventoryFound\x12G\n" +
-	"\x05Items\x18\x02 \x03(\v21.emptydea.game_control.resources_control.SlotItemR\x05Items\"\x18\n" +
+	"\x05Items\x18\x02 \x03(\v21.redlader.game_control.resources_control.SlotItemR\x05Items\"\x18\n" +
 	"\x16ListWindowNamesRequest\"p\n" +
 	"\x17ListWindowNamesResponse\x12U\n" +
-	"\vWindowNames\x18\x01 \x03(\v23.emptydea.game_control.resources_control.WindowNameR\vWindowNames\"i\n" +
+	"\vWindowNames\x18\x01 \x03(\v23.redlader.game_control.resources_control.WindowNameR\vWindowNames\"i\n" +
 	"\bSlotItem\x12\x16\n" +
 	"\x06SlotID\x18\x01 \x01(\rR\x06SlotID\x12E\n" +
 	"\x04Item\x18\x02 \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\x04Item2\xdf\x04\n" +
 	"\x10InventoryService\x12\x8b\x01\n" +
-	"\fGetInventory\x12<.emptydea.game_control.resources_control.GetInventoryRequest\x1a=.emptydea.game_control.resources_control.GetInventoryResponse\x12\x8b\x01\n" +
-	"\fGetItemStack\x12<.emptydea.game_control.resources_control.GetItemStackRequest\x1a=.emptydea.game_control.resources_control.GetItemStackResponse\x12\x97\x01\n" +
-	"\x10GetAllItemStacks\x12@.emptydea.game_control.resources_control.GetAllItemStacksRequest\x1aA.emptydea.game_control.resources_control.GetAllItemStacksResponse\x12\x94\x01\n" +
-	"\x0fListWindowNames\x12?.emptydea.game_control.resources_control.ListWindowNamesRequest\x1a@.emptydea.game_control.resources_control.ListWindowNamesResponseBcZagithub.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
+	"\fGetInventory\x12<.redlader.game_control.resources_control.GetInventoryRequest\x1a=.redlader.game_control.resources_control.GetInventoryResponse\x12\x8b\x01\n" +
+	"\fGetItemStack\x12<.redlader.game_control.resources_control.GetItemStackRequest\x1a=.redlader.game_control.resources_control.GetItemStackResponse\x12\x97\x01\n" +
+	"\x10GetAllItemStacks\x12@.redlader.game_control.resources_control.GetAllItemStacksRequest\x1aA.redlader.game_control.resources_control.GetAllItemStacksResponse\x12\x94\x01\n" +
+	"\x0fListWindowNames\x12?.redlader.game_control.resources_control.ListWindowNamesRequest\x1a@.redlader.game_control.resources_control.ListWindowNamesResponseBcZagithub.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
 
 var (
 	file_game_control_resources_control_inventory_proto_rawDescOnce sync.Once
@@ -656,37 +656,37 @@ func file_game_control_resources_control_inventory_proto_rawDescGZIP() []byte {
 
 var file_game_control_resources_control_inventory_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_game_control_resources_control_inventory_proto_goTypes = []any{
-	(*WindowName)(nil),               // 0: emptydea.game_control.resources_control.WindowName
-	(*SlotLocation)(nil),             // 1: emptydea.game_control.resources_control.SlotLocation
-	(*GetInventoryRequest)(nil),      // 2: emptydea.game_control.resources_control.GetInventoryRequest
-	(*GetInventoryResponse)(nil),     // 3: emptydea.game_control.resources_control.GetInventoryResponse
-	(*GetItemStackRequest)(nil),      // 4: emptydea.game_control.resources_control.GetItemStackRequest
-	(*GetItemStackResponse)(nil),     // 5: emptydea.game_control.resources_control.GetItemStackResponse
-	(*GetAllItemStacksRequest)(nil),  // 6: emptydea.game_control.resources_control.GetAllItemStacksRequest
-	(*GetAllItemStacksResponse)(nil), // 7: emptydea.game_control.resources_control.GetAllItemStacksResponse
-	(*ListWindowNamesRequest)(nil),   // 8: emptydea.game_control.resources_control.ListWindowNamesRequest
-	(*ListWindowNamesResponse)(nil),  // 9: emptydea.game_control.resources_control.ListWindowNamesResponse
-	(*SlotItem)(nil),                 // 10: emptydea.game_control.resources_control.SlotItem
+	(*WindowName)(nil),               // 0: redlader.game_control.resources_control.WindowName
+	(*SlotLocation)(nil),             // 1: redlader.game_control.resources_control.SlotLocation
+	(*GetInventoryRequest)(nil),      // 2: redlader.game_control.resources_control.GetInventoryRequest
+	(*GetInventoryResponse)(nil),     // 3: redlader.game_control.resources_control.GetInventoryResponse
+	(*GetItemStackRequest)(nil),      // 4: redlader.game_control.resources_control.GetItemStackRequest
+	(*GetItemStackResponse)(nil),     // 5: redlader.game_control.resources_control.GetItemStackResponse
+	(*GetAllItemStacksRequest)(nil),  // 6: redlader.game_control.resources_control.GetAllItemStacksRequest
+	(*GetAllItemStacksResponse)(nil), // 7: redlader.game_control.resources_control.GetAllItemStacksResponse
+	(*ListWindowNamesRequest)(nil),   // 8: redlader.game_control.resources_control.ListWindowNamesRequest
+	(*ListWindowNamesResponse)(nil),  // 9: redlader.game_control.resources_control.ListWindowNamesResponse
+	(*SlotItem)(nil),                 // 10: redlader.game_control.resources_control.SlotItem
 	(*protocol.ItemInstance)(nil),    // 11: mousetunnel.minecraft.protocol.item.ItemInstance
 }
 var file_game_control_resources_control_inventory_proto_depIdxs = []int32{
-	0,  // 0: emptydea.game_control.resources_control.SlotLocation.WindowName:type_name -> emptydea.game_control.resources_control.WindowName
-	0,  // 1: emptydea.game_control.resources_control.GetInventoryRequest.WindowName:type_name -> emptydea.game_control.resources_control.WindowName
-	10, // 2: emptydea.game_control.resources_control.GetInventoryResponse.Items:type_name -> emptydea.game_control.resources_control.SlotItem
-	0,  // 3: emptydea.game_control.resources_control.GetItemStackRequest.WindowName:type_name -> emptydea.game_control.resources_control.WindowName
-	11, // 4: emptydea.game_control.resources_control.GetItemStackResponse.Item:type_name -> mousetunnel.minecraft.protocol.item.ItemInstance
-	0,  // 5: emptydea.game_control.resources_control.GetAllItemStacksRequest.WindowName:type_name -> emptydea.game_control.resources_control.WindowName
-	10, // 6: emptydea.game_control.resources_control.GetAllItemStacksResponse.Items:type_name -> emptydea.game_control.resources_control.SlotItem
-	0,  // 7: emptydea.game_control.resources_control.ListWindowNamesResponse.WindowNames:type_name -> emptydea.game_control.resources_control.WindowName
-	11, // 8: emptydea.game_control.resources_control.SlotItem.Item:type_name -> mousetunnel.minecraft.protocol.item.ItemInstance
-	2,  // 9: emptydea.game_control.resources_control.InventoryService.GetInventory:input_type -> emptydea.game_control.resources_control.GetInventoryRequest
-	4,  // 10: emptydea.game_control.resources_control.InventoryService.GetItemStack:input_type -> emptydea.game_control.resources_control.GetItemStackRequest
-	6,  // 11: emptydea.game_control.resources_control.InventoryService.GetAllItemStacks:input_type -> emptydea.game_control.resources_control.GetAllItemStacksRequest
-	8,  // 12: emptydea.game_control.resources_control.InventoryService.ListWindowNames:input_type -> emptydea.game_control.resources_control.ListWindowNamesRequest
-	3,  // 13: emptydea.game_control.resources_control.InventoryService.GetInventory:output_type -> emptydea.game_control.resources_control.GetInventoryResponse
-	5,  // 14: emptydea.game_control.resources_control.InventoryService.GetItemStack:output_type -> emptydea.game_control.resources_control.GetItemStackResponse
-	7,  // 15: emptydea.game_control.resources_control.InventoryService.GetAllItemStacks:output_type -> emptydea.game_control.resources_control.GetAllItemStacksResponse
-	9,  // 16: emptydea.game_control.resources_control.InventoryService.ListWindowNames:output_type -> emptydea.game_control.resources_control.ListWindowNamesResponse
+	0,  // 0: redlader.game_control.resources_control.SlotLocation.WindowName:type_name -> redlader.game_control.resources_control.WindowName
+	0,  // 1: redlader.game_control.resources_control.GetInventoryRequest.WindowName:type_name -> redlader.game_control.resources_control.WindowName
+	10, // 2: redlader.game_control.resources_control.GetInventoryResponse.Items:type_name -> redlader.game_control.resources_control.SlotItem
+	0,  // 3: redlader.game_control.resources_control.GetItemStackRequest.WindowName:type_name -> redlader.game_control.resources_control.WindowName
+	11, // 4: redlader.game_control.resources_control.GetItemStackResponse.Item:type_name -> mousetunnel.minecraft.protocol.item.ItemInstance
+	0,  // 5: redlader.game_control.resources_control.GetAllItemStacksRequest.WindowName:type_name -> redlader.game_control.resources_control.WindowName
+	10, // 6: redlader.game_control.resources_control.GetAllItemStacksResponse.Items:type_name -> redlader.game_control.resources_control.SlotItem
+	0,  // 7: redlader.game_control.resources_control.ListWindowNamesResponse.WindowNames:type_name -> redlader.game_control.resources_control.WindowName
+	11, // 8: redlader.game_control.resources_control.SlotItem.Item:type_name -> mousetunnel.minecraft.protocol.item.ItemInstance
+	2,  // 9: redlader.game_control.resources_control.InventoryService.GetInventory:input_type -> redlader.game_control.resources_control.GetInventoryRequest
+	4,  // 10: redlader.game_control.resources_control.InventoryService.GetItemStack:input_type -> redlader.game_control.resources_control.GetItemStackRequest
+	6,  // 11: redlader.game_control.resources_control.InventoryService.GetAllItemStacks:input_type -> redlader.game_control.resources_control.GetAllItemStacksRequest
+	8,  // 12: redlader.game_control.resources_control.InventoryService.ListWindowNames:input_type -> redlader.game_control.resources_control.ListWindowNamesRequest
+	3,  // 13: redlader.game_control.resources_control.InventoryService.GetInventory:output_type -> redlader.game_control.resources_control.GetInventoryResponse
+	5,  // 14: redlader.game_control.resources_control.InventoryService.GetItemStack:output_type -> redlader.game_control.resources_control.GetItemStackResponse
+	7,  // 15: redlader.game_control.resources_control.InventoryService.GetAllItemStacks:output_type -> redlader.game_control.resources_control.GetAllItemStacksResponse
+	9,  // 16: redlader.game_control.resources_control.InventoryService.ListWindowNames:output_type -> redlader.game_control.resources_control.ListWindowNamesResponse
 	13, // [13:17] is the sub-list for method output_type
 	9,  // [9:13] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name

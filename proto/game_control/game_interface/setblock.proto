@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package emptydea.game_control.game_interface;
+package redlader.game_control.game_interface;
 
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/game_interface;game_interface_pb";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pb";
 
 import "google/protobuf/struct.proto";
 import "block_pos.proto";

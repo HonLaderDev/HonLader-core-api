@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.editor_config_cmd_sys.run_cmd_server;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/editor_config_cmd_sys;editor_config_cmd_sys";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/editor_config_cmd_sys;editor_config_cmd_sys";
 
 import "google/protobuf/struct.proto";
 import "py_rpc/mod_event/minecraft/editor_config_cmd_sys/basic.proto";

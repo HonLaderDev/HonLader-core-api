@@ -19,9 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SetBlockService_SetBlock_FullMethodName      = "/emptydea.game_control.game_interface.SetBlockService/SetBlock"
-	SetBlockService_SetBlockAsync_FullMethodName = "/emptydea.game_control.game_interface.SetBlockService/SetBlockAsync"
-	SetBlockService_SetAnvil_FullMethodName      = "/emptydea.game_control.game_interface.SetBlockService/SetAnvil"
+	SetBlockService_SetBlock_FullMethodName      = "/redlader.game_control.game_interface.SetBlockService/SetBlock"
+	SetBlockService_SetBlockAsync_FullMethodName = "/redlader.game_control.game_interface.SetBlockService/SetBlockAsync"
+	SetBlockService_SetAnvil_FullMethodName      = "/redlader.game_control.game_interface.SetBlockService/SetAnvil"
 )
 
 // SetBlockServiceClient is the client API for SetBlockService service.
@@ -202,7 +202,7 @@ func _SetBlockService_SetAnvil_Handler(srv interface{}, ctx context.Context, dec
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var SetBlockService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.game_interface.SetBlockService",
+	ServiceName: "redlader.game_control.game_interface.SetBlockService",
 	HandlerType: (*SetBlockServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

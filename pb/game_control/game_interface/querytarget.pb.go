@@ -254,7 +254,7 @@ var File_game_control_game_interface_querytarget_proto protoreflect.FileDescript
 
 const file_game_control_game_interface_querytarget_proto_rawDesc = "" +
 	"\n" +
-	"-game_control/game_interface/querytarget.proto\x12$emptydea.game_control.game_interface\".\n" +
+	"-game_control/game_interface/querytarget.proto\x12$redlader.game_control.game_interface\".\n" +
 	"\x14DoQuerytargetRequest\x12\x16\n" +
 	"\x06Target\x18\x01 \x01(\tR\x06Target\"=\n" +
 	"\x11TargetQueryingPos\x12\f\n" +
@@ -265,11 +265,11 @@ const file_game_control_game_interface_querytarget_proto_rawDesc = "" +
 	"\bUniqueID\x18\x01 \x01(\tR\bUniqueID\x12\"\n" +
 	"\fQueryingName\x18\x02 \x01(\tR\fQueryingName\x12\x1c\n" +
 	"\tDimension\x18\x03 \x01(\tR\tDimension\x12S\n" +
-	"\bPosition\x18\x04 \x01(\v27.emptydea.game_control.game_interface.TargetQueryingPosR\bPosition\"k\n" +
+	"\bPosition\x18\x04 \x01(\v27.redlader.game_control.game_interface.TargetQueryingPosR\bPosition\"k\n" +
 	"\x15DoQuerytargetResponse\x12R\n" +
-	"\aResults\x18\x01 \x03(\v28.emptydea.game_control.game_interface.TargetQueryingInfoR\aResults2\x9f\x01\n" +
+	"\aResults\x18\x01 \x03(\v28.redlader.game_control.game_interface.TargetQueryingInfoR\aResults2\x9f\x01\n" +
 	"\x12QuerytargetService\x12\x88\x01\n" +
-	"\rDoQuerytarget\x12:.emptydea.game_control.game_interface.DoQuerytargetRequest\x1a;.emptydea.game_control.game_interface.DoQuerytargetResponseB]Z[github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"\rDoQuerytarget\x12:.redlader.game_control.game_interface.DoQuerytargetRequest\x1a;.redlader.game_control.game_interface.DoQuerytargetResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_querytarget_proto_rawDescOnce sync.Once
@@ -285,16 +285,16 @@ func file_game_control_game_interface_querytarget_proto_rawDescGZIP() []byte {
 
 var file_game_control_game_interface_querytarget_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_game_control_game_interface_querytarget_proto_goTypes = []any{
-	(*DoQuerytargetRequest)(nil),  // 0: emptydea.game_control.game_interface.DoQuerytargetRequest
-	(*TargetQueryingPos)(nil),     // 1: emptydea.game_control.game_interface.TargetQueryingPos
-	(*TargetQueryingInfo)(nil),    // 2: emptydea.game_control.game_interface.TargetQueryingInfo
-	(*DoQuerytargetResponse)(nil), // 3: emptydea.game_control.game_interface.DoQuerytargetResponse
+	(*DoQuerytargetRequest)(nil),  // 0: redlader.game_control.game_interface.DoQuerytargetRequest
+	(*TargetQueryingPos)(nil),     // 1: redlader.game_control.game_interface.TargetQueryingPos
+	(*TargetQueryingInfo)(nil),    // 2: redlader.game_control.game_interface.TargetQueryingInfo
+	(*DoQuerytargetResponse)(nil), // 3: redlader.game_control.game_interface.DoQuerytargetResponse
 }
 var file_game_control_game_interface_querytarget_proto_depIdxs = []int32{
-	1, // 0: emptydea.game_control.game_interface.TargetQueryingInfo.Position:type_name -> emptydea.game_control.game_interface.TargetQueryingPos
-	2, // 1: emptydea.game_control.game_interface.DoQuerytargetResponse.Results:type_name -> emptydea.game_control.game_interface.TargetQueryingInfo
-	0, // 2: emptydea.game_control.game_interface.QuerytargetService.DoQuerytarget:input_type -> emptydea.game_control.game_interface.DoQuerytargetRequest
-	3, // 3: emptydea.game_control.game_interface.QuerytargetService.DoQuerytarget:output_type -> emptydea.game_control.game_interface.DoQuerytargetResponse
+	1, // 0: redlader.game_control.game_interface.TargetQueryingInfo.Position:type_name -> redlader.game_control.game_interface.TargetQueryingPos
+	2, // 1: redlader.game_control.game_interface.DoQuerytargetResponse.Results:type_name -> redlader.game_control.game_interface.TargetQueryingInfo
+	0, // 2: redlader.game_control.game_interface.QuerytargetService.DoQuerytarget:input_type -> redlader.game_control.game_interface.DoQuerytargetRequest
+	3, // 3: redlader.game_control.game_interface.QuerytargetService.DoQuerytarget:output_type -> redlader.game_control.game_interface.DoQuerytargetResponse
 	3, // [3:4] is the sub-list for method output_type
 	2, // [2:3] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name

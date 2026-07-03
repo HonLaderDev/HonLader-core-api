@@ -7,8 +7,8 @@
 package block_actors
 
 import (
-	fields "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors/fields"
-	general_actors "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors/general_actors"
+	fields "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/fields"
+	general_actors "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -174,7 +174,7 @@ const file_block_actors_trial_spawner_proto_rawDesc = "" +
 	"\x0fNextMobSpawnsAt\x18\b \x01(\x03R\x0fNextMobSpawnsAt\x12$\n" +
 	"\rCooldownEndAt\x18\t \x01(\x03R\rCooldownEndAt\x12,\n" +
 	"\x11SelectedLootTable\x18\n" +
-	" \x01(\tR\x11SelectedLootTableB\\ZZgithub.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
+	" \x01(\tR\x11SelectedLootTableB\\ZZgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
 
 var (
 	file_block_actors_trial_spawner_proto_rawDescOnce sync.Once

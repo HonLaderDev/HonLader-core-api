@@ -242,9 +242,9 @@ var File_game_control_game_interface_container_proto protoreflect.FileDescriptor
 
 const file_game_control_game_interface_container_proto_rawDesc = "" +
 	"\n" +
-	"+game_control/game_interface/container.proto\x12$emptydea.game_control.game_interface\x1a+game_control/game_interface/bot_click.proto\"\x9b\x01\n" +
+	"+game_control/game_interface/container.proto\x12$redlader.game_control.game_interface\x1a+game_control/game_interface/bot_click.proto\"\x9b\x01\n" +
 	"\x14OpenContainerRequest\x12S\n" +
-	"\tContainer\x18\x01 \x01(\v25.emptydea.game_control.game_interface.UseItemOnBlocksR\tContainer\x12.\n" +
+	"\tContainer\x18\x01 \x01(\v25.redlader.game_control.game_interface.UseItemOnBlocksR\tContainer\x12.\n" +
 	"\x12ChangeToTargetSlot\x18\x02 \x01(\bR\x12ChangeToTargetSlot\"1\n" +
 	"\x15OpenContainerResponse\x12\x18\n" +
 	"\aSuccess\x18\x01 \x01(\bR\aSuccess\"\x16\n" +
@@ -252,9 +252,9 @@ const file_game_control_game_interface_container_proto_rawDesc = "" +
 	"\x15CloseContainerRequest\"\x18\n" +
 	"\x16CloseContainerResponse2\xc2\x03\n" +
 	"\x1cContainerOpenAndCloseService\x12\x88\x01\n" +
-	"\rOpenContainer\x12:.emptydea.game_control.game_interface.OpenContainerRequest\x1a;.emptydea.game_control.game_interface.OpenContainerResponse\x12\x88\x01\n" +
-	"\rOpenInventory\x12:.emptydea.game_control.game_interface.OpenInventoryRequest\x1a;.emptydea.game_control.game_interface.OpenContainerResponse\x12\x8b\x01\n" +
-	"\x0eCloseContainer\x12;.emptydea.game_control.game_interface.CloseContainerRequest\x1a<.emptydea.game_control.game_interface.CloseContainerResponseB]Z[github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"\rOpenContainer\x12:.redlader.game_control.game_interface.OpenContainerRequest\x1a;.redlader.game_control.game_interface.OpenContainerResponse\x12\x88\x01\n" +
+	"\rOpenInventory\x12:.redlader.game_control.game_interface.OpenInventoryRequest\x1a;.redlader.game_control.game_interface.OpenContainerResponse\x12\x8b\x01\n" +
+	"\x0eCloseContainer\x12;.redlader.game_control.game_interface.CloseContainerRequest\x1a<.redlader.game_control.game_interface.CloseContainerResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_container_proto_rawDescOnce sync.Once
@@ -270,21 +270,21 @@ func file_game_control_game_interface_container_proto_rawDescGZIP() []byte {
 
 var file_game_control_game_interface_container_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_game_control_game_interface_container_proto_goTypes = []any{
-	(*OpenContainerRequest)(nil),   // 0: emptydea.game_control.game_interface.OpenContainerRequest
-	(*OpenContainerResponse)(nil),  // 1: emptydea.game_control.game_interface.OpenContainerResponse
-	(*OpenInventoryRequest)(nil),   // 2: emptydea.game_control.game_interface.OpenInventoryRequest
-	(*CloseContainerRequest)(nil),  // 3: emptydea.game_control.game_interface.CloseContainerRequest
-	(*CloseContainerResponse)(nil), // 4: emptydea.game_control.game_interface.CloseContainerResponse
-	(*UseItemOnBlocks)(nil),        // 5: emptydea.game_control.game_interface.UseItemOnBlocks
+	(*OpenContainerRequest)(nil),   // 0: redlader.game_control.game_interface.OpenContainerRequest
+	(*OpenContainerResponse)(nil),  // 1: redlader.game_control.game_interface.OpenContainerResponse
+	(*OpenInventoryRequest)(nil),   // 2: redlader.game_control.game_interface.OpenInventoryRequest
+	(*CloseContainerRequest)(nil),  // 3: redlader.game_control.game_interface.CloseContainerRequest
+	(*CloseContainerResponse)(nil), // 4: redlader.game_control.game_interface.CloseContainerResponse
+	(*UseItemOnBlocks)(nil),        // 5: redlader.game_control.game_interface.UseItemOnBlocks
 }
 var file_game_control_game_interface_container_proto_depIdxs = []int32{
-	5, // 0: emptydea.game_control.game_interface.OpenContainerRequest.Container:type_name -> emptydea.game_control.game_interface.UseItemOnBlocks
-	0, // 1: emptydea.game_control.game_interface.ContainerOpenAndCloseService.OpenContainer:input_type -> emptydea.game_control.game_interface.OpenContainerRequest
-	2, // 2: emptydea.game_control.game_interface.ContainerOpenAndCloseService.OpenInventory:input_type -> emptydea.game_control.game_interface.OpenInventoryRequest
-	3, // 3: emptydea.game_control.game_interface.ContainerOpenAndCloseService.CloseContainer:input_type -> emptydea.game_control.game_interface.CloseContainerRequest
-	1, // 4: emptydea.game_control.game_interface.ContainerOpenAndCloseService.OpenContainer:output_type -> emptydea.game_control.game_interface.OpenContainerResponse
-	1, // 5: emptydea.game_control.game_interface.ContainerOpenAndCloseService.OpenInventory:output_type -> emptydea.game_control.game_interface.OpenContainerResponse
-	4, // 6: emptydea.game_control.game_interface.ContainerOpenAndCloseService.CloseContainer:output_type -> emptydea.game_control.game_interface.CloseContainerResponse
+	5, // 0: redlader.game_control.game_interface.OpenContainerRequest.Container:type_name -> redlader.game_control.game_interface.UseItemOnBlocks
+	0, // 1: redlader.game_control.game_interface.ContainerOpenAndCloseService.OpenContainer:input_type -> redlader.game_control.game_interface.OpenContainerRequest
+	2, // 2: redlader.game_control.game_interface.ContainerOpenAndCloseService.OpenInventory:input_type -> redlader.game_control.game_interface.OpenInventoryRequest
+	3, // 3: redlader.game_control.game_interface.ContainerOpenAndCloseService.CloseContainer:input_type -> redlader.game_control.game_interface.CloseContainerRequest
+	1, // 4: redlader.game_control.game_interface.ContainerOpenAndCloseService.OpenContainer:output_type -> redlader.game_control.game_interface.OpenContainerResponse
+	1, // 5: redlader.game_control.game_interface.ContainerOpenAndCloseService.OpenInventory:output_type -> redlader.game_control.game_interface.OpenContainerResponse
+	4, // 6: redlader.game_control.game_interface.ContainerOpenAndCloseService.CloseContainer:output_type -> redlader.game_control.game_interface.CloseContainerResponse
 	4, // [4:7] is the sub-list for method output_type
 	1, // [1:4] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

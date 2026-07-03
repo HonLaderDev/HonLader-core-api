@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.py_rpc.set_mcp_check_num;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/py_rpc;py_rpc";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc;py_rpc";
 
 // SetMCPCheckNum 是 GetMCPCheckNum 的响应。
 //

@@ -2,8 +2,8 @@ package uqholder
 
 import (
 	"context"
-	protocol_pb "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol"
-	mgl32_pb "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/mgl32"
+	protocol_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
+	mgl32_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
 	"time"
 )
 

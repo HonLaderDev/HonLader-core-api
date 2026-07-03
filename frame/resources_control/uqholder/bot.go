@@ -2,7 +2,7 @@ package uqholder
 
 import (
 	"context"
-	mgl32_pb "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/mgl32"
+	mgl32_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
 )
 
 // Bot 规定机器人自身状态查询能力。

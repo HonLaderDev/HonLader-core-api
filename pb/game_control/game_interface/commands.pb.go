@@ -7,7 +7,7 @@
 package game_interface_pb
 
 import (
-	packet "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/packet"
+	packet "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -385,7 +385,7 @@ var File_game_control_game_interface_commands_proto protoreflect.FileDescriptor
 
 const file_game_control_game_interface_commands_proto_rawDesc = "" +
 	"\n" +
-	"*game_control/game_interface/commands.proto\x12$emptydea.game_control.game_interface\x1a\x1bpacket/command_output.proto\"X\n" +
+	"*game_control/game_interface/commands.proto\x12$redlader.game_control.game_interface\x1a\x1bpacket/command_output.proto\"X\n" +
 	"\x1aSendSettingsCommandRequest\x12\x18\n" +
 	"\aCommand\x18\x01 \x01(\tR\aCommand\x12 \n" +
 	"\vDimensional\x18\x02 \x01(\bR\vDimensional\".\n" +
@@ -402,14 +402,14 @@ const file_game_control_game_interface_commands_proto_rawDesc = "" +
 	"\aMessage\x18\x01 \x01(\tR\aMessage\"\x1c\n" +
 	"\x1aAwaitChangesGeneralRequest2\x9d\t\n" +
 	"\x0fCommandsService\x12\x92\x01\n" +
-	"\x13SendSettingsCommand\x12@.emptydea.game_control.game_interface.SendSettingsCommandRequest\x1a9.emptydea.game_control.game_interface.SendCommandResponse\x12\x88\x01\n" +
-	"\x11SendPlayerCommand\x128.emptydea.game_control.game_interface.SendCommandRequest\x1a9.emptydea.game_control.game_interface.SendCommandResponse\x12\x84\x01\n" +
-	"\rSendWSCommand\x128.emptydea.game_control.game_interface.SendCommandRequest\x1a9.emptydea.game_control.game_interface.SendCommandResponse\x12\xac\x01\n" +
-	"\x1dSendPlayerCommandWithResponse\x12D.emptydea.game_control.game_interface.SendCommandWithResponseRequest\x1aE.emptydea.game_control.game_interface.SendCommandWithResponseResponse\x12\xa8\x01\n" +
-	"\x19SendWSCommandWithResponse\x12D.emptydea.game_control.game_interface.SendCommandWithResponseRequest\x1aE.emptydea.game_control.game_interface.SendCommandWithResponseResponse\x12\x92\x01\n" +
-	"\x13AwaitChangesGeneral\x12@.emptydea.game_control.game_interface.AwaitChangesGeneralRequest\x1a9.emptydea.game_control.game_interface.SendCommandResponse\x12|\n" +
-	"\bSendChat\x125.emptydea.game_control.game_interface.SendChatRequest\x1a9.emptydea.game_control.game_interface.SendCommandResponse\x12v\n" +
-	"\x05Title\x122.emptydea.game_control.game_interface.TitleRequest\x1a9.emptydea.game_control.game_interface.SendCommandResponseB]Z[github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"\x13SendSettingsCommand\x12@.redlader.game_control.game_interface.SendSettingsCommandRequest\x1a9.redlader.game_control.game_interface.SendCommandResponse\x12\x88\x01\n" +
+	"\x11SendPlayerCommand\x128.redlader.game_control.game_interface.SendCommandRequest\x1a9.redlader.game_control.game_interface.SendCommandResponse\x12\x84\x01\n" +
+	"\rSendWSCommand\x128.redlader.game_control.game_interface.SendCommandRequest\x1a9.redlader.game_control.game_interface.SendCommandResponse\x12\xac\x01\n" +
+	"\x1dSendPlayerCommandWithResponse\x12D.redlader.game_control.game_interface.SendCommandWithResponseRequest\x1aE.redlader.game_control.game_interface.SendCommandWithResponseResponse\x12\xa8\x01\n" +
+	"\x19SendWSCommandWithResponse\x12D.redlader.game_control.game_interface.SendCommandWithResponseRequest\x1aE.redlader.game_control.game_interface.SendCommandWithResponseResponse\x12\x92\x01\n" +
+	"\x13AwaitChangesGeneral\x12@.redlader.game_control.game_interface.AwaitChangesGeneralRequest\x1a9.redlader.game_control.game_interface.SendCommandResponse\x12|\n" +
+	"\bSendChat\x125.redlader.game_control.game_interface.SendChatRequest\x1a9.redlader.game_control.game_interface.SendCommandResponse\x12v\n" +
+	"\x05Title\x122.redlader.game_control.game_interface.TitleRequest\x1a9.redlader.game_control.game_interface.SendCommandResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_commands_proto_rawDescOnce sync.Once
@@ -425,34 +425,34 @@ func file_game_control_game_interface_commands_proto_rawDescGZIP() []byte {
 
 var file_game_control_game_interface_commands_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_game_control_game_interface_commands_proto_goTypes = []any{
-	(*SendSettingsCommandRequest)(nil),      // 0: emptydea.game_control.game_interface.SendSettingsCommandRequest
-	(*SendCommandRequest)(nil),              // 1: emptydea.game_control.game_interface.SendCommandRequest
-	(*SendCommandResponse)(nil),             // 2: emptydea.game_control.game_interface.SendCommandResponse
-	(*SendCommandWithResponseRequest)(nil),  // 3: emptydea.game_control.game_interface.SendCommandWithResponseRequest
-	(*SendCommandWithResponseResponse)(nil), // 4: emptydea.game_control.game_interface.SendCommandWithResponseResponse
-	(*SendChatRequest)(nil),                 // 5: emptydea.game_control.game_interface.SendChatRequest
-	(*TitleRequest)(nil),                    // 6: emptydea.game_control.game_interface.TitleRequest
-	(*AwaitChangesGeneralRequest)(nil),      // 7: emptydea.game_control.game_interface.AwaitChangesGeneralRequest
+	(*SendSettingsCommandRequest)(nil),      // 0: redlader.game_control.game_interface.SendSettingsCommandRequest
+	(*SendCommandRequest)(nil),              // 1: redlader.game_control.game_interface.SendCommandRequest
+	(*SendCommandResponse)(nil),             // 2: redlader.game_control.game_interface.SendCommandResponse
+	(*SendCommandWithResponseRequest)(nil),  // 3: redlader.game_control.game_interface.SendCommandWithResponseRequest
+	(*SendCommandWithResponseResponse)(nil), // 4: redlader.game_control.game_interface.SendCommandWithResponseResponse
+	(*SendChatRequest)(nil),                 // 5: redlader.game_control.game_interface.SendChatRequest
+	(*TitleRequest)(nil),                    // 6: redlader.game_control.game_interface.TitleRequest
+	(*AwaitChangesGeneralRequest)(nil),      // 7: redlader.game_control.game_interface.AwaitChangesGeneralRequest
 	(*packet.CommandOutput)(nil),            // 8: mousetunnel.minecraft.protocol.packet.command_output.CommandOutput
 }
 var file_game_control_game_interface_commands_proto_depIdxs = []int32{
-	8, // 0: emptydea.game_control.game_interface.SendCommandWithResponseResponse.Output:type_name -> mousetunnel.minecraft.protocol.packet.command_output.CommandOutput
-	0, // 1: emptydea.game_control.game_interface.CommandsService.SendSettingsCommand:input_type -> emptydea.game_control.game_interface.SendSettingsCommandRequest
-	1, // 2: emptydea.game_control.game_interface.CommandsService.SendPlayerCommand:input_type -> emptydea.game_control.game_interface.SendCommandRequest
-	1, // 3: emptydea.game_control.game_interface.CommandsService.SendWSCommand:input_type -> emptydea.game_control.game_interface.SendCommandRequest
-	3, // 4: emptydea.game_control.game_interface.CommandsService.SendPlayerCommandWithResponse:input_type -> emptydea.game_control.game_interface.SendCommandWithResponseRequest
-	3, // 5: emptydea.game_control.game_interface.CommandsService.SendWSCommandWithResponse:input_type -> emptydea.game_control.game_interface.SendCommandWithResponseRequest
-	7, // 6: emptydea.game_control.game_interface.CommandsService.AwaitChangesGeneral:input_type -> emptydea.game_control.game_interface.AwaitChangesGeneralRequest
-	5, // 7: emptydea.game_control.game_interface.CommandsService.SendChat:input_type -> emptydea.game_control.game_interface.SendChatRequest
-	6, // 8: emptydea.game_control.game_interface.CommandsService.Title:input_type -> emptydea.game_control.game_interface.TitleRequest
-	2, // 9: emptydea.game_control.game_interface.CommandsService.SendSettingsCommand:output_type -> emptydea.game_control.game_interface.SendCommandResponse
-	2, // 10: emptydea.game_control.game_interface.CommandsService.SendPlayerCommand:output_type -> emptydea.game_control.game_interface.SendCommandResponse
-	2, // 11: emptydea.game_control.game_interface.CommandsService.SendWSCommand:output_type -> emptydea.game_control.game_interface.SendCommandResponse
-	4, // 12: emptydea.game_control.game_interface.CommandsService.SendPlayerCommandWithResponse:output_type -> emptydea.game_control.game_interface.SendCommandWithResponseResponse
-	4, // 13: emptydea.game_control.game_interface.CommandsService.SendWSCommandWithResponse:output_type -> emptydea.game_control.game_interface.SendCommandWithResponseResponse
-	2, // 14: emptydea.game_control.game_interface.CommandsService.AwaitChangesGeneral:output_type -> emptydea.game_control.game_interface.SendCommandResponse
-	2, // 15: emptydea.game_control.game_interface.CommandsService.SendChat:output_type -> emptydea.game_control.game_interface.SendCommandResponse
-	2, // 16: emptydea.game_control.game_interface.CommandsService.Title:output_type -> emptydea.game_control.game_interface.SendCommandResponse
+	8, // 0: redlader.game_control.game_interface.SendCommandWithResponseResponse.Output:type_name -> mousetunnel.minecraft.protocol.packet.command_output.CommandOutput
+	0, // 1: redlader.game_control.game_interface.CommandsService.SendSettingsCommand:input_type -> redlader.game_control.game_interface.SendSettingsCommandRequest
+	1, // 2: redlader.game_control.game_interface.CommandsService.SendPlayerCommand:input_type -> redlader.game_control.game_interface.SendCommandRequest
+	1, // 3: redlader.game_control.game_interface.CommandsService.SendWSCommand:input_type -> redlader.game_control.game_interface.SendCommandRequest
+	3, // 4: redlader.game_control.game_interface.CommandsService.SendPlayerCommandWithResponse:input_type -> redlader.game_control.game_interface.SendCommandWithResponseRequest
+	3, // 5: redlader.game_control.game_interface.CommandsService.SendWSCommandWithResponse:input_type -> redlader.game_control.game_interface.SendCommandWithResponseRequest
+	7, // 6: redlader.game_control.game_interface.CommandsService.AwaitChangesGeneral:input_type -> redlader.game_control.game_interface.AwaitChangesGeneralRequest
+	5, // 7: redlader.game_control.game_interface.CommandsService.SendChat:input_type -> redlader.game_control.game_interface.SendChatRequest
+	6, // 8: redlader.game_control.game_interface.CommandsService.Title:input_type -> redlader.game_control.game_interface.TitleRequest
+	2, // 9: redlader.game_control.game_interface.CommandsService.SendSettingsCommand:output_type -> redlader.game_control.game_interface.SendCommandResponse
+	2, // 10: redlader.game_control.game_interface.CommandsService.SendPlayerCommand:output_type -> redlader.game_control.game_interface.SendCommandResponse
+	2, // 11: redlader.game_control.game_interface.CommandsService.SendWSCommand:output_type -> redlader.game_control.game_interface.SendCommandResponse
+	4, // 12: redlader.game_control.game_interface.CommandsService.SendPlayerCommandWithResponse:output_type -> redlader.game_control.game_interface.SendCommandWithResponseResponse
+	4, // 13: redlader.game_control.game_interface.CommandsService.SendWSCommandWithResponse:output_type -> redlader.game_control.game_interface.SendCommandWithResponseResponse
+	2, // 14: redlader.game_control.game_interface.CommandsService.AwaitChangesGeneral:output_type -> redlader.game_control.game_interface.SendCommandResponse
+	2, // 15: redlader.game_control.game_interface.CommandsService.SendChat:output_type -> redlader.game_control.game_interface.SendCommandResponse
+	2, // 16: redlader.game_control.game_interface.CommandsService.Title:output_type -> redlader.game_control.game_interface.SendCommandResponse
 	9, // [9:17] is the sub-list for method output_type
 	1, // [1:9] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

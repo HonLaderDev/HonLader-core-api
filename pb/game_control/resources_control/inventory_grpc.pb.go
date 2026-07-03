@@ -19,10 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	InventoryService_GetInventory_FullMethodName     = "/emptydea.game_control.resources_control.InventoryService/GetInventory"
-	InventoryService_GetItemStack_FullMethodName     = "/emptydea.game_control.resources_control.InventoryService/GetItemStack"
-	InventoryService_GetAllItemStacks_FullMethodName = "/emptydea.game_control.resources_control.InventoryService/GetAllItemStacks"
-	InventoryService_ListWindowNames_FullMethodName  = "/emptydea.game_control.resources_control.InventoryService/ListWindowNames"
+	InventoryService_GetInventory_FullMethodName     = "/redlader.game_control.resources_control.InventoryService/GetInventory"
+	InventoryService_GetItemStack_FullMethodName     = "/redlader.game_control.resources_control.InventoryService/GetItemStack"
+	InventoryService_GetAllItemStacks_FullMethodName = "/redlader.game_control.resources_control.InventoryService/GetAllItemStacks"
+	InventoryService_ListWindowNames_FullMethodName  = "/redlader.game_control.resources_control.InventoryService/ListWindowNames"
 )
 
 // InventoryServiceClient is the client API for InventoryService service.
@@ -228,7 +228,7 @@ func _InventoryService_ListWindowNames_Handler(srv interface{}, ctx context.Cont
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var InventoryService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.resources_control.InventoryService",
+	ServiceName: "redlader.game_control.resources_control.InventoryService",
 	HandlerType: (*InventoryServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

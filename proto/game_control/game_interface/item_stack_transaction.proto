@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package emptydea.game_control.game_interface;
+package redlader.game_control.game_interface;
 
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/game_interface;game_interface_pb";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pb";
 
 import "game_control/resources_control/inventory.proto";
 import "google/protobuf/struct.proto";
@@ -101,9 +101,9 @@ message MoveItemRequest {
   // TransactionID 是目标事务 ID。
   string TransactionID = 1;
   // Source 是来源槽位。
-  emptydea.game_control.resources_control.SlotLocation Source = 2;
+  redlader.game_control.resources_control.SlotLocation Source = 2;
   // Destination 是目标槽位。
-  emptydea.game_control.resources_control.SlotLocation Destination = 3;
+  redlader.game_control.resources_control.SlotLocation Destination = 3;
   // Count 是移动的物品数量。
   uint32 Count = 4;
 }
@@ -125,7 +125,7 @@ message DropItemRequest {
   // TransactionID 是目标事务 ID。
   string TransactionID = 1;
   // Slot 是要丢弃物品的槽位。
-  emptydea.game_control.resources_control.SlotLocation Slot = 2;
+  redlader.game_control.resources_control.SlotLocation Slot = 2;
   // Count 是丢弃的物品数量。
   uint32 Count = 3;
 }
@@ -147,7 +147,7 @@ message CreativeItemRequest {
   // CreativeItemNetworkID 是创造物品网络 ID。
   uint32 CreativeItemNetworkID = 2;
   // Destination 是目标槽位。
-  emptydea.game_control.resources_control.SlotLocation Destination = 3;
+  redlader.game_control.resources_control.SlotLocation Destination = 3;
   // Count 是移动的物品数量。
   uint32 Count = 4;
 }
@@ -157,7 +157,7 @@ message RenameItemRequest {
   // TransactionID 是目标事务 ID。
   string TransactionID = 1;
   // Slot 是要重命名物品所在槽位。
-  emptydea.game_control.resources_control.SlotLocation Slot = 2;
+  redlader.game_control.resources_control.SlotLocation Slot = 2;
   // NewName 是新的物品显示名。
   string NewName = 3;
 }
@@ -179,11 +179,11 @@ message LoomingRequest {
   // PatternName 是织布时使用的图案。
   string PatternName = 2;
   // Pattern 是图案物品槽位。
-  emptydea.game_control.resources_control.SlotLocation Pattern = 3;
+  redlader.game_control.resources_control.SlotLocation Pattern = 3;
   // Banner 是旗帜物品槽位。
-  emptydea.game_control.resources_control.SlotLocation Banner = 4;
+  redlader.game_control.resources_control.SlotLocation Banner = 4;
   // Dye 是染料物品槽位。
-  emptydea.game_control.resources_control.SlotLocation Dye = 5;
+  redlader.game_control.resources_control.SlotLocation Dye = 5;
   // ResultItem 指示期望得到的旗帜的部分数据。
   ExpectedNewItem ResultItem = 6;
 }
@@ -207,11 +207,11 @@ message TrimmingRequest {
   // TransactionID 是目标事务 ID。
   string TransactionID = 1;
   // Input 是被纹饰的装备槽位。
-  emptydea.game_control.resources_control.SlotLocation Input = 2;
+  redlader.game_control.resources_control.SlotLocation Input = 2;
   // Material 是纹饰材料槽位。
-  emptydea.game_control.resources_control.SlotLocation Material = 3;
+  redlader.game_control.resources_control.SlotLocation Material = 3;
   // Template 是纹饰模板槽位。
-  emptydea.game_control.resources_control.SlotLocation Template = 4;
+  redlader.game_control.resources_control.SlotLocation Template = 4;
   // ResultItem 指示期望得到的锻造结果数据。
   ExpectedNewItem ResultItem = 5;
 }
@@ -221,7 +221,7 @@ message BeaconPaymentRequest {
   // TransactionID 是目标事务 ID。
   string TransactionID = 1;
   // Payment 是支付物品槽位。
-  emptydea.game_control.resources_control.SlotLocation Payment = 2;
+  redlader.game_control.resources_control.SlotLocation Payment = 2;
   // PrimaryEffect 是信标主效果 ID。
   int32 PrimaryEffect = 3;
   // SecondaryEffect 是信标副效果 ID。
@@ -243,9 +243,9 @@ message BeaconPaymentSlotRequest {
 // MoveItemOperation 是在两个显式槽位之间移动物品的操作。
 message MoveItemOperation {
   // Source 是来源槽位。
-  emptydea.game_control.resources_control.SlotLocation Source = 1;
+  redlader.game_control.resources_control.SlotLocation Source = 1;
   // Destination 是目标槽位。
-  emptydea.game_control.resources_control.SlotLocation Destination = 2;
+  redlader.game_control.resources_control.SlotLocation Destination = 2;
   // Count 是移动的物品数量。
   uint32 Count = 3;
 }
@@ -313,9 +313,9 @@ message MoveFromCraftingTableOperation {
 // SwapItemOperation 是交换两个显式槽位物品的操作。
 message SwapItemOperation {
   // Source 是来源槽位。
-  emptydea.game_control.resources_control.SlotLocation Source = 1;
+  redlader.game_control.resources_control.SlotLocation Source = 1;
   // Destination 是目标槽位。
-  emptydea.game_control.resources_control.SlotLocation Destination = 2;
+  redlader.game_control.resources_control.SlotLocation Destination = 2;
 }
 
 // SwapBetweenInventoryOperation 是交换背包内两个槽位物品的操作。
@@ -337,7 +337,7 @@ message SwapInventoryBetweenContainerOperation {
 // DropItemOperation 是从显式槽位丢弃物品的操作。
 message DropItemOperation {
   // Slot 是要丢弃物品的槽位。
-  emptydea.game_control.resources_control.SlotLocation Slot = 1;
+  redlader.game_control.resources_control.SlotLocation Slot = 1;
   // Count 是丢弃的物品数量。
   uint32 Count = 2;
 }
@@ -363,7 +363,7 @@ message GetCreativeItemOperation {
   // CreativeItemNetworkID 是创造物品网络 ID。
   uint32 CreativeItemNetworkID = 1;
   // Destination 是目标槽位。
-  emptydea.game_control.resources_control.SlotLocation Destination = 2;
+  redlader.game_control.resources_control.SlotLocation Destination = 2;
   // Count 是移动的物品数量。
   uint32 Count = 3;
 }
@@ -381,7 +381,7 @@ message GetCreativeItemToInventoryOperation {
 // RenameItemOperation 是重命名显式槽位物品的操作。
 message RenameItemOperation {
   // Slot 是要重命名物品所在槽位。
-  emptydea.game_control.resources_control.SlotLocation Slot = 1;
+  redlader.game_control.resources_control.SlotLocation Slot = 1;
   // NewName 是新的物品显示名。
   string NewName = 2;
 }
@@ -399,11 +399,11 @@ message LoomingOperation {
   // PatternName 是织布时使用的图案。
   string PatternName = 1;
   // Pattern 是图案物品槽位。
-  emptydea.game_control.resources_control.SlotLocation Pattern = 2;
+  redlader.game_control.resources_control.SlotLocation Pattern = 2;
   // Banner 是旗帜物品槽位。
-  emptydea.game_control.resources_control.SlotLocation Banner = 3;
+  redlader.game_control.resources_control.SlotLocation Banner = 3;
   // Dye 是染料物品槽位。
-  emptydea.game_control.resources_control.SlotLocation Dye = 4;
+  redlader.game_control.resources_control.SlotLocation Dye = 4;
   // ResultItem 指示期望得到的旗帜的部分数据。
   ExpectedNewItem ResultItem = 5;
 }
@@ -437,11 +437,11 @@ message CraftingOperation {
 // TrimmingOperation 是锻造台纹饰操作。
 message TrimmingOperation {
   // Input 是被纹饰的装备槽位。
-  emptydea.game_control.resources_control.SlotLocation Input = 1;
+  redlader.game_control.resources_control.SlotLocation Input = 1;
   // Material 是纹饰材料槽位。
-  emptydea.game_control.resources_control.SlotLocation Material = 2;
+  redlader.game_control.resources_control.SlotLocation Material = 2;
   // Template 是纹饰模板槽位。
-  emptydea.game_control.resources_control.SlotLocation Template = 3;
+  redlader.game_control.resources_control.SlotLocation Template = 3;
   // ResultItem 指示期望得到的锻造结果数据。
   ExpectedNewItem ResultItem = 4;
 }
@@ -461,7 +461,7 @@ message TrimmingFromInventoryOperation {
 // BeaconPaymentOperation 是信标支付操作。
 message BeaconPaymentOperation {
   // Payment 是支付物品槽位。
-  emptydea.game_control.resources_control.SlotLocation Payment = 1;
+  redlader.game_control.resources_control.SlotLocation Payment = 1;
   // PrimaryEffect 是信标主效果 ID。
   int32 PrimaryEffect = 2;
   // SecondaryEffect 是信标副效果 ID。

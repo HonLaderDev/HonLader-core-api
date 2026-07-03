@@ -19,13 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BotClickService_ChangeSelectedHotbarSlot_FullMethodName = "/emptydea.game_control.game_interface.BotClickService/ChangeSelectedHotbarSlot"
-	BotClickService_ClickBlock_FullMethodName               = "/emptydea.game_control.game_interface.BotClickService/ClickBlock"
-	BotClickService_ClickBlockWithPosition_FullMethodName   = "/emptydea.game_control.game_interface.BotClickService/ClickBlockWithPosition"
-	BotClickService_ClickAir_FullMethodName                 = "/emptydea.game_control.game_interface.BotClickService/ClickAir"
-	BotClickService_PlaceBlock_FullMethodName               = "/emptydea.game_control.game_interface.BotClickService/PlaceBlock"
-	BotClickService_PlaceBlockHighLevel_FullMethodName      = "/emptydea.game_control.game_interface.BotClickService/PlaceBlockHighLevel"
-	BotClickService_PickBlock_FullMethodName                = "/emptydea.game_control.game_interface.BotClickService/PickBlock"
+	BotClickService_ChangeSelectedHotbarSlot_FullMethodName = "/redlader.game_control.game_interface.BotClickService/ChangeSelectedHotbarSlot"
+	BotClickService_ClickBlock_FullMethodName               = "/redlader.game_control.game_interface.BotClickService/ClickBlock"
+	BotClickService_ClickBlockWithPosition_FullMethodName   = "/redlader.game_control.game_interface.BotClickService/ClickBlockWithPosition"
+	BotClickService_ClickAir_FullMethodName                 = "/redlader.game_control.game_interface.BotClickService/ClickAir"
+	BotClickService_PlaceBlock_FullMethodName               = "/redlader.game_control.game_interface.BotClickService/PlaceBlock"
+	BotClickService_PlaceBlockHighLevel_FullMethodName      = "/redlader.game_control.game_interface.BotClickService/PlaceBlockHighLevel"
+	BotClickService_PickBlock_FullMethodName                = "/redlader.game_control.game_interface.BotClickService/PickBlock"
 )
 
 // BotClickServiceClient is the client API for BotClickService service.
@@ -392,7 +392,7 @@ func _BotClickService_PickBlock_Handler(srv interface{}, ctx context.Context, de
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var BotClickService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.game_interface.BotClickService",
+	ServiceName: "redlader.game_control.game_interface.BotClickService",
 	HandlerType: (*BotClickServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

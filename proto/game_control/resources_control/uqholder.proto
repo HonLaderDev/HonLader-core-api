@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package emptydea.game_control.resources_control;
+package redlader.game_control.resources_control;
 
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/resources_control;resources_control_pb";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control;resources_control_pb";
 
 import "game_control/common.proto";
 import "entity_metadata.proto";
@@ -94,12 +94,6 @@ message MobEffectTypesResponse {
   repeated int32 EffectTypes = 2;
 }
 
-// BoolResponse 是非可选 bool 返回值。
-message BoolResponse {
-  // Value 是实际 bool 结果。
-  bool Value = 1;
-}
-
 // Vec3Value 表示可能不存在的三维向量值。
 message Vec3Value {
   // Ok 表示 Value 是否存在且有效。
@@ -119,32 +113,32 @@ message EntityMetadataValue {
 // UQHolder 聚合由数据包维护的机器人、玩家、世界和实体状态。
 service UQHolder {
   // GetBotName 返回机器人名称。
-  rpc GetBotName(emptydea.game_control.Empty) returns (emptydea.game_control.StringValue);
+  rpc GetBotName(redlader.game_control.Empty) returns (redlader.game_control.StringValue);
   // GetBotXUID 返回机器人 XUID。
-  rpc GetBotXUID(emptydea.game_control.Empty) returns (emptydea.game_control.StringValue);
+  rpc GetBotXUID(redlader.game_control.Empty) returns (redlader.game_control.StringValue);
   // GetBotUUID 返回机器人身份 UUID 字符串。
-  rpc GetBotUUID(emptydea.game_control.Empty) returns (emptydea.game_control.StringValue);
+  rpc GetBotUUID(redlader.game_control.Empty) returns (redlader.game_control.StringValue);
   // GetBotEntityUniqueID 返回机器人实体唯一 ID。
-  rpc GetBotEntityUniqueID(emptydea.game_control.Empty) returns (emptydea.game_control.Int64Value);
+  rpc GetBotEntityUniqueID(redlader.game_control.Empty) returns (redlader.game_control.Int64Value);
   // GetBotEntityRuntimeID 返回机器人实体运行时 ID。
-  rpc GetBotEntityRuntimeID(emptydea.game_control.Empty) returns (emptydea.game_control.Uint64Value);
+  rpc GetBotEntityRuntimeID(redlader.game_control.Empty) returns (redlader.game_control.Uint64Value);
   // GetBotPosition 返回机器人当前位置。
-  rpc GetBotPosition(emptydea.game_control.Empty) returns (Vec3Value);
+  rpc GetBotPosition(redlader.game_control.Empty) returns (Vec3Value);
   // GetBotDimension 返回机器人当前维度。
-  rpc GetBotDimension(emptydea.game_control.Empty) returns (emptydea.game_control.Int32Value);
+  rpc GetBotDimension(redlader.game_control.Empty) returns (redlader.game_control.Int32Value);
   // GetBotGameMode 返回机器人当前游戏模式。
-  rpc GetBotGameMode(emptydea.game_control.Empty) returns (emptydea.game_control.Int32Value);
+  rpc GetBotGameMode(redlader.game_control.Empty) returns (redlader.game_control.Int32Value);
   // GetBotHealth 返回机器人当前生命值。
-  rpc GetBotHealth(emptydea.game_control.Empty) returns (emptydea.game_control.Float32Value);
+  rpc GetBotHealth(redlader.game_control.Empty) returns (redlader.game_control.Float32Value);
   // GetBotHunger 返回机器人当前饥饿值。
-  rpc GetBotHunger(emptydea.game_control.Empty) returns (emptydea.game_control.Float32Value);
+  rpc GetBotHunger(redlader.game_control.Empty) returns (redlader.game_control.Float32Value);
   // GetBotSaturation 返回机器人当前饱和度。
-  rpc GetBotSaturation(emptydea.game_control.Empty) returns (emptydea.game_control.Float32Value);
+  rpc GetBotSaturation(redlader.game_control.Empty) returns (redlader.game_control.Float32Value);
   // GetBotHotBarSlot 返回机器人当前快捷栏槽位。
-  rpc GetBotHotBarSlot(emptydea.game_control.Empty) returns (emptydea.game_control.Uint32Value);
+  rpc GetBotHotBarSlot(redlader.game_control.Empty) returns (redlader.game_control.Uint32Value);
 
   // GetOnlinePlayers 返回当前在线玩家列表。
-  rpc GetOnlinePlayers(emptydea.game_control.Empty) returns (PlayerRefsResponse);
+  rpc GetOnlinePlayers(redlader.game_control.Empty) returns (PlayerRefsResponse);
   // GetPlayerByUUID 按玩家 UUID 字符串查询玩家。
   rpc GetPlayerByUUID(GetPlayerByUUIDRequest) returns (PlayerLookupResponse);
   // GetPlayerByName 按玩家名称查询玩家。
@@ -155,128 +149,128 @@ service UQHolder {
   rpc GetPlayerByRuntimeID(GetPlayerByRuntimeIDRequest) returns (PlayerLookupResponse);
 
   // GetPlayerUUID 返回玩家 UUID 字符串。
-  rpc GetPlayerUUID(PlayerRef) returns (emptydea.game_control.StringValue);
+  rpc GetPlayerUUID(PlayerRef) returns (redlader.game_control.StringValue);
   // GetPlayerName 返回玩家名称。
-  rpc GetPlayerName(PlayerRef) returns (emptydea.game_control.StringValue);
+  rpc GetPlayerName(PlayerRef) returns (redlader.game_control.StringValue);
   // GetPlayerXUID 返回玩家 XUID。
-  rpc GetPlayerXUID(PlayerRef) returns (emptydea.game_control.StringValue);
+  rpc GetPlayerXUID(PlayerRef) returns (redlader.game_control.StringValue);
   // GetPlayerEntityUniqueID 返回玩家实体唯一 ID。
-  rpc GetPlayerEntityUniqueID(PlayerRef) returns (emptydea.game_control.Int64Value);
+  rpc GetPlayerEntityUniqueID(PlayerRef) returns (redlader.game_control.Int64Value);
   // GetPlayerEntityRuntimeID 返回玩家实体运行时 ID。
-  rpc GetPlayerEntityRuntimeID(PlayerRef) returns (emptydea.game_control.Uint64Value);
+  rpc GetPlayerEntityRuntimeID(PlayerRef) returns (redlader.game_control.Uint64Value);
   // GetPlayerNeteaseUID 返回玩家网易 UID。
-  rpc GetPlayerNeteaseUID(PlayerRef) returns (emptydea.game_control.Int64Value);
+  rpc GetPlayerNeteaseUID(PlayerRef) returns (redlader.game_control.Int64Value);
   // GetPlayerLoginTime 返回玩家登录时间。
-  rpc GetPlayerLoginTime(PlayerRef) returns (emptydea.game_control.TimeValue);
+  rpc GetPlayerLoginTime(PlayerRef) returns (redlader.game_control.TimeValue);
   // GetPlayerPlatformChatID 返回玩家平台聊天 ID。
-  rpc GetPlayerPlatformChatID(PlayerRef) returns (emptydea.game_control.StringValue);
+  rpc GetPlayerPlatformChatID(PlayerRef) returns (redlader.game_control.StringValue);
   // GetPlayerBuildPlatform 返回玩家客户端平台。
-  rpc GetPlayerBuildPlatform(PlayerRef) returns (emptydea.game_control.Int32Value);
+  rpc GetPlayerBuildPlatform(PlayerRef) returns (redlader.game_control.Int32Value);
   // GetPlayerSkinID 返回玩家皮肤 ID。
-  rpc GetPlayerSkinID(PlayerRef) returns (emptydea.game_control.StringValue);
+  rpc GetPlayerSkinID(PlayerRef) returns (redlader.game_control.StringValue);
   // GetPlayerDeviceID 返回玩家设备 ID。
-  rpc GetPlayerDeviceID(PlayerRef) returns (emptydea.game_control.StringValue);
+  rpc GetPlayerDeviceID(PlayerRef) returns (redlader.game_control.StringValue);
   // GetPlayerEntityMetadata 返回玩家实体元数据。
   rpc GetPlayerEntityMetadata(PlayerRef) returns (EntityMetadataValue);
   // GetPlayerPosition 返回玩家当前位置。
   rpc GetPlayerPosition(PlayerRef) returns (Vec3Value);
   // GetPlayerPitch 返回玩家俯仰角。
-  rpc GetPlayerPitch(PlayerRef) returns (emptydea.game_control.Float32Value);
+  rpc GetPlayerPitch(PlayerRef) returns (redlader.game_control.Float32Value);
   // GetPlayerYaw 返回玩家偏航角。
-  rpc GetPlayerYaw(PlayerRef) returns (emptydea.game_control.Float32Value);
+  rpc GetPlayerYaw(PlayerRef) returns (redlader.game_control.Float32Value);
   // GetPlayerHeadYaw 返回玩家头部偏航角。
-  rpc GetPlayerHeadYaw(PlayerRef) returns (emptydea.game_control.Float32Value);
+  rpc GetPlayerHeadYaw(PlayerRef) returns (redlader.game_control.Float32Value);
   // GetPlayerMoveMode 返回最近一次 MovePlayer 的移动模式。
-  rpc GetPlayerMoveMode(PlayerRef) returns (emptydea.game_control.Uint32Value);
+  rpc GetPlayerMoveMode(PlayerRef) returns (redlader.game_control.Uint32Value);
   // GetPlayerOnGround 返回玩家是否在地面上。
-  rpc GetPlayerOnGround(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerOnGround(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerRiddenEntityRuntimeID 返回玩家骑乘实体的运行时 ID。
-  rpc GetPlayerRiddenEntityRuntimeID(PlayerRef) returns (emptydea.game_control.Uint64Value);
+  rpc GetPlayerRiddenEntityRuntimeID(PlayerRef) returns (redlader.game_control.Uint64Value);
   // GetPlayerTick 返回最近一次移动状态对应的 tick。
-  rpc GetPlayerTick(PlayerRef) returns (emptydea.game_control.Uint64Value);
+  rpc GetPlayerTick(PlayerRef) returns (redlader.game_control.Uint64Value);
   // GetPlayerOnline 返回玩家是否在线。
-  rpc GetPlayerOnline(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerOnline(PlayerRef) returns (redlader.game_control.BoolValue);
 
   // GetPlayerCommandPermissions 返回玩家命令权限。
-  rpc GetPlayerCommandPermissions(PlayerRef) returns (emptydea.game_control.Uint32Value);
+  rpc GetPlayerCommandPermissions(PlayerRef) returns (redlader.game_control.Uint32Value);
   // GetPlayerPermissions 返回玩家权限级别。
-  rpc GetPlayerPermissions(PlayerRef) returns (emptydea.game_control.Uint32Value);
+  rpc GetPlayerPermissions(PlayerRef) returns (redlader.game_control.Uint32Value);
   // GetPlayerFlySpeed 返回玩家飞行速度。
-  rpc GetPlayerFlySpeed(PlayerRef) returns (emptydea.game_control.Float32Value);
+  rpc GetPlayerFlySpeed(PlayerRef) returns (redlader.game_control.Float32Value);
   // GetPlayerWalkSpeed 返回玩家行走速度。
-  rpc GetPlayerWalkSpeed(PlayerRef) returns (emptydea.game_control.Float32Value);
+  rpc GetPlayerWalkSpeed(PlayerRef) returns (redlader.game_control.Float32Value);
   // GetPlayerCanBuild 返回玩家是否可以放置方块。
-  rpc GetPlayerCanBuild(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanBuild(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanMine 返回玩家是否可以挖掘方块。
-  rpc GetPlayerCanMine(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanMine(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanUseDoorsAndSwitches 返回玩家是否可以使用门和开关。
-  rpc GetPlayerCanUseDoorsAndSwitches(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanUseDoorsAndSwitches(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanOpenContainers 返回玩家是否可以打开容器。
-  rpc GetPlayerCanOpenContainers(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanOpenContainers(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanAttackPlayers 返回玩家是否可以攻击玩家。
-  rpc GetPlayerCanAttackPlayers(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanAttackPlayers(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanAttackMobs 返回玩家是否可以攻击生物。
-  rpc GetPlayerCanAttackMobs(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanAttackMobs(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanUseOperatorCommands 返回玩家是否可以使用管理员命令能力。
-  rpc GetPlayerCanUseOperatorCommands(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanUseOperatorCommands(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanTeleport 返回玩家是否可以使用传送能力。
-  rpc GetPlayerCanTeleport(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanTeleport(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerIsInvulnerable 返回玩家是否处于无敌能力状态。
-  rpc GetPlayerIsInvulnerable(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerIsInvulnerable(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerIsFlying 返回玩家是否处于飞行状态。
-  rpc GetPlayerIsFlying(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerIsFlying(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanFly 返回玩家是否可以飞行。
-  rpc GetPlayerCanFly(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanFly(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanInstantBuild 返回玩家是否可以瞬间建造。
-  rpc GetPlayerCanInstantBuild(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanInstantBuild(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerCanUseLightning 返回玩家是否可以使用闪电能力。
-  rpc GetPlayerCanUseLightning(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerCanUseLightning(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerIsMuted 返回玩家是否处于静音能力状态。
-  rpc GetPlayerIsMuted(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerIsMuted(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerIsWorldBuilder 返回玩家是否具备世界构建者能力。
-  rpc GetPlayerIsWorldBuilder(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerIsWorldBuilder(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerHasNoClip 返回玩家是否具备无碰撞能力。
-  rpc GetPlayerHasNoClip(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerHasNoClip(PlayerRef) returns (redlader.game_control.BoolValue);
   // GetPlayerIsPrivilegedBuilder 返回玩家是否具备特权构建者能力。
-  rpc GetPlayerIsPrivilegedBuilder(PlayerRef) returns (emptydea.game_control.BoolValue);
+  rpc GetPlayerIsPrivilegedBuilder(PlayerRef) returns (redlader.game_control.BoolValue);
 
   // GetWorldCurrentTick 返回当前服务端 tick。
-  rpc GetWorldCurrentTick(emptydea.game_control.Empty) returns (emptydea.game_control.Int64Value);
+  rpc GetWorldCurrentTick(redlader.game_control.Empty) returns (redlader.game_control.Int64Value);
   // GetWorldSyncRatio 返回最近一次 tick 同步比例。
-  rpc GetWorldSyncRatio(emptydea.game_control.Empty) returns (emptydea.game_control.Float32Value);
+  rpc GetWorldSyncRatio(redlader.game_control.Empty) returns (redlader.game_control.Float32Value);
   // GetWorldTime 返回世界时间。
-  rpc GetWorldTime(emptydea.game_control.Empty) returns (emptydea.game_control.Int32Value);
+  rpc GetWorldTime(redlader.game_control.Empty) returns (redlader.game_control.Int32Value);
   // GetWorldDayTime 返回一天内时间。
-  rpc GetWorldDayTime(emptydea.game_control.Empty) returns (emptydea.game_control.Int32Value);
+  rpc GetWorldDayTime(redlader.game_control.Empty) returns (redlader.game_control.Int32Value);
   // GetWorldDayTimePercent 返回一天内时间进度。
-  rpc GetWorldDayTimePercent(emptydea.game_control.Empty) returns (emptydea.game_control.Float32Value);
+  rpc GetWorldDayTimePercent(redlader.game_control.Empty) returns (redlader.game_control.Float32Value);
   // GetWorldDifficulty 返回世界难度。
-  rpc GetWorldDifficulty(emptydea.game_control.Empty) returns (emptydea.game_control.Uint32Value);
+  rpc GetWorldDifficulty(redlader.game_control.Empty) returns (redlader.game_control.Uint32Value);
   // GetWorldGameMode 返回世界默认游戏模式。
-  rpc GetWorldGameMode(emptydea.game_control.Empty) returns (emptydea.game_control.Int32Value);
+  rpc GetWorldGameMode(redlader.game_control.Empty) returns (redlader.game_control.Int32Value);
   // GetGameRuleNames 返回游戏规则状态视图。
-  rpc GetGameRuleNames(emptydea.game_control.Empty) returns (GameRuleNamesResponse);
+  rpc GetGameRuleNames(redlader.game_control.Empty) returns (GameRuleNamesResponse);
   // GetGameRuleCanBeModifiedByPlayer 返回游戏规则是否可由玩家修改。
-  rpc GetGameRuleCanBeModifiedByPlayer(GameRuleKey) returns (emptydea.game_control.BoolValue);
+  rpc GetGameRuleCanBeModifiedByPlayer(GameRuleKey) returns (redlader.game_control.BoolValue);
   // GetGameRuleValue 返回游戏规则当前值。
-  rpc GetGameRuleValue(GameRuleKey) returns (emptydea.game_control.StringValue);
+  rpc GetGameRuleValue(GameRuleKey) returns (redlader.game_control.StringValue);
 
   // GetEntityByRuntimeID 按运行时 ID 查询实体。
   rpc GetEntityByRuntimeID(EntityRef) returns (EntityLookupResponse);
   // GetEntityRuntimeID 返回实体运行时 ID。
-  rpc GetEntityRuntimeID(EntityRef) returns (emptydea.game_control.Uint64Value);
+  rpc GetEntityRuntimeID(EntityRef) returns (redlader.game_control.Uint64Value);
   // GetEntityUniqueID 返回实体唯一 ID。
-  rpc GetEntityUniqueID(EntityRef) returns (emptydea.game_control.Int64Value);
+  rpc GetEntityUniqueID(EntityRef) returns (redlader.game_control.Int64Value);
   // GetEntityHealth 返回实体生命值。
-  rpc GetEntityHealth(EntityRef) returns (emptydea.game_control.Float32Value);
+  rpc GetEntityHealth(EntityRef) returns (redlader.game_control.Float32Value);
   // GetEntityEffectTypes 返回实体身上已维护的药水效果类型。
   rpc GetEntityEffectTypes(EntityRef) returns (MobEffectTypesResponse);
   // GetEntityEffectAmplifier 返回指定药水效果等级。
-  rpc GetEntityEffectAmplifier(MobEffectRef) returns (emptydea.game_control.Int32Value);
+  rpc GetEntityEffectAmplifier(MobEffectRef) returns (redlader.game_control.Int32Value);
   // GetEntityEffectDuration 返回指定药水效果持续时间。
-  rpc GetEntityEffectDuration(MobEffectRef) returns (emptydea.game_control.Int32Value);
+  rpc GetEntityEffectDuration(MobEffectRef) returns (redlader.game_control.Int32Value);
   // GetEntityEffectParticles 返回指定药水效果是否显示粒子。
-  rpc GetEntityEffectParticles(MobEffectRef) returns (emptydea.game_control.BoolValue);
+  rpc GetEntityEffectParticles(MobEffectRef) returns (redlader.game_control.BoolValue);
   // GetEntityEffectUpdatedTick 返回指定药水效果最后更新时间。
-  rpc GetEntityEffectUpdatedTick(MobEffectRef) returns (emptydea.game_control.Uint64Value);
+  rpc GetEntityEffectUpdatedTick(MobEffectRef) returns (redlader.game_control.Uint64Value);
 }

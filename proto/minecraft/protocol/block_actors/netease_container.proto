@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.block_actors.netease_container;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/block_actors;block_actors";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors;block_actors";
 
 import "block_actors/general_actors/block_actor.proto";
 import "google/protobuf/struct.proto";

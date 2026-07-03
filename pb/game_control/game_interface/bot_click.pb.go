@@ -7,8 +7,8 @@
 package game_interface_pb
 
 import (
-	protocol "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol"
-	mgl32 "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/mgl32"
+	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
+	mgl32 "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -701,13 +701,13 @@ var File_game_control_game_interface_bot_click_proto protoreflect.FileDescriptor
 
 const file_game_control_game_interface_bot_click_proto_rawDesc = "" +
 	"\n" +
-	"+game_control/game_interface/bot_click.proto\x12$emptydea.game_control.game_interface\x1a\x1cgoogle/protobuf/struct.proto\x1a\x0fblock_pos.proto\x1a\vmgl32.proto\"\xa9\x03\n" +
+	"+game_control/game_interface/bot_click.proto\x12$redlader.game_control.game_interface\x1a\x1cgoogle/protobuf/struct.proto\x1a\x0fblock_pos.proto\x1a\vmgl32.proto\"\xa9\x03\n" +
 	"\x0fUseItemOnBlocks\x12\"\n" +
 	"\fHotbarSlotID\x18\x01 \x01(\rR\fHotbarSlotID\x12B\n" +
 	"\x06BotPos\x18\x02 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\x06BotPos\x12N\n" +
 	"\bBlockPos\x18\x03 \x01(\v22.mousetunnel.minecraft.protocol.block_pos.BlockPosR\bBlockPos\x12\x1c\n" +
 	"\tBlockName\x18\x04 \x01(\tR\tBlockName\x12h\n" +
-	"\vBlockStates\x18\x05 \x03(\v2F.emptydea.game_control.game_interface.UseItemOnBlocks.BlockStatesEntryR\vBlockStates\x1aV\n" +
+	"\vBlockStates\x18\x05 \x03(\v2F.redlader.game_control.game_interface.UseItemOnBlocks.BlockStatesEntryR\vBlockStates\x1aV\n" +
 	"\x10BlockStatesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
 	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01\"E\n" +
@@ -715,9 +715,9 @@ const file_game_control_game_interface_bot_click_proto_rawDesc = "" +
 	"\fHotbarSlotID\x18\x01 \x01(\rR\fHotbarSlotID\"\x12\n" +
 	"\x10BotClickResponse\"d\n" +
 	"\x11ClickBlockRequest\x12O\n" +
-	"\aRequest\x18\x01 \x01(\v25.emptydea.game_control.game_interface.UseItemOnBlocksR\aRequest\"\xb8\x01\n" +
+	"\aRequest\x18\x01 \x01(\v25.redlader.game_control.game_interface.UseItemOnBlocksR\aRequest\"\xb8\x01\n" +
 	"\x1dClickBlockWithPositionRequest\x12O\n" +
-	"\aRequest\x18\x01 \x01(\v25.emptydea.game_control.game_interface.UseItemOnBlocksR\aRequest\x12F\n" +
+	"\aRequest\x18\x01 \x01(\v25.redlader.game_control.game_interface.UseItemOnBlocksR\aRequest\x12F\n" +
 	"\bPosition\x18\x02 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\bPosition\"@\n" +
 	"\x1eClickBlockWithPositionResponse\x12\x1e\n" +
 	"\n" +
@@ -729,7 +729,7 @@ const file_game_control_game_interface_bot_click_proto_rawDesc = "" +
 	"HotbarSlot\x12N\n" +
 	"\fRealPosition\x18\x02 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\fRealPosition\"\x82\x01\n" +
 	"\x11PlaceBlockRequest\x12O\n" +
-	"\aRequest\x18\x01 \x01(\v25.emptydea.game_control.game_interface.UseItemOnBlocksR\aRequest\x12\x1c\n" +
+	"\aRequest\x18\x01 \x01(\v25.redlader.game_control.game_interface.UseItemOnBlocksR\aRequest\x12\x1c\n" +
 	"\tBlockFace\x18\x02 \x01(\x05R\tBlockFace\"\xa4\x01\n" +
 	"\x1aPlaceBlockHighLevelRequest\x12N\n" +
 	"\bBlockPos\x18\x01 \x01(\v22.mousetunnel.minecraft.protocol.block_pos.BlockPosR\bBlockPos\x12\x1e\n" +
@@ -749,15 +749,15 @@ const file_game_control_game_interface_bot_click_proto_rawDesc = "" +
 	"\aSuccess\x18\x01 \x01(\bR\aSuccess\x12\x12\n" +
 	"\x04Slot\x18\x02 \x01(\rR\x04Slot2\xe7\a\n" +
 	"\x0fBotClickService\x12\x99\x01\n" +
-	"\x18ChangeSelectedHotbarSlot\x12E.emptydea.game_control.game_interface.ChangeSelectedHotbarSlotRequest\x1a6.emptydea.game_control.game_interface.BotClickResponse\x12}\n" +
+	"\x18ChangeSelectedHotbarSlot\x12E.redlader.game_control.game_interface.ChangeSelectedHotbarSlotRequest\x1a6.redlader.game_control.game_interface.BotClickResponse\x12}\n" +
 	"\n" +
-	"ClickBlock\x127.emptydea.game_control.game_interface.ClickBlockRequest\x1a6.emptydea.game_control.game_interface.BotClickResponse\x12\xa3\x01\n" +
-	"\x16ClickBlockWithPosition\x12C.emptydea.game_control.game_interface.ClickBlockWithPositionRequest\x1aD.emptydea.game_control.game_interface.ClickBlockWithPositionResponse\x12y\n" +
-	"\bClickAir\x125.emptydea.game_control.game_interface.ClickAirRequest\x1a6.emptydea.game_control.game_interface.BotClickResponse\x12}\n" +
+	"ClickBlock\x127.redlader.game_control.game_interface.ClickBlockRequest\x1a6.redlader.game_control.game_interface.BotClickResponse\x12\xa3\x01\n" +
+	"\x16ClickBlockWithPosition\x12C.redlader.game_control.game_interface.ClickBlockWithPositionRequest\x1aD.redlader.game_control.game_interface.ClickBlockWithPositionResponse\x12y\n" +
+	"\bClickAir\x125.redlader.game_control.game_interface.ClickAirRequest\x1a6.redlader.game_control.game_interface.BotClickResponse\x12}\n" +
 	"\n" +
-	"PlaceBlock\x127.emptydea.game_control.game_interface.PlaceBlockRequest\x1a6.emptydea.game_control.game_interface.BotClickResponse\x12\x9a\x01\n" +
-	"\x13PlaceBlockHighLevel\x12@.emptydea.game_control.game_interface.PlaceBlockHighLevelRequest\x1aA.emptydea.game_control.game_interface.PlaceBlockHighLevelResponse\x12|\n" +
-	"\tPickBlock\x126.emptydea.game_control.game_interface.PickBlockRequest\x1a7.emptydea.game_control.game_interface.PickBlockResponseB]Z[github.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"PlaceBlock\x127.redlader.game_control.game_interface.PlaceBlockRequest\x1a6.redlader.game_control.game_interface.BotClickResponse\x12\x9a\x01\n" +
+	"\x13PlaceBlockHighLevel\x12@.redlader.game_control.game_interface.PlaceBlockHighLevelRequest\x1aA.redlader.game_control.game_interface.PlaceBlockHighLevelResponse\x12|\n" +
+	"\tPickBlock\x126.redlader.game_control.game_interface.PickBlockRequest\x1a7.redlader.game_control.game_interface.PickBlockResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_bot_click_proto_rawDescOnce sync.Once
@@ -773,52 +773,52 @@ func file_game_control_game_interface_bot_click_proto_rawDescGZIP() []byte {
 
 var file_game_control_game_interface_bot_click_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_game_control_game_interface_bot_click_proto_goTypes = []any{
-	(*UseItemOnBlocks)(nil),                 // 0: emptydea.game_control.game_interface.UseItemOnBlocks
-	(*ChangeSelectedHotbarSlotRequest)(nil), // 1: emptydea.game_control.game_interface.ChangeSelectedHotbarSlotRequest
-	(*BotClickResponse)(nil),                // 2: emptydea.game_control.game_interface.BotClickResponse
-	(*ClickBlockRequest)(nil),               // 3: emptydea.game_control.game_interface.ClickBlockRequest
-	(*ClickBlockWithPositionRequest)(nil),   // 4: emptydea.game_control.game_interface.ClickBlockWithPositionRequest
-	(*ClickBlockWithPositionResponse)(nil),  // 5: emptydea.game_control.game_interface.ClickBlockWithPositionResponse
-	(*ClickAirRequest)(nil),                 // 6: emptydea.game_control.game_interface.ClickAirRequest
-	(*PlaceBlockRequest)(nil),               // 7: emptydea.game_control.game_interface.PlaceBlockRequest
-	(*PlaceBlockHighLevelRequest)(nil),      // 8: emptydea.game_control.game_interface.PlaceBlockHighLevelRequest
-	(*PlaceBlockHighLevelResponse)(nil),     // 9: emptydea.game_control.game_interface.PlaceBlockHighLevelResponse
-	(*PickBlockRequest)(nil),                // 10: emptydea.game_control.game_interface.PickBlockRequest
-	(*PickBlockResponse)(nil),               // 11: emptydea.game_control.game_interface.PickBlockResponse
-	nil,                                     // 12: emptydea.game_control.game_interface.UseItemOnBlocks.BlockStatesEntry
+	(*UseItemOnBlocks)(nil),                 // 0: redlader.game_control.game_interface.UseItemOnBlocks
+	(*ChangeSelectedHotbarSlotRequest)(nil), // 1: redlader.game_control.game_interface.ChangeSelectedHotbarSlotRequest
+	(*BotClickResponse)(nil),                // 2: redlader.game_control.game_interface.BotClickResponse
+	(*ClickBlockRequest)(nil),               // 3: redlader.game_control.game_interface.ClickBlockRequest
+	(*ClickBlockWithPositionRequest)(nil),   // 4: redlader.game_control.game_interface.ClickBlockWithPositionRequest
+	(*ClickBlockWithPositionResponse)(nil),  // 5: redlader.game_control.game_interface.ClickBlockWithPositionResponse
+	(*ClickAirRequest)(nil),                 // 6: redlader.game_control.game_interface.ClickAirRequest
+	(*PlaceBlockRequest)(nil),               // 7: redlader.game_control.game_interface.PlaceBlockRequest
+	(*PlaceBlockHighLevelRequest)(nil),      // 8: redlader.game_control.game_interface.PlaceBlockHighLevelRequest
+	(*PlaceBlockHighLevelResponse)(nil),     // 9: redlader.game_control.game_interface.PlaceBlockHighLevelResponse
+	(*PickBlockRequest)(nil),                // 10: redlader.game_control.game_interface.PickBlockRequest
+	(*PickBlockResponse)(nil),               // 11: redlader.game_control.game_interface.PickBlockResponse
+	nil,                                     // 12: redlader.game_control.game_interface.UseItemOnBlocks.BlockStatesEntry
 	(*mgl32.Vec3)(nil),                      // 13: mousetunnel.minecraft.protocol.mgl32.Vec3
 	(*protocol.BlockPos)(nil),               // 14: mousetunnel.minecraft.protocol.block_pos.BlockPos
 	(*structpb.Value)(nil),                  // 15: google.protobuf.Value
 }
 var file_game_control_game_interface_bot_click_proto_depIdxs = []int32{
-	13, // 0: emptydea.game_control.game_interface.UseItemOnBlocks.BotPos:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	14, // 1: emptydea.game_control.game_interface.UseItemOnBlocks.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	12, // 2: emptydea.game_control.game_interface.UseItemOnBlocks.BlockStates:type_name -> emptydea.game_control.game_interface.UseItemOnBlocks.BlockStatesEntry
-	0,  // 3: emptydea.game_control.game_interface.ClickBlockRequest.Request:type_name -> emptydea.game_control.game_interface.UseItemOnBlocks
-	0,  // 4: emptydea.game_control.game_interface.ClickBlockWithPositionRequest.Request:type_name -> emptydea.game_control.game_interface.UseItemOnBlocks
-	13, // 5: emptydea.game_control.game_interface.ClickBlockWithPositionRequest.Position:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	13, // 6: emptydea.game_control.game_interface.ClickAirRequest.RealPosition:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	0,  // 7: emptydea.game_control.game_interface.PlaceBlockRequest.Request:type_name -> emptydea.game_control.game_interface.UseItemOnBlocks
-	14, // 8: emptydea.game_control.game_interface.PlaceBlockHighLevelRequest.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	14, // 9: emptydea.game_control.game_interface.PlaceBlockHighLevelResponse.ClickPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	14, // 10: emptydea.game_control.game_interface.PlaceBlockHighLevelResponse.OffsetPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	14, // 11: emptydea.game_control.game_interface.PlaceBlockHighLevelResponse.BotPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	14, // 12: emptydea.game_control.game_interface.PickBlockRequest.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	15, // 13: emptydea.game_control.game_interface.UseItemOnBlocks.BlockStatesEntry.value:type_name -> google.protobuf.Value
-	1,  // 14: emptydea.game_control.game_interface.BotClickService.ChangeSelectedHotbarSlot:input_type -> emptydea.game_control.game_interface.ChangeSelectedHotbarSlotRequest
-	3,  // 15: emptydea.game_control.game_interface.BotClickService.ClickBlock:input_type -> emptydea.game_control.game_interface.ClickBlockRequest
-	4,  // 16: emptydea.game_control.game_interface.BotClickService.ClickBlockWithPosition:input_type -> emptydea.game_control.game_interface.ClickBlockWithPositionRequest
-	6,  // 17: emptydea.game_control.game_interface.BotClickService.ClickAir:input_type -> emptydea.game_control.game_interface.ClickAirRequest
-	7,  // 18: emptydea.game_control.game_interface.BotClickService.PlaceBlock:input_type -> emptydea.game_control.game_interface.PlaceBlockRequest
-	8,  // 19: emptydea.game_control.game_interface.BotClickService.PlaceBlockHighLevel:input_type -> emptydea.game_control.game_interface.PlaceBlockHighLevelRequest
-	10, // 20: emptydea.game_control.game_interface.BotClickService.PickBlock:input_type -> emptydea.game_control.game_interface.PickBlockRequest
-	2,  // 21: emptydea.game_control.game_interface.BotClickService.ChangeSelectedHotbarSlot:output_type -> emptydea.game_control.game_interface.BotClickResponse
-	2,  // 22: emptydea.game_control.game_interface.BotClickService.ClickBlock:output_type -> emptydea.game_control.game_interface.BotClickResponse
-	5,  // 23: emptydea.game_control.game_interface.BotClickService.ClickBlockWithPosition:output_type -> emptydea.game_control.game_interface.ClickBlockWithPositionResponse
-	2,  // 24: emptydea.game_control.game_interface.BotClickService.ClickAir:output_type -> emptydea.game_control.game_interface.BotClickResponse
-	2,  // 25: emptydea.game_control.game_interface.BotClickService.PlaceBlock:output_type -> emptydea.game_control.game_interface.BotClickResponse
-	9,  // 26: emptydea.game_control.game_interface.BotClickService.PlaceBlockHighLevel:output_type -> emptydea.game_control.game_interface.PlaceBlockHighLevelResponse
-	11, // 27: emptydea.game_control.game_interface.BotClickService.PickBlock:output_type -> emptydea.game_control.game_interface.PickBlockResponse
+	13, // 0: redlader.game_control.game_interface.UseItemOnBlocks.BotPos:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	14, // 1: redlader.game_control.game_interface.UseItemOnBlocks.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	12, // 2: redlader.game_control.game_interface.UseItemOnBlocks.BlockStates:type_name -> redlader.game_control.game_interface.UseItemOnBlocks.BlockStatesEntry
+	0,  // 3: redlader.game_control.game_interface.ClickBlockRequest.Request:type_name -> redlader.game_control.game_interface.UseItemOnBlocks
+	0,  // 4: redlader.game_control.game_interface.ClickBlockWithPositionRequest.Request:type_name -> redlader.game_control.game_interface.UseItemOnBlocks
+	13, // 5: redlader.game_control.game_interface.ClickBlockWithPositionRequest.Position:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	13, // 6: redlader.game_control.game_interface.ClickAirRequest.RealPosition:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	0,  // 7: redlader.game_control.game_interface.PlaceBlockRequest.Request:type_name -> redlader.game_control.game_interface.UseItemOnBlocks
+	14, // 8: redlader.game_control.game_interface.PlaceBlockHighLevelRequest.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	14, // 9: redlader.game_control.game_interface.PlaceBlockHighLevelResponse.ClickPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	14, // 10: redlader.game_control.game_interface.PlaceBlockHighLevelResponse.OffsetPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	14, // 11: redlader.game_control.game_interface.PlaceBlockHighLevelResponse.BotPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	14, // 12: redlader.game_control.game_interface.PickBlockRequest.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	15, // 13: redlader.game_control.game_interface.UseItemOnBlocks.BlockStatesEntry.value:type_name -> google.protobuf.Value
+	1,  // 14: redlader.game_control.game_interface.BotClickService.ChangeSelectedHotbarSlot:input_type -> redlader.game_control.game_interface.ChangeSelectedHotbarSlotRequest
+	3,  // 15: redlader.game_control.game_interface.BotClickService.ClickBlock:input_type -> redlader.game_control.game_interface.ClickBlockRequest
+	4,  // 16: redlader.game_control.game_interface.BotClickService.ClickBlockWithPosition:input_type -> redlader.game_control.game_interface.ClickBlockWithPositionRequest
+	6,  // 17: redlader.game_control.game_interface.BotClickService.ClickAir:input_type -> redlader.game_control.game_interface.ClickAirRequest
+	7,  // 18: redlader.game_control.game_interface.BotClickService.PlaceBlock:input_type -> redlader.game_control.game_interface.PlaceBlockRequest
+	8,  // 19: redlader.game_control.game_interface.BotClickService.PlaceBlockHighLevel:input_type -> redlader.game_control.game_interface.PlaceBlockHighLevelRequest
+	10, // 20: redlader.game_control.game_interface.BotClickService.PickBlock:input_type -> redlader.game_control.game_interface.PickBlockRequest
+	2,  // 21: redlader.game_control.game_interface.BotClickService.ChangeSelectedHotbarSlot:output_type -> redlader.game_control.game_interface.BotClickResponse
+	2,  // 22: redlader.game_control.game_interface.BotClickService.ClickBlock:output_type -> redlader.game_control.game_interface.BotClickResponse
+	5,  // 23: redlader.game_control.game_interface.BotClickService.ClickBlockWithPosition:output_type -> redlader.game_control.game_interface.ClickBlockWithPositionResponse
+	2,  // 24: redlader.game_control.game_interface.BotClickService.ClickAir:output_type -> redlader.game_control.game_interface.BotClickResponse
+	2,  // 25: redlader.game_control.game_interface.BotClickService.PlaceBlock:output_type -> redlader.game_control.game_interface.BotClickResponse
+	9,  // 26: redlader.game_control.game_interface.BotClickService.PlaceBlockHighLevel:output_type -> redlader.game_control.game_interface.PlaceBlockHighLevelResponse
+	11, // 27: redlader.game_control.game_interface.BotClickService.PickBlock:output_type -> redlader.game_control.game_interface.PickBlockResponse
 	21, // [21:28] is the sub-list for method output_type
 	14, // [14:21] is the sub-list for method input_type
 	14, // [14:14] is the sub-list for extension type_name

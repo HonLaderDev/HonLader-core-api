@@ -1,5 +1,5 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.login.doc;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/login;login";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/login;login";
 

@@ -19,7 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	QuerytargetService_DoQuerytarget_FullMethodName = "/emptydea.game_control.game_interface.QuerytargetService/DoQuerytarget"
+	QuerytargetService_DoQuerytarget_FullMethodName = "/redlader.game_control.game_interface.QuerytargetService/DoQuerytarget"
 )
 
 // QuerytargetServiceClient is the client API for QuerytargetService service.
@@ -114,7 +114,7 @@ func _QuerytargetService_DoQuerytarget_Handler(srv interface{}, ctx context.Cont
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var QuerytargetService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.game_interface.QuerytargetService",
+	ServiceName: "redlader.game_control.game_interface.QuerytargetService",
 	HandlerType: (*QuerytargetServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

@@ -1,12 +1,12 @@
 package frame
 
 import (
-	game_interface "github.com/EmptyDea-Team/EmptyDea-core-api/frame/game_interface"
-	resources_control "github.com/EmptyDea-Team/EmptyDea-core-api/frame/resources_control"
+	game_interface "github.com/RedLaderDev/RedLader-core-api/frame/game_interface"
+	resources_control "github.com/RedLaderDev/RedLader-core-api/frame/resources_control"
 	"google.golang.org/grpc"
 )
 
-// Client 规定 EmptyDea Core 客户端入口的标准形状。
+// Client 规定 RedLader Core 客户端入口的标准形状。
 type Client interface {
 	// Conn 返回底层 gRPC 连接；非 gRPC 连接实现可以返回 nil。
 	Conn() *grpc.ClientConn

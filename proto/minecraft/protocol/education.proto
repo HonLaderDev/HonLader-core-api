@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.education;
-option go_package = "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol;protocol";
+option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocol";
 
 // EducationSharedResourceURI 是教育版功能，用于向客户端传输教育资源设置。
 // 它包含按钮名称和链接 URL。

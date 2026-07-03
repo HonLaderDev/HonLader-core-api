@@ -19,8 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ResourcesService_GetBotInfo_FullMethodName  = "/emptydea.game_control.resources_control.ResourcesService/GetBotInfo"
-	ResourcesService_WritePacket_FullMethodName = "/emptydea.game_control.resources_control.ResourcesService/WritePacket"
+	ResourcesService_GetBotInfo_FullMethodName  = "/redlader.game_control.resources_control.ResourcesService/GetBotInfo"
+	ResourcesService_WritePacket_FullMethodName = "/redlader.game_control.resources_control.ResourcesService/WritePacket"
 )
 
 // ResourcesServiceClient is the client API for ResourcesService service.
@@ -150,7 +150,7 @@ func _ResourcesService_WritePacket_Handler(srv interface{}, ctx context.Context,
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ResourcesService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "emptydea.game_control.resources_control.ResourcesService",
+	ServiceName: "redlader.game_control.resources_control.ResourcesService",
 	HandlerType: (*ResourcesServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

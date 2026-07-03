@@ -7,7 +7,7 @@
 package resources_control_pb
 
 import (
-	packet "github.com/EmptyDea-Team/EmptyDea-core-api/pb/minecraft/protocol/packet"
+	packet "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -266,7 +266,7 @@ var File_game_control_resources_control_packet_listener_proto protoreflect.FileD
 
 const file_game_control_resources_control_packet_listener_proto_rawDesc = "" +
 	"\n" +
-	"4game_control/resources_control/packet_listener.proto\x12'emptydea.game_control.resources_control\x1a\x1bgoogle/protobuf/empty.proto\x1a\x13packet/packet.proto\";\n" +
+	"4game_control/resources_control/packet_listener.proto\x12'redlader.game_control.resources_control\x1a\x1bgoogle/protobuf/empty.proto\x1a\x13packet/packet.proto\";\n" +
 	"\x1bCreatePacketListenerRequest\x12\x1c\n" +
 	"\tPacketIDs\x18\x01 \x03(\rR\tPacketIDs\">\n" +
 	"\x1cCreatePacketListenerResponse\x12\x1e\n" +
@@ -283,9 +283,9 @@ const file_game_control_resources_control_packet_listener_proto_rawDesc = "" +
 	"\x06Packet\x18\x02 \x01(\v24.mousetunnel.minecraft.protocol.packet.packet.PacketR\x06Packet\x12 \n" +
 	"\vListenerIDs\x18\x03 \x03(\tR\vListenerIDs2\xcc\x03\n" +
 	"\x15PacketListenerService\x12\xa3\x01\n" +
-	"\x14CreatePacketListener\x12D.emptydea.game_control.resources_control.CreatePacketListenerRequest\x1aE.emptydea.game_control.resources_control.CreatePacketListenerResponse\x12\xa6\x01\n" +
-	"\x15DestroyPacketListener\x12E.emptydea.game_control.resources_control.DestroyPacketListenerRequest\x1aF.emptydea.game_control.resources_control.DestroyPacketListenerResponse\x12d\n" +
-	"\x12ListenPacketEvents\x12\x16.google.protobuf.Empty\x1a4.emptydea.game_control.resources_control.PacketEvent0\x01BcZagithub.com/EmptyDea-Team/EmptyDea-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
+	"\x14CreatePacketListener\x12D.redlader.game_control.resources_control.CreatePacketListenerRequest\x1aE.redlader.game_control.resources_control.CreatePacketListenerResponse\x12\xa6\x01\n" +
+	"\x15DestroyPacketListener\x12E.redlader.game_control.resources_control.DestroyPacketListenerRequest\x1aF.redlader.game_control.resources_control.DestroyPacketListenerResponse\x12d\n" +
+	"\x12ListenPacketEvents\x12\x16.google.protobuf.Empty\x1a4.redlader.game_control.resources_control.PacketEvent0\x01BcZagithub.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
 
 var (
 	file_game_control_resources_control_packet_listener_proto_rawDescOnce sync.Once
@@ -301,22 +301,22 @@ func file_game_control_resources_control_packet_listener_proto_rawDescGZIP() []b
 
 var file_game_control_resources_control_packet_listener_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_game_control_resources_control_packet_listener_proto_goTypes = []any{
-	(*CreatePacketListenerRequest)(nil),   // 0: emptydea.game_control.resources_control.CreatePacketListenerRequest
-	(*CreatePacketListenerResponse)(nil),  // 1: emptydea.game_control.resources_control.CreatePacketListenerResponse
-	(*DestroyPacketListenerRequest)(nil),  // 2: emptydea.game_control.resources_control.DestroyPacketListenerRequest
-	(*DestroyPacketListenerResponse)(nil), // 3: emptydea.game_control.resources_control.DestroyPacketListenerResponse
-	(*PacketEvent)(nil),                   // 4: emptydea.game_control.resources_control.PacketEvent
+	(*CreatePacketListenerRequest)(nil),   // 0: redlader.game_control.resources_control.CreatePacketListenerRequest
+	(*CreatePacketListenerResponse)(nil),  // 1: redlader.game_control.resources_control.CreatePacketListenerResponse
+	(*DestroyPacketListenerRequest)(nil),  // 2: redlader.game_control.resources_control.DestroyPacketListenerRequest
+	(*DestroyPacketListenerResponse)(nil), // 3: redlader.game_control.resources_control.DestroyPacketListenerResponse
+	(*PacketEvent)(nil),                   // 4: redlader.game_control.resources_control.PacketEvent
 	(*packet.Packet)(nil),                 // 5: mousetunnel.minecraft.protocol.packet.packet.Packet
 	(*emptypb.Empty)(nil),                 // 6: google.protobuf.Empty
 }
 var file_game_control_resources_control_packet_listener_proto_depIdxs = []int32{
-	5, // 0: emptydea.game_control.resources_control.PacketEvent.Packet:type_name -> mousetunnel.minecraft.protocol.packet.packet.Packet
-	0, // 1: emptydea.game_control.resources_control.PacketListenerService.CreatePacketListener:input_type -> emptydea.game_control.resources_control.CreatePacketListenerRequest
-	2, // 2: emptydea.game_control.resources_control.PacketListenerService.DestroyPacketListener:input_type -> emptydea.game_control.resources_control.DestroyPacketListenerRequest
-	6, // 3: emptydea.game_control.resources_control.PacketListenerService.ListenPacketEvents:input_type -> google.protobuf.Empty
-	1, // 4: emptydea.game_control.resources_control.PacketListenerService.CreatePacketListener:output_type -> emptydea.game_control.resources_control.CreatePacketListenerResponse
-	3, // 5: emptydea.game_control.resources_control.PacketListenerService.DestroyPacketListener:output_type -> emptydea.game_control.resources_control.DestroyPacketListenerResponse
-	4, // 6: emptydea.game_control.resources_control.PacketListenerService.ListenPacketEvents:output_type -> emptydea.game_control.resources_control.PacketEvent
+	5, // 0: redlader.game_control.resources_control.PacketEvent.Packet:type_name -> mousetunnel.minecraft.protocol.packet.packet.Packet
+	0, // 1: redlader.game_control.resources_control.PacketListenerService.CreatePacketListener:input_type -> redlader.game_control.resources_control.CreatePacketListenerRequest
+	2, // 2: redlader.game_control.resources_control.PacketListenerService.DestroyPacketListener:input_type -> redlader.game_control.resources_control.DestroyPacketListenerRequest
+	6, // 3: redlader.game_control.resources_control.PacketListenerService.ListenPacketEvents:input_type -> google.protobuf.Empty
+	1, // 4: redlader.game_control.resources_control.PacketListenerService.CreatePacketListener:output_type -> redlader.game_control.resources_control.CreatePacketListenerResponse
+	3, // 5: redlader.game_control.resources_control.PacketListenerService.DestroyPacketListener:output_type -> redlader.game_control.resources_control.DestroyPacketListenerResponse
+	4, // 6: redlader.game_control.resources_control.PacketListenerService.ListenPacketEvents:output_type -> redlader.game_control.resources_control.PacketEvent
 	4, // [4:7] is the sub-list for method output_type
 	1, // [1:4] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
