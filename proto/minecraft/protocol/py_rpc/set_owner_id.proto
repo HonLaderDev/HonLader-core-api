@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.py_rpc.set_owner_id;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc;py_rpc";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/py_rpc;py_rpc";
 
 // SetOwnerID 设置玩家的网易 User ID。
 //

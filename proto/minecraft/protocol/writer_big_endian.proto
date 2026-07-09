@@ -1,5 +1,5 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.writer_big_endian;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocol";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
 

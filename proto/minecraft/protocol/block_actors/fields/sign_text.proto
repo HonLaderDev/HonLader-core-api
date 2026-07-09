@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.block_actors.fields.sign_text;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/fields;fields";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors/fields;fields";
 
 // SignText 描述告示牌中的一个复用字段。
 //

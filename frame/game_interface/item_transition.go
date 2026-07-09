@@ -2,7 +2,7 @@ package game_interface
 
 import (
 	"context"
-	resources_control "github.com/RedLaderDev/RedLader-core-api/frame/resources_control"
+	resources_control "github.com/HonLaderDev/HonLader-core-api/frame/resources_control"
 )
 
 // ItemTransition 规定物品转移客户端的标准能力。

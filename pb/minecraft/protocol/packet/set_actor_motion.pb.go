@@ -7,7 +7,7 @@
 package packet
 
 import (
-	mgl32 "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
+	mgl32 "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/mgl32"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -116,7 +116,7 @@ const file_packet_set_actor_motion_proto_rawDesc = "" +
 	"\x0eSetActorMotion\x12(\n" +
 	"\x0fEntityRuntimeID\x18\x01 \x01(\x04R\x0fEntityRuntimeID\x12F\n" +
 	"\bVelocity\x18\x02 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\bVelocity\x12\x12\n" +
-	"\x04Tick\x18\x03 \x01(\x04R\x04Tick:\x04\xc0\xc8\x05(BPZNgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x04Tick\x18\x03 \x01(\x04R\x04Tick:\x04\xc0\xc8\x05(BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_set_actor_motion_proto_rawDescOnce sync.Once

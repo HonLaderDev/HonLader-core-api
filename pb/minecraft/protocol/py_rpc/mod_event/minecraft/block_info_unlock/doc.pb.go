@@ -24,7 +24,7 @@ var File_py_rpc_mod_event_minecraft_block_info_unlock_doc_proto protoreflect.Fil
 
 const file_py_rpc_mod_event_minecraft_block_info_unlock_doc_proto_rawDesc = "" +
 	"\n" +
-	"6py_rpc/mod_event/minecraft/block_info_unlock/doc.proto\x12Omousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.block_info_unlock.docB\x81\x01Z\x7fgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/block_info_unlock;block_info_unlockb\x06proto3"
+	"6py_rpc/mod_event/minecraft/block_info_unlock/doc.proto\x12Omousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.block_info_unlock.docB\x7fZ}github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/block_info_unlock;block_info_unlockb\x06proto3"
 
 var file_py_rpc_mod_event_minecraft_block_info_unlock_doc_proto_goTypes = []any{}
 var file_py_rpc_mod_event_minecraft_block_info_unlock_doc_proto_depIdxs = []int32{

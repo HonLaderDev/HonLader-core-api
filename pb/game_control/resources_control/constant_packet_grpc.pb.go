@@ -19,17 +19,17 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ConstantPacketService_ListCreativeItems_FullMethodName            = "/redlader.game_control.resources_control.ConstantPacketService/ListCreativeItems"
-	ConstantPacketService_GetCreativeItemByCNI_FullMethodName         = "/redlader.game_control.resources_control.ConstantPacketService/GetCreativeItemByCNI"
-	ConstantPacketService_ListCreativeItemsByNetworkID_FullMethodName = "/redlader.game_control.resources_control.ConstantPacketService/ListCreativeItemsByNetworkID"
-	ConstantPacketService_ListCreativeItemsByName_FullMethodName      = "/redlader.game_control.resources_control.ConstantPacketService/ListCreativeItemsByName"
-	ConstantPacketService_ListAvailableItems_FullMethodName           = "/redlader.game_control.resources_control.ConstantPacketService/ListAvailableItems"
-	ConstantPacketService_GetItemByNetworkID_FullMethodName           = "/redlader.game_control.resources_control.ConstantPacketService/GetItemByNetworkID"
-	ConstantPacketService_GetItemByName_FullMethodName                = "/redlader.game_control.resources_control.ConstantPacketService/GetItemByName"
-	ConstantPacketService_GetItemNameByNetworkID_FullMethodName       = "/redlader.game_control.resources_control.ConstantPacketService/GetItemNameByNetworkID"
-	ConstantPacketService_ListCommandItems_FullMethodName             = "/redlader.game_control.resources_control.ConstantPacketService/ListCommandItems"
-	ConstantPacketService_ItemCanGetByCommand_FullMethodName          = "/redlader.game_control.resources_control.ConstantPacketService/ItemCanGetByCommand"
-	ConstantPacketService_GetTrimRecipeNetworkID_FullMethodName       = "/redlader.game_control.resources_control.ConstantPacketService/GetTrimRecipeNetworkID"
+	ConstantPacketService_ListCreativeItems_FullMethodName            = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItems"
+	ConstantPacketService_GetCreativeItemByCNI_FullMethodName         = "/honlader.game_control.resources_control.ConstantPacketService/GetCreativeItemByCNI"
+	ConstantPacketService_ListCreativeItemsByNetworkID_FullMethodName = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItemsByNetworkID"
+	ConstantPacketService_ListCreativeItemsByName_FullMethodName      = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItemsByName"
+	ConstantPacketService_ListAvailableItems_FullMethodName           = "/honlader.game_control.resources_control.ConstantPacketService/ListAvailableItems"
+	ConstantPacketService_GetItemByNetworkID_FullMethodName           = "/honlader.game_control.resources_control.ConstantPacketService/GetItemByNetworkID"
+	ConstantPacketService_GetItemByName_FullMethodName                = "/honlader.game_control.resources_control.ConstantPacketService/GetItemByName"
+	ConstantPacketService_GetItemNameByNetworkID_FullMethodName       = "/honlader.game_control.resources_control.ConstantPacketService/GetItemNameByNetworkID"
+	ConstantPacketService_ListCommandItems_FullMethodName             = "/honlader.game_control.resources_control.ConstantPacketService/ListCommandItems"
+	ConstantPacketService_ItemCanGetByCommand_FullMethodName          = "/honlader.game_control.resources_control.ConstantPacketService/ItemCanGetByCommand"
+	ConstantPacketService_GetTrimRecipeNetworkID_FullMethodName       = "/honlader.game_control.resources_control.ConstantPacketService/GetTrimRecipeNetworkID"
 )
 
 // ConstantPacketServiceClient is the client API for ConstantPacketService service.
@@ -508,7 +508,7 @@ func _ConstantPacketService_GetTrimRecipeNetworkID_Handler(srv interface{}, ctx 
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ConstantPacketService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "redlader.game_control.resources_control.ConstantPacketService",
+	ServiceName: "honlader.game_control.resources_control.ConstantPacketService",
 	HandlerType: (*ConstantPacketServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

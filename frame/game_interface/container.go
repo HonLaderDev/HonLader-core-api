@@ -2,7 +2,7 @@ package game_interface
 
 import (
 	"context"
-	game_interface_pb "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface"
+	game_interface_pb "github.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface"
 )
 
 // ContainerOpenAndClose 规定容器打开关闭客户端的标准能力。

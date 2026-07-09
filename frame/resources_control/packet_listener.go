@@ -2,7 +2,7 @@ package resources_control
 
 import (
 	"context"
-	packet_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
+	packet_pb "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet"
 )
 
 // PacketListener 规定数据包监听客户端的标准能力。

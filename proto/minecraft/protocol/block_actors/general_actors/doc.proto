@@ -1,5 +1,5 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.block_actors.general_actors.doc;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/general_actors;general_actors";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors/general_actors;general_actors";
 

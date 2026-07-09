@@ -239,20 +239,20 @@ var File_game_control_game_interface_item_copy_proto protoreflect.FileDescriptor
 
 const file_game_control_game_interface_item_copy_proto_rawDesc = "" +
 	"\n" +
-	"+game_control/game_interface/item_copy.proto\x12$redlader.game_control.game_interface\x1a+game_control/game_interface/bot_click.proto\"<\n" +
+	"+game_control/game_interface/item_copy.proto\x12$honlader.game_control.game_interface\x1a+game_control/game_interface/bot_click.proto\"<\n" +
 	"\bItemInfo\x12\x14\n" +
 	"\x05Count\x18\x01 \x01(\rR\x05Count\x12\x1a\n" +
 	"\bItemType\x18\x02 \x01(\rR\bItemType\"j\n" +
 	"\x10ItemInfoWithSlot\x12\x12\n" +
 	"\x04Slot\x18\x01 \x01(\rR\x04Slot\x12B\n" +
-	"\x04Item\x18\x02 \x01(\v2..redlader.game_control.game_interface.ItemInfoR\x04Item\"\x96\x02\n" +
+	"\x04Item\x18\x02 \x01(\v2..honlader.game_control.game_interface.ItemInfoR\x04Item\"\x96\x02\n" +
 	"\x0fCopyItemRequest\x12[\n" +
-	"\rContainerInfo\x18\x01 \x01(\v25.redlader.game_control.game_interface.UseItemOnBlocksR\rContainerInfo\x12T\n" +
-	"\tBaseItems\x18\x02 \x03(\v26.redlader.game_control.game_interface.ItemInfoWithSlotR\tBaseItems\x12P\n" +
-	"\vTargetItems\x18\x03 \x03(\v2..redlader.game_control.game_interface.ItemInfoR\vTargetItems\"\x12\n" +
+	"\rContainerInfo\x18\x01 \x01(\v25.honlader.game_control.game_interface.UseItemOnBlocksR\rContainerInfo\x12T\n" +
+	"\tBaseItems\x18\x02 \x03(\v26.honlader.game_control.game_interface.ItemInfoWithSlotR\tBaseItems\x12P\n" +
+	"\vTargetItems\x18\x03 \x03(\v2..honlader.game_control.game_interface.ItemInfoR\vTargetItems\"\x12\n" +
 	"\x10CopyItemResponse2\x8c\x01\n" +
 	"\x0fItemCopyService\x12y\n" +
-	"\bCopyItem\x125.redlader.game_control.game_interface.CopyItemRequest\x1a6.redlader.game_control.game_interface.CopyItemResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"\bCopyItem\x125.honlader.game_control.game_interface.CopyItemRequest\x1a6.honlader.game_control.game_interface.CopyItemResponseB[ZYgithub.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_item_copy_proto_rawDescOnce sync.Once
@@ -268,19 +268,19 @@ func file_game_control_game_interface_item_copy_proto_rawDescGZIP() []byte {
 
 var file_game_control_game_interface_item_copy_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_game_control_game_interface_item_copy_proto_goTypes = []any{
-	(*ItemInfo)(nil),         // 0: redlader.game_control.game_interface.ItemInfo
-	(*ItemInfoWithSlot)(nil), // 1: redlader.game_control.game_interface.ItemInfoWithSlot
-	(*CopyItemRequest)(nil),  // 2: redlader.game_control.game_interface.CopyItemRequest
-	(*CopyItemResponse)(nil), // 3: redlader.game_control.game_interface.CopyItemResponse
-	(*UseItemOnBlocks)(nil),  // 4: redlader.game_control.game_interface.UseItemOnBlocks
+	(*ItemInfo)(nil),         // 0: honlader.game_control.game_interface.ItemInfo
+	(*ItemInfoWithSlot)(nil), // 1: honlader.game_control.game_interface.ItemInfoWithSlot
+	(*CopyItemRequest)(nil),  // 2: honlader.game_control.game_interface.CopyItemRequest
+	(*CopyItemResponse)(nil), // 3: honlader.game_control.game_interface.CopyItemResponse
+	(*UseItemOnBlocks)(nil),  // 4: honlader.game_control.game_interface.UseItemOnBlocks
 }
 var file_game_control_game_interface_item_copy_proto_depIdxs = []int32{
-	0, // 0: redlader.game_control.game_interface.ItemInfoWithSlot.Item:type_name -> redlader.game_control.game_interface.ItemInfo
-	4, // 1: redlader.game_control.game_interface.CopyItemRequest.ContainerInfo:type_name -> redlader.game_control.game_interface.UseItemOnBlocks
-	1, // 2: redlader.game_control.game_interface.CopyItemRequest.BaseItems:type_name -> redlader.game_control.game_interface.ItemInfoWithSlot
-	0, // 3: redlader.game_control.game_interface.CopyItemRequest.TargetItems:type_name -> redlader.game_control.game_interface.ItemInfo
-	2, // 4: redlader.game_control.game_interface.ItemCopyService.CopyItem:input_type -> redlader.game_control.game_interface.CopyItemRequest
-	3, // 5: redlader.game_control.game_interface.ItemCopyService.CopyItem:output_type -> redlader.game_control.game_interface.CopyItemResponse
+	0, // 0: honlader.game_control.game_interface.ItemInfoWithSlot.Item:type_name -> honlader.game_control.game_interface.ItemInfo
+	4, // 1: honlader.game_control.game_interface.CopyItemRequest.ContainerInfo:type_name -> honlader.game_control.game_interface.UseItemOnBlocks
+	1, // 2: honlader.game_control.game_interface.CopyItemRequest.BaseItems:type_name -> honlader.game_control.game_interface.ItemInfoWithSlot
+	0, // 3: honlader.game_control.game_interface.CopyItemRequest.TargetItems:type_name -> honlader.game_control.game_interface.ItemInfo
+	2, // 4: honlader.game_control.game_interface.ItemCopyService.CopyItem:input_type -> honlader.game_control.game_interface.CopyItemRequest
+	3, // 5: honlader.game_control.game_interface.ItemCopyService.CopyItem:output_type -> honlader.game_control.game_interface.CopyItemResponse
 	5, // [5:6] is the sub-list for method output_type
 	4, // [4:5] is the sub-list for method input_type
 	4, // [4:4] is the sub-list for extension type_name

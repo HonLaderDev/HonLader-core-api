@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.storyline_client.carried_item_changed_server_event;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/storyline_client;storyline_client";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/storyline_client;storyline_client";
 
 import "py_rpc/mod_event/minecraft/storyline_client/basic.proto";
 

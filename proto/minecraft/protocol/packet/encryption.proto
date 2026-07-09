@@ -1,5 +1,5 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.packet.encryption;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packet";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 

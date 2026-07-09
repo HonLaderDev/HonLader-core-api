@@ -1,7 +1,7 @@
 package game_interface
 
 import (
-	item_stack_transaction "github.com/RedLaderDev/RedLader-core-api/frame/game_interface/item_stack_transaction"
+	item_stack_transaction "github.com/HonLaderDev/HonLader-core-api/frame/game_interface/item_stack_transaction"
 )
 
 // ItemStackOperation 规定物品堆栈操作入口的标准能力。

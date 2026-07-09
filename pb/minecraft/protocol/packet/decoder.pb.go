@@ -69,7 +69,7 @@ var File_packet_decoder_proto protoreflect.FileDescriptor
 const file_packet_decoder_proto_rawDesc = "" +
 	"\n" +
 	"\x14packet/decoder.proto\x12-mousetunnel.minecraft.protocol.packet.decoder\x1a\x18packet/compression.proto\"\t\n" +
-	"\aDecoderBPZNgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\aDecoderBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_decoder_proto_rawDescOnce sync.Once

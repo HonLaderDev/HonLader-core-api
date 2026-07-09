@@ -7,7 +7,7 @@
 package block_actors
 
 import (
-	general_actors "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
+	general_actors "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -75,7 +75,7 @@ const file_block_actors_sign_proto_rawDesc = "" +
 	"\n" +
 	"\x17block_actors/sign.proto\x120mousetunnel.minecraft.protocol.block_actors.sign\x1a2block_actors/general_actors/sign_block_actor.proto\"\x8c\x01\n" +
 	"\x04Sign\x12\x83\x01\n" +
-	"\x0eSignBlockActor\x18\x01 \x01(\v2[.mousetunnel.minecraft.protocol.block_actors.general_actors.sign_block_actor.SignBlockActorR\x0eSignBlockActorB\\ZZgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
+	"\x0eSignBlockActor\x18\x01 \x01(\v2[.mousetunnel.minecraft.protocol.block_actors.general_actors.sign_block_actor.SignBlockActorR\x0eSignBlockActorBZZXgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
 
 var (
 	file_block_actors_sign_proto_rawDescOnce sync.Once

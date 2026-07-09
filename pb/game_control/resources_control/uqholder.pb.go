@@ -7,9 +7,9 @@
 package resources_control_pb
 
 import (
-	game_control "github.com/RedLaderDev/RedLader-core-api/pb/game_control"
-	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
-	mgl32 "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
+	game_control "github.com/HonLaderDev/HonLader-core-api/pb/game_control"
+	protocol "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
+	mgl32 "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/mgl32"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -658,52 +658,6 @@ func (x *MobEffectTypesResponse) GetEffectTypes() []int32 {
 	return nil
 }
 
-// BoolResponse 是非可选 bool 返回值。
-type BoolResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Value 是实际 bool 结果。
-	Value         bool `protobuf:"varint,1,opt,name=Value,proto3" json:"Value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BoolResponse) Reset() {
-	*x = BoolResponse{}
-	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BoolResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BoolResponse) ProtoMessage() {}
-
-func (x *BoolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BoolResponse.ProtoReflect.Descriptor instead.
-func (*BoolResponse) Descriptor() ([]byte, []int) {
-	return file_game_control_resources_control_uqholder_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *BoolResponse) GetValue() bool {
-	if x != nil {
-		return x.Value
-	}
-	return false
-}
-
 // Vec3Value 表示可能不存在的三维向量值。
 type Vec3Value struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -717,7 +671,7 @@ type Vec3Value struct {
 
 func (x *Vec3Value) Reset() {
 	*x = Vec3Value{}
-	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[14]
+	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -729,7 +683,7 @@ func (x *Vec3Value) String() string {
 func (*Vec3Value) ProtoMessage() {}
 
 func (x *Vec3Value) ProtoReflect() protoreflect.Message {
-	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[14]
+	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -742,7 +696,7 @@ func (x *Vec3Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Vec3Value.ProtoReflect.Descriptor instead.
 func (*Vec3Value) Descriptor() ([]byte, []int) {
-	return file_game_control_resources_control_uqholder_proto_rawDescGZIP(), []int{14}
+	return file_game_control_resources_control_uqholder_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *Vec3Value) GetOk() bool {
@@ -772,7 +726,7 @@ type EntityMetadataValue struct {
 
 func (x *EntityMetadataValue) Reset() {
 	*x = EntityMetadataValue{}
-	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[15]
+	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -784,7 +738,7 @@ func (x *EntityMetadataValue) String() string {
 func (*EntityMetadataValue) ProtoMessage() {}
 
 func (x *EntityMetadataValue) ProtoReflect() protoreflect.Message {
-	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[15]
+	mi := &file_game_control_resources_control_uqholder_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -797,7 +751,7 @@ func (x *EntityMetadataValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityMetadataValue.ProtoReflect.Descriptor instead.
 func (*EntityMetadataValue) Descriptor() ([]byte, []int) {
-	return file_game_control_resources_control_uqholder_proto_rawDescGZIP(), []int{15}
+	return file_game_control_resources_control_uqholder_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *EntityMetadataValue) GetOk() bool {
@@ -818,14 +772,14 @@ var File_game_control_resources_control_uqholder_proto protoreflect.FileDescript
 
 const file_game_control_resources_control_uqholder_proto_rawDesc = "" +
 	"\n" +
-	"-game_control/resources_control/uqholder.proto\x12'redlader.game_control.resources_control\x1a\x19game_control/common.proto\x1a\x15entity_metadata.proto\x1a\vmgl32.proto\"\x1f\n" +
+	"-game_control/resources_control/uqholder.proto\x12'honlader.game_control.resources_control\x1a\x19game_control/common.proto\x1a\x15entity_metadata.proto\x1a\vmgl32.proto\"\x1f\n" +
 	"\tPlayerRef\x12\x12\n" +
 	"\x04UUID\x18\x01 \x01(\tR\x04UUID\"x\n" +
 	"\x14PlayerLookupResponse\x12\x14\n" +
 	"\x05Found\x18\x01 \x01(\bR\x05Found\x12J\n" +
-	"\x06Player\x18\x02 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\"b\n" +
+	"\x06Player\x18\x02 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\"b\n" +
 	"\x12PlayerRefsResponse\x12L\n" +
-	"\aPlayers\x18\x01 \x03(\v22.redlader.game_control.resources_control.PlayerRefR\aPlayers\",\n" +
+	"\aPlayers\x18\x01 \x03(\v22.honlader.game_control.resources_control.PlayerRefR\aPlayers\",\n" +
 	"\x16GetPlayerByUUIDRequest\x12\x12\n" +
 	"\x04UUID\x18\x01 \x01(\tR\x04UUID\",\n" +
 	"\x16GetPlayerByNameRequest\x12\x12\n" +
@@ -838,7 +792,7 @@ const file_game_control_resources_control_uqholder_proto_rawDesc = "" +
 	"\tRuntimeID\x18\x01 \x01(\x04R\tRuntimeID\"x\n" +
 	"\x14EntityLookupResponse\x12\x14\n" +
 	"\x05Found\x18\x01 \x01(\bR\x05Found\x12J\n" +
-	"\x06Entity\x18\x02 \x01(\v22.redlader.game_control.resources_control.EntityRefR\x06Entity\"!\n" +
+	"\x06Entity\x18\x02 \x01(\v22.honlader.game_control.resources_control.EntityRefR\x06Entity\"!\n" +
 	"\vGameRuleKey\x12\x12\n" +
 	"\x04Name\x18\x01 \x01(\tR\x04Name\"-\n" +
 	"\x15GameRuleNamesResponse\x12\x14\n" +
@@ -850,9 +804,7 @@ const file_game_control_resources_control_uqholder_proto_rawDesc = "" +
 	"EffectType\"P\n" +
 	"\x16MobEffectTypesResponse\x12\x14\n" +
 	"\x05Found\x18\x01 \x01(\bR\x05Found\x12 \n" +
-	"\vEffectTypes\x18\x02 \x03(\x05R\vEffectTypes\"$\n" +
-	"\fBoolResponse\x12\x14\n" +
-	"\x05Value\x18\x01 \x01(\bR\x05Value\"]\n" +
+	"\vEffectTypes\x18\x02 \x03(\x05R\vEffectTypes\"]\n" +
 	"\tVec3Value\x12\x0e\n" +
 	"\x02Ok\x18\x01 \x01(\bR\x02Ok\x12@\n" +
 	"\x05Value\x18\x02 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\x05Value\"{\n" +
@@ -861,86 +813,86 @@ const file_game_control_resources_control_uqholder_proto_rawDesc = "" +
 	"\x05Value\x18\x02 \x01(\v2>.mousetunnel.minecraft.protocol.entity_metadata.EntityMetadataR\x05Value2\xaeB\n" +
 	"\bUQHolder\x12N\n" +
 	"\n" +
-	"GetBotName\x12\x1c.redlader.game_control.Empty\x1a\".redlader.game_control.StringValue\x12N\n" +
+	"GetBotName\x12\x1c.honlader.game_control.Empty\x1a\".honlader.game_control.StringValue\x12N\n" +
 	"\n" +
-	"GetBotXUID\x12\x1c.redlader.game_control.Empty\x1a\".redlader.game_control.StringValue\x12N\n" +
+	"GetBotXUID\x12\x1c.honlader.game_control.Empty\x1a\".honlader.game_control.StringValue\x12N\n" +
 	"\n" +
-	"GetBotUUID\x12\x1c.redlader.game_control.Empty\x1a\".redlader.game_control.StringValue\x12W\n" +
-	"\x14GetBotEntityUniqueID\x12\x1c.redlader.game_control.Empty\x1a!.redlader.game_control.Int64Value\x12Y\n" +
-	"\x15GetBotEntityRuntimeID\x12\x1c.redlader.game_control.Empty\x1a\".redlader.game_control.Uint64Value\x12b\n" +
-	"\x0eGetBotPosition\x12\x1c.redlader.game_control.Empty\x1a2.redlader.game_control.resources_control.Vec3Value\x12R\n" +
-	"\x0fGetBotDimension\x12\x1c.redlader.game_control.Empty\x1a!.redlader.game_control.Int32Value\x12Q\n" +
-	"\x0eGetBotGameMode\x12\x1c.redlader.game_control.Empty\x1a!.redlader.game_control.Int32Value\x12Q\n" +
-	"\fGetBotHealth\x12\x1c.redlader.game_control.Empty\x1a#.redlader.game_control.Float32Value\x12Q\n" +
-	"\fGetBotHunger\x12\x1c.redlader.game_control.Empty\x1a#.redlader.game_control.Float32Value\x12U\n" +
-	"\x10GetBotSaturation\x12\x1c.redlader.game_control.Empty\x1a#.redlader.game_control.Float32Value\x12T\n" +
-	"\x10GetBotHotBarSlot\x12\x1c.redlader.game_control.Empty\x1a\".redlader.game_control.Uint32Value\x12m\n" +
-	"\x10GetOnlinePlayers\x12\x1c.redlader.game_control.Empty\x1a;.redlader.game_control.resources_control.PlayerRefsResponse\x12\x91\x01\n" +
-	"\x0fGetPlayerByUUID\x12?.redlader.game_control.resources_control.GetPlayerByUUIDRequest\x1a=.redlader.game_control.resources_control.PlayerLookupResponse\x12\x91\x01\n" +
-	"\x0fGetPlayerByName\x12?.redlader.game_control.resources_control.GetPlayerByNameRequest\x1a=.redlader.game_control.resources_control.PlayerLookupResponse\x12\x99\x01\n" +
-	"\x13GetPlayerByUniqueID\x12C.redlader.game_control.resources_control.GetPlayerByUniqueIDRequest\x1a=.redlader.game_control.resources_control.PlayerLookupResponse\x12\x9b\x01\n" +
-	"\x14GetPlayerByRuntimeID\x12D.redlader.game_control.resources_control.GetPlayerByRuntimeIDRequest\x1a=.redlader.game_control.resources_control.PlayerLookupResponse\x12g\n" +
-	"\rGetPlayerUUID\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.StringValue\x12g\n" +
-	"\rGetPlayerName\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.StringValue\x12g\n" +
-	"\rGetPlayerXUID\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.StringValue\x12p\n" +
-	"\x17GetPlayerEntityUniqueID\x122.redlader.game_control.resources_control.PlayerRef\x1a!.redlader.game_control.Int64Value\x12r\n" +
-	"\x18GetPlayerEntityRuntimeID\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.Uint64Value\x12l\n" +
-	"\x13GetPlayerNeteaseUID\x122.redlader.game_control.resources_control.PlayerRef\x1a!.redlader.game_control.Int64Value\x12j\n" +
-	"\x12GetPlayerLoginTime\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.TimeValue\x12q\n" +
-	"\x17GetPlayerPlatformChatID\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.StringValue\x12o\n" +
-	"\x16GetPlayerBuildPlatform\x122.redlader.game_control.resources_control.PlayerRef\x1a!.redlader.game_control.Int32Value\x12i\n" +
-	"\x0fGetPlayerSkinID\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.StringValue\x12k\n" +
-	"\x11GetPlayerDeviceID\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.StringValue\x12\x8b\x01\n" +
-	"\x17GetPlayerEntityMetadata\x122.redlader.game_control.resources_control.PlayerRef\x1a<.redlader.game_control.resources_control.EntityMetadataValue\x12{\n" +
-	"\x11GetPlayerPosition\x122.redlader.game_control.resources_control.PlayerRef\x1a2.redlader.game_control.resources_control.Vec3Value\x12i\n" +
-	"\x0eGetPlayerPitch\x122.redlader.game_control.resources_control.PlayerRef\x1a#.redlader.game_control.Float32Value\x12g\n" +
-	"\fGetPlayerYaw\x122.redlader.game_control.resources_control.PlayerRef\x1a#.redlader.game_control.Float32Value\x12k\n" +
-	"\x10GetPlayerHeadYaw\x122.redlader.game_control.resources_control.PlayerRef\x1a#.redlader.game_control.Float32Value\x12k\n" +
-	"\x11GetPlayerMoveMode\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.Uint32Value\x12i\n" +
-	"\x11GetPlayerOnGround\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12x\n" +
-	"\x1eGetPlayerRiddenEntityRuntimeID\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.Uint64Value\x12g\n" +
-	"\rGetPlayerTick\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.Uint64Value\x12g\n" +
-	"\x0fGetPlayerOnline\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12u\n" +
-	"\x1bGetPlayerCommandPermissions\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.Uint32Value\x12n\n" +
-	"\x14GetPlayerPermissions\x122.redlader.game_control.resources_control.PlayerRef\x1a\".redlader.game_control.Uint32Value\x12l\n" +
-	"\x11GetPlayerFlySpeed\x122.redlader.game_control.resources_control.PlayerRef\x1a#.redlader.game_control.Float32Value\x12m\n" +
-	"\x12GetPlayerWalkSpeed\x122.redlader.game_control.resources_control.PlayerRef\x1a#.redlader.game_control.Float32Value\x12i\n" +
-	"\x11GetPlayerCanBuild\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12h\n" +
-	"\x10GetPlayerCanMine\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12w\n" +
-	"\x1fGetPlayerCanUseDoorsAndSwitches\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12r\n" +
-	"\x1aGetPlayerCanOpenContainers\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12q\n" +
-	"\x19GetPlayerCanAttackPlayers\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12n\n" +
-	"\x16GetPlayerCanAttackMobs\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12w\n" +
-	"\x1fGetPlayerCanUseOperatorCommands\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12l\n" +
-	"\x14GetPlayerCanTeleport\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12o\n" +
-	"\x17GetPlayerIsInvulnerable\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12i\n" +
-	"\x11GetPlayerIsFlying\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12g\n" +
-	"\x0fGetPlayerCanFly\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12p\n" +
-	"\x18GetPlayerCanInstantBuild\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12p\n" +
-	"\x18GetPlayerCanUseLightning\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12h\n" +
-	"\x10GetPlayerIsMuted\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12o\n" +
-	"\x17GetPlayerIsWorldBuilder\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12j\n" +
-	"\x12GetPlayerHasNoClip\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12t\n" +
-	"\x1cGetPlayerIsPrivilegedBuilder\x122.redlader.game_control.resources_control.PlayerRef\x1a .redlader.game_control.BoolValue\x12V\n" +
-	"\x13GetWorldCurrentTick\x12\x1c.redlader.game_control.Empty\x1a!.redlader.game_control.Int64Value\x12V\n" +
-	"\x11GetWorldSyncRatio\x12\x1c.redlader.game_control.Empty\x1a#.redlader.game_control.Float32Value\x12O\n" +
-	"\fGetWorldTime\x12\x1c.redlader.game_control.Empty\x1a!.redlader.game_control.Int32Value\x12R\n" +
-	"\x0fGetWorldDayTime\x12\x1c.redlader.game_control.Empty\x1a!.redlader.game_control.Int32Value\x12[\n" +
-	"\x16GetWorldDayTimePercent\x12\x1c.redlader.game_control.Empty\x1a#.redlader.game_control.Float32Value\x12V\n" +
-	"\x12GetWorldDifficulty\x12\x1c.redlader.game_control.Empty\x1a\".redlader.game_control.Uint32Value\x12S\n" +
-	"\x10GetWorldGameMode\x12\x1c.redlader.game_control.Empty\x1a!.redlader.game_control.Int32Value\x12p\n" +
-	"\x10GetGameRuleNames\x12\x1c.redlader.game_control.Empty\x1a>.redlader.game_control.resources_control.GameRuleNamesResponse\x12z\n" +
-	" GetGameRuleCanBeModifiedByPlayer\x124.redlader.game_control.resources_control.GameRuleKey\x1a .redlader.game_control.BoolValue\x12l\n" +
-	"\x10GetGameRuleValue\x124.redlader.game_control.resources_control.GameRuleKey\x1a\".redlader.game_control.StringValue\x12\x89\x01\n" +
-	"\x14GetEntityByRuntimeID\x122.redlader.game_control.resources_control.EntityRef\x1a=.redlader.game_control.resources_control.EntityLookupResponse\x12l\n" +
-	"\x12GetEntityRuntimeID\x122.redlader.game_control.resources_control.EntityRef\x1a\".redlader.game_control.Uint64Value\x12j\n" +
-	"\x11GetEntityUniqueID\x122.redlader.game_control.resources_control.EntityRef\x1a!.redlader.game_control.Int64Value\x12j\n" +
-	"\x0fGetEntityHealth\x122.redlader.game_control.resources_control.EntityRef\x1a#.redlader.game_control.Float32Value\x12\x8b\x01\n" +
-	"\x14GetEntityEffectTypes\x122.redlader.game_control.resources_control.EntityRef\x1a?.redlader.game_control.resources_control.MobEffectTypesResponse\x12t\n" +
-	"\x18GetEntityEffectAmplifier\x125.redlader.game_control.resources_control.MobEffectRef\x1a!.redlader.game_control.Int32Value\x12s\n" +
-	"\x17GetEntityEffectDuration\x125.redlader.game_control.resources_control.MobEffectRef\x1a!.redlader.game_control.Int32Value\x12s\n" +
-	"\x18GetEntityEffectParticles\x125.redlader.game_control.resources_control.MobEffectRef\x1a .redlader.game_control.BoolValue\x12w\n" +
-	"\x1aGetEntityEffectUpdatedTick\x125.redlader.game_control.resources_control.MobEffectRef\x1a\".redlader.game_control.Uint64ValueBcZagithub.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
+	"GetBotUUID\x12\x1c.honlader.game_control.Empty\x1a\".honlader.game_control.StringValue\x12W\n" +
+	"\x14GetBotEntityUniqueID\x12\x1c.honlader.game_control.Empty\x1a!.honlader.game_control.Int64Value\x12Y\n" +
+	"\x15GetBotEntityRuntimeID\x12\x1c.honlader.game_control.Empty\x1a\".honlader.game_control.Uint64Value\x12b\n" +
+	"\x0eGetBotPosition\x12\x1c.honlader.game_control.Empty\x1a2.honlader.game_control.resources_control.Vec3Value\x12R\n" +
+	"\x0fGetBotDimension\x12\x1c.honlader.game_control.Empty\x1a!.honlader.game_control.Int32Value\x12Q\n" +
+	"\x0eGetBotGameMode\x12\x1c.honlader.game_control.Empty\x1a!.honlader.game_control.Int32Value\x12Q\n" +
+	"\fGetBotHealth\x12\x1c.honlader.game_control.Empty\x1a#.honlader.game_control.Float32Value\x12Q\n" +
+	"\fGetBotHunger\x12\x1c.honlader.game_control.Empty\x1a#.honlader.game_control.Float32Value\x12U\n" +
+	"\x10GetBotSaturation\x12\x1c.honlader.game_control.Empty\x1a#.honlader.game_control.Float32Value\x12T\n" +
+	"\x10GetBotHotBarSlot\x12\x1c.honlader.game_control.Empty\x1a\".honlader.game_control.Uint32Value\x12m\n" +
+	"\x10GetOnlinePlayers\x12\x1c.honlader.game_control.Empty\x1a;.honlader.game_control.resources_control.PlayerRefsResponse\x12\x91\x01\n" +
+	"\x0fGetPlayerByUUID\x12?.honlader.game_control.resources_control.GetPlayerByUUIDRequest\x1a=.honlader.game_control.resources_control.PlayerLookupResponse\x12\x91\x01\n" +
+	"\x0fGetPlayerByName\x12?.honlader.game_control.resources_control.GetPlayerByNameRequest\x1a=.honlader.game_control.resources_control.PlayerLookupResponse\x12\x99\x01\n" +
+	"\x13GetPlayerByUniqueID\x12C.honlader.game_control.resources_control.GetPlayerByUniqueIDRequest\x1a=.honlader.game_control.resources_control.PlayerLookupResponse\x12\x9b\x01\n" +
+	"\x14GetPlayerByRuntimeID\x12D.honlader.game_control.resources_control.GetPlayerByRuntimeIDRequest\x1a=.honlader.game_control.resources_control.PlayerLookupResponse\x12g\n" +
+	"\rGetPlayerUUID\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.StringValue\x12g\n" +
+	"\rGetPlayerName\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.StringValue\x12g\n" +
+	"\rGetPlayerXUID\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.StringValue\x12p\n" +
+	"\x17GetPlayerEntityUniqueID\x122.honlader.game_control.resources_control.PlayerRef\x1a!.honlader.game_control.Int64Value\x12r\n" +
+	"\x18GetPlayerEntityRuntimeID\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.Uint64Value\x12l\n" +
+	"\x13GetPlayerNeteaseUID\x122.honlader.game_control.resources_control.PlayerRef\x1a!.honlader.game_control.Int64Value\x12j\n" +
+	"\x12GetPlayerLoginTime\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.TimeValue\x12q\n" +
+	"\x17GetPlayerPlatformChatID\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.StringValue\x12o\n" +
+	"\x16GetPlayerBuildPlatform\x122.honlader.game_control.resources_control.PlayerRef\x1a!.honlader.game_control.Int32Value\x12i\n" +
+	"\x0fGetPlayerSkinID\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.StringValue\x12k\n" +
+	"\x11GetPlayerDeviceID\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.StringValue\x12\x8b\x01\n" +
+	"\x17GetPlayerEntityMetadata\x122.honlader.game_control.resources_control.PlayerRef\x1a<.honlader.game_control.resources_control.EntityMetadataValue\x12{\n" +
+	"\x11GetPlayerPosition\x122.honlader.game_control.resources_control.PlayerRef\x1a2.honlader.game_control.resources_control.Vec3Value\x12i\n" +
+	"\x0eGetPlayerPitch\x122.honlader.game_control.resources_control.PlayerRef\x1a#.honlader.game_control.Float32Value\x12g\n" +
+	"\fGetPlayerYaw\x122.honlader.game_control.resources_control.PlayerRef\x1a#.honlader.game_control.Float32Value\x12k\n" +
+	"\x10GetPlayerHeadYaw\x122.honlader.game_control.resources_control.PlayerRef\x1a#.honlader.game_control.Float32Value\x12k\n" +
+	"\x11GetPlayerMoveMode\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.Uint32Value\x12i\n" +
+	"\x11GetPlayerOnGround\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12x\n" +
+	"\x1eGetPlayerRiddenEntityRuntimeID\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.Uint64Value\x12g\n" +
+	"\rGetPlayerTick\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.Uint64Value\x12g\n" +
+	"\x0fGetPlayerOnline\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12u\n" +
+	"\x1bGetPlayerCommandPermissions\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.Uint32Value\x12n\n" +
+	"\x14GetPlayerPermissions\x122.honlader.game_control.resources_control.PlayerRef\x1a\".honlader.game_control.Uint32Value\x12l\n" +
+	"\x11GetPlayerFlySpeed\x122.honlader.game_control.resources_control.PlayerRef\x1a#.honlader.game_control.Float32Value\x12m\n" +
+	"\x12GetPlayerWalkSpeed\x122.honlader.game_control.resources_control.PlayerRef\x1a#.honlader.game_control.Float32Value\x12i\n" +
+	"\x11GetPlayerCanBuild\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12h\n" +
+	"\x10GetPlayerCanMine\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12w\n" +
+	"\x1fGetPlayerCanUseDoorsAndSwitches\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12r\n" +
+	"\x1aGetPlayerCanOpenContainers\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12q\n" +
+	"\x19GetPlayerCanAttackPlayers\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12n\n" +
+	"\x16GetPlayerCanAttackMobs\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12w\n" +
+	"\x1fGetPlayerCanUseOperatorCommands\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12l\n" +
+	"\x14GetPlayerCanTeleport\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12o\n" +
+	"\x17GetPlayerIsInvulnerable\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12i\n" +
+	"\x11GetPlayerIsFlying\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12g\n" +
+	"\x0fGetPlayerCanFly\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12p\n" +
+	"\x18GetPlayerCanInstantBuild\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12p\n" +
+	"\x18GetPlayerCanUseLightning\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12h\n" +
+	"\x10GetPlayerIsMuted\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12o\n" +
+	"\x17GetPlayerIsWorldBuilder\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12j\n" +
+	"\x12GetPlayerHasNoClip\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12t\n" +
+	"\x1cGetPlayerIsPrivilegedBuilder\x122.honlader.game_control.resources_control.PlayerRef\x1a .honlader.game_control.BoolValue\x12V\n" +
+	"\x13GetWorldCurrentTick\x12\x1c.honlader.game_control.Empty\x1a!.honlader.game_control.Int64Value\x12V\n" +
+	"\x11GetWorldSyncRatio\x12\x1c.honlader.game_control.Empty\x1a#.honlader.game_control.Float32Value\x12O\n" +
+	"\fGetWorldTime\x12\x1c.honlader.game_control.Empty\x1a!.honlader.game_control.Int32Value\x12R\n" +
+	"\x0fGetWorldDayTime\x12\x1c.honlader.game_control.Empty\x1a!.honlader.game_control.Int32Value\x12[\n" +
+	"\x16GetWorldDayTimePercent\x12\x1c.honlader.game_control.Empty\x1a#.honlader.game_control.Float32Value\x12V\n" +
+	"\x12GetWorldDifficulty\x12\x1c.honlader.game_control.Empty\x1a\".honlader.game_control.Uint32Value\x12S\n" +
+	"\x10GetWorldGameMode\x12\x1c.honlader.game_control.Empty\x1a!.honlader.game_control.Int32Value\x12p\n" +
+	"\x10GetGameRuleNames\x12\x1c.honlader.game_control.Empty\x1a>.honlader.game_control.resources_control.GameRuleNamesResponse\x12z\n" +
+	" GetGameRuleCanBeModifiedByPlayer\x124.honlader.game_control.resources_control.GameRuleKey\x1a .honlader.game_control.BoolValue\x12l\n" +
+	"\x10GetGameRuleValue\x124.honlader.game_control.resources_control.GameRuleKey\x1a\".honlader.game_control.StringValue\x12\x89\x01\n" +
+	"\x14GetEntityByRuntimeID\x122.honlader.game_control.resources_control.EntityRef\x1a=.honlader.game_control.resources_control.EntityLookupResponse\x12l\n" +
+	"\x12GetEntityRuntimeID\x122.honlader.game_control.resources_control.EntityRef\x1a\".honlader.game_control.Uint64Value\x12j\n" +
+	"\x11GetEntityUniqueID\x122.honlader.game_control.resources_control.EntityRef\x1a!.honlader.game_control.Int64Value\x12j\n" +
+	"\x0fGetEntityHealth\x122.honlader.game_control.resources_control.EntityRef\x1a#.honlader.game_control.Float32Value\x12\x8b\x01\n" +
+	"\x14GetEntityEffectTypes\x122.honlader.game_control.resources_control.EntityRef\x1a?.honlader.game_control.resources_control.MobEffectTypesResponse\x12t\n" +
+	"\x18GetEntityEffectAmplifier\x125.honlader.game_control.resources_control.MobEffectRef\x1a!.honlader.game_control.Int32Value\x12s\n" +
+	"\x17GetEntityEffectDuration\x125.honlader.game_control.resources_control.MobEffectRef\x1a!.honlader.game_control.Int32Value\x12s\n" +
+	"\x18GetEntityEffectParticles\x125.honlader.game_control.resources_control.MobEffectRef\x1a .honlader.game_control.BoolValue\x12w\n" +
+	"\x1aGetEntityEffectUpdatedTick\x125.honlader.game_control.resources_control.MobEffectRef\x1a\".honlader.game_control.Uint64ValueBaZ_github.com/HonLaderDev/HonLader-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
 
 var (
 	file_game_control_resources_control_uqholder_proto_rawDescOnce sync.Once
@@ -954,198 +906,197 @@ func file_game_control_resources_control_uqholder_proto_rawDescGZIP() []byte {
 	return file_game_control_resources_control_uqholder_proto_rawDescData
 }
 
-var file_game_control_resources_control_uqholder_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_game_control_resources_control_uqholder_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_game_control_resources_control_uqholder_proto_goTypes = []any{
-	(*PlayerRef)(nil),                   // 0: redlader.game_control.resources_control.PlayerRef
-	(*PlayerLookupResponse)(nil),        // 1: redlader.game_control.resources_control.PlayerLookupResponse
-	(*PlayerRefsResponse)(nil),          // 2: redlader.game_control.resources_control.PlayerRefsResponse
-	(*GetPlayerByUUIDRequest)(nil),      // 3: redlader.game_control.resources_control.GetPlayerByUUIDRequest
-	(*GetPlayerByNameRequest)(nil),      // 4: redlader.game_control.resources_control.GetPlayerByNameRequest
-	(*GetPlayerByUniqueIDRequest)(nil),  // 5: redlader.game_control.resources_control.GetPlayerByUniqueIDRequest
-	(*GetPlayerByRuntimeIDRequest)(nil), // 6: redlader.game_control.resources_control.GetPlayerByRuntimeIDRequest
-	(*EntityRef)(nil),                   // 7: redlader.game_control.resources_control.EntityRef
-	(*EntityLookupResponse)(nil),        // 8: redlader.game_control.resources_control.EntityLookupResponse
-	(*GameRuleKey)(nil),                 // 9: redlader.game_control.resources_control.GameRuleKey
-	(*GameRuleNamesResponse)(nil),       // 10: redlader.game_control.resources_control.GameRuleNamesResponse
-	(*MobEffectRef)(nil),                // 11: redlader.game_control.resources_control.MobEffectRef
-	(*MobEffectTypesResponse)(nil),      // 12: redlader.game_control.resources_control.MobEffectTypesResponse
-	(*BoolResponse)(nil),                // 13: redlader.game_control.resources_control.BoolResponse
-	(*Vec3Value)(nil),                   // 14: redlader.game_control.resources_control.Vec3Value
-	(*EntityMetadataValue)(nil),         // 15: redlader.game_control.resources_control.EntityMetadataValue
-	(*mgl32.Vec3)(nil),                  // 16: mousetunnel.minecraft.protocol.mgl32.Vec3
-	(*protocol.EntityMetadata)(nil),     // 17: mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
-	(*game_control.Empty)(nil),          // 18: redlader.game_control.Empty
-	(*game_control.StringValue)(nil),    // 19: redlader.game_control.StringValue
-	(*game_control.Int64Value)(nil),     // 20: redlader.game_control.Int64Value
-	(*game_control.Uint64Value)(nil),    // 21: redlader.game_control.Uint64Value
-	(*game_control.Int32Value)(nil),     // 22: redlader.game_control.Int32Value
-	(*game_control.Float32Value)(nil),   // 23: redlader.game_control.Float32Value
-	(*game_control.Uint32Value)(nil),    // 24: redlader.game_control.Uint32Value
-	(*game_control.TimeValue)(nil),      // 25: redlader.game_control.TimeValue
-	(*game_control.BoolValue)(nil),      // 26: redlader.game_control.BoolValue
+	(*PlayerRef)(nil),                   // 0: honlader.game_control.resources_control.PlayerRef
+	(*PlayerLookupResponse)(nil),        // 1: honlader.game_control.resources_control.PlayerLookupResponse
+	(*PlayerRefsResponse)(nil),          // 2: honlader.game_control.resources_control.PlayerRefsResponse
+	(*GetPlayerByUUIDRequest)(nil),      // 3: honlader.game_control.resources_control.GetPlayerByUUIDRequest
+	(*GetPlayerByNameRequest)(nil),      // 4: honlader.game_control.resources_control.GetPlayerByNameRequest
+	(*GetPlayerByUniqueIDRequest)(nil),  // 5: honlader.game_control.resources_control.GetPlayerByUniqueIDRequest
+	(*GetPlayerByRuntimeIDRequest)(nil), // 6: honlader.game_control.resources_control.GetPlayerByRuntimeIDRequest
+	(*EntityRef)(nil),                   // 7: honlader.game_control.resources_control.EntityRef
+	(*EntityLookupResponse)(nil),        // 8: honlader.game_control.resources_control.EntityLookupResponse
+	(*GameRuleKey)(nil),                 // 9: honlader.game_control.resources_control.GameRuleKey
+	(*GameRuleNamesResponse)(nil),       // 10: honlader.game_control.resources_control.GameRuleNamesResponse
+	(*MobEffectRef)(nil),                // 11: honlader.game_control.resources_control.MobEffectRef
+	(*MobEffectTypesResponse)(nil),      // 12: honlader.game_control.resources_control.MobEffectTypesResponse
+	(*Vec3Value)(nil),                   // 13: honlader.game_control.resources_control.Vec3Value
+	(*EntityMetadataValue)(nil),         // 14: honlader.game_control.resources_control.EntityMetadataValue
+	(*mgl32.Vec3)(nil),                  // 15: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(*protocol.EntityMetadata)(nil),     // 16: mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
+	(*game_control.Empty)(nil),          // 17: honlader.game_control.Empty
+	(*game_control.StringValue)(nil),    // 18: honlader.game_control.StringValue
+	(*game_control.Int64Value)(nil),     // 19: honlader.game_control.Int64Value
+	(*game_control.Uint64Value)(nil),    // 20: honlader.game_control.Uint64Value
+	(*game_control.Int32Value)(nil),     // 21: honlader.game_control.Int32Value
+	(*game_control.Float32Value)(nil),   // 22: honlader.game_control.Float32Value
+	(*game_control.Uint32Value)(nil),    // 23: honlader.game_control.Uint32Value
+	(*game_control.TimeValue)(nil),      // 24: honlader.game_control.TimeValue
+	(*game_control.BoolValue)(nil),      // 25: honlader.game_control.BoolValue
 }
 var file_game_control_resources_control_uqholder_proto_depIdxs = []int32{
-	0,  // 0: redlader.game_control.resources_control.PlayerLookupResponse.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	0,  // 1: redlader.game_control.resources_control.PlayerRefsResponse.Players:type_name -> redlader.game_control.resources_control.PlayerRef
-	7,  // 2: redlader.game_control.resources_control.EntityLookupResponse.Entity:type_name -> redlader.game_control.resources_control.EntityRef
-	16, // 3: redlader.game_control.resources_control.Vec3Value.Value:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	17, // 4: redlader.game_control.resources_control.EntityMetadataValue.Value:type_name -> mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
-	18, // 5: redlader.game_control.resources_control.UQHolder.GetBotName:input_type -> redlader.game_control.Empty
-	18, // 6: redlader.game_control.resources_control.UQHolder.GetBotXUID:input_type -> redlader.game_control.Empty
-	18, // 7: redlader.game_control.resources_control.UQHolder.GetBotUUID:input_type -> redlader.game_control.Empty
-	18, // 8: redlader.game_control.resources_control.UQHolder.GetBotEntityUniqueID:input_type -> redlader.game_control.Empty
-	18, // 9: redlader.game_control.resources_control.UQHolder.GetBotEntityRuntimeID:input_type -> redlader.game_control.Empty
-	18, // 10: redlader.game_control.resources_control.UQHolder.GetBotPosition:input_type -> redlader.game_control.Empty
-	18, // 11: redlader.game_control.resources_control.UQHolder.GetBotDimension:input_type -> redlader.game_control.Empty
-	18, // 12: redlader.game_control.resources_control.UQHolder.GetBotGameMode:input_type -> redlader.game_control.Empty
-	18, // 13: redlader.game_control.resources_control.UQHolder.GetBotHealth:input_type -> redlader.game_control.Empty
-	18, // 14: redlader.game_control.resources_control.UQHolder.GetBotHunger:input_type -> redlader.game_control.Empty
-	18, // 15: redlader.game_control.resources_control.UQHolder.GetBotSaturation:input_type -> redlader.game_control.Empty
-	18, // 16: redlader.game_control.resources_control.UQHolder.GetBotHotBarSlot:input_type -> redlader.game_control.Empty
-	18, // 17: redlader.game_control.resources_control.UQHolder.GetOnlinePlayers:input_type -> redlader.game_control.Empty
-	3,  // 18: redlader.game_control.resources_control.UQHolder.GetPlayerByUUID:input_type -> redlader.game_control.resources_control.GetPlayerByUUIDRequest
-	4,  // 19: redlader.game_control.resources_control.UQHolder.GetPlayerByName:input_type -> redlader.game_control.resources_control.GetPlayerByNameRequest
-	5,  // 20: redlader.game_control.resources_control.UQHolder.GetPlayerByUniqueID:input_type -> redlader.game_control.resources_control.GetPlayerByUniqueIDRequest
-	6,  // 21: redlader.game_control.resources_control.UQHolder.GetPlayerByRuntimeID:input_type -> redlader.game_control.resources_control.GetPlayerByRuntimeIDRequest
-	0,  // 22: redlader.game_control.resources_control.UQHolder.GetPlayerUUID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 23: redlader.game_control.resources_control.UQHolder.GetPlayerName:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 24: redlader.game_control.resources_control.UQHolder.GetPlayerXUID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 25: redlader.game_control.resources_control.UQHolder.GetPlayerEntityUniqueID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 26: redlader.game_control.resources_control.UQHolder.GetPlayerEntityRuntimeID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 27: redlader.game_control.resources_control.UQHolder.GetPlayerNeteaseUID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 28: redlader.game_control.resources_control.UQHolder.GetPlayerLoginTime:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 29: redlader.game_control.resources_control.UQHolder.GetPlayerPlatformChatID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 30: redlader.game_control.resources_control.UQHolder.GetPlayerBuildPlatform:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 31: redlader.game_control.resources_control.UQHolder.GetPlayerSkinID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 32: redlader.game_control.resources_control.UQHolder.GetPlayerDeviceID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 33: redlader.game_control.resources_control.UQHolder.GetPlayerEntityMetadata:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 34: redlader.game_control.resources_control.UQHolder.GetPlayerPosition:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 35: redlader.game_control.resources_control.UQHolder.GetPlayerPitch:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 36: redlader.game_control.resources_control.UQHolder.GetPlayerYaw:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 37: redlader.game_control.resources_control.UQHolder.GetPlayerHeadYaw:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 38: redlader.game_control.resources_control.UQHolder.GetPlayerMoveMode:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 39: redlader.game_control.resources_control.UQHolder.GetPlayerOnGround:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 40: redlader.game_control.resources_control.UQHolder.GetPlayerRiddenEntityRuntimeID:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 41: redlader.game_control.resources_control.UQHolder.GetPlayerTick:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 42: redlader.game_control.resources_control.UQHolder.GetPlayerOnline:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 43: redlader.game_control.resources_control.UQHolder.GetPlayerCommandPermissions:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 44: redlader.game_control.resources_control.UQHolder.GetPlayerPermissions:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 45: redlader.game_control.resources_control.UQHolder.GetPlayerFlySpeed:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 46: redlader.game_control.resources_control.UQHolder.GetPlayerWalkSpeed:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 47: redlader.game_control.resources_control.UQHolder.GetPlayerCanBuild:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 48: redlader.game_control.resources_control.UQHolder.GetPlayerCanMine:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 49: redlader.game_control.resources_control.UQHolder.GetPlayerCanUseDoorsAndSwitches:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 50: redlader.game_control.resources_control.UQHolder.GetPlayerCanOpenContainers:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 51: redlader.game_control.resources_control.UQHolder.GetPlayerCanAttackPlayers:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 52: redlader.game_control.resources_control.UQHolder.GetPlayerCanAttackMobs:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 53: redlader.game_control.resources_control.UQHolder.GetPlayerCanUseOperatorCommands:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 54: redlader.game_control.resources_control.UQHolder.GetPlayerCanTeleport:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 55: redlader.game_control.resources_control.UQHolder.GetPlayerIsInvulnerable:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 56: redlader.game_control.resources_control.UQHolder.GetPlayerIsFlying:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 57: redlader.game_control.resources_control.UQHolder.GetPlayerCanFly:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 58: redlader.game_control.resources_control.UQHolder.GetPlayerCanInstantBuild:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 59: redlader.game_control.resources_control.UQHolder.GetPlayerCanUseLightning:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 60: redlader.game_control.resources_control.UQHolder.GetPlayerIsMuted:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 61: redlader.game_control.resources_control.UQHolder.GetPlayerIsWorldBuilder:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 62: redlader.game_control.resources_control.UQHolder.GetPlayerHasNoClip:input_type -> redlader.game_control.resources_control.PlayerRef
-	0,  // 63: redlader.game_control.resources_control.UQHolder.GetPlayerIsPrivilegedBuilder:input_type -> redlader.game_control.resources_control.PlayerRef
-	18, // 64: redlader.game_control.resources_control.UQHolder.GetWorldCurrentTick:input_type -> redlader.game_control.Empty
-	18, // 65: redlader.game_control.resources_control.UQHolder.GetWorldSyncRatio:input_type -> redlader.game_control.Empty
-	18, // 66: redlader.game_control.resources_control.UQHolder.GetWorldTime:input_type -> redlader.game_control.Empty
-	18, // 67: redlader.game_control.resources_control.UQHolder.GetWorldDayTime:input_type -> redlader.game_control.Empty
-	18, // 68: redlader.game_control.resources_control.UQHolder.GetWorldDayTimePercent:input_type -> redlader.game_control.Empty
-	18, // 69: redlader.game_control.resources_control.UQHolder.GetWorldDifficulty:input_type -> redlader.game_control.Empty
-	18, // 70: redlader.game_control.resources_control.UQHolder.GetWorldGameMode:input_type -> redlader.game_control.Empty
-	18, // 71: redlader.game_control.resources_control.UQHolder.GetGameRuleNames:input_type -> redlader.game_control.Empty
-	9,  // 72: redlader.game_control.resources_control.UQHolder.GetGameRuleCanBeModifiedByPlayer:input_type -> redlader.game_control.resources_control.GameRuleKey
-	9,  // 73: redlader.game_control.resources_control.UQHolder.GetGameRuleValue:input_type -> redlader.game_control.resources_control.GameRuleKey
-	7,  // 74: redlader.game_control.resources_control.UQHolder.GetEntityByRuntimeID:input_type -> redlader.game_control.resources_control.EntityRef
-	7,  // 75: redlader.game_control.resources_control.UQHolder.GetEntityRuntimeID:input_type -> redlader.game_control.resources_control.EntityRef
-	7,  // 76: redlader.game_control.resources_control.UQHolder.GetEntityUniqueID:input_type -> redlader.game_control.resources_control.EntityRef
-	7,  // 77: redlader.game_control.resources_control.UQHolder.GetEntityHealth:input_type -> redlader.game_control.resources_control.EntityRef
-	7,  // 78: redlader.game_control.resources_control.UQHolder.GetEntityEffectTypes:input_type -> redlader.game_control.resources_control.EntityRef
-	11, // 79: redlader.game_control.resources_control.UQHolder.GetEntityEffectAmplifier:input_type -> redlader.game_control.resources_control.MobEffectRef
-	11, // 80: redlader.game_control.resources_control.UQHolder.GetEntityEffectDuration:input_type -> redlader.game_control.resources_control.MobEffectRef
-	11, // 81: redlader.game_control.resources_control.UQHolder.GetEntityEffectParticles:input_type -> redlader.game_control.resources_control.MobEffectRef
-	11, // 82: redlader.game_control.resources_control.UQHolder.GetEntityEffectUpdatedTick:input_type -> redlader.game_control.resources_control.MobEffectRef
-	19, // 83: redlader.game_control.resources_control.UQHolder.GetBotName:output_type -> redlader.game_control.StringValue
-	19, // 84: redlader.game_control.resources_control.UQHolder.GetBotXUID:output_type -> redlader.game_control.StringValue
-	19, // 85: redlader.game_control.resources_control.UQHolder.GetBotUUID:output_type -> redlader.game_control.StringValue
-	20, // 86: redlader.game_control.resources_control.UQHolder.GetBotEntityUniqueID:output_type -> redlader.game_control.Int64Value
-	21, // 87: redlader.game_control.resources_control.UQHolder.GetBotEntityRuntimeID:output_type -> redlader.game_control.Uint64Value
-	14, // 88: redlader.game_control.resources_control.UQHolder.GetBotPosition:output_type -> redlader.game_control.resources_control.Vec3Value
-	22, // 89: redlader.game_control.resources_control.UQHolder.GetBotDimension:output_type -> redlader.game_control.Int32Value
-	22, // 90: redlader.game_control.resources_control.UQHolder.GetBotGameMode:output_type -> redlader.game_control.Int32Value
-	23, // 91: redlader.game_control.resources_control.UQHolder.GetBotHealth:output_type -> redlader.game_control.Float32Value
-	23, // 92: redlader.game_control.resources_control.UQHolder.GetBotHunger:output_type -> redlader.game_control.Float32Value
-	23, // 93: redlader.game_control.resources_control.UQHolder.GetBotSaturation:output_type -> redlader.game_control.Float32Value
-	24, // 94: redlader.game_control.resources_control.UQHolder.GetBotHotBarSlot:output_type -> redlader.game_control.Uint32Value
-	2,  // 95: redlader.game_control.resources_control.UQHolder.GetOnlinePlayers:output_type -> redlader.game_control.resources_control.PlayerRefsResponse
-	1,  // 96: redlader.game_control.resources_control.UQHolder.GetPlayerByUUID:output_type -> redlader.game_control.resources_control.PlayerLookupResponse
-	1,  // 97: redlader.game_control.resources_control.UQHolder.GetPlayerByName:output_type -> redlader.game_control.resources_control.PlayerLookupResponse
-	1,  // 98: redlader.game_control.resources_control.UQHolder.GetPlayerByUniqueID:output_type -> redlader.game_control.resources_control.PlayerLookupResponse
-	1,  // 99: redlader.game_control.resources_control.UQHolder.GetPlayerByRuntimeID:output_type -> redlader.game_control.resources_control.PlayerLookupResponse
-	19, // 100: redlader.game_control.resources_control.UQHolder.GetPlayerUUID:output_type -> redlader.game_control.StringValue
-	19, // 101: redlader.game_control.resources_control.UQHolder.GetPlayerName:output_type -> redlader.game_control.StringValue
-	19, // 102: redlader.game_control.resources_control.UQHolder.GetPlayerXUID:output_type -> redlader.game_control.StringValue
-	20, // 103: redlader.game_control.resources_control.UQHolder.GetPlayerEntityUniqueID:output_type -> redlader.game_control.Int64Value
-	21, // 104: redlader.game_control.resources_control.UQHolder.GetPlayerEntityRuntimeID:output_type -> redlader.game_control.Uint64Value
-	20, // 105: redlader.game_control.resources_control.UQHolder.GetPlayerNeteaseUID:output_type -> redlader.game_control.Int64Value
-	25, // 106: redlader.game_control.resources_control.UQHolder.GetPlayerLoginTime:output_type -> redlader.game_control.TimeValue
-	19, // 107: redlader.game_control.resources_control.UQHolder.GetPlayerPlatformChatID:output_type -> redlader.game_control.StringValue
-	22, // 108: redlader.game_control.resources_control.UQHolder.GetPlayerBuildPlatform:output_type -> redlader.game_control.Int32Value
-	19, // 109: redlader.game_control.resources_control.UQHolder.GetPlayerSkinID:output_type -> redlader.game_control.StringValue
-	19, // 110: redlader.game_control.resources_control.UQHolder.GetPlayerDeviceID:output_type -> redlader.game_control.StringValue
-	15, // 111: redlader.game_control.resources_control.UQHolder.GetPlayerEntityMetadata:output_type -> redlader.game_control.resources_control.EntityMetadataValue
-	14, // 112: redlader.game_control.resources_control.UQHolder.GetPlayerPosition:output_type -> redlader.game_control.resources_control.Vec3Value
-	23, // 113: redlader.game_control.resources_control.UQHolder.GetPlayerPitch:output_type -> redlader.game_control.Float32Value
-	23, // 114: redlader.game_control.resources_control.UQHolder.GetPlayerYaw:output_type -> redlader.game_control.Float32Value
-	23, // 115: redlader.game_control.resources_control.UQHolder.GetPlayerHeadYaw:output_type -> redlader.game_control.Float32Value
-	24, // 116: redlader.game_control.resources_control.UQHolder.GetPlayerMoveMode:output_type -> redlader.game_control.Uint32Value
-	26, // 117: redlader.game_control.resources_control.UQHolder.GetPlayerOnGround:output_type -> redlader.game_control.BoolValue
-	21, // 118: redlader.game_control.resources_control.UQHolder.GetPlayerRiddenEntityRuntimeID:output_type -> redlader.game_control.Uint64Value
-	21, // 119: redlader.game_control.resources_control.UQHolder.GetPlayerTick:output_type -> redlader.game_control.Uint64Value
-	26, // 120: redlader.game_control.resources_control.UQHolder.GetPlayerOnline:output_type -> redlader.game_control.BoolValue
-	24, // 121: redlader.game_control.resources_control.UQHolder.GetPlayerCommandPermissions:output_type -> redlader.game_control.Uint32Value
-	24, // 122: redlader.game_control.resources_control.UQHolder.GetPlayerPermissions:output_type -> redlader.game_control.Uint32Value
-	23, // 123: redlader.game_control.resources_control.UQHolder.GetPlayerFlySpeed:output_type -> redlader.game_control.Float32Value
-	23, // 124: redlader.game_control.resources_control.UQHolder.GetPlayerWalkSpeed:output_type -> redlader.game_control.Float32Value
-	26, // 125: redlader.game_control.resources_control.UQHolder.GetPlayerCanBuild:output_type -> redlader.game_control.BoolValue
-	26, // 126: redlader.game_control.resources_control.UQHolder.GetPlayerCanMine:output_type -> redlader.game_control.BoolValue
-	26, // 127: redlader.game_control.resources_control.UQHolder.GetPlayerCanUseDoorsAndSwitches:output_type -> redlader.game_control.BoolValue
-	26, // 128: redlader.game_control.resources_control.UQHolder.GetPlayerCanOpenContainers:output_type -> redlader.game_control.BoolValue
-	26, // 129: redlader.game_control.resources_control.UQHolder.GetPlayerCanAttackPlayers:output_type -> redlader.game_control.BoolValue
-	26, // 130: redlader.game_control.resources_control.UQHolder.GetPlayerCanAttackMobs:output_type -> redlader.game_control.BoolValue
-	26, // 131: redlader.game_control.resources_control.UQHolder.GetPlayerCanUseOperatorCommands:output_type -> redlader.game_control.BoolValue
-	26, // 132: redlader.game_control.resources_control.UQHolder.GetPlayerCanTeleport:output_type -> redlader.game_control.BoolValue
-	26, // 133: redlader.game_control.resources_control.UQHolder.GetPlayerIsInvulnerable:output_type -> redlader.game_control.BoolValue
-	26, // 134: redlader.game_control.resources_control.UQHolder.GetPlayerIsFlying:output_type -> redlader.game_control.BoolValue
-	26, // 135: redlader.game_control.resources_control.UQHolder.GetPlayerCanFly:output_type -> redlader.game_control.BoolValue
-	26, // 136: redlader.game_control.resources_control.UQHolder.GetPlayerCanInstantBuild:output_type -> redlader.game_control.BoolValue
-	26, // 137: redlader.game_control.resources_control.UQHolder.GetPlayerCanUseLightning:output_type -> redlader.game_control.BoolValue
-	26, // 138: redlader.game_control.resources_control.UQHolder.GetPlayerIsMuted:output_type -> redlader.game_control.BoolValue
-	26, // 139: redlader.game_control.resources_control.UQHolder.GetPlayerIsWorldBuilder:output_type -> redlader.game_control.BoolValue
-	26, // 140: redlader.game_control.resources_control.UQHolder.GetPlayerHasNoClip:output_type -> redlader.game_control.BoolValue
-	26, // 141: redlader.game_control.resources_control.UQHolder.GetPlayerIsPrivilegedBuilder:output_type -> redlader.game_control.BoolValue
-	20, // 142: redlader.game_control.resources_control.UQHolder.GetWorldCurrentTick:output_type -> redlader.game_control.Int64Value
-	23, // 143: redlader.game_control.resources_control.UQHolder.GetWorldSyncRatio:output_type -> redlader.game_control.Float32Value
-	22, // 144: redlader.game_control.resources_control.UQHolder.GetWorldTime:output_type -> redlader.game_control.Int32Value
-	22, // 145: redlader.game_control.resources_control.UQHolder.GetWorldDayTime:output_type -> redlader.game_control.Int32Value
-	23, // 146: redlader.game_control.resources_control.UQHolder.GetWorldDayTimePercent:output_type -> redlader.game_control.Float32Value
-	24, // 147: redlader.game_control.resources_control.UQHolder.GetWorldDifficulty:output_type -> redlader.game_control.Uint32Value
-	22, // 148: redlader.game_control.resources_control.UQHolder.GetWorldGameMode:output_type -> redlader.game_control.Int32Value
-	10, // 149: redlader.game_control.resources_control.UQHolder.GetGameRuleNames:output_type -> redlader.game_control.resources_control.GameRuleNamesResponse
-	26, // 150: redlader.game_control.resources_control.UQHolder.GetGameRuleCanBeModifiedByPlayer:output_type -> redlader.game_control.BoolValue
-	19, // 151: redlader.game_control.resources_control.UQHolder.GetGameRuleValue:output_type -> redlader.game_control.StringValue
-	8,  // 152: redlader.game_control.resources_control.UQHolder.GetEntityByRuntimeID:output_type -> redlader.game_control.resources_control.EntityLookupResponse
-	21, // 153: redlader.game_control.resources_control.UQHolder.GetEntityRuntimeID:output_type -> redlader.game_control.Uint64Value
-	20, // 154: redlader.game_control.resources_control.UQHolder.GetEntityUniqueID:output_type -> redlader.game_control.Int64Value
-	23, // 155: redlader.game_control.resources_control.UQHolder.GetEntityHealth:output_type -> redlader.game_control.Float32Value
-	12, // 156: redlader.game_control.resources_control.UQHolder.GetEntityEffectTypes:output_type -> redlader.game_control.resources_control.MobEffectTypesResponse
-	22, // 157: redlader.game_control.resources_control.UQHolder.GetEntityEffectAmplifier:output_type -> redlader.game_control.Int32Value
-	22, // 158: redlader.game_control.resources_control.UQHolder.GetEntityEffectDuration:output_type -> redlader.game_control.Int32Value
-	26, // 159: redlader.game_control.resources_control.UQHolder.GetEntityEffectParticles:output_type -> redlader.game_control.BoolValue
-	21, // 160: redlader.game_control.resources_control.UQHolder.GetEntityEffectUpdatedTick:output_type -> redlader.game_control.Uint64Value
+	0,  // 0: honlader.game_control.resources_control.PlayerLookupResponse.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	0,  // 1: honlader.game_control.resources_control.PlayerRefsResponse.Players:type_name -> honlader.game_control.resources_control.PlayerRef
+	7,  // 2: honlader.game_control.resources_control.EntityLookupResponse.Entity:type_name -> honlader.game_control.resources_control.EntityRef
+	15, // 3: honlader.game_control.resources_control.Vec3Value.Value:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	16, // 4: honlader.game_control.resources_control.EntityMetadataValue.Value:type_name -> mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
+	17, // 5: honlader.game_control.resources_control.UQHolder.GetBotName:input_type -> honlader.game_control.Empty
+	17, // 6: honlader.game_control.resources_control.UQHolder.GetBotXUID:input_type -> honlader.game_control.Empty
+	17, // 7: honlader.game_control.resources_control.UQHolder.GetBotUUID:input_type -> honlader.game_control.Empty
+	17, // 8: honlader.game_control.resources_control.UQHolder.GetBotEntityUniqueID:input_type -> honlader.game_control.Empty
+	17, // 9: honlader.game_control.resources_control.UQHolder.GetBotEntityRuntimeID:input_type -> honlader.game_control.Empty
+	17, // 10: honlader.game_control.resources_control.UQHolder.GetBotPosition:input_type -> honlader.game_control.Empty
+	17, // 11: honlader.game_control.resources_control.UQHolder.GetBotDimension:input_type -> honlader.game_control.Empty
+	17, // 12: honlader.game_control.resources_control.UQHolder.GetBotGameMode:input_type -> honlader.game_control.Empty
+	17, // 13: honlader.game_control.resources_control.UQHolder.GetBotHealth:input_type -> honlader.game_control.Empty
+	17, // 14: honlader.game_control.resources_control.UQHolder.GetBotHunger:input_type -> honlader.game_control.Empty
+	17, // 15: honlader.game_control.resources_control.UQHolder.GetBotSaturation:input_type -> honlader.game_control.Empty
+	17, // 16: honlader.game_control.resources_control.UQHolder.GetBotHotBarSlot:input_type -> honlader.game_control.Empty
+	17, // 17: honlader.game_control.resources_control.UQHolder.GetOnlinePlayers:input_type -> honlader.game_control.Empty
+	3,  // 18: honlader.game_control.resources_control.UQHolder.GetPlayerByUUID:input_type -> honlader.game_control.resources_control.GetPlayerByUUIDRequest
+	4,  // 19: honlader.game_control.resources_control.UQHolder.GetPlayerByName:input_type -> honlader.game_control.resources_control.GetPlayerByNameRequest
+	5,  // 20: honlader.game_control.resources_control.UQHolder.GetPlayerByUniqueID:input_type -> honlader.game_control.resources_control.GetPlayerByUniqueIDRequest
+	6,  // 21: honlader.game_control.resources_control.UQHolder.GetPlayerByRuntimeID:input_type -> honlader.game_control.resources_control.GetPlayerByRuntimeIDRequest
+	0,  // 22: honlader.game_control.resources_control.UQHolder.GetPlayerUUID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 23: honlader.game_control.resources_control.UQHolder.GetPlayerName:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 24: honlader.game_control.resources_control.UQHolder.GetPlayerXUID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 25: honlader.game_control.resources_control.UQHolder.GetPlayerEntityUniqueID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 26: honlader.game_control.resources_control.UQHolder.GetPlayerEntityRuntimeID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 27: honlader.game_control.resources_control.UQHolder.GetPlayerNeteaseUID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 28: honlader.game_control.resources_control.UQHolder.GetPlayerLoginTime:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 29: honlader.game_control.resources_control.UQHolder.GetPlayerPlatformChatID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 30: honlader.game_control.resources_control.UQHolder.GetPlayerBuildPlatform:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 31: honlader.game_control.resources_control.UQHolder.GetPlayerSkinID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 32: honlader.game_control.resources_control.UQHolder.GetPlayerDeviceID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 33: honlader.game_control.resources_control.UQHolder.GetPlayerEntityMetadata:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 34: honlader.game_control.resources_control.UQHolder.GetPlayerPosition:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 35: honlader.game_control.resources_control.UQHolder.GetPlayerPitch:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 36: honlader.game_control.resources_control.UQHolder.GetPlayerYaw:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 37: honlader.game_control.resources_control.UQHolder.GetPlayerHeadYaw:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 38: honlader.game_control.resources_control.UQHolder.GetPlayerMoveMode:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 39: honlader.game_control.resources_control.UQHolder.GetPlayerOnGround:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 40: honlader.game_control.resources_control.UQHolder.GetPlayerRiddenEntityRuntimeID:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 41: honlader.game_control.resources_control.UQHolder.GetPlayerTick:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 42: honlader.game_control.resources_control.UQHolder.GetPlayerOnline:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 43: honlader.game_control.resources_control.UQHolder.GetPlayerCommandPermissions:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 44: honlader.game_control.resources_control.UQHolder.GetPlayerPermissions:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 45: honlader.game_control.resources_control.UQHolder.GetPlayerFlySpeed:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 46: honlader.game_control.resources_control.UQHolder.GetPlayerWalkSpeed:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 47: honlader.game_control.resources_control.UQHolder.GetPlayerCanBuild:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 48: honlader.game_control.resources_control.UQHolder.GetPlayerCanMine:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 49: honlader.game_control.resources_control.UQHolder.GetPlayerCanUseDoorsAndSwitches:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 50: honlader.game_control.resources_control.UQHolder.GetPlayerCanOpenContainers:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 51: honlader.game_control.resources_control.UQHolder.GetPlayerCanAttackPlayers:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 52: honlader.game_control.resources_control.UQHolder.GetPlayerCanAttackMobs:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 53: honlader.game_control.resources_control.UQHolder.GetPlayerCanUseOperatorCommands:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 54: honlader.game_control.resources_control.UQHolder.GetPlayerCanTeleport:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 55: honlader.game_control.resources_control.UQHolder.GetPlayerIsInvulnerable:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 56: honlader.game_control.resources_control.UQHolder.GetPlayerIsFlying:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 57: honlader.game_control.resources_control.UQHolder.GetPlayerCanFly:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 58: honlader.game_control.resources_control.UQHolder.GetPlayerCanInstantBuild:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 59: honlader.game_control.resources_control.UQHolder.GetPlayerCanUseLightning:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 60: honlader.game_control.resources_control.UQHolder.GetPlayerIsMuted:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 61: honlader.game_control.resources_control.UQHolder.GetPlayerIsWorldBuilder:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 62: honlader.game_control.resources_control.UQHolder.GetPlayerHasNoClip:input_type -> honlader.game_control.resources_control.PlayerRef
+	0,  // 63: honlader.game_control.resources_control.UQHolder.GetPlayerIsPrivilegedBuilder:input_type -> honlader.game_control.resources_control.PlayerRef
+	17, // 64: honlader.game_control.resources_control.UQHolder.GetWorldCurrentTick:input_type -> honlader.game_control.Empty
+	17, // 65: honlader.game_control.resources_control.UQHolder.GetWorldSyncRatio:input_type -> honlader.game_control.Empty
+	17, // 66: honlader.game_control.resources_control.UQHolder.GetWorldTime:input_type -> honlader.game_control.Empty
+	17, // 67: honlader.game_control.resources_control.UQHolder.GetWorldDayTime:input_type -> honlader.game_control.Empty
+	17, // 68: honlader.game_control.resources_control.UQHolder.GetWorldDayTimePercent:input_type -> honlader.game_control.Empty
+	17, // 69: honlader.game_control.resources_control.UQHolder.GetWorldDifficulty:input_type -> honlader.game_control.Empty
+	17, // 70: honlader.game_control.resources_control.UQHolder.GetWorldGameMode:input_type -> honlader.game_control.Empty
+	17, // 71: honlader.game_control.resources_control.UQHolder.GetGameRuleNames:input_type -> honlader.game_control.Empty
+	9,  // 72: honlader.game_control.resources_control.UQHolder.GetGameRuleCanBeModifiedByPlayer:input_type -> honlader.game_control.resources_control.GameRuleKey
+	9,  // 73: honlader.game_control.resources_control.UQHolder.GetGameRuleValue:input_type -> honlader.game_control.resources_control.GameRuleKey
+	7,  // 74: honlader.game_control.resources_control.UQHolder.GetEntityByRuntimeID:input_type -> honlader.game_control.resources_control.EntityRef
+	7,  // 75: honlader.game_control.resources_control.UQHolder.GetEntityRuntimeID:input_type -> honlader.game_control.resources_control.EntityRef
+	7,  // 76: honlader.game_control.resources_control.UQHolder.GetEntityUniqueID:input_type -> honlader.game_control.resources_control.EntityRef
+	7,  // 77: honlader.game_control.resources_control.UQHolder.GetEntityHealth:input_type -> honlader.game_control.resources_control.EntityRef
+	7,  // 78: honlader.game_control.resources_control.UQHolder.GetEntityEffectTypes:input_type -> honlader.game_control.resources_control.EntityRef
+	11, // 79: honlader.game_control.resources_control.UQHolder.GetEntityEffectAmplifier:input_type -> honlader.game_control.resources_control.MobEffectRef
+	11, // 80: honlader.game_control.resources_control.UQHolder.GetEntityEffectDuration:input_type -> honlader.game_control.resources_control.MobEffectRef
+	11, // 81: honlader.game_control.resources_control.UQHolder.GetEntityEffectParticles:input_type -> honlader.game_control.resources_control.MobEffectRef
+	11, // 82: honlader.game_control.resources_control.UQHolder.GetEntityEffectUpdatedTick:input_type -> honlader.game_control.resources_control.MobEffectRef
+	18, // 83: honlader.game_control.resources_control.UQHolder.GetBotName:output_type -> honlader.game_control.StringValue
+	18, // 84: honlader.game_control.resources_control.UQHolder.GetBotXUID:output_type -> honlader.game_control.StringValue
+	18, // 85: honlader.game_control.resources_control.UQHolder.GetBotUUID:output_type -> honlader.game_control.StringValue
+	19, // 86: honlader.game_control.resources_control.UQHolder.GetBotEntityUniqueID:output_type -> honlader.game_control.Int64Value
+	20, // 87: honlader.game_control.resources_control.UQHolder.GetBotEntityRuntimeID:output_type -> honlader.game_control.Uint64Value
+	13, // 88: honlader.game_control.resources_control.UQHolder.GetBotPosition:output_type -> honlader.game_control.resources_control.Vec3Value
+	21, // 89: honlader.game_control.resources_control.UQHolder.GetBotDimension:output_type -> honlader.game_control.Int32Value
+	21, // 90: honlader.game_control.resources_control.UQHolder.GetBotGameMode:output_type -> honlader.game_control.Int32Value
+	22, // 91: honlader.game_control.resources_control.UQHolder.GetBotHealth:output_type -> honlader.game_control.Float32Value
+	22, // 92: honlader.game_control.resources_control.UQHolder.GetBotHunger:output_type -> honlader.game_control.Float32Value
+	22, // 93: honlader.game_control.resources_control.UQHolder.GetBotSaturation:output_type -> honlader.game_control.Float32Value
+	23, // 94: honlader.game_control.resources_control.UQHolder.GetBotHotBarSlot:output_type -> honlader.game_control.Uint32Value
+	2,  // 95: honlader.game_control.resources_control.UQHolder.GetOnlinePlayers:output_type -> honlader.game_control.resources_control.PlayerRefsResponse
+	1,  // 96: honlader.game_control.resources_control.UQHolder.GetPlayerByUUID:output_type -> honlader.game_control.resources_control.PlayerLookupResponse
+	1,  // 97: honlader.game_control.resources_control.UQHolder.GetPlayerByName:output_type -> honlader.game_control.resources_control.PlayerLookupResponse
+	1,  // 98: honlader.game_control.resources_control.UQHolder.GetPlayerByUniqueID:output_type -> honlader.game_control.resources_control.PlayerLookupResponse
+	1,  // 99: honlader.game_control.resources_control.UQHolder.GetPlayerByRuntimeID:output_type -> honlader.game_control.resources_control.PlayerLookupResponse
+	18, // 100: honlader.game_control.resources_control.UQHolder.GetPlayerUUID:output_type -> honlader.game_control.StringValue
+	18, // 101: honlader.game_control.resources_control.UQHolder.GetPlayerName:output_type -> honlader.game_control.StringValue
+	18, // 102: honlader.game_control.resources_control.UQHolder.GetPlayerXUID:output_type -> honlader.game_control.StringValue
+	19, // 103: honlader.game_control.resources_control.UQHolder.GetPlayerEntityUniqueID:output_type -> honlader.game_control.Int64Value
+	20, // 104: honlader.game_control.resources_control.UQHolder.GetPlayerEntityRuntimeID:output_type -> honlader.game_control.Uint64Value
+	19, // 105: honlader.game_control.resources_control.UQHolder.GetPlayerNeteaseUID:output_type -> honlader.game_control.Int64Value
+	24, // 106: honlader.game_control.resources_control.UQHolder.GetPlayerLoginTime:output_type -> honlader.game_control.TimeValue
+	18, // 107: honlader.game_control.resources_control.UQHolder.GetPlayerPlatformChatID:output_type -> honlader.game_control.StringValue
+	21, // 108: honlader.game_control.resources_control.UQHolder.GetPlayerBuildPlatform:output_type -> honlader.game_control.Int32Value
+	18, // 109: honlader.game_control.resources_control.UQHolder.GetPlayerSkinID:output_type -> honlader.game_control.StringValue
+	18, // 110: honlader.game_control.resources_control.UQHolder.GetPlayerDeviceID:output_type -> honlader.game_control.StringValue
+	14, // 111: honlader.game_control.resources_control.UQHolder.GetPlayerEntityMetadata:output_type -> honlader.game_control.resources_control.EntityMetadataValue
+	13, // 112: honlader.game_control.resources_control.UQHolder.GetPlayerPosition:output_type -> honlader.game_control.resources_control.Vec3Value
+	22, // 113: honlader.game_control.resources_control.UQHolder.GetPlayerPitch:output_type -> honlader.game_control.Float32Value
+	22, // 114: honlader.game_control.resources_control.UQHolder.GetPlayerYaw:output_type -> honlader.game_control.Float32Value
+	22, // 115: honlader.game_control.resources_control.UQHolder.GetPlayerHeadYaw:output_type -> honlader.game_control.Float32Value
+	23, // 116: honlader.game_control.resources_control.UQHolder.GetPlayerMoveMode:output_type -> honlader.game_control.Uint32Value
+	25, // 117: honlader.game_control.resources_control.UQHolder.GetPlayerOnGround:output_type -> honlader.game_control.BoolValue
+	20, // 118: honlader.game_control.resources_control.UQHolder.GetPlayerRiddenEntityRuntimeID:output_type -> honlader.game_control.Uint64Value
+	20, // 119: honlader.game_control.resources_control.UQHolder.GetPlayerTick:output_type -> honlader.game_control.Uint64Value
+	25, // 120: honlader.game_control.resources_control.UQHolder.GetPlayerOnline:output_type -> honlader.game_control.BoolValue
+	23, // 121: honlader.game_control.resources_control.UQHolder.GetPlayerCommandPermissions:output_type -> honlader.game_control.Uint32Value
+	23, // 122: honlader.game_control.resources_control.UQHolder.GetPlayerPermissions:output_type -> honlader.game_control.Uint32Value
+	22, // 123: honlader.game_control.resources_control.UQHolder.GetPlayerFlySpeed:output_type -> honlader.game_control.Float32Value
+	22, // 124: honlader.game_control.resources_control.UQHolder.GetPlayerWalkSpeed:output_type -> honlader.game_control.Float32Value
+	25, // 125: honlader.game_control.resources_control.UQHolder.GetPlayerCanBuild:output_type -> honlader.game_control.BoolValue
+	25, // 126: honlader.game_control.resources_control.UQHolder.GetPlayerCanMine:output_type -> honlader.game_control.BoolValue
+	25, // 127: honlader.game_control.resources_control.UQHolder.GetPlayerCanUseDoorsAndSwitches:output_type -> honlader.game_control.BoolValue
+	25, // 128: honlader.game_control.resources_control.UQHolder.GetPlayerCanOpenContainers:output_type -> honlader.game_control.BoolValue
+	25, // 129: honlader.game_control.resources_control.UQHolder.GetPlayerCanAttackPlayers:output_type -> honlader.game_control.BoolValue
+	25, // 130: honlader.game_control.resources_control.UQHolder.GetPlayerCanAttackMobs:output_type -> honlader.game_control.BoolValue
+	25, // 131: honlader.game_control.resources_control.UQHolder.GetPlayerCanUseOperatorCommands:output_type -> honlader.game_control.BoolValue
+	25, // 132: honlader.game_control.resources_control.UQHolder.GetPlayerCanTeleport:output_type -> honlader.game_control.BoolValue
+	25, // 133: honlader.game_control.resources_control.UQHolder.GetPlayerIsInvulnerable:output_type -> honlader.game_control.BoolValue
+	25, // 134: honlader.game_control.resources_control.UQHolder.GetPlayerIsFlying:output_type -> honlader.game_control.BoolValue
+	25, // 135: honlader.game_control.resources_control.UQHolder.GetPlayerCanFly:output_type -> honlader.game_control.BoolValue
+	25, // 136: honlader.game_control.resources_control.UQHolder.GetPlayerCanInstantBuild:output_type -> honlader.game_control.BoolValue
+	25, // 137: honlader.game_control.resources_control.UQHolder.GetPlayerCanUseLightning:output_type -> honlader.game_control.BoolValue
+	25, // 138: honlader.game_control.resources_control.UQHolder.GetPlayerIsMuted:output_type -> honlader.game_control.BoolValue
+	25, // 139: honlader.game_control.resources_control.UQHolder.GetPlayerIsWorldBuilder:output_type -> honlader.game_control.BoolValue
+	25, // 140: honlader.game_control.resources_control.UQHolder.GetPlayerHasNoClip:output_type -> honlader.game_control.BoolValue
+	25, // 141: honlader.game_control.resources_control.UQHolder.GetPlayerIsPrivilegedBuilder:output_type -> honlader.game_control.BoolValue
+	19, // 142: honlader.game_control.resources_control.UQHolder.GetWorldCurrentTick:output_type -> honlader.game_control.Int64Value
+	22, // 143: honlader.game_control.resources_control.UQHolder.GetWorldSyncRatio:output_type -> honlader.game_control.Float32Value
+	21, // 144: honlader.game_control.resources_control.UQHolder.GetWorldTime:output_type -> honlader.game_control.Int32Value
+	21, // 145: honlader.game_control.resources_control.UQHolder.GetWorldDayTime:output_type -> honlader.game_control.Int32Value
+	22, // 146: honlader.game_control.resources_control.UQHolder.GetWorldDayTimePercent:output_type -> honlader.game_control.Float32Value
+	23, // 147: honlader.game_control.resources_control.UQHolder.GetWorldDifficulty:output_type -> honlader.game_control.Uint32Value
+	21, // 148: honlader.game_control.resources_control.UQHolder.GetWorldGameMode:output_type -> honlader.game_control.Int32Value
+	10, // 149: honlader.game_control.resources_control.UQHolder.GetGameRuleNames:output_type -> honlader.game_control.resources_control.GameRuleNamesResponse
+	25, // 150: honlader.game_control.resources_control.UQHolder.GetGameRuleCanBeModifiedByPlayer:output_type -> honlader.game_control.BoolValue
+	18, // 151: honlader.game_control.resources_control.UQHolder.GetGameRuleValue:output_type -> honlader.game_control.StringValue
+	8,  // 152: honlader.game_control.resources_control.UQHolder.GetEntityByRuntimeID:output_type -> honlader.game_control.resources_control.EntityLookupResponse
+	20, // 153: honlader.game_control.resources_control.UQHolder.GetEntityRuntimeID:output_type -> honlader.game_control.Uint64Value
+	19, // 154: honlader.game_control.resources_control.UQHolder.GetEntityUniqueID:output_type -> honlader.game_control.Int64Value
+	22, // 155: honlader.game_control.resources_control.UQHolder.GetEntityHealth:output_type -> honlader.game_control.Float32Value
+	12, // 156: honlader.game_control.resources_control.UQHolder.GetEntityEffectTypes:output_type -> honlader.game_control.resources_control.MobEffectTypesResponse
+	21, // 157: honlader.game_control.resources_control.UQHolder.GetEntityEffectAmplifier:output_type -> honlader.game_control.Int32Value
+	21, // 158: honlader.game_control.resources_control.UQHolder.GetEntityEffectDuration:output_type -> honlader.game_control.Int32Value
+	25, // 159: honlader.game_control.resources_control.UQHolder.GetEntityEffectParticles:output_type -> honlader.game_control.BoolValue
+	20, // 160: honlader.game_control.resources_control.UQHolder.GetEntityEffectUpdatedTick:output_type -> honlader.game_control.Uint64Value
 	83, // [83:161] is the sub-list for method output_type
 	5,  // [5:83] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
@@ -1164,7 +1115,7 @@ func file_game_control_resources_control_uqholder_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_game_control_resources_control_uqholder_proto_rawDesc), len(file_game_control_resources_control_uqholder_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

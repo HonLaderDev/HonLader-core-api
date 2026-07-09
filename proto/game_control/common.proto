@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package redlader.game_control;
+package honlader.game_control;
 
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control;game_control_pb";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/game_control;game_control_pb";
 
 import "google/protobuf/timestamp.proto";
 
@@ -70,5 +70,5 @@ message TimeValue {
   google.protobuf.Timestamp Value = 2;
 }
 
-// Empty 是 RedLaderCore API 使用的空消息。
+// Empty 是 HonLaderCore API 使用的空消息。
 message Empty {}

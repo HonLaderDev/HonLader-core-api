@@ -7,8 +7,8 @@
 package block_actors
 
 import (
-	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
-	general_actors "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
+	protocol "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
+	general_actors "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -91,7 +91,7 @@ const file_block_actors_jukebox_proto_rawDesc = "" +
 	"BlockActor\x12M\n" +
 	"\n" +
 	"RecordItem\x18\x02 \x01(\v2-.mousetunnel.minecraft.protocol.nbt_item.ItemR\n" +
-	"RecordItemB\\ZZgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
+	"RecordItemBZZXgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
 
 var (
 	file_block_actors_jukebox_proto_rawDescOnce sync.Once

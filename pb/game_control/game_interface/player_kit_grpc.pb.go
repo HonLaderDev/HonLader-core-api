@@ -8,7 +8,7 @@ package game_interface_pb
 
 import (
 	context "context"
-	game_control "github.com/RedLaderDev/RedLader-core-api/pb/game_control"
+	game_control "github.com/HonLaderDev/HonLader-core-api/pb/game_control"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -20,28 +20,28 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	PlayerKitService_ListOnlinePlayers_FullMethodName          = "/redlader.game_control.game_interface.PlayerKitService/ListOnlinePlayers"
-	PlayerKitService_GetPlayerByName_FullMethodName            = "/redlader.game_control.game_interface.PlayerKitService/GetPlayerByName"
-	PlayerKitService_GetPlayerByUUIDString_FullMethodName      = "/redlader.game_control.game_interface.PlayerKitService/GetPlayerByUUIDString"
-	PlayerKitService_GetPlayerByUniqueID_FullMethodName        = "/redlader.game_control.game_interface.PlayerKitService/GetPlayerByUniqueID"
-	PlayerKitService_GetPlayerByRuntimeID_FullMethodName       = "/redlader.game_control.game_interface.PlayerKitService/GetPlayerByRuntimeID"
-	PlayerKitService_SendChat_FullMethodName                   = "/redlader.game_control.game_interface.PlayerKitService/SendChat"
-	PlayerKitService_SendRawChat_FullMethodName                = "/redlader.game_control.game_interface.PlayerKitService/SendRawChat"
-	PlayerKitService_SendTitle_FullMethodName                  = "/redlader.game_control.game_interface.PlayerKitService/SendTitle"
-	PlayerKitService_SendRawTitle_FullMethodName               = "/redlader.game_control.game_interface.PlayerKitService/SendRawTitle"
-	PlayerKitService_SendSubTitle_FullMethodName               = "/redlader.game_control.game_interface.PlayerKitService/SendSubTitle"
-	PlayerKitService_SendRawSubTitle_FullMethodName            = "/redlader.game_control.game_interface.PlayerKitService/SendRawSubTitle"
-	PlayerKitService_SendActionBar_FullMethodName              = "/redlader.game_control.game_interface.PlayerKitService/SendActionBar"
-	PlayerKitService_SendRawActionBar_FullMethodName           = "/redlader.game_control.game_interface.PlayerKitService/SendRawActionBar"
-	PlayerKitService_SetBuildAbility_FullMethodName            = "/redlader.game_control.game_interface.PlayerKitService/SetBuildAbility"
-	PlayerKitService_SetMineAbility_FullMethodName             = "/redlader.game_control.game_interface.PlayerKitService/SetMineAbility"
-	PlayerKitService_SetDoorsAndSwitchesAbility_FullMethodName = "/redlader.game_control.game_interface.PlayerKitService/SetDoorsAndSwitchesAbility"
-	PlayerKitService_SetOpenContainersAbility_FullMethodName   = "/redlader.game_control.game_interface.PlayerKitService/SetOpenContainersAbility"
-	PlayerKitService_SetAttackPlayersAbility_FullMethodName    = "/redlader.game_control.game_interface.PlayerKitService/SetAttackPlayersAbility"
-	PlayerKitService_SetAttackMobsAbility_FullMethodName       = "/redlader.game_control.game_interface.PlayerKitService/SetAttackMobsAbility"
-	PlayerKitService_SetOperatorCommandsAbility_FullMethodName = "/redlader.game_control.game_interface.PlayerKitService/SetOperatorCommandsAbility"
-	PlayerKitService_SetTeleportAbility_FullMethodName         = "/redlader.game_control.game_interface.PlayerKitService/SetTeleportAbility"
-	PlayerKitService_CommitAbility_FullMethodName              = "/redlader.game_control.game_interface.PlayerKitService/CommitAbility"
+	PlayerKitService_ListOnlinePlayers_FullMethodName          = "/honlader.game_control.game_interface.PlayerKitService/ListOnlinePlayers"
+	PlayerKitService_GetPlayerByName_FullMethodName            = "/honlader.game_control.game_interface.PlayerKitService/GetPlayerByName"
+	PlayerKitService_GetPlayerByUUIDString_FullMethodName      = "/honlader.game_control.game_interface.PlayerKitService/GetPlayerByUUIDString"
+	PlayerKitService_GetPlayerByUniqueID_FullMethodName        = "/honlader.game_control.game_interface.PlayerKitService/GetPlayerByUniqueID"
+	PlayerKitService_GetPlayerByRuntimeID_FullMethodName       = "/honlader.game_control.game_interface.PlayerKitService/GetPlayerByRuntimeID"
+	PlayerKitService_SendChat_FullMethodName                   = "/honlader.game_control.game_interface.PlayerKitService/SendChat"
+	PlayerKitService_SendRawChat_FullMethodName                = "/honlader.game_control.game_interface.PlayerKitService/SendRawChat"
+	PlayerKitService_SendTitle_FullMethodName                  = "/honlader.game_control.game_interface.PlayerKitService/SendTitle"
+	PlayerKitService_SendRawTitle_FullMethodName               = "/honlader.game_control.game_interface.PlayerKitService/SendRawTitle"
+	PlayerKitService_SendSubTitle_FullMethodName               = "/honlader.game_control.game_interface.PlayerKitService/SendSubTitle"
+	PlayerKitService_SendRawSubTitle_FullMethodName            = "/honlader.game_control.game_interface.PlayerKitService/SendRawSubTitle"
+	PlayerKitService_SendActionBar_FullMethodName              = "/honlader.game_control.game_interface.PlayerKitService/SendActionBar"
+	PlayerKitService_SendRawActionBar_FullMethodName           = "/honlader.game_control.game_interface.PlayerKitService/SendRawActionBar"
+	PlayerKitService_SetBuildAbility_FullMethodName            = "/honlader.game_control.game_interface.PlayerKitService/SetBuildAbility"
+	PlayerKitService_SetMineAbility_FullMethodName             = "/honlader.game_control.game_interface.PlayerKitService/SetMineAbility"
+	PlayerKitService_SetDoorsAndSwitchesAbility_FullMethodName = "/honlader.game_control.game_interface.PlayerKitService/SetDoorsAndSwitchesAbility"
+	PlayerKitService_SetOpenContainersAbility_FullMethodName   = "/honlader.game_control.game_interface.PlayerKitService/SetOpenContainersAbility"
+	PlayerKitService_SetAttackPlayersAbility_FullMethodName    = "/honlader.game_control.game_interface.PlayerKitService/SetAttackPlayersAbility"
+	PlayerKitService_SetAttackMobsAbility_FullMethodName       = "/honlader.game_control.game_interface.PlayerKitService/SetAttackMobsAbility"
+	PlayerKitService_SetOperatorCommandsAbility_FullMethodName = "/honlader.game_control.game_interface.PlayerKitService/SetOperatorCommandsAbility"
+	PlayerKitService_SetTeleportAbility_FullMethodName         = "/honlader.game_control.game_interface.PlayerKitService/SetTeleportAbility"
+	PlayerKitService_CommitAbility_FullMethodName              = "/honlader.game_control.game_interface.PlayerKitService/CommitAbility"
 )
 
 // PlayerKitServiceClient is the client API for PlayerKitService service.
@@ -871,7 +871,7 @@ func _PlayerKitService_CommitAbility_Handler(srv interface{}, ctx context.Contex
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var PlayerKitService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "redlader.game_control.game_interface.PlayerKitService",
+	ServiceName: "honlader.game_control.game_interface.PlayerKitService",
 	HandlerType: (*PlayerKitServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

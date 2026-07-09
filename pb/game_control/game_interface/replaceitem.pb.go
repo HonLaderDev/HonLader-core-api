@@ -7,7 +7,7 @@
 package game_interface_pb
 
 import (
-	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
+	protocol "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -283,7 +283,7 @@ var File_game_control_game_interface_replaceitem_proto protoreflect.FileDescript
 
 const file_game_control_game_interface_replaceitem_proto_rawDesc = "" +
 	"\n" +
-	"-game_control/game_interface/replaceitem.proto\x12$redlader.game_control.game_interface\x1a\x0fblock_pos.proto\"k\n" +
+	"-game_control/game_interface/replaceitem.proto\x12$honlader.game_control.game_interface\x1a\x0fblock_pos.proto\"k\n" +
 	"\x0fReplaceitemInfo\x12\x12\n" +
 	"\x04Name\x18\x01 \x01(\tR\x04Name\x12\x14\n" +
 	"\x05Count\x18\x02 \x01(\rR\x05Count\x12\x1a\n" +
@@ -292,17 +292,17 @@ const file_game_control_game_interface_replaceitem_proto_rawDesc = "" +
 	"\x1dReplaceitemInInventoryRequest\x12\x16\n" +
 	"\x06Target\x18\x01 \x01(\tR\x06Target\x12\x12\n" +
 	"\x04Path\x18\x02 \x01(\tR\x04Path\x12Q\n" +
-	"\bItemInfo\x18\x03 \x01(\v25.redlader.game_control.game_interface.ReplaceitemInfoR\bItemInfo\x12\x16\n" +
+	"\bItemInfo\x18\x03 \x01(\v25.honlader.game_control.game_interface.ReplaceitemInfoR\bItemInfo\x12\x16\n" +
 	"\x06Method\x18\x04 \x01(\tR\x06Method\x12\x18\n" +
 	"\aBlocked\x18\x05 \x01(\bR\aBlocked\"\xdf\x01\n" +
 	"\"ReplaceitemInContainerAsyncRequest\x12N\n" +
 	"\bBlockPos\x18\x01 \x01(\v22.mousetunnel.minecraft.protocol.block_pos.BlockPosR\bBlockPos\x12Q\n" +
-	"\bItemInfo\x18\x02 \x01(\v25.redlader.game_control.game_interface.ReplaceitemInfoR\bItemInfo\x12\x16\n" +
+	"\bItemInfo\x18\x02 \x01(\v25.honlader.game_control.game_interface.ReplaceitemInfoR\bItemInfo\x12\x16\n" +
 	"\x06Method\x18\x03 \x01(\tR\x06Method\"\x15\n" +
 	"\x13ReplaceitemResponse2\xd4\x02\n" +
 	"\x12ReplaceitemService\x12\x98\x01\n" +
-	"\x16ReplaceitemInInventory\x12C.redlader.game_control.game_interface.ReplaceitemInInventoryRequest\x1a9.redlader.game_control.game_interface.ReplaceitemResponse\x12\xa2\x01\n" +
-	"\x1bReplaceitemInContainerAsync\x12H.redlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest\x1a9.redlader.game_control.game_interface.ReplaceitemResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"\x16ReplaceitemInInventory\x12C.honlader.game_control.game_interface.ReplaceitemInInventoryRequest\x1a9.honlader.game_control.game_interface.ReplaceitemResponse\x12\xa2\x01\n" +
+	"\x1bReplaceitemInContainerAsync\x12H.honlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest\x1a9.honlader.game_control.game_interface.ReplaceitemResponseB[ZYgithub.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_replaceitem_proto_rawDescOnce sync.Once
@@ -318,20 +318,20 @@ func file_game_control_game_interface_replaceitem_proto_rawDescGZIP() []byte {
 
 var file_game_control_game_interface_replaceitem_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_game_control_game_interface_replaceitem_proto_goTypes = []any{
-	(*ReplaceitemInfo)(nil),                    // 0: redlader.game_control.game_interface.ReplaceitemInfo
-	(*ReplaceitemInInventoryRequest)(nil),      // 1: redlader.game_control.game_interface.ReplaceitemInInventoryRequest
-	(*ReplaceitemInContainerAsyncRequest)(nil), // 2: redlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest
-	(*ReplaceitemResponse)(nil),                // 3: redlader.game_control.game_interface.ReplaceitemResponse
+	(*ReplaceitemInfo)(nil),                    // 0: honlader.game_control.game_interface.ReplaceitemInfo
+	(*ReplaceitemInInventoryRequest)(nil),      // 1: honlader.game_control.game_interface.ReplaceitemInInventoryRequest
+	(*ReplaceitemInContainerAsyncRequest)(nil), // 2: honlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest
+	(*ReplaceitemResponse)(nil),                // 3: honlader.game_control.game_interface.ReplaceitemResponse
 	(*protocol.BlockPos)(nil),                  // 4: mousetunnel.minecraft.protocol.block_pos.BlockPos
 }
 var file_game_control_game_interface_replaceitem_proto_depIdxs = []int32{
-	0, // 0: redlader.game_control.game_interface.ReplaceitemInInventoryRequest.ItemInfo:type_name -> redlader.game_control.game_interface.ReplaceitemInfo
-	4, // 1: redlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	0, // 2: redlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest.ItemInfo:type_name -> redlader.game_control.game_interface.ReplaceitemInfo
-	1, // 3: redlader.game_control.game_interface.ReplaceitemService.ReplaceitemInInventory:input_type -> redlader.game_control.game_interface.ReplaceitemInInventoryRequest
-	2, // 4: redlader.game_control.game_interface.ReplaceitemService.ReplaceitemInContainerAsync:input_type -> redlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest
-	3, // 5: redlader.game_control.game_interface.ReplaceitemService.ReplaceitemInInventory:output_type -> redlader.game_control.game_interface.ReplaceitemResponse
-	3, // 6: redlader.game_control.game_interface.ReplaceitemService.ReplaceitemInContainerAsync:output_type -> redlader.game_control.game_interface.ReplaceitemResponse
+	0, // 0: honlader.game_control.game_interface.ReplaceitemInInventoryRequest.ItemInfo:type_name -> honlader.game_control.game_interface.ReplaceitemInfo
+	4, // 1: honlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	0, // 2: honlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest.ItemInfo:type_name -> honlader.game_control.game_interface.ReplaceitemInfo
+	1, // 3: honlader.game_control.game_interface.ReplaceitemService.ReplaceitemInInventory:input_type -> honlader.game_control.game_interface.ReplaceitemInInventoryRequest
+	2, // 4: honlader.game_control.game_interface.ReplaceitemService.ReplaceitemInContainerAsync:input_type -> honlader.game_control.game_interface.ReplaceitemInContainerAsyncRequest
+	3, // 5: honlader.game_control.game_interface.ReplaceitemService.ReplaceitemInInventory:output_type -> honlader.game_control.game_interface.ReplaceitemResponse
+	3, // 6: honlader.game_control.game_interface.ReplaceitemService.ReplaceitemInContainerAsync:output_type -> honlader.game_control.game_interface.ReplaceitemResponse
 	5, // [5:7] is the sub-list for method output_type
 	3, // [3:5] is the sub-list for method input_type
 	3, // [3:3] is the sub-list for extension type_name

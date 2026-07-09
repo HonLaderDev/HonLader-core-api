@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package redlader.game_control.game_interface;
+package honlader.game_control.game_interface;
 
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pb";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface;game_interface_pb";
 
 import "game_control/common.proto";
 import "game_control/resources_control/uqholder.proto";
@@ -36,19 +36,19 @@ message PlayerLookupResponse {
   // Found 表示是否找到玩家。
   bool Found = 1;
   // Player 是找到的玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 2;
+  honlader.game_control.resources_control.PlayerRef Player = 2;
 }
 
 // PlayerRefsResponse 是当前在线玩家引用列表。
 message PlayerRefsResponse {
   // Players 是当前在线玩家引用列表。
-  repeated redlader.game_control.resources_control.PlayerRef Players = 1;
+  repeated honlader.game_control.resources_control.PlayerRef Players = 1;
 }
 
 // PlayerChatRequest 是向玩家发送普通聊天文本的请求。
 message PlayerChatRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // Message 是普通聊天文本。
   string Message = 2;
 }
@@ -56,7 +56,7 @@ message PlayerChatRequest {
 // PlayerRawChatRequest 是向玩家发送 rawtext 聊天文本的请求。
 message PlayerRawChatRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // RawText 是 Minecraft rawtext JSON 文本。
   string RawText = 2;
 }
@@ -64,7 +64,7 @@ message PlayerRawChatRequest {
 // PlayerTitleRequest 是向玩家发送标题文本的请求。
 message PlayerTitleRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // Title 是标题文本。
   string Title = 2;
 }
@@ -72,7 +72,7 @@ message PlayerTitleRequest {
 // PlayerRawTitleRequest 是向玩家发送 rawtext 标题文本的请求。
 message PlayerRawTitleRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // RawTitle 是 Minecraft rawtext JSON 标题文本。
   string RawTitle = 2;
 }
@@ -80,7 +80,7 @@ message PlayerRawTitleRequest {
 // PlayerSubTitleRequest 是向玩家发送副标题文本的请求。
 message PlayerSubTitleRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // Subtitle 是副标题文本。
   string Subtitle = 2;
 }
@@ -88,7 +88,7 @@ message PlayerSubTitleRequest {
 // PlayerRawSubTitleRequest 是向玩家发送 rawtext 副标题文本的请求。
 message PlayerRawSubTitleRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // RawSubtitle 是 Minecraft rawtext JSON 副标题文本。
   string RawSubtitle = 2;
 }
@@ -96,7 +96,7 @@ message PlayerRawSubTitleRequest {
 // PlayerActionBarRequest 是向玩家发送 actionbar 文本的请求。
 message PlayerActionBarRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // ActionBar 是 actionbar 文本。
   string ActionBar = 2;
 }
@@ -104,7 +104,7 @@ message PlayerActionBarRequest {
 // PlayerRawActionBarRequest 是向玩家发送 rawtext actionbar 文本的请求。
 message PlayerRawActionBarRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // RawText 是 Minecraft rawtext JSON actionbar 文本。
   string RawText = 2;
 }
@@ -112,7 +112,7 @@ message PlayerRawActionBarRequest {
 // PlayerAbilityRequest 是设置玩家能力开关的请求。
 message PlayerAbilityRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
   // Allow 表示是否允许对应能力。
   bool Allow = 2;
 }
@@ -120,7 +120,7 @@ message PlayerAbilityRequest {
 // PlayerCommitAbilityRequest 是提交玩家能力变更的请求。
 message PlayerCommitAbilityRequest {
   // Player 是目标玩家引用。
-  redlader.game_control.resources_control.PlayerRef Player = 1;
+  honlader.game_control.resources_control.PlayerRef Player = 1;
 }
 
 // PlayerActionResponse 是玩家交互后的空响应。
@@ -129,7 +129,7 @@ message PlayerActionResponse {}
 // PlayerKitService 提供在线玩家查询并允许对查询到的玩家执行交互操作。
 service PlayerKitService {
   // ListOnlinePlayers 返回当前在线玩家引用列表。
-  rpc ListOnlinePlayers(redlader.game_control.Empty) returns (PlayerRefsResponse);
+  rpc ListOnlinePlayers(honlader.game_control.Empty) returns (PlayerRefsResponse);
   // GetPlayerByName 根据玩家名查询玩家。
   rpc GetPlayerByName(GetPlayerByNameRequest) returns (PlayerLookupResponse);
   // GetPlayerByUUIDString 根据玩家 UUID 字符串查询玩家。

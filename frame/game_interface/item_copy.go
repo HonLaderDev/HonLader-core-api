@@ -2,8 +2,8 @@ package game_interface
 
 import (
 	"context"
-	resources_control "github.com/RedLaderDev/RedLader-core-api/frame/resources_control"
-	game_interface_pb "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface"
+	resources_control "github.com/HonLaderDev/HonLader-core-api/frame/resources_control"
+	game_interface_pb "github.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface"
 )
 
 // ItemCopy 规定物品复制客户端的标准能力。

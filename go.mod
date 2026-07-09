@@ -1,4 +1,4 @@
-module github.com/RedLaderDev/RedLader-core-api
+module github.com/HonLaderDev/HonLader-core-api
 
 go 1.26
 

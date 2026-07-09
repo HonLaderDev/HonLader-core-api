@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package redlader.game_control.game_interface;
+package honlader.game_control.game_interface;
 
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pb";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface;game_interface_pb";
 
 import "game_control/game_interface/item_copy.proto";
 import "game_control/resources_control/inventory.proto";
@@ -15,9 +15,9 @@ message TransitionRequest {
   // Dst 是目标槽位和物品需求列表。
   repeated ItemInfoWithSlot Dst = 2;
   // SrcWindowName 是来源窗口名。
-  redlader.game_control.resources_control.WindowName SrcWindowName = 3;
+  honlader.game_control.resources_control.WindowName SrcWindowName = 3;
   // DstWindowName 是目标窗口名。
-  redlader.game_control.resources_control.WindowName DstWindowName = 4;
+  honlader.game_control.resources_control.WindowName DstWindowName = 4;
 }
 
 // SimpleTransitionRequest 是使用预设窗口语义执行物品状态转移的请求。

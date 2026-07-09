@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.packet.client_bound_map_item_data;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packet";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
 import "block_pos.proto";
 import "map.proto";

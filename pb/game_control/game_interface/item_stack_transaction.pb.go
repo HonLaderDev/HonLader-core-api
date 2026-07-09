@@ -7,9 +7,9 @@
 package game_interface_pb
 
 import (
-	resources_control "github.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control"
-	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
-	packet "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
+	resources_control "github.com/HonLaderDev/HonLader-core-api/pb/game_control/resources_control"
+	protocol "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
+	packet "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -3693,13 +3693,13 @@ var File_game_control_game_interface_item_stack_transaction_proto protoreflect.F
 
 const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = "" +
 	"\n" +
-	"8game_control/game_interface/item_stack_transaction.proto\x12$redlader.game_control.game_interface\x1a.game_control/resources_control/inventory.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\n" +
+	"8game_control/game_interface/item_stack_transaction.proto\x12$honlader.game_control.game_interface\x1a.game_control/resources_control/inventory.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\n" +
 	"item.proto\x1a\x10item_stack.proto\x1a\x1fpacket/item_stack_request.proto\"\xe3\x02\n" +
 	"\x0fExpectedNewItem\x12M\n" +
-	"\bItemType\x18\x01 \x01(\v21.redlader.game_control.game_interface.ItemNewTypeR\bItemType\x12c\n" +
-	"\x0eBlockRuntimeID\x18\x02 \x01(\v2;.redlader.game_control.game_interface.ItemNewBlockRuntimeIDR\x0eBlockRuntimeID\x12F\n" +
-	"\x03NBT\x18\x03 \x01(\v24.redlader.game_control.game_interface.ItemNewNBTDataR\x03NBT\x12T\n" +
-	"\tComponent\x18\x04 \x01(\v26.redlader.game_control.game_interface.ItemNewComponentR\tComponent\"\x8d\x01\n" +
+	"\bItemType\x18\x01 \x01(\v21.honlader.game_control.game_interface.ItemNewTypeR\bItemType\x12c\n" +
+	"\x0eBlockRuntimeID\x18\x02 \x01(\v2;.honlader.game_control.game_interface.ItemNewBlockRuntimeIDR\x0eBlockRuntimeID\x12F\n" +
+	"\x03NBT\x18\x03 \x01(\v24.honlader.game_control.game_interface.ItemNewNBTDataR\x03NBT\x12T\n" +
+	"\tComponent\x18\x04 \x01(\v26.honlader.game_control.game_interface.ItemNewComponentR\tComponent\"\x8d\x01\n" +
 	"\vItemNewType\x12\"\n" +
 	"\fUseNetworkID\x18\x01 \x01(\bR\fUseNetworkID\x12\x1c\n" +
 	"\tNetworkID\x18\x02 \x01(\x05R\tNetworkID\x12 \n" +
@@ -3713,7 +3713,7 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"UseNBTData\x18\x01 \x01(\bR\n" +
 	"UseNBTData\x12(\n" +
 	"\x0fUseOriginDamage\x18\x02 \x01(\bR\x0fUseOriginDamage\x12[\n" +
-	"\aNBTData\x18\x03 \x03(\v2A.redlader.game_control.game_interface.ItemNewNBTData.NBTDataEntryR\aNBTData\x12*\n" +
+	"\aNBTData\x18\x03 \x03(\v2A.honlader.game_control.game_interface.ItemNewNBTData.NBTDataEntryR\aNBTData\x12*\n" +
 	"\x10ChangeRepairCost\x18\x04 \x01(\bR\x10ChangeRepairCost\x12(\n" +
 	"\x0fRepairCostDelta\x18\x05 \x01(\x05R\x0fRepairCostDelta\x12\"\n" +
 	"\fChangeDamage\x18\x06 \x01(\bR\fChangeDamage\x12 \n" +
@@ -3739,8 +3739,8 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\"\xf5\x01\n" +
 	"\x0fMoveItemRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12M\n" +
-	"\x06Source\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x06Source\x12W\n" +
-	"\vDestination\x18\x03 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\vDestination\x12\x14\n" +
+	"\x06Source\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x06Source\x12W\n" +
+	"\vDestination\x18\x03 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\vDestination\x12\x14\n" +
 	"\x05Count\x18\x04 \x01(\rR\x05Count\"\x83\x01\n" +
 	"\x11MoveBySlotRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12\x18\n" +
@@ -3749,7 +3749,7 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\x05Count\x18\x04 \x01(\rR\x05Count\"\x98\x01\n" +
 	"\x0fDropItemRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12I\n" +
-	"\x04Slot\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x04Slot\x12\x14\n" +
+	"\x04Slot\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x04Slot\x12\x14\n" +
 	"\x05Count\x18\x03 \x01(\rR\x05Count\"a\n" +
 	"\x0fDropSlotRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12\x12\n" +
@@ -3758,11 +3758,11 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\x13CreativeItemRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x124\n" +
 	"\x15CreativeItemNetworkID\x18\x02 \x01(\rR\x15CreativeItemNetworkID\x12W\n" +
-	"\vDestination\x18\x03 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\vDestination\x12\x14\n" +
+	"\vDestination\x18\x03 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\vDestination\x12\x14\n" +
 	"\x05Count\x18\x04 \x01(\rR\x05Count\"\x9e\x01\n" +
 	"\x11RenameItemRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12I\n" +
-	"\x04Slot\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x04Slot\x12\x18\n" +
+	"\x04Slot\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x04Slot\x12\x18\n" +
 	"\aNewName\x18\x03 \x01(\tR\aNewName\"g\n" +
 	"\x11RenameSlotRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12\x12\n" +
@@ -3771,11 +3771,11 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\x0eLoomingRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12 \n" +
 	"\vPatternName\x18\x02 \x01(\tR\vPatternName\x12O\n" +
-	"\aPattern\x18\x03 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\aPattern\x12M\n" +
-	"\x06Banner\x18\x04 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x06Banner\x12G\n" +
-	"\x03Dye\x18\x05 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x03Dye\x12U\n" +
+	"\aPattern\x18\x03 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\aPattern\x12M\n" +
+	"\x06Banner\x18\x04 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x06Banner\x12G\n" +
+	"\x03Dye\x18\x05 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x03Dye\x12U\n" +
 	"\n" +
-	"ResultItem\x18\x06 \x01(\v25.redlader.game_control.game_interface.ExpectedNewItemR\n" +
+	"ResultItem\x18\x06 \x01(\v25.honlader.game_control.game_interface.ExpectedNewItemR\n" +
 	"ResultItem\"\xfe\x01\n" +
 	"\x0fCraftingRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12(\n" +
@@ -3783,19 +3783,19 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\fResultSlotID\x18\x03 \x01(\rR\fResultSlotID\x12 \n" +
 	"\vResultCount\x18\x04 \x01(\rR\vResultCount\x12U\n" +
 	"\n" +
-	"ResultItem\x18\x05 \x01(\v25.redlader.game_control.game_interface.ExpectedNewItemR\n" +
+	"ResultItem\x18\x05 \x01(\v25.honlader.game_control.game_interface.ExpectedNewItemR\n" +
 	"ResultItem\"\x81\x03\n" +
 	"\x0fTrimmingRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12K\n" +
-	"\x05Input\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x05Input\x12Q\n" +
-	"\bMaterial\x18\x03 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\bMaterial\x12Q\n" +
-	"\bTemplate\x18\x04 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\bTemplate\x12U\n" +
+	"\x05Input\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x05Input\x12Q\n" +
+	"\bMaterial\x18\x03 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\bMaterial\x12Q\n" +
+	"\bTemplate\x18\x04 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\bTemplate\x12U\n" +
 	"\n" +
-	"ResultItem\x18\x05 \x01(\v25.redlader.game_control.game_interface.ExpectedNewItemR\n" +
+	"ResultItem\x18\x05 \x01(\v25.honlader.game_control.game_interface.ExpectedNewItemR\n" +
 	"ResultItem\"\xdd\x01\n" +
 	"\x14BeaconPaymentRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\x12O\n" +
-	"\aPayment\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\aPayment\x12$\n" +
+	"\aPayment\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\aPayment\x12$\n" +
 	"\rPrimaryEffect\x18\x03 \x01(\x05R\rPrimaryEffect\x12(\n" +
 	"\x0fSecondaryEffect\x18\x04 \x01(\x05R\x0fSecondaryEffect\"\xb2\x01\n" +
 	"\x18BeaconPaymentSlotRequest\x12$\n" +
@@ -3804,8 +3804,8 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\rPrimaryEffect\x18\x03 \x01(\x05R\rPrimaryEffect\x12(\n" +
 	"\x0fSecondaryEffect\x18\x04 \x01(\x05R\x0fSecondaryEffect\"\xd1\x01\n" +
 	"\x11MoveItemOperation\x12M\n" +
-	"\x06Source\x18\x01 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x06Source\x12W\n" +
-	"\vDestination\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\vDestination\x12\x14\n" +
+	"\x06Source\x18\x01 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x06Source\x12W\n" +
+	"\vDestination\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\vDestination\x12\x14\n" +
 	"\x05Count\x18\x03 \x01(\rR\x05Count\"i\n" +
 	"\x1dMoveBetweenInventoryOperation\x12\x18\n" +
 	"\aSrcSlot\x18\x01 \x01(\rR\aSrcSlot\x12\x18\n" +
@@ -3832,8 +3832,8 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\aDstSlot\x18\x02 \x01(\rR\aDstSlot\x12\x14\n" +
 	"\x05Count\x18\x03 \x01(\rR\x05Count\"\xbb\x01\n" +
 	"\x11SwapItemOperation\x12M\n" +
-	"\x06Source\x18\x01 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x06Source\x12W\n" +
-	"\vDestination\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\vDestination\"S\n" +
+	"\x06Source\x18\x01 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x06Source\x12W\n" +
+	"\vDestination\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\vDestination\"S\n" +
 	"\x1dSwapBetweenInventoryOperation\x12\x18\n" +
 	"\aSrcSlot\x18\x01 \x01(\rR\aSrcSlot\x12\x18\n" +
 	"\aDstSlot\x18\x02 \x01(\rR\aDstSlot\"\\\n" +
@@ -3841,7 +3841,7 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\aSrcSlot\x18\x01 \x01(\rR\aSrcSlot\x12\x18\n" +
 	"\aDstSlot\x18\x02 \x01(\rR\aDstSlot\"t\n" +
 	"\x11DropItemOperation\x12I\n" +
-	"\x04Slot\x18\x01 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x04Slot\x12\x14\n" +
+	"\x04Slot\x18\x01 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x04Slot\x12\x14\n" +
 	"\x05Count\x18\x02 \x01(\rR\x05Count\"F\n" +
 	"\x1aDropInventoryItemOperation\x12\x12\n" +
 	"\x04Slot\x18\x01 \x01(\rR\x04Slot\x12\x14\n" +
@@ -3851,25 +3851,25 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\x05Count\x18\x02 \x01(\rR\x05Count\"\xbf\x01\n" +
 	"\x18GetCreativeItemOperation\x124\n" +
 	"\x15CreativeItemNetworkID\x18\x01 \x01(\rR\x15CreativeItemNetworkID\x12W\n" +
-	"\vDestination\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\vDestination\x12\x14\n" +
+	"\vDestination\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\vDestination\x12\x14\n" +
 	"\x05Count\x18\x03 \x01(\rR\x05Count\"\x85\x01\n" +
 	"#GetCreativeItemToInventoryOperation\x124\n" +
 	"\x15CreativeItemNetworkID\x18\x01 \x01(\rR\x15CreativeItemNetworkID\x12\x12\n" +
 	"\x04Slot\x18\x02 \x01(\rR\x04Slot\x12\x14\n" +
 	"\x05Count\x18\x03 \x01(\rR\x05Count\"z\n" +
 	"\x13RenameItemOperation\x12I\n" +
-	"\x04Slot\x18\x01 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x04Slot\x12\x18\n" +
+	"\x04Slot\x18\x01 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x04Slot\x12\x18\n" +
 	"\aNewName\x18\x02 \x01(\tR\aNewName\"L\n" +
 	"\x1cRenameInventoryItemOperation\x12\x12\n" +
 	"\x04Slot\x18\x01 \x01(\rR\x04Slot\x12\x18\n" +
 	"\aNewName\x18\x02 \x01(\tR\aNewName\"\xf4\x02\n" +
 	"\x10LoomingOperation\x12 \n" +
 	"\vPatternName\x18\x01 \x01(\tR\vPatternName\x12O\n" +
-	"\aPattern\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\aPattern\x12M\n" +
-	"\x06Banner\x18\x03 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x06Banner\x12G\n" +
-	"\x03Dye\x18\x04 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x03Dye\x12U\n" +
+	"\aPattern\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\aPattern\x12M\n" +
+	"\x06Banner\x18\x03 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x06Banner\x12G\n" +
+	"\x03Dye\x18\x04 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x03Dye\x12U\n" +
 	"\n" +
-	"ResultItem\x18\x05 \x01(\v25.redlader.game_control.game_interface.ExpectedNewItemR\n" +
+	"ResultItem\x18\x05 \x01(\v25.honlader.game_control.game_interface.ExpectedNewItemR\n" +
 	"ResultItem\"\xf4\x01\n" +
 	"\x1dLoomingFromInventoryOperation\x12 \n" +
 	"\vPatternName\x18\x01 \x01(\tR\vPatternName\x12 \n" +
@@ -3879,31 +3879,31 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"BannerSlot\x12\x18\n" +
 	"\aDyeSlot\x18\x04 \x01(\rR\aDyeSlot\x12U\n" +
 	"\n" +
-	"ResultItem\x18\x05 \x01(\v25.redlader.game_control.game_interface.ExpectedNewItemR\n" +
+	"ResultItem\x18\x05 \x01(\v25.honlader.game_control.game_interface.ExpectedNewItemR\n" +
 	"ResultItem\"\xda\x01\n" +
 	"\x11CraftingOperation\x12(\n" +
 	"\x0fRecipeNetworkID\x18\x01 \x01(\rR\x0fRecipeNetworkID\x12\"\n" +
 	"\fResultSlotID\x18\x02 \x01(\rR\fResultSlotID\x12 \n" +
 	"\vResultCount\x18\x03 \x01(\rR\vResultCount\x12U\n" +
 	"\n" +
-	"ResultItem\x18\x04 \x01(\v25.redlader.game_control.game_interface.ExpectedNewItemR\n" +
+	"ResultItem\x18\x04 \x01(\v25.honlader.game_control.game_interface.ExpectedNewItemR\n" +
 	"ResultItem\"\xdd\x02\n" +
 	"\x11TrimmingOperation\x12K\n" +
-	"\x05Input\x18\x01 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\x05Input\x12Q\n" +
-	"\bMaterial\x18\x02 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\bMaterial\x12Q\n" +
-	"\bTemplate\x18\x03 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\bTemplate\x12U\n" +
+	"\x05Input\x18\x01 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\x05Input\x12Q\n" +
+	"\bMaterial\x18\x02 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\bMaterial\x12Q\n" +
+	"\bTemplate\x18\x03 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\bTemplate\x12U\n" +
 	"\n" +
-	"ResultItem\x18\x04 \x01(\v25.redlader.game_control.game_interface.ExpectedNewItemR\n" +
+	"ResultItem\x18\x04 \x01(\v25.honlader.game_control.game_interface.ExpectedNewItemR\n" +
 	"ResultItem\"\xdd\x01\n" +
 	"\x1eTrimmingFromInventoryOperation\x12\x1c\n" +
 	"\tInputSlot\x18\x01 \x01(\rR\tInputSlot\x12\"\n" +
 	"\fMaterialSlot\x18\x02 \x01(\rR\fMaterialSlot\x12\"\n" +
 	"\fTemplateSlot\x18\x03 \x01(\rR\fTemplateSlot\x12U\n" +
 	"\n" +
-	"ResultItem\x18\x04 \x01(\v25.redlader.game_control.game_interface.ExpectedNewItemR\n" +
+	"ResultItem\x18\x04 \x01(\v25.honlader.game_control.game_interface.ExpectedNewItemR\n" +
 	"ResultItem\"\xb9\x01\n" +
 	"\x16BeaconPaymentOperation\x12O\n" +
-	"\aPayment\x18\x01 \x01(\v25.redlader.game_control.resources_control.SlotLocationR\aPayment\x12$\n" +
+	"\aPayment\x18\x01 \x01(\v25.honlader.game_control.resources_control.SlotLocationR\aPayment\x12$\n" +
 	"\rPrimaryEffect\x18\x02 \x01(\x05R\rPrimaryEffect\x12(\n" +
 	"\x0fSecondaryEffect\x18\x03 \x01(\x05R\x0fSecondaryEffect\"\x97\x01\n" +
 	"#BeaconPaymentFromInventoryOperation\x12 \n" +
@@ -3911,37 +3911,37 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\rPrimaryEffect\x18\x02 \x01(\x05R\rPrimaryEffect\x12(\n" +
 	"\x0fSecondaryEffect\x18\x03 \x01(\x05R\x0fSecondaryEffect\"\x9e\x15\n" +
 	"\x12ItemStackOperation\x12U\n" +
-	"\bMoveItem\x18\x01 \x01(\v27.redlader.game_control.game_interface.MoveItemOperationH\x00R\bMoveItem\x12y\n" +
-	"\x14MoveBetweenInventory\x18\x02 \x01(\v2C.redlader.game_control.game_interface.MoveBetweenInventoryOperationH\x00R\x14MoveBetweenInventory\x12y\n" +
-	"\x14MoveBetweenContainer\x18\x03 \x01(\v2C.redlader.game_control.game_interface.MoveBetweenContainerOperationH\x00R\x14MoveBetweenContainer\x12j\n" +
-	"\x0fMoveToContainer\x18\x04 \x01(\v2>.redlader.game_control.game_interface.MoveToContainerOperationH\x00R\x0fMoveToContainer\x12j\n" +
-	"\x0fMoveToInventory\x18\x05 \x01(\v2>.redlader.game_control.game_interface.MoveToInventoryOperationH\x00R\x0fMoveToInventory\x12v\n" +
-	"\x13MoveToCraftingTable\x18\x06 \x01(\v2B.redlader.game_control.game_interface.MoveToCraftingTableOperationH\x00R\x13MoveToCraftingTable\x12|\n" +
-	"\x15MoveFromCraftingTable\x18\a \x01(\v2D.redlader.game_control.game_interface.MoveFromCraftingTableOperationH\x00R\x15MoveFromCraftingTable\x12U\n" +
-	"\bSwapItem\x18\b \x01(\v27.redlader.game_control.game_interface.SwapItemOperationH\x00R\bSwapItem\x12y\n" +
-	"\x14SwapBetweenInventory\x18\t \x01(\v2C.redlader.game_control.game_interface.SwapBetweenInventoryOperationH\x00R\x14SwapBetweenInventory\x12\x94\x01\n" +
+	"\bMoveItem\x18\x01 \x01(\v27.honlader.game_control.game_interface.MoveItemOperationH\x00R\bMoveItem\x12y\n" +
+	"\x14MoveBetweenInventory\x18\x02 \x01(\v2C.honlader.game_control.game_interface.MoveBetweenInventoryOperationH\x00R\x14MoveBetweenInventory\x12y\n" +
+	"\x14MoveBetweenContainer\x18\x03 \x01(\v2C.honlader.game_control.game_interface.MoveBetweenContainerOperationH\x00R\x14MoveBetweenContainer\x12j\n" +
+	"\x0fMoveToContainer\x18\x04 \x01(\v2>.honlader.game_control.game_interface.MoveToContainerOperationH\x00R\x0fMoveToContainer\x12j\n" +
+	"\x0fMoveToInventory\x18\x05 \x01(\v2>.honlader.game_control.game_interface.MoveToInventoryOperationH\x00R\x0fMoveToInventory\x12v\n" +
+	"\x13MoveToCraftingTable\x18\x06 \x01(\v2B.honlader.game_control.game_interface.MoveToCraftingTableOperationH\x00R\x13MoveToCraftingTable\x12|\n" +
+	"\x15MoveFromCraftingTable\x18\a \x01(\v2D.honlader.game_control.game_interface.MoveFromCraftingTableOperationH\x00R\x15MoveFromCraftingTable\x12U\n" +
+	"\bSwapItem\x18\b \x01(\v27.honlader.game_control.game_interface.SwapItemOperationH\x00R\bSwapItem\x12y\n" +
+	"\x14SwapBetweenInventory\x18\t \x01(\v2C.honlader.game_control.game_interface.SwapBetweenInventoryOperationH\x00R\x14SwapBetweenInventory\x12\x94\x01\n" +
 	"\x1dSwapInventoryBetweenContainer\x18\n" +
-	" \x01(\v2L.redlader.game_control.game_interface.SwapInventoryBetweenContainerOperationH\x00R\x1dSwapInventoryBetweenContainer\x12U\n" +
-	"\bDropItem\x18\v \x01(\v27.redlader.game_control.game_interface.DropItemOperationH\x00R\bDropItem\x12p\n" +
-	"\x11DropInventoryItem\x18\f \x01(\v2@.redlader.game_control.game_interface.DropInventoryItemOperationH\x00R\x11DropInventoryItem\x12p\n" +
-	"\x11DropContainerItem\x18\r \x01(\v2@.redlader.game_control.game_interface.DropContainerItemOperationH\x00R\x11DropContainerItem\x12j\n" +
-	"\x0fGetCreativeItem\x18\x0e \x01(\v2>.redlader.game_control.game_interface.GetCreativeItemOperationH\x00R\x0fGetCreativeItem\x12\x8b\x01\n" +
-	"\x1aGetCreativeItemToInventory\x18\x0f \x01(\v2I.redlader.game_control.game_interface.GetCreativeItemToInventoryOperationH\x00R\x1aGetCreativeItemToInventory\x12[\n" +
+	" \x01(\v2L.honlader.game_control.game_interface.SwapInventoryBetweenContainerOperationH\x00R\x1dSwapInventoryBetweenContainer\x12U\n" +
+	"\bDropItem\x18\v \x01(\v27.honlader.game_control.game_interface.DropItemOperationH\x00R\bDropItem\x12p\n" +
+	"\x11DropInventoryItem\x18\f \x01(\v2@.honlader.game_control.game_interface.DropInventoryItemOperationH\x00R\x11DropInventoryItem\x12p\n" +
+	"\x11DropContainerItem\x18\r \x01(\v2@.honlader.game_control.game_interface.DropContainerItemOperationH\x00R\x11DropContainerItem\x12j\n" +
+	"\x0fGetCreativeItem\x18\x0e \x01(\v2>.honlader.game_control.game_interface.GetCreativeItemOperationH\x00R\x0fGetCreativeItem\x12\x8b\x01\n" +
+	"\x1aGetCreativeItemToInventory\x18\x0f \x01(\v2I.honlader.game_control.game_interface.GetCreativeItemToInventoryOperationH\x00R\x1aGetCreativeItemToInventory\x12[\n" +
 	"\n" +
-	"RenameItem\x18\x10 \x01(\v29.redlader.game_control.game_interface.RenameItemOperationH\x00R\n" +
+	"RenameItem\x18\x10 \x01(\v29.honlader.game_control.game_interface.RenameItemOperationH\x00R\n" +
 	"RenameItem\x12v\n" +
-	"\x13RenameInventoryItem\x18\x11 \x01(\v2B.redlader.game_control.game_interface.RenameInventoryItemOperationH\x00R\x13RenameInventoryItem\x12R\n" +
-	"\aLooming\x18\x12 \x01(\v26.redlader.game_control.game_interface.LoomingOperationH\x00R\aLooming\x12y\n" +
-	"\x14LoomingFromInventory\x18\x13 \x01(\v2C.redlader.game_control.game_interface.LoomingFromInventoryOperationH\x00R\x14LoomingFromInventory\x12U\n" +
-	"\bCrafting\x18\x14 \x01(\v27.redlader.game_control.game_interface.CraftingOperationH\x00R\bCrafting\x12U\n" +
-	"\bTrimming\x18\x15 \x01(\v27.redlader.game_control.game_interface.TrimmingOperationH\x00R\bTrimming\x12|\n" +
-	"\x15TrimmingFromInventory\x18\x16 \x01(\v2D.redlader.game_control.game_interface.TrimmingFromInventoryOperationH\x00R\x15TrimmingFromInventory\x12d\n" +
-	"\rBeaconPayment\x18\x17 \x01(\v2<.redlader.game_control.game_interface.BeaconPaymentOperationH\x00R\rBeaconPayment\x12\x8b\x01\n" +
-	"\x1aBeaconPaymentFromInventory\x18\x18 \x01(\v2I.redlader.game_control.game_interface.BeaconPaymentFromInventoryOperationH\x00R\x1aBeaconPaymentFromInventoryB\v\n" +
+	"\x13RenameInventoryItem\x18\x11 \x01(\v2B.honlader.game_control.game_interface.RenameInventoryItemOperationH\x00R\x13RenameInventoryItem\x12R\n" +
+	"\aLooming\x18\x12 \x01(\v26.honlader.game_control.game_interface.LoomingOperationH\x00R\aLooming\x12y\n" +
+	"\x14LoomingFromInventory\x18\x13 \x01(\v2C.honlader.game_control.game_interface.LoomingFromInventoryOperationH\x00R\x14LoomingFromInventory\x12U\n" +
+	"\bCrafting\x18\x14 \x01(\v27.honlader.game_control.game_interface.CraftingOperationH\x00R\bCrafting\x12U\n" +
+	"\bTrimming\x18\x15 \x01(\v27.honlader.game_control.game_interface.TrimmingOperationH\x00R\bTrimming\x12|\n" +
+	"\x15TrimmingFromInventory\x18\x16 \x01(\v2D.honlader.game_control.game_interface.TrimmingFromInventoryOperationH\x00R\x15TrimmingFromInventory\x12d\n" +
+	"\rBeaconPayment\x18\x17 \x01(\v2<.honlader.game_control.game_interface.BeaconPaymentOperationH\x00R\rBeaconPayment\x12\x8b\x01\n" +
+	"\x1aBeaconPaymentFromInventory\x18\x18 \x01(\v2I.honlader.game_control.game_interface.BeaconPaymentFromInventoryOperationH\x00R\x1aBeaconPaymentFromInventoryB\v\n" +
 	"\tOperation\"|\n" +
 	" CommitItemStackOperationsRequest\x12X\n" +
 	"\n" +
-	"Operations\x18\x01 \x03(\v28.redlader.game_control.game_interface.ItemStackOperationR\n" +
+	"Operations\x18\x01 \x03(\v28.honlader.game_control.game_interface.ItemStackOperationR\n" +
 	"Operations\"@\n" +
 	"\x18CommitTransactionRequest\x12$\n" +
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\"\xc8\x02\n" +
@@ -3956,35 +3956,35 @@ const file_game_control_game_interface_item_stack_transaction_proto_rawDesc = ""
 	"\rTransactionID\x18\x01 \x01(\tR\rTransactionID\"\x1c\n" +
 	"\x1aDiscardTransactionResponse2\xec\x1f\n" +
 	"\x1bItemStackTransactionService\x12\x8e\x01\n" +
-	"\x0fOpenTransaction\x12<.redlader.game_control.game_interface.OpenTransactionRequest\x1a=.redlader.game_control.game_interface.OpenTransactionResponse\x12\x82\x01\n" +
-	"\bMoveItem\x125.redlader.game_control.game_interface.MoveItemRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x90\x01\n" +
-	"\x14MoveBetweenInventory\x127.redlader.game_control.game_interface.MoveBySlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x90\x01\n" +
-	"\x14MoveBetweenContainer\x127.redlader.game_control.game_interface.MoveBySlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8b\x01\n" +
-	"\x0fMoveToContainer\x127.redlader.game_control.game_interface.MoveBySlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8b\x01\n" +
-	"\x0fMoveToInventory\x127.redlader.game_control.game_interface.MoveBySlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8f\x01\n" +
-	"\x13MoveToCraftingTable\x127.redlader.game_control.game_interface.MoveBySlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x91\x01\n" +
-	"\x15MoveFromCraftingTable\x127.redlader.game_control.game_interface.MoveBySlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x82\x01\n" +
-	"\bSwapItem\x125.redlader.game_control.game_interface.MoveItemRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x90\x01\n" +
-	"\x14SwapBetweenInventory\x127.redlader.game_control.game_interface.MoveBySlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x99\x01\n" +
-	"\x1dSwapInventoryBetweenContainer\x127.redlader.game_control.game_interface.MoveBySlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x82\x01\n" +
-	"\bDropItem\x125.redlader.game_control.game_interface.DropItemRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8b\x01\n" +
-	"\x11DropInventoryItem\x125.redlader.game_control.game_interface.DropSlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8b\x01\n" +
-	"\x11DropContainerItem\x125.redlader.game_control.game_interface.DropSlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8d\x01\n" +
-	"\x0fGetCreativeItem\x129.redlader.game_control.game_interface.CreativeItemRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x98\x01\n" +
-	"\x1aGetCreativeItemToInventory\x129.redlader.game_control.game_interface.CreativeItemRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x86\x01\n" +
+	"\x0fOpenTransaction\x12<.honlader.game_control.game_interface.OpenTransactionRequest\x1a=.honlader.game_control.game_interface.OpenTransactionResponse\x12\x82\x01\n" +
+	"\bMoveItem\x125.honlader.game_control.game_interface.MoveItemRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x90\x01\n" +
+	"\x14MoveBetweenInventory\x127.honlader.game_control.game_interface.MoveBySlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x90\x01\n" +
+	"\x14MoveBetweenContainer\x127.honlader.game_control.game_interface.MoveBySlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8b\x01\n" +
+	"\x0fMoveToContainer\x127.honlader.game_control.game_interface.MoveBySlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8b\x01\n" +
+	"\x0fMoveToInventory\x127.honlader.game_control.game_interface.MoveBySlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8f\x01\n" +
+	"\x13MoveToCraftingTable\x127.honlader.game_control.game_interface.MoveBySlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x91\x01\n" +
+	"\x15MoveFromCraftingTable\x127.honlader.game_control.game_interface.MoveBySlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x82\x01\n" +
+	"\bSwapItem\x125.honlader.game_control.game_interface.MoveItemRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x90\x01\n" +
+	"\x14SwapBetweenInventory\x127.honlader.game_control.game_interface.MoveBySlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x99\x01\n" +
+	"\x1dSwapInventoryBetweenContainer\x127.honlader.game_control.game_interface.MoveBySlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x82\x01\n" +
+	"\bDropItem\x125.honlader.game_control.game_interface.DropItemRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8b\x01\n" +
+	"\x11DropInventoryItem\x125.honlader.game_control.game_interface.DropSlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8b\x01\n" +
+	"\x11DropContainerItem\x125.honlader.game_control.game_interface.DropSlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8d\x01\n" +
+	"\x0fGetCreativeItem\x129.honlader.game_control.game_interface.CreativeItemRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x98\x01\n" +
+	"\x1aGetCreativeItemToInventory\x129.honlader.game_control.game_interface.CreativeItemRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x86\x01\n" +
 	"\n" +
-	"RenameItem\x127.redlader.game_control.game_interface.RenameItemRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8f\x01\n" +
-	"\x13RenameInventoryItem\x127.redlader.game_control.game_interface.RenameSlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x80\x01\n" +
-	"\aLooming\x124.redlader.game_control.game_interface.LoomingRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8d\x01\n" +
-	"\x14LoomingFromInventory\x124.redlader.game_control.game_interface.LoomingRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x82\x01\n" +
-	"\bCrafting\x125.redlader.game_control.game_interface.CraftingRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x82\x01\n" +
-	"\bTrimming\x125.redlader.game_control.game_interface.TrimmingRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8f\x01\n" +
-	"\x15TrimmingFromInventory\x125.redlader.game_control.game_interface.TrimmingRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x8c\x01\n" +
-	"\rBeaconPayment\x12:.redlader.game_control.game_interface.BeaconPaymentRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x9d\x01\n" +
-	"\x1aBeaconPaymentFromInventory\x12>.redlader.game_control.game_interface.BeaconPaymentSlotRequest\x1a?.redlader.game_control.game_interface.TransactionActionResponse\x12\x94\x01\n" +
-	"\x11CommitTransaction\x12>.redlader.game_control.game_interface.CommitTransactionRequest\x1a?.redlader.game_control.game_interface.CommitTransactionResponse\x12\xa4\x01\n" +
-	"\x19CommitItemStackOperations\x12F.redlader.game_control.game_interface.CommitItemStackOperationsRequest\x1a?.redlader.game_control.game_interface.CommitTransactionResponse\x12\x97\x01\n" +
-	"\x12DiscardTransaction\x12?.redlader.game_control.game_interface.DiscardTransactionRequest\x1a@.redlader.game_control.game_interface.DiscardTransactionResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"RenameItem\x127.honlader.game_control.game_interface.RenameItemRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8f\x01\n" +
+	"\x13RenameInventoryItem\x127.honlader.game_control.game_interface.RenameSlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x80\x01\n" +
+	"\aLooming\x124.honlader.game_control.game_interface.LoomingRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8d\x01\n" +
+	"\x14LoomingFromInventory\x124.honlader.game_control.game_interface.LoomingRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x82\x01\n" +
+	"\bCrafting\x125.honlader.game_control.game_interface.CraftingRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x82\x01\n" +
+	"\bTrimming\x125.honlader.game_control.game_interface.TrimmingRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8f\x01\n" +
+	"\x15TrimmingFromInventory\x125.honlader.game_control.game_interface.TrimmingRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x8c\x01\n" +
+	"\rBeaconPayment\x12:.honlader.game_control.game_interface.BeaconPaymentRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x9d\x01\n" +
+	"\x1aBeaconPaymentFromInventory\x12>.honlader.game_control.game_interface.BeaconPaymentSlotRequest\x1a?.honlader.game_control.game_interface.TransactionActionResponse\x12\x94\x01\n" +
+	"\x11CommitTransaction\x12>.honlader.game_control.game_interface.CommitTransactionRequest\x1a?.honlader.game_control.game_interface.CommitTransactionResponse\x12\xa4\x01\n" +
+	"\x19CommitItemStackOperations\x12F.honlader.game_control.game_interface.CommitItemStackOperationsRequest\x1a?.honlader.game_control.game_interface.CommitTransactionResponse\x12\x97\x01\n" +
+	"\x12DiscardTransaction\x12?.honlader.game_control.game_interface.DiscardTransactionRequest\x1a@.honlader.game_control.game_interface.DiscardTransactionResponseB[ZYgithub.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_item_stack_transaction_proto_rawDescOnce sync.Once
@@ -4000,189 +4000,189 @@ func file_game_control_game_interface_item_stack_transaction_proto_rawDescGZIP()
 
 var file_game_control_game_interface_item_stack_transaction_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
 var file_game_control_game_interface_item_stack_transaction_proto_goTypes = []any{
-	(*ExpectedNewItem)(nil),                        // 0: redlader.game_control.game_interface.ExpectedNewItem
-	(*ItemNewType)(nil),                            // 1: redlader.game_control.game_interface.ItemNewType
-	(*ItemNewBlockRuntimeID)(nil),                  // 2: redlader.game_control.game_interface.ItemNewBlockRuntimeID
-	(*ItemNewNBTData)(nil),                         // 3: redlader.game_control.game_interface.ItemNewNBTData
-	(*ItemNewComponent)(nil),                       // 4: redlader.game_control.game_interface.ItemNewComponent
-	(*OpenTransactionRequest)(nil),                 // 5: redlader.game_control.game_interface.OpenTransactionRequest
-	(*OpenTransactionResponse)(nil),                // 6: redlader.game_control.game_interface.OpenTransactionResponse
-	(*TransactionRef)(nil),                         // 7: redlader.game_control.game_interface.TransactionRef
-	(*TransactionActionResponse)(nil),              // 8: redlader.game_control.game_interface.TransactionActionResponse
-	(*MoveItemRequest)(nil),                        // 9: redlader.game_control.game_interface.MoveItemRequest
-	(*MoveBySlotRequest)(nil),                      // 10: redlader.game_control.game_interface.MoveBySlotRequest
-	(*DropItemRequest)(nil),                        // 11: redlader.game_control.game_interface.DropItemRequest
-	(*DropSlotRequest)(nil),                        // 12: redlader.game_control.game_interface.DropSlotRequest
-	(*CreativeItemRequest)(nil),                    // 13: redlader.game_control.game_interface.CreativeItemRequest
-	(*RenameItemRequest)(nil),                      // 14: redlader.game_control.game_interface.RenameItemRequest
-	(*RenameSlotRequest)(nil),                      // 15: redlader.game_control.game_interface.RenameSlotRequest
-	(*LoomingRequest)(nil),                         // 16: redlader.game_control.game_interface.LoomingRequest
-	(*CraftingRequest)(nil),                        // 17: redlader.game_control.game_interface.CraftingRequest
-	(*TrimmingRequest)(nil),                        // 18: redlader.game_control.game_interface.TrimmingRequest
-	(*BeaconPaymentRequest)(nil),                   // 19: redlader.game_control.game_interface.BeaconPaymentRequest
-	(*BeaconPaymentSlotRequest)(nil),               // 20: redlader.game_control.game_interface.BeaconPaymentSlotRequest
-	(*MoveItemOperation)(nil),                      // 21: redlader.game_control.game_interface.MoveItemOperation
-	(*MoveBetweenInventoryOperation)(nil),          // 22: redlader.game_control.game_interface.MoveBetweenInventoryOperation
-	(*MoveBetweenContainerOperation)(nil),          // 23: redlader.game_control.game_interface.MoveBetweenContainerOperation
-	(*MoveToContainerOperation)(nil),               // 24: redlader.game_control.game_interface.MoveToContainerOperation
-	(*MoveToInventoryOperation)(nil),               // 25: redlader.game_control.game_interface.MoveToInventoryOperation
-	(*MoveToCraftingTableOperation)(nil),           // 26: redlader.game_control.game_interface.MoveToCraftingTableOperation
-	(*MoveFromCraftingTableOperation)(nil),         // 27: redlader.game_control.game_interface.MoveFromCraftingTableOperation
-	(*SwapItemOperation)(nil),                      // 28: redlader.game_control.game_interface.SwapItemOperation
-	(*SwapBetweenInventoryOperation)(nil),          // 29: redlader.game_control.game_interface.SwapBetweenInventoryOperation
-	(*SwapInventoryBetweenContainerOperation)(nil), // 30: redlader.game_control.game_interface.SwapInventoryBetweenContainerOperation
-	(*DropItemOperation)(nil),                      // 31: redlader.game_control.game_interface.DropItemOperation
-	(*DropInventoryItemOperation)(nil),             // 32: redlader.game_control.game_interface.DropInventoryItemOperation
-	(*DropContainerItemOperation)(nil),             // 33: redlader.game_control.game_interface.DropContainerItemOperation
-	(*GetCreativeItemOperation)(nil),               // 34: redlader.game_control.game_interface.GetCreativeItemOperation
-	(*GetCreativeItemToInventoryOperation)(nil),    // 35: redlader.game_control.game_interface.GetCreativeItemToInventoryOperation
-	(*RenameItemOperation)(nil),                    // 36: redlader.game_control.game_interface.RenameItemOperation
-	(*RenameInventoryItemOperation)(nil),           // 37: redlader.game_control.game_interface.RenameInventoryItemOperation
-	(*LoomingOperation)(nil),                       // 38: redlader.game_control.game_interface.LoomingOperation
-	(*LoomingFromInventoryOperation)(nil),          // 39: redlader.game_control.game_interface.LoomingFromInventoryOperation
-	(*CraftingOperation)(nil),                      // 40: redlader.game_control.game_interface.CraftingOperation
-	(*TrimmingOperation)(nil),                      // 41: redlader.game_control.game_interface.TrimmingOperation
-	(*TrimmingFromInventoryOperation)(nil),         // 42: redlader.game_control.game_interface.TrimmingFromInventoryOperation
-	(*BeaconPaymentOperation)(nil),                 // 43: redlader.game_control.game_interface.BeaconPaymentOperation
-	(*BeaconPaymentFromInventoryOperation)(nil),    // 44: redlader.game_control.game_interface.BeaconPaymentFromInventoryOperation
-	(*ItemStackOperation)(nil),                     // 45: redlader.game_control.game_interface.ItemStackOperation
-	(*CommitItemStackOperationsRequest)(nil),       // 46: redlader.game_control.game_interface.CommitItemStackOperationsRequest
-	(*CommitTransactionRequest)(nil),               // 47: redlader.game_control.game_interface.CommitTransactionRequest
-	(*CommitTransactionResponse)(nil),              // 48: redlader.game_control.game_interface.CommitTransactionResponse
-	(*DiscardTransactionRequest)(nil),              // 49: redlader.game_control.game_interface.DiscardTransactionRequest
-	(*DiscardTransactionResponse)(nil),             // 50: redlader.game_control.game_interface.DiscardTransactionResponse
-	nil,                                            // 51: redlader.game_control.game_interface.ItemNewNBTData.NBTDataEntry
-	(*resources_control.SlotLocation)(nil),         // 52: redlader.game_control.resources_control.SlotLocation
+	(*ExpectedNewItem)(nil),                        // 0: honlader.game_control.game_interface.ExpectedNewItem
+	(*ItemNewType)(nil),                            // 1: honlader.game_control.game_interface.ItemNewType
+	(*ItemNewBlockRuntimeID)(nil),                  // 2: honlader.game_control.game_interface.ItemNewBlockRuntimeID
+	(*ItemNewNBTData)(nil),                         // 3: honlader.game_control.game_interface.ItemNewNBTData
+	(*ItemNewComponent)(nil),                       // 4: honlader.game_control.game_interface.ItemNewComponent
+	(*OpenTransactionRequest)(nil),                 // 5: honlader.game_control.game_interface.OpenTransactionRequest
+	(*OpenTransactionResponse)(nil),                // 6: honlader.game_control.game_interface.OpenTransactionResponse
+	(*TransactionRef)(nil),                         // 7: honlader.game_control.game_interface.TransactionRef
+	(*TransactionActionResponse)(nil),              // 8: honlader.game_control.game_interface.TransactionActionResponse
+	(*MoveItemRequest)(nil),                        // 9: honlader.game_control.game_interface.MoveItemRequest
+	(*MoveBySlotRequest)(nil),                      // 10: honlader.game_control.game_interface.MoveBySlotRequest
+	(*DropItemRequest)(nil),                        // 11: honlader.game_control.game_interface.DropItemRequest
+	(*DropSlotRequest)(nil),                        // 12: honlader.game_control.game_interface.DropSlotRequest
+	(*CreativeItemRequest)(nil),                    // 13: honlader.game_control.game_interface.CreativeItemRequest
+	(*RenameItemRequest)(nil),                      // 14: honlader.game_control.game_interface.RenameItemRequest
+	(*RenameSlotRequest)(nil),                      // 15: honlader.game_control.game_interface.RenameSlotRequest
+	(*LoomingRequest)(nil),                         // 16: honlader.game_control.game_interface.LoomingRequest
+	(*CraftingRequest)(nil),                        // 17: honlader.game_control.game_interface.CraftingRequest
+	(*TrimmingRequest)(nil),                        // 18: honlader.game_control.game_interface.TrimmingRequest
+	(*BeaconPaymentRequest)(nil),                   // 19: honlader.game_control.game_interface.BeaconPaymentRequest
+	(*BeaconPaymentSlotRequest)(nil),               // 20: honlader.game_control.game_interface.BeaconPaymentSlotRequest
+	(*MoveItemOperation)(nil),                      // 21: honlader.game_control.game_interface.MoveItemOperation
+	(*MoveBetweenInventoryOperation)(nil),          // 22: honlader.game_control.game_interface.MoveBetweenInventoryOperation
+	(*MoveBetweenContainerOperation)(nil),          // 23: honlader.game_control.game_interface.MoveBetweenContainerOperation
+	(*MoveToContainerOperation)(nil),               // 24: honlader.game_control.game_interface.MoveToContainerOperation
+	(*MoveToInventoryOperation)(nil),               // 25: honlader.game_control.game_interface.MoveToInventoryOperation
+	(*MoveToCraftingTableOperation)(nil),           // 26: honlader.game_control.game_interface.MoveToCraftingTableOperation
+	(*MoveFromCraftingTableOperation)(nil),         // 27: honlader.game_control.game_interface.MoveFromCraftingTableOperation
+	(*SwapItemOperation)(nil),                      // 28: honlader.game_control.game_interface.SwapItemOperation
+	(*SwapBetweenInventoryOperation)(nil),          // 29: honlader.game_control.game_interface.SwapBetweenInventoryOperation
+	(*SwapInventoryBetweenContainerOperation)(nil), // 30: honlader.game_control.game_interface.SwapInventoryBetweenContainerOperation
+	(*DropItemOperation)(nil),                      // 31: honlader.game_control.game_interface.DropItemOperation
+	(*DropInventoryItemOperation)(nil),             // 32: honlader.game_control.game_interface.DropInventoryItemOperation
+	(*DropContainerItemOperation)(nil),             // 33: honlader.game_control.game_interface.DropContainerItemOperation
+	(*GetCreativeItemOperation)(nil),               // 34: honlader.game_control.game_interface.GetCreativeItemOperation
+	(*GetCreativeItemToInventoryOperation)(nil),    // 35: honlader.game_control.game_interface.GetCreativeItemToInventoryOperation
+	(*RenameItemOperation)(nil),                    // 36: honlader.game_control.game_interface.RenameItemOperation
+	(*RenameInventoryItemOperation)(nil),           // 37: honlader.game_control.game_interface.RenameInventoryItemOperation
+	(*LoomingOperation)(nil),                       // 38: honlader.game_control.game_interface.LoomingOperation
+	(*LoomingFromInventoryOperation)(nil),          // 39: honlader.game_control.game_interface.LoomingFromInventoryOperation
+	(*CraftingOperation)(nil),                      // 40: honlader.game_control.game_interface.CraftingOperation
+	(*TrimmingOperation)(nil),                      // 41: honlader.game_control.game_interface.TrimmingOperation
+	(*TrimmingFromInventoryOperation)(nil),         // 42: honlader.game_control.game_interface.TrimmingFromInventoryOperation
+	(*BeaconPaymentOperation)(nil),                 // 43: honlader.game_control.game_interface.BeaconPaymentOperation
+	(*BeaconPaymentFromInventoryOperation)(nil),    // 44: honlader.game_control.game_interface.BeaconPaymentFromInventoryOperation
+	(*ItemStackOperation)(nil),                     // 45: honlader.game_control.game_interface.ItemStackOperation
+	(*CommitItemStackOperationsRequest)(nil),       // 46: honlader.game_control.game_interface.CommitItemStackOperationsRequest
+	(*CommitTransactionRequest)(nil),               // 47: honlader.game_control.game_interface.CommitTransactionRequest
+	(*CommitTransactionResponse)(nil),              // 48: honlader.game_control.game_interface.CommitTransactionResponse
+	(*DiscardTransactionRequest)(nil),              // 49: honlader.game_control.game_interface.DiscardTransactionRequest
+	(*DiscardTransactionResponse)(nil),             // 50: honlader.game_control.game_interface.DiscardTransactionResponse
+	nil,                                            // 51: honlader.game_control.game_interface.ItemNewNBTData.NBTDataEntry
+	(*resources_control.SlotLocation)(nil),         // 52: honlader.game_control.resources_control.SlotLocation
 	(*protocol.ItemStackResponse)(nil),             // 53: mousetunnel.minecraft.protocol.item_stack.ItemStackResponse
 	(*protocol.ItemInstance)(nil),                  // 54: mousetunnel.minecraft.protocol.item.ItemInstance
 	(*packet.ItemStackRequest)(nil),                // 55: mousetunnel.minecraft.protocol.packet.item_stack_request.ItemStackRequest
 	(*structpb.Value)(nil),                         // 56: google.protobuf.Value
 }
 var file_game_control_game_interface_item_stack_transaction_proto_depIdxs = []int32{
-	1,  // 0: redlader.game_control.game_interface.ExpectedNewItem.ItemType:type_name -> redlader.game_control.game_interface.ItemNewType
-	2,  // 1: redlader.game_control.game_interface.ExpectedNewItem.BlockRuntimeID:type_name -> redlader.game_control.game_interface.ItemNewBlockRuntimeID
-	3,  // 2: redlader.game_control.game_interface.ExpectedNewItem.NBT:type_name -> redlader.game_control.game_interface.ItemNewNBTData
-	4,  // 3: redlader.game_control.game_interface.ExpectedNewItem.Component:type_name -> redlader.game_control.game_interface.ItemNewComponent
-	51, // 4: redlader.game_control.game_interface.ItemNewNBTData.NBTData:type_name -> redlader.game_control.game_interface.ItemNewNBTData.NBTDataEntry
-	52, // 5: redlader.game_control.game_interface.MoveItemRequest.Source:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 6: redlader.game_control.game_interface.MoveItemRequest.Destination:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 7: redlader.game_control.game_interface.DropItemRequest.Slot:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 8: redlader.game_control.game_interface.CreativeItemRequest.Destination:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 9: redlader.game_control.game_interface.RenameItemRequest.Slot:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 10: redlader.game_control.game_interface.LoomingRequest.Pattern:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 11: redlader.game_control.game_interface.LoomingRequest.Banner:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 12: redlader.game_control.game_interface.LoomingRequest.Dye:type_name -> redlader.game_control.resources_control.SlotLocation
-	0,  // 13: redlader.game_control.game_interface.LoomingRequest.ResultItem:type_name -> redlader.game_control.game_interface.ExpectedNewItem
-	0,  // 14: redlader.game_control.game_interface.CraftingRequest.ResultItem:type_name -> redlader.game_control.game_interface.ExpectedNewItem
-	52, // 15: redlader.game_control.game_interface.TrimmingRequest.Input:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 16: redlader.game_control.game_interface.TrimmingRequest.Material:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 17: redlader.game_control.game_interface.TrimmingRequest.Template:type_name -> redlader.game_control.resources_control.SlotLocation
-	0,  // 18: redlader.game_control.game_interface.TrimmingRequest.ResultItem:type_name -> redlader.game_control.game_interface.ExpectedNewItem
-	52, // 19: redlader.game_control.game_interface.BeaconPaymentRequest.Payment:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 20: redlader.game_control.game_interface.MoveItemOperation.Source:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 21: redlader.game_control.game_interface.MoveItemOperation.Destination:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 22: redlader.game_control.game_interface.SwapItemOperation.Source:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 23: redlader.game_control.game_interface.SwapItemOperation.Destination:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 24: redlader.game_control.game_interface.DropItemOperation.Slot:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 25: redlader.game_control.game_interface.GetCreativeItemOperation.Destination:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 26: redlader.game_control.game_interface.RenameItemOperation.Slot:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 27: redlader.game_control.game_interface.LoomingOperation.Pattern:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 28: redlader.game_control.game_interface.LoomingOperation.Banner:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 29: redlader.game_control.game_interface.LoomingOperation.Dye:type_name -> redlader.game_control.resources_control.SlotLocation
-	0,  // 30: redlader.game_control.game_interface.LoomingOperation.ResultItem:type_name -> redlader.game_control.game_interface.ExpectedNewItem
-	0,  // 31: redlader.game_control.game_interface.LoomingFromInventoryOperation.ResultItem:type_name -> redlader.game_control.game_interface.ExpectedNewItem
-	0,  // 32: redlader.game_control.game_interface.CraftingOperation.ResultItem:type_name -> redlader.game_control.game_interface.ExpectedNewItem
-	52, // 33: redlader.game_control.game_interface.TrimmingOperation.Input:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 34: redlader.game_control.game_interface.TrimmingOperation.Material:type_name -> redlader.game_control.resources_control.SlotLocation
-	52, // 35: redlader.game_control.game_interface.TrimmingOperation.Template:type_name -> redlader.game_control.resources_control.SlotLocation
-	0,  // 36: redlader.game_control.game_interface.TrimmingOperation.ResultItem:type_name -> redlader.game_control.game_interface.ExpectedNewItem
-	0,  // 37: redlader.game_control.game_interface.TrimmingFromInventoryOperation.ResultItem:type_name -> redlader.game_control.game_interface.ExpectedNewItem
-	52, // 38: redlader.game_control.game_interface.BeaconPaymentOperation.Payment:type_name -> redlader.game_control.resources_control.SlotLocation
-	21, // 39: redlader.game_control.game_interface.ItemStackOperation.MoveItem:type_name -> redlader.game_control.game_interface.MoveItemOperation
-	22, // 40: redlader.game_control.game_interface.ItemStackOperation.MoveBetweenInventory:type_name -> redlader.game_control.game_interface.MoveBetweenInventoryOperation
-	23, // 41: redlader.game_control.game_interface.ItemStackOperation.MoveBetweenContainer:type_name -> redlader.game_control.game_interface.MoveBetweenContainerOperation
-	24, // 42: redlader.game_control.game_interface.ItemStackOperation.MoveToContainer:type_name -> redlader.game_control.game_interface.MoveToContainerOperation
-	25, // 43: redlader.game_control.game_interface.ItemStackOperation.MoveToInventory:type_name -> redlader.game_control.game_interface.MoveToInventoryOperation
-	26, // 44: redlader.game_control.game_interface.ItemStackOperation.MoveToCraftingTable:type_name -> redlader.game_control.game_interface.MoveToCraftingTableOperation
-	27, // 45: redlader.game_control.game_interface.ItemStackOperation.MoveFromCraftingTable:type_name -> redlader.game_control.game_interface.MoveFromCraftingTableOperation
-	28, // 46: redlader.game_control.game_interface.ItemStackOperation.SwapItem:type_name -> redlader.game_control.game_interface.SwapItemOperation
-	29, // 47: redlader.game_control.game_interface.ItemStackOperation.SwapBetweenInventory:type_name -> redlader.game_control.game_interface.SwapBetweenInventoryOperation
-	30, // 48: redlader.game_control.game_interface.ItemStackOperation.SwapInventoryBetweenContainer:type_name -> redlader.game_control.game_interface.SwapInventoryBetweenContainerOperation
-	31, // 49: redlader.game_control.game_interface.ItemStackOperation.DropItem:type_name -> redlader.game_control.game_interface.DropItemOperation
-	32, // 50: redlader.game_control.game_interface.ItemStackOperation.DropInventoryItem:type_name -> redlader.game_control.game_interface.DropInventoryItemOperation
-	33, // 51: redlader.game_control.game_interface.ItemStackOperation.DropContainerItem:type_name -> redlader.game_control.game_interface.DropContainerItemOperation
-	34, // 52: redlader.game_control.game_interface.ItemStackOperation.GetCreativeItem:type_name -> redlader.game_control.game_interface.GetCreativeItemOperation
-	35, // 53: redlader.game_control.game_interface.ItemStackOperation.GetCreativeItemToInventory:type_name -> redlader.game_control.game_interface.GetCreativeItemToInventoryOperation
-	36, // 54: redlader.game_control.game_interface.ItemStackOperation.RenameItem:type_name -> redlader.game_control.game_interface.RenameItemOperation
-	37, // 55: redlader.game_control.game_interface.ItemStackOperation.RenameInventoryItem:type_name -> redlader.game_control.game_interface.RenameInventoryItemOperation
-	38, // 56: redlader.game_control.game_interface.ItemStackOperation.Looming:type_name -> redlader.game_control.game_interface.LoomingOperation
-	39, // 57: redlader.game_control.game_interface.ItemStackOperation.LoomingFromInventory:type_name -> redlader.game_control.game_interface.LoomingFromInventoryOperation
-	40, // 58: redlader.game_control.game_interface.ItemStackOperation.Crafting:type_name -> redlader.game_control.game_interface.CraftingOperation
-	41, // 59: redlader.game_control.game_interface.ItemStackOperation.Trimming:type_name -> redlader.game_control.game_interface.TrimmingOperation
-	42, // 60: redlader.game_control.game_interface.ItemStackOperation.TrimmingFromInventory:type_name -> redlader.game_control.game_interface.TrimmingFromInventoryOperation
-	43, // 61: redlader.game_control.game_interface.ItemStackOperation.BeaconPayment:type_name -> redlader.game_control.game_interface.BeaconPaymentOperation
-	44, // 62: redlader.game_control.game_interface.ItemStackOperation.BeaconPaymentFromInventory:type_name -> redlader.game_control.game_interface.BeaconPaymentFromInventoryOperation
-	45, // 63: redlader.game_control.game_interface.CommitItemStackOperationsRequest.Operations:type_name -> redlader.game_control.game_interface.ItemStackOperation
-	53, // 64: redlader.game_control.game_interface.CommitTransactionResponse.Responses:type_name -> mousetunnel.minecraft.protocol.item_stack.ItemStackResponse
-	54, // 65: redlader.game_control.game_interface.CommitTransactionResponse.Operations:type_name -> mousetunnel.minecraft.protocol.item.ItemInstance
-	55, // 66: redlader.game_control.game_interface.CommitTransactionResponse.Packet:type_name -> mousetunnel.minecraft.protocol.packet.item_stack_request.ItemStackRequest
-	56, // 67: redlader.game_control.game_interface.ItemNewNBTData.NBTDataEntry.value:type_name -> google.protobuf.Value
-	5,  // 68: redlader.game_control.game_interface.ItemStackTransactionService.OpenTransaction:input_type -> redlader.game_control.game_interface.OpenTransactionRequest
-	9,  // 69: redlader.game_control.game_interface.ItemStackTransactionService.MoveItem:input_type -> redlader.game_control.game_interface.MoveItemRequest
-	10, // 70: redlader.game_control.game_interface.ItemStackTransactionService.MoveBetweenInventory:input_type -> redlader.game_control.game_interface.MoveBySlotRequest
-	10, // 71: redlader.game_control.game_interface.ItemStackTransactionService.MoveBetweenContainer:input_type -> redlader.game_control.game_interface.MoveBySlotRequest
-	10, // 72: redlader.game_control.game_interface.ItemStackTransactionService.MoveToContainer:input_type -> redlader.game_control.game_interface.MoveBySlotRequest
-	10, // 73: redlader.game_control.game_interface.ItemStackTransactionService.MoveToInventory:input_type -> redlader.game_control.game_interface.MoveBySlotRequest
-	10, // 74: redlader.game_control.game_interface.ItemStackTransactionService.MoveToCraftingTable:input_type -> redlader.game_control.game_interface.MoveBySlotRequest
-	10, // 75: redlader.game_control.game_interface.ItemStackTransactionService.MoveFromCraftingTable:input_type -> redlader.game_control.game_interface.MoveBySlotRequest
-	9,  // 76: redlader.game_control.game_interface.ItemStackTransactionService.SwapItem:input_type -> redlader.game_control.game_interface.MoveItemRequest
-	10, // 77: redlader.game_control.game_interface.ItemStackTransactionService.SwapBetweenInventory:input_type -> redlader.game_control.game_interface.MoveBySlotRequest
-	10, // 78: redlader.game_control.game_interface.ItemStackTransactionService.SwapInventoryBetweenContainer:input_type -> redlader.game_control.game_interface.MoveBySlotRequest
-	11, // 79: redlader.game_control.game_interface.ItemStackTransactionService.DropItem:input_type -> redlader.game_control.game_interface.DropItemRequest
-	12, // 80: redlader.game_control.game_interface.ItemStackTransactionService.DropInventoryItem:input_type -> redlader.game_control.game_interface.DropSlotRequest
-	12, // 81: redlader.game_control.game_interface.ItemStackTransactionService.DropContainerItem:input_type -> redlader.game_control.game_interface.DropSlotRequest
-	13, // 82: redlader.game_control.game_interface.ItemStackTransactionService.GetCreativeItem:input_type -> redlader.game_control.game_interface.CreativeItemRequest
-	13, // 83: redlader.game_control.game_interface.ItemStackTransactionService.GetCreativeItemToInventory:input_type -> redlader.game_control.game_interface.CreativeItemRequest
-	14, // 84: redlader.game_control.game_interface.ItemStackTransactionService.RenameItem:input_type -> redlader.game_control.game_interface.RenameItemRequest
-	15, // 85: redlader.game_control.game_interface.ItemStackTransactionService.RenameInventoryItem:input_type -> redlader.game_control.game_interface.RenameSlotRequest
-	16, // 86: redlader.game_control.game_interface.ItemStackTransactionService.Looming:input_type -> redlader.game_control.game_interface.LoomingRequest
-	16, // 87: redlader.game_control.game_interface.ItemStackTransactionService.LoomingFromInventory:input_type -> redlader.game_control.game_interface.LoomingRequest
-	17, // 88: redlader.game_control.game_interface.ItemStackTransactionService.Crafting:input_type -> redlader.game_control.game_interface.CraftingRequest
-	18, // 89: redlader.game_control.game_interface.ItemStackTransactionService.Trimming:input_type -> redlader.game_control.game_interface.TrimmingRequest
-	18, // 90: redlader.game_control.game_interface.ItemStackTransactionService.TrimmingFromInventory:input_type -> redlader.game_control.game_interface.TrimmingRequest
-	19, // 91: redlader.game_control.game_interface.ItemStackTransactionService.BeaconPayment:input_type -> redlader.game_control.game_interface.BeaconPaymentRequest
-	20, // 92: redlader.game_control.game_interface.ItemStackTransactionService.BeaconPaymentFromInventory:input_type -> redlader.game_control.game_interface.BeaconPaymentSlotRequest
-	47, // 93: redlader.game_control.game_interface.ItemStackTransactionService.CommitTransaction:input_type -> redlader.game_control.game_interface.CommitTransactionRequest
-	46, // 94: redlader.game_control.game_interface.ItemStackTransactionService.CommitItemStackOperations:input_type -> redlader.game_control.game_interface.CommitItemStackOperationsRequest
-	49, // 95: redlader.game_control.game_interface.ItemStackTransactionService.DiscardTransaction:input_type -> redlader.game_control.game_interface.DiscardTransactionRequest
-	6,  // 96: redlader.game_control.game_interface.ItemStackTransactionService.OpenTransaction:output_type -> redlader.game_control.game_interface.OpenTransactionResponse
-	8,  // 97: redlader.game_control.game_interface.ItemStackTransactionService.MoveItem:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 98: redlader.game_control.game_interface.ItemStackTransactionService.MoveBetweenInventory:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 99: redlader.game_control.game_interface.ItemStackTransactionService.MoveBetweenContainer:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 100: redlader.game_control.game_interface.ItemStackTransactionService.MoveToContainer:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 101: redlader.game_control.game_interface.ItemStackTransactionService.MoveToInventory:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 102: redlader.game_control.game_interface.ItemStackTransactionService.MoveToCraftingTable:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 103: redlader.game_control.game_interface.ItemStackTransactionService.MoveFromCraftingTable:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 104: redlader.game_control.game_interface.ItemStackTransactionService.SwapItem:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 105: redlader.game_control.game_interface.ItemStackTransactionService.SwapBetweenInventory:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 106: redlader.game_control.game_interface.ItemStackTransactionService.SwapInventoryBetweenContainer:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 107: redlader.game_control.game_interface.ItemStackTransactionService.DropItem:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 108: redlader.game_control.game_interface.ItemStackTransactionService.DropInventoryItem:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 109: redlader.game_control.game_interface.ItemStackTransactionService.DropContainerItem:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 110: redlader.game_control.game_interface.ItemStackTransactionService.GetCreativeItem:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 111: redlader.game_control.game_interface.ItemStackTransactionService.GetCreativeItemToInventory:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 112: redlader.game_control.game_interface.ItemStackTransactionService.RenameItem:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 113: redlader.game_control.game_interface.ItemStackTransactionService.RenameInventoryItem:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 114: redlader.game_control.game_interface.ItemStackTransactionService.Looming:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 115: redlader.game_control.game_interface.ItemStackTransactionService.LoomingFromInventory:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 116: redlader.game_control.game_interface.ItemStackTransactionService.Crafting:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 117: redlader.game_control.game_interface.ItemStackTransactionService.Trimming:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 118: redlader.game_control.game_interface.ItemStackTransactionService.TrimmingFromInventory:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 119: redlader.game_control.game_interface.ItemStackTransactionService.BeaconPayment:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	8,  // 120: redlader.game_control.game_interface.ItemStackTransactionService.BeaconPaymentFromInventory:output_type -> redlader.game_control.game_interface.TransactionActionResponse
-	48, // 121: redlader.game_control.game_interface.ItemStackTransactionService.CommitTransaction:output_type -> redlader.game_control.game_interface.CommitTransactionResponse
-	48, // 122: redlader.game_control.game_interface.ItemStackTransactionService.CommitItemStackOperations:output_type -> redlader.game_control.game_interface.CommitTransactionResponse
-	50, // 123: redlader.game_control.game_interface.ItemStackTransactionService.DiscardTransaction:output_type -> redlader.game_control.game_interface.DiscardTransactionResponse
+	1,  // 0: honlader.game_control.game_interface.ExpectedNewItem.ItemType:type_name -> honlader.game_control.game_interface.ItemNewType
+	2,  // 1: honlader.game_control.game_interface.ExpectedNewItem.BlockRuntimeID:type_name -> honlader.game_control.game_interface.ItemNewBlockRuntimeID
+	3,  // 2: honlader.game_control.game_interface.ExpectedNewItem.NBT:type_name -> honlader.game_control.game_interface.ItemNewNBTData
+	4,  // 3: honlader.game_control.game_interface.ExpectedNewItem.Component:type_name -> honlader.game_control.game_interface.ItemNewComponent
+	51, // 4: honlader.game_control.game_interface.ItemNewNBTData.NBTData:type_name -> honlader.game_control.game_interface.ItemNewNBTData.NBTDataEntry
+	52, // 5: honlader.game_control.game_interface.MoveItemRequest.Source:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 6: honlader.game_control.game_interface.MoveItemRequest.Destination:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 7: honlader.game_control.game_interface.DropItemRequest.Slot:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 8: honlader.game_control.game_interface.CreativeItemRequest.Destination:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 9: honlader.game_control.game_interface.RenameItemRequest.Slot:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 10: honlader.game_control.game_interface.LoomingRequest.Pattern:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 11: honlader.game_control.game_interface.LoomingRequest.Banner:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 12: honlader.game_control.game_interface.LoomingRequest.Dye:type_name -> honlader.game_control.resources_control.SlotLocation
+	0,  // 13: honlader.game_control.game_interface.LoomingRequest.ResultItem:type_name -> honlader.game_control.game_interface.ExpectedNewItem
+	0,  // 14: honlader.game_control.game_interface.CraftingRequest.ResultItem:type_name -> honlader.game_control.game_interface.ExpectedNewItem
+	52, // 15: honlader.game_control.game_interface.TrimmingRequest.Input:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 16: honlader.game_control.game_interface.TrimmingRequest.Material:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 17: honlader.game_control.game_interface.TrimmingRequest.Template:type_name -> honlader.game_control.resources_control.SlotLocation
+	0,  // 18: honlader.game_control.game_interface.TrimmingRequest.ResultItem:type_name -> honlader.game_control.game_interface.ExpectedNewItem
+	52, // 19: honlader.game_control.game_interface.BeaconPaymentRequest.Payment:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 20: honlader.game_control.game_interface.MoveItemOperation.Source:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 21: honlader.game_control.game_interface.MoveItemOperation.Destination:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 22: honlader.game_control.game_interface.SwapItemOperation.Source:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 23: honlader.game_control.game_interface.SwapItemOperation.Destination:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 24: honlader.game_control.game_interface.DropItemOperation.Slot:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 25: honlader.game_control.game_interface.GetCreativeItemOperation.Destination:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 26: honlader.game_control.game_interface.RenameItemOperation.Slot:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 27: honlader.game_control.game_interface.LoomingOperation.Pattern:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 28: honlader.game_control.game_interface.LoomingOperation.Banner:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 29: honlader.game_control.game_interface.LoomingOperation.Dye:type_name -> honlader.game_control.resources_control.SlotLocation
+	0,  // 30: honlader.game_control.game_interface.LoomingOperation.ResultItem:type_name -> honlader.game_control.game_interface.ExpectedNewItem
+	0,  // 31: honlader.game_control.game_interface.LoomingFromInventoryOperation.ResultItem:type_name -> honlader.game_control.game_interface.ExpectedNewItem
+	0,  // 32: honlader.game_control.game_interface.CraftingOperation.ResultItem:type_name -> honlader.game_control.game_interface.ExpectedNewItem
+	52, // 33: honlader.game_control.game_interface.TrimmingOperation.Input:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 34: honlader.game_control.game_interface.TrimmingOperation.Material:type_name -> honlader.game_control.resources_control.SlotLocation
+	52, // 35: honlader.game_control.game_interface.TrimmingOperation.Template:type_name -> honlader.game_control.resources_control.SlotLocation
+	0,  // 36: honlader.game_control.game_interface.TrimmingOperation.ResultItem:type_name -> honlader.game_control.game_interface.ExpectedNewItem
+	0,  // 37: honlader.game_control.game_interface.TrimmingFromInventoryOperation.ResultItem:type_name -> honlader.game_control.game_interface.ExpectedNewItem
+	52, // 38: honlader.game_control.game_interface.BeaconPaymentOperation.Payment:type_name -> honlader.game_control.resources_control.SlotLocation
+	21, // 39: honlader.game_control.game_interface.ItemStackOperation.MoveItem:type_name -> honlader.game_control.game_interface.MoveItemOperation
+	22, // 40: honlader.game_control.game_interface.ItemStackOperation.MoveBetweenInventory:type_name -> honlader.game_control.game_interface.MoveBetweenInventoryOperation
+	23, // 41: honlader.game_control.game_interface.ItemStackOperation.MoveBetweenContainer:type_name -> honlader.game_control.game_interface.MoveBetweenContainerOperation
+	24, // 42: honlader.game_control.game_interface.ItemStackOperation.MoveToContainer:type_name -> honlader.game_control.game_interface.MoveToContainerOperation
+	25, // 43: honlader.game_control.game_interface.ItemStackOperation.MoveToInventory:type_name -> honlader.game_control.game_interface.MoveToInventoryOperation
+	26, // 44: honlader.game_control.game_interface.ItemStackOperation.MoveToCraftingTable:type_name -> honlader.game_control.game_interface.MoveToCraftingTableOperation
+	27, // 45: honlader.game_control.game_interface.ItemStackOperation.MoveFromCraftingTable:type_name -> honlader.game_control.game_interface.MoveFromCraftingTableOperation
+	28, // 46: honlader.game_control.game_interface.ItemStackOperation.SwapItem:type_name -> honlader.game_control.game_interface.SwapItemOperation
+	29, // 47: honlader.game_control.game_interface.ItemStackOperation.SwapBetweenInventory:type_name -> honlader.game_control.game_interface.SwapBetweenInventoryOperation
+	30, // 48: honlader.game_control.game_interface.ItemStackOperation.SwapInventoryBetweenContainer:type_name -> honlader.game_control.game_interface.SwapInventoryBetweenContainerOperation
+	31, // 49: honlader.game_control.game_interface.ItemStackOperation.DropItem:type_name -> honlader.game_control.game_interface.DropItemOperation
+	32, // 50: honlader.game_control.game_interface.ItemStackOperation.DropInventoryItem:type_name -> honlader.game_control.game_interface.DropInventoryItemOperation
+	33, // 51: honlader.game_control.game_interface.ItemStackOperation.DropContainerItem:type_name -> honlader.game_control.game_interface.DropContainerItemOperation
+	34, // 52: honlader.game_control.game_interface.ItemStackOperation.GetCreativeItem:type_name -> honlader.game_control.game_interface.GetCreativeItemOperation
+	35, // 53: honlader.game_control.game_interface.ItemStackOperation.GetCreativeItemToInventory:type_name -> honlader.game_control.game_interface.GetCreativeItemToInventoryOperation
+	36, // 54: honlader.game_control.game_interface.ItemStackOperation.RenameItem:type_name -> honlader.game_control.game_interface.RenameItemOperation
+	37, // 55: honlader.game_control.game_interface.ItemStackOperation.RenameInventoryItem:type_name -> honlader.game_control.game_interface.RenameInventoryItemOperation
+	38, // 56: honlader.game_control.game_interface.ItemStackOperation.Looming:type_name -> honlader.game_control.game_interface.LoomingOperation
+	39, // 57: honlader.game_control.game_interface.ItemStackOperation.LoomingFromInventory:type_name -> honlader.game_control.game_interface.LoomingFromInventoryOperation
+	40, // 58: honlader.game_control.game_interface.ItemStackOperation.Crafting:type_name -> honlader.game_control.game_interface.CraftingOperation
+	41, // 59: honlader.game_control.game_interface.ItemStackOperation.Trimming:type_name -> honlader.game_control.game_interface.TrimmingOperation
+	42, // 60: honlader.game_control.game_interface.ItemStackOperation.TrimmingFromInventory:type_name -> honlader.game_control.game_interface.TrimmingFromInventoryOperation
+	43, // 61: honlader.game_control.game_interface.ItemStackOperation.BeaconPayment:type_name -> honlader.game_control.game_interface.BeaconPaymentOperation
+	44, // 62: honlader.game_control.game_interface.ItemStackOperation.BeaconPaymentFromInventory:type_name -> honlader.game_control.game_interface.BeaconPaymentFromInventoryOperation
+	45, // 63: honlader.game_control.game_interface.CommitItemStackOperationsRequest.Operations:type_name -> honlader.game_control.game_interface.ItemStackOperation
+	53, // 64: honlader.game_control.game_interface.CommitTransactionResponse.Responses:type_name -> mousetunnel.minecraft.protocol.item_stack.ItemStackResponse
+	54, // 65: honlader.game_control.game_interface.CommitTransactionResponse.Operations:type_name -> mousetunnel.minecraft.protocol.item.ItemInstance
+	55, // 66: honlader.game_control.game_interface.CommitTransactionResponse.Packet:type_name -> mousetunnel.minecraft.protocol.packet.item_stack_request.ItemStackRequest
+	56, // 67: honlader.game_control.game_interface.ItemNewNBTData.NBTDataEntry.value:type_name -> google.protobuf.Value
+	5,  // 68: honlader.game_control.game_interface.ItemStackTransactionService.OpenTransaction:input_type -> honlader.game_control.game_interface.OpenTransactionRequest
+	9,  // 69: honlader.game_control.game_interface.ItemStackTransactionService.MoveItem:input_type -> honlader.game_control.game_interface.MoveItemRequest
+	10, // 70: honlader.game_control.game_interface.ItemStackTransactionService.MoveBetweenInventory:input_type -> honlader.game_control.game_interface.MoveBySlotRequest
+	10, // 71: honlader.game_control.game_interface.ItemStackTransactionService.MoveBetweenContainer:input_type -> honlader.game_control.game_interface.MoveBySlotRequest
+	10, // 72: honlader.game_control.game_interface.ItemStackTransactionService.MoveToContainer:input_type -> honlader.game_control.game_interface.MoveBySlotRequest
+	10, // 73: honlader.game_control.game_interface.ItemStackTransactionService.MoveToInventory:input_type -> honlader.game_control.game_interface.MoveBySlotRequest
+	10, // 74: honlader.game_control.game_interface.ItemStackTransactionService.MoveToCraftingTable:input_type -> honlader.game_control.game_interface.MoveBySlotRequest
+	10, // 75: honlader.game_control.game_interface.ItemStackTransactionService.MoveFromCraftingTable:input_type -> honlader.game_control.game_interface.MoveBySlotRequest
+	9,  // 76: honlader.game_control.game_interface.ItemStackTransactionService.SwapItem:input_type -> honlader.game_control.game_interface.MoveItemRequest
+	10, // 77: honlader.game_control.game_interface.ItemStackTransactionService.SwapBetweenInventory:input_type -> honlader.game_control.game_interface.MoveBySlotRequest
+	10, // 78: honlader.game_control.game_interface.ItemStackTransactionService.SwapInventoryBetweenContainer:input_type -> honlader.game_control.game_interface.MoveBySlotRequest
+	11, // 79: honlader.game_control.game_interface.ItemStackTransactionService.DropItem:input_type -> honlader.game_control.game_interface.DropItemRequest
+	12, // 80: honlader.game_control.game_interface.ItemStackTransactionService.DropInventoryItem:input_type -> honlader.game_control.game_interface.DropSlotRequest
+	12, // 81: honlader.game_control.game_interface.ItemStackTransactionService.DropContainerItem:input_type -> honlader.game_control.game_interface.DropSlotRequest
+	13, // 82: honlader.game_control.game_interface.ItemStackTransactionService.GetCreativeItem:input_type -> honlader.game_control.game_interface.CreativeItemRequest
+	13, // 83: honlader.game_control.game_interface.ItemStackTransactionService.GetCreativeItemToInventory:input_type -> honlader.game_control.game_interface.CreativeItemRequest
+	14, // 84: honlader.game_control.game_interface.ItemStackTransactionService.RenameItem:input_type -> honlader.game_control.game_interface.RenameItemRequest
+	15, // 85: honlader.game_control.game_interface.ItemStackTransactionService.RenameInventoryItem:input_type -> honlader.game_control.game_interface.RenameSlotRequest
+	16, // 86: honlader.game_control.game_interface.ItemStackTransactionService.Looming:input_type -> honlader.game_control.game_interface.LoomingRequest
+	16, // 87: honlader.game_control.game_interface.ItemStackTransactionService.LoomingFromInventory:input_type -> honlader.game_control.game_interface.LoomingRequest
+	17, // 88: honlader.game_control.game_interface.ItemStackTransactionService.Crafting:input_type -> honlader.game_control.game_interface.CraftingRequest
+	18, // 89: honlader.game_control.game_interface.ItemStackTransactionService.Trimming:input_type -> honlader.game_control.game_interface.TrimmingRequest
+	18, // 90: honlader.game_control.game_interface.ItemStackTransactionService.TrimmingFromInventory:input_type -> honlader.game_control.game_interface.TrimmingRequest
+	19, // 91: honlader.game_control.game_interface.ItemStackTransactionService.BeaconPayment:input_type -> honlader.game_control.game_interface.BeaconPaymentRequest
+	20, // 92: honlader.game_control.game_interface.ItemStackTransactionService.BeaconPaymentFromInventory:input_type -> honlader.game_control.game_interface.BeaconPaymentSlotRequest
+	47, // 93: honlader.game_control.game_interface.ItemStackTransactionService.CommitTransaction:input_type -> honlader.game_control.game_interface.CommitTransactionRequest
+	46, // 94: honlader.game_control.game_interface.ItemStackTransactionService.CommitItemStackOperations:input_type -> honlader.game_control.game_interface.CommitItemStackOperationsRequest
+	49, // 95: honlader.game_control.game_interface.ItemStackTransactionService.DiscardTransaction:input_type -> honlader.game_control.game_interface.DiscardTransactionRequest
+	6,  // 96: honlader.game_control.game_interface.ItemStackTransactionService.OpenTransaction:output_type -> honlader.game_control.game_interface.OpenTransactionResponse
+	8,  // 97: honlader.game_control.game_interface.ItemStackTransactionService.MoveItem:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 98: honlader.game_control.game_interface.ItemStackTransactionService.MoveBetweenInventory:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 99: honlader.game_control.game_interface.ItemStackTransactionService.MoveBetweenContainer:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 100: honlader.game_control.game_interface.ItemStackTransactionService.MoveToContainer:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 101: honlader.game_control.game_interface.ItemStackTransactionService.MoveToInventory:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 102: honlader.game_control.game_interface.ItemStackTransactionService.MoveToCraftingTable:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 103: honlader.game_control.game_interface.ItemStackTransactionService.MoveFromCraftingTable:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 104: honlader.game_control.game_interface.ItemStackTransactionService.SwapItem:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 105: honlader.game_control.game_interface.ItemStackTransactionService.SwapBetweenInventory:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 106: honlader.game_control.game_interface.ItemStackTransactionService.SwapInventoryBetweenContainer:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 107: honlader.game_control.game_interface.ItemStackTransactionService.DropItem:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 108: honlader.game_control.game_interface.ItemStackTransactionService.DropInventoryItem:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 109: honlader.game_control.game_interface.ItemStackTransactionService.DropContainerItem:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 110: honlader.game_control.game_interface.ItemStackTransactionService.GetCreativeItem:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 111: honlader.game_control.game_interface.ItemStackTransactionService.GetCreativeItemToInventory:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 112: honlader.game_control.game_interface.ItemStackTransactionService.RenameItem:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 113: honlader.game_control.game_interface.ItemStackTransactionService.RenameInventoryItem:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 114: honlader.game_control.game_interface.ItemStackTransactionService.Looming:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 115: honlader.game_control.game_interface.ItemStackTransactionService.LoomingFromInventory:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 116: honlader.game_control.game_interface.ItemStackTransactionService.Crafting:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 117: honlader.game_control.game_interface.ItemStackTransactionService.Trimming:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 118: honlader.game_control.game_interface.ItemStackTransactionService.TrimmingFromInventory:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 119: honlader.game_control.game_interface.ItemStackTransactionService.BeaconPayment:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	8,  // 120: honlader.game_control.game_interface.ItemStackTransactionService.BeaconPaymentFromInventory:output_type -> honlader.game_control.game_interface.TransactionActionResponse
+	48, // 121: honlader.game_control.game_interface.ItemStackTransactionService.CommitTransaction:output_type -> honlader.game_control.game_interface.CommitTransactionResponse
+	48, // 122: honlader.game_control.game_interface.ItemStackTransactionService.CommitItemStackOperations:output_type -> honlader.game_control.game_interface.CommitTransactionResponse
+	50, // 123: honlader.game_control.game_interface.ItemStackTransactionService.DiscardTransaction:output_type -> honlader.game_control.game_interface.DiscardTransactionResponse
 	96, // [96:124] is the sub-list for method output_type
 	68, // [68:96] is the sub-list for method input_type
 	68, // [68:68] is the sub-list for extension type_name

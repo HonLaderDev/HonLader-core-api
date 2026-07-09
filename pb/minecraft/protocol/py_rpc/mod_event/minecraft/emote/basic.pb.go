@@ -65,7 +65,7 @@ var File_py_rpc_mod_event_minecraft_emote_basic_proto protoreflect.FileDescripto
 const file_py_rpc_mod_event_minecraft_emote_basic_proto_rawDesc = "" +
 	"\n" +
 	",py_rpc/mod_event/minecraft/emote/basic.proto\x12Emousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.emote.basic\"\a\n" +
-	"\x05BasicBiZggithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/emote;emoteb\x06proto3"
+	"\x05BasicBgZegithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/emote;emoteb\x06proto3"
 
 var (
 	file_py_rpc_mod_event_minecraft_emote_basic_proto_rawDescOnce sync.Once

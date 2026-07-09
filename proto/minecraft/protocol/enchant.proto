@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.enchant;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocol";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
 
 // EnchantmentOption 表示附魔台中针对单个物品的一个选项。
 //

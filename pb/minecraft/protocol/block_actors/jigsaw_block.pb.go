@@ -7,7 +7,7 @@
 package block_actors
 
 import (
-	general_actors "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
+	general_actors "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -151,7 +151,7 @@ const file_block_actors_jigsaw_block_proto_rawDesc = "" +
 	"\x06Target\x18\a \x01(\tR\x06Target\x12\x1e\n" +
 	"\n" +
 	"TargetPool\x18\b \x01(\tR\n" +
-	"TargetPoolB\\ZZgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
+	"TargetPoolBZZXgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
 
 var (
 	file_block_actors_jigsaw_block_proto_rawDescOnce sync.Once

@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.login.request;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/login;login";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/login;login";
 
 // AuthResult 是 Parse 的返回结果，包含客户端的 ecdsa.PublicKey 和玩家是否通过 XBOX Live 登录的标记。
 //

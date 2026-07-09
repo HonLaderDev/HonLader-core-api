@@ -2,7 +2,7 @@ package resources_control
 
 import (
 	"context"
-	protocol_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
+	protocol_pb "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
 )
 
 // Inventories 规定库存集合客户端的标准能力。

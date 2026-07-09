@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.packet.unknown;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packet";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
 // Unknown 是用于未知或未实现数据包的 Packet 接口实现。它保存数据包 ID 和原始负载。
 // 它提供了一种读取原始未知数据包并转发到另一个连接的方式，而不一定需要实现这些数据包。

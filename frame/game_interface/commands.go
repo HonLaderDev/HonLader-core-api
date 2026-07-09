@@ -2,7 +2,7 @@ package game_interface
 
 import (
 	"context"
-	packet_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
+	packet_pb "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet"
 )
 
 // Commands 规定命令客户端的标准能力。

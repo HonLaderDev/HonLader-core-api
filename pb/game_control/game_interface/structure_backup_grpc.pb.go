@@ -19,10 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	StructureBackupService_BackupStructure_FullMethodName = "/redlader.game_control.game_interface.StructureBackupService/BackupStructure"
-	StructureBackupService_BackupOffset_FullMethodName    = "/redlader.game_control.game_interface.StructureBackupService/BackupOffset"
-	StructureBackupService_RevertStructure_FullMethodName = "/redlader.game_control.game_interface.StructureBackupService/RevertStructure"
-	StructureBackupService_DeleteStructure_FullMethodName = "/redlader.game_control.game_interface.StructureBackupService/DeleteStructure"
+	StructureBackupService_BackupStructure_FullMethodName = "/honlader.game_control.game_interface.StructureBackupService/BackupStructure"
+	StructureBackupService_BackupOffset_FullMethodName    = "/honlader.game_control.game_interface.StructureBackupService/BackupOffset"
+	StructureBackupService_RevertStructure_FullMethodName = "/honlader.game_control.game_interface.StructureBackupService/RevertStructure"
+	StructureBackupService_DeleteStructure_FullMethodName = "/honlader.game_control.game_interface.StructureBackupService/DeleteStructure"
 )
 
 // StructureBackupServiceClient is the client API for StructureBackupService service.
@@ -231,7 +231,7 @@ func _StructureBackupService_DeleteStructure_Handler(srv interface{}, ctx contex
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var StructureBackupService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "redlader.game_control.game_interface.StructureBackupService",
+	ServiceName: "honlader.game_control.game_interface.StructureBackupService",
 	HandlerType: (*StructureBackupServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

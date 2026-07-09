@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package redlader.game_control.game_interface;
+package honlader.game_control.game_interface;
 
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pb";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface;game_interface_pb";
 
 // StartFlyingRequest 是将机器人切换到悬停的飞行状态的空请求。
 message StartFlyingRequest {}

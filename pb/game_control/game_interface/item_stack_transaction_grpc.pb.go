@@ -19,34 +19,34 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ItemStackTransactionService_OpenTransaction_FullMethodName               = "/redlader.game_control.game_interface.ItemStackTransactionService/OpenTransaction"
-	ItemStackTransactionService_MoveItem_FullMethodName                      = "/redlader.game_control.game_interface.ItemStackTransactionService/MoveItem"
-	ItemStackTransactionService_MoveBetweenInventory_FullMethodName          = "/redlader.game_control.game_interface.ItemStackTransactionService/MoveBetweenInventory"
-	ItemStackTransactionService_MoveBetweenContainer_FullMethodName          = "/redlader.game_control.game_interface.ItemStackTransactionService/MoveBetweenContainer"
-	ItemStackTransactionService_MoveToContainer_FullMethodName               = "/redlader.game_control.game_interface.ItemStackTransactionService/MoveToContainer"
-	ItemStackTransactionService_MoveToInventory_FullMethodName               = "/redlader.game_control.game_interface.ItemStackTransactionService/MoveToInventory"
-	ItemStackTransactionService_MoveToCraftingTable_FullMethodName           = "/redlader.game_control.game_interface.ItemStackTransactionService/MoveToCraftingTable"
-	ItemStackTransactionService_MoveFromCraftingTable_FullMethodName         = "/redlader.game_control.game_interface.ItemStackTransactionService/MoveFromCraftingTable"
-	ItemStackTransactionService_SwapItem_FullMethodName                      = "/redlader.game_control.game_interface.ItemStackTransactionService/SwapItem"
-	ItemStackTransactionService_SwapBetweenInventory_FullMethodName          = "/redlader.game_control.game_interface.ItemStackTransactionService/SwapBetweenInventory"
-	ItemStackTransactionService_SwapInventoryBetweenContainer_FullMethodName = "/redlader.game_control.game_interface.ItemStackTransactionService/SwapInventoryBetweenContainer"
-	ItemStackTransactionService_DropItem_FullMethodName                      = "/redlader.game_control.game_interface.ItemStackTransactionService/DropItem"
-	ItemStackTransactionService_DropInventoryItem_FullMethodName             = "/redlader.game_control.game_interface.ItemStackTransactionService/DropInventoryItem"
-	ItemStackTransactionService_DropContainerItem_FullMethodName             = "/redlader.game_control.game_interface.ItemStackTransactionService/DropContainerItem"
-	ItemStackTransactionService_GetCreativeItem_FullMethodName               = "/redlader.game_control.game_interface.ItemStackTransactionService/GetCreativeItem"
-	ItemStackTransactionService_GetCreativeItemToInventory_FullMethodName    = "/redlader.game_control.game_interface.ItemStackTransactionService/GetCreativeItemToInventory"
-	ItemStackTransactionService_RenameItem_FullMethodName                    = "/redlader.game_control.game_interface.ItemStackTransactionService/RenameItem"
-	ItemStackTransactionService_RenameInventoryItem_FullMethodName           = "/redlader.game_control.game_interface.ItemStackTransactionService/RenameInventoryItem"
-	ItemStackTransactionService_Looming_FullMethodName                       = "/redlader.game_control.game_interface.ItemStackTransactionService/Looming"
-	ItemStackTransactionService_LoomingFromInventory_FullMethodName          = "/redlader.game_control.game_interface.ItemStackTransactionService/LoomingFromInventory"
-	ItemStackTransactionService_Crafting_FullMethodName                      = "/redlader.game_control.game_interface.ItemStackTransactionService/Crafting"
-	ItemStackTransactionService_Trimming_FullMethodName                      = "/redlader.game_control.game_interface.ItemStackTransactionService/Trimming"
-	ItemStackTransactionService_TrimmingFromInventory_FullMethodName         = "/redlader.game_control.game_interface.ItemStackTransactionService/TrimmingFromInventory"
-	ItemStackTransactionService_BeaconPayment_FullMethodName                 = "/redlader.game_control.game_interface.ItemStackTransactionService/BeaconPayment"
-	ItemStackTransactionService_BeaconPaymentFromInventory_FullMethodName    = "/redlader.game_control.game_interface.ItemStackTransactionService/BeaconPaymentFromInventory"
-	ItemStackTransactionService_CommitTransaction_FullMethodName             = "/redlader.game_control.game_interface.ItemStackTransactionService/CommitTransaction"
-	ItemStackTransactionService_CommitItemStackOperations_FullMethodName     = "/redlader.game_control.game_interface.ItemStackTransactionService/CommitItemStackOperations"
-	ItemStackTransactionService_DiscardTransaction_FullMethodName            = "/redlader.game_control.game_interface.ItemStackTransactionService/DiscardTransaction"
+	ItemStackTransactionService_OpenTransaction_FullMethodName               = "/honlader.game_control.game_interface.ItemStackTransactionService/OpenTransaction"
+	ItemStackTransactionService_MoveItem_FullMethodName                      = "/honlader.game_control.game_interface.ItemStackTransactionService/MoveItem"
+	ItemStackTransactionService_MoveBetweenInventory_FullMethodName          = "/honlader.game_control.game_interface.ItemStackTransactionService/MoveBetweenInventory"
+	ItemStackTransactionService_MoveBetweenContainer_FullMethodName          = "/honlader.game_control.game_interface.ItemStackTransactionService/MoveBetweenContainer"
+	ItemStackTransactionService_MoveToContainer_FullMethodName               = "/honlader.game_control.game_interface.ItemStackTransactionService/MoveToContainer"
+	ItemStackTransactionService_MoveToInventory_FullMethodName               = "/honlader.game_control.game_interface.ItemStackTransactionService/MoveToInventory"
+	ItemStackTransactionService_MoveToCraftingTable_FullMethodName           = "/honlader.game_control.game_interface.ItemStackTransactionService/MoveToCraftingTable"
+	ItemStackTransactionService_MoveFromCraftingTable_FullMethodName         = "/honlader.game_control.game_interface.ItemStackTransactionService/MoveFromCraftingTable"
+	ItemStackTransactionService_SwapItem_FullMethodName                      = "/honlader.game_control.game_interface.ItemStackTransactionService/SwapItem"
+	ItemStackTransactionService_SwapBetweenInventory_FullMethodName          = "/honlader.game_control.game_interface.ItemStackTransactionService/SwapBetweenInventory"
+	ItemStackTransactionService_SwapInventoryBetweenContainer_FullMethodName = "/honlader.game_control.game_interface.ItemStackTransactionService/SwapInventoryBetweenContainer"
+	ItemStackTransactionService_DropItem_FullMethodName                      = "/honlader.game_control.game_interface.ItemStackTransactionService/DropItem"
+	ItemStackTransactionService_DropInventoryItem_FullMethodName             = "/honlader.game_control.game_interface.ItemStackTransactionService/DropInventoryItem"
+	ItemStackTransactionService_DropContainerItem_FullMethodName             = "/honlader.game_control.game_interface.ItemStackTransactionService/DropContainerItem"
+	ItemStackTransactionService_GetCreativeItem_FullMethodName               = "/honlader.game_control.game_interface.ItemStackTransactionService/GetCreativeItem"
+	ItemStackTransactionService_GetCreativeItemToInventory_FullMethodName    = "/honlader.game_control.game_interface.ItemStackTransactionService/GetCreativeItemToInventory"
+	ItemStackTransactionService_RenameItem_FullMethodName                    = "/honlader.game_control.game_interface.ItemStackTransactionService/RenameItem"
+	ItemStackTransactionService_RenameInventoryItem_FullMethodName           = "/honlader.game_control.game_interface.ItemStackTransactionService/RenameInventoryItem"
+	ItemStackTransactionService_Looming_FullMethodName                       = "/honlader.game_control.game_interface.ItemStackTransactionService/Looming"
+	ItemStackTransactionService_LoomingFromInventory_FullMethodName          = "/honlader.game_control.game_interface.ItemStackTransactionService/LoomingFromInventory"
+	ItemStackTransactionService_Crafting_FullMethodName                      = "/honlader.game_control.game_interface.ItemStackTransactionService/Crafting"
+	ItemStackTransactionService_Trimming_FullMethodName                      = "/honlader.game_control.game_interface.ItemStackTransactionService/Trimming"
+	ItemStackTransactionService_TrimmingFromInventory_FullMethodName         = "/honlader.game_control.game_interface.ItemStackTransactionService/TrimmingFromInventory"
+	ItemStackTransactionService_BeaconPayment_FullMethodName                 = "/honlader.game_control.game_interface.ItemStackTransactionService/BeaconPayment"
+	ItemStackTransactionService_BeaconPaymentFromInventory_FullMethodName    = "/honlader.game_control.game_interface.ItemStackTransactionService/BeaconPaymentFromInventory"
+	ItemStackTransactionService_CommitTransaction_FullMethodName             = "/honlader.game_control.game_interface.ItemStackTransactionService/CommitTransaction"
+	ItemStackTransactionService_CommitItemStackOperations_FullMethodName     = "/honlader.game_control.game_interface.ItemStackTransactionService/CommitItemStackOperations"
+	ItemStackTransactionService_DiscardTransaction_FullMethodName            = "/honlader.game_control.game_interface.ItemStackTransactionService/DiscardTransaction"
 )
 
 // ItemStackTransactionServiceClient is the client API for ItemStackTransactionService service.
@@ -1457,7 +1457,7 @@ func _ItemStackTransactionService_DiscardTransaction_Handler(srv interface{}, ct
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ItemStackTransactionService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "redlader.game_control.game_interface.ItemStackTransactionService",
+	ServiceName: "honlader.game_control.game_interface.ItemStackTransactionService",
 	HandlerType: (*ItemStackTransactionServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

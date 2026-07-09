@@ -24,7 +24,7 @@ var File_varint_proto protoreflect.FileDescriptor
 
 const file_varint_proto_rawDesc = "" +
 	"\n" +
-	"\fvarint.proto\x12%mousetunnel.minecraft.protocol.varintBKZIgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
+	"\fvarint.proto\x12%mousetunnel.minecraft.protocol.varintBIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
 
 var file_varint_proto_goTypes = []any{}
 var file_varint_proto_depIdxs = []int32{

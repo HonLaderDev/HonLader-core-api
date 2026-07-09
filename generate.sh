@@ -3,16 +3,16 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 API_ROOT="${SCRIPT_DIR}"
-CORE_ROOT="${EMPTYDEA_CORE_ROOT:-$(cd "${SCRIPT_DIR}/../RedLader-core" && pwd)}"
+CORE_ROOT="${EMPTYDEA_CORE_ROOT:-$(cd "${SCRIPT_DIR}/../HonLader-core" && pwd)}"
 
 PROTOCOL_SRC="${1:-${MOUSE_PROTOCOL_SRC:-/root/Yeah114/mousetunnel/minecraft/protocol}}"
 PROTO_ROOT="${API_ROOT}/proto"
 PROTOCOL_PROTO_OUT="${PROTO_ROOT}/minecraft/protocol"
 PB_OUT="${API_ROOT}/pb"
-CONVERTER_OUT="${CORE_ROOT}/frame/RedLaderCore/converter"
+CONVERTER_OUT="${CORE_ROOT}/frame/HonLaderCore/converter"
 
-GO_PACKAGE_ROOT="github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
-CONVERTER_PACKAGE_ROOT="github.com/RedLaderDev/RedLader-core/frame/RedLaderCore/converter"
+GO_PACKAGE_ROOT="github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
+CONVERTER_PACKAGE_ROOT="github.com/HonLaderDev/HonLader-core/frame/HonLaderCore/converter"
 
 if [[ ! -d "${PROTOCOL_SRC}" ]]; then
 	echo "protocol source directory does not exist: ${PROTOCOL_SRC}" >&2
@@ -42,7 +42,7 @@ fi
 protoc \
 	-I "${PROTOCOL_PROTO_OUT}" \
 	--go_out="${API_ROOT}" \
-	--go_opt=module=github.com/RedLaderDev/RedLader-core-api \
+	--go_opt=module=github.com/HonLaderDev/HonLader-core-api \
 	"${PROTO_FILES[@]}"
 
 mapfile -t API_PROTO_FILES < <(find "${PROTO_ROOT}" -name '*.proto' \
@@ -53,8 +53,8 @@ if [[ "${#API_PROTO_FILES[@]}" -gt 0 ]]; then
 		-I "${PROTO_ROOT}" \
 		-I "${PROTOCOL_PROTO_OUT}" \
 		--go_out="${API_ROOT}" \
-		--go_opt=module=github.com/RedLaderDev/RedLader-core-api \
+		--go_opt=module=github.com/HonLaderDev/HonLader-core-api \
 		--go-grpc_out="${API_ROOT}" \
-		--go-grpc_opt=module=github.com/RedLaderDev/RedLader-core-api \
+		--go-grpc_opt=module=github.com/HonLaderDev/HonLader-core-api \
 		"${API_PROTO_FILES[@]}"
 fi

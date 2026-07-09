@@ -3,10 +3,10 @@ package game_interface
 import (
 	"context"
 
-	resources_control "github.com/RedLaderDev/RedLader-core-api/frame/resources_control"
-	game_interface_pb "github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface"
-	protocol_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
-	mgl32_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
+	resources_control "github.com/HonLaderDev/HonLader-core-api/frame/resources_control"
+	game_interface_pb "github.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface"
+	protocol_pb "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
+	mgl32_pb "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/mgl32"
 )
 
 // BotClick 规定点击操作客户端的标准能力。

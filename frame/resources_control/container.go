@@ -2,7 +2,7 @@ package resources_control
 
 import (
 	"context"
-	packet_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
+	packet_pb "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet"
 )
 
 // ContainerManager 规定容器资源客户端的标准能力。

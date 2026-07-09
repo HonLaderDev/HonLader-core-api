@@ -1,5 +1,5 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.block_actors.test.tiled_buffer.full_test;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/test/tiled_buffer;tiled_buffer";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors/test/tiled_buffer;tiled_buffer";
 

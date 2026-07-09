@@ -136,14 +136,14 @@ var File_game_control_game_interface_movement_proto protoreflect.FileDescriptor
 
 const file_game_control_game_interface_movement_proto_rawDesc = "" +
 	"\n" +
-	"*game_control/game_interface/movement.proto\x12$redlader.game_control.game_interface\"\x14\n" +
+	"*game_control/game_interface/movement.proto\x12$honlader.game_control.game_interface\"\x14\n" +
 	"\x12StartFlyingRequest\"\x13\n" +
 	"\x11StopFlyingRequest\"\x12\n" +
 	"\x10MovementResponse2\x91\x02\n" +
 	"\x0fMovementService\x12\x7f\n" +
-	"\vStartFlying\x128.redlader.game_control.game_interface.StartFlyingRequest\x1a6.redlader.game_control.game_interface.MovementResponse\x12}\n" +
+	"\vStartFlying\x128.honlader.game_control.game_interface.StartFlyingRequest\x1a6.honlader.game_control.game_interface.MovementResponse\x12}\n" +
 	"\n" +
-	"StopFlying\x127.redlader.game_control.game_interface.StopFlyingRequest\x1a6.redlader.game_control.game_interface.MovementResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"StopFlying\x127.honlader.game_control.game_interface.StopFlyingRequest\x1a6.honlader.game_control.game_interface.MovementResponseB[ZYgithub.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_movement_proto_rawDescOnce sync.Once
@@ -159,15 +159,15 @@ func file_game_control_game_interface_movement_proto_rawDescGZIP() []byte {
 
 var file_game_control_game_interface_movement_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_game_control_game_interface_movement_proto_goTypes = []any{
-	(*StartFlyingRequest)(nil), // 0: redlader.game_control.game_interface.StartFlyingRequest
-	(*StopFlyingRequest)(nil),  // 1: redlader.game_control.game_interface.StopFlyingRequest
-	(*MovementResponse)(nil),   // 2: redlader.game_control.game_interface.MovementResponse
+	(*StartFlyingRequest)(nil), // 0: honlader.game_control.game_interface.StartFlyingRequest
+	(*StopFlyingRequest)(nil),  // 1: honlader.game_control.game_interface.StopFlyingRequest
+	(*MovementResponse)(nil),   // 2: honlader.game_control.game_interface.MovementResponse
 }
 var file_game_control_game_interface_movement_proto_depIdxs = []int32{
-	0, // 0: redlader.game_control.game_interface.MovementService.StartFlying:input_type -> redlader.game_control.game_interface.StartFlyingRequest
-	1, // 1: redlader.game_control.game_interface.MovementService.StopFlying:input_type -> redlader.game_control.game_interface.StopFlyingRequest
-	2, // 2: redlader.game_control.game_interface.MovementService.StartFlying:output_type -> redlader.game_control.game_interface.MovementResponse
-	2, // 3: redlader.game_control.game_interface.MovementService.StopFlying:output_type -> redlader.game_control.game_interface.MovementResponse
+	0, // 0: honlader.game_control.game_interface.MovementService.StartFlying:input_type -> honlader.game_control.game_interface.StartFlyingRequest
+	1, // 1: honlader.game_control.game_interface.MovementService.StopFlying:input_type -> honlader.game_control.game_interface.StopFlyingRequest
+	2, // 2: honlader.game_control.game_interface.MovementService.StartFlying:output_type -> honlader.game_control.game_interface.MovementResponse
+	2, // 3: honlader.game_control.game_interface.MovementService.StopFlying:output_type -> honlader.game_control.game_interface.MovementResponse
 	2, // [2:4] is the sub-list for method output_type
 	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

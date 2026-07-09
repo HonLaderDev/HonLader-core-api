@@ -19,11 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ItemTransitionService_Transition_FullMethodName                 = "/redlader.game_control.game_interface.ItemTransitionService/Transition"
-	ItemTransitionService_TransitionBetweenInventory_FullMethodName = "/redlader.game_control.game_interface.ItemTransitionService/TransitionBetweenInventory"
-	ItemTransitionService_TransitionBetweenContainer_FullMethodName = "/redlader.game_control.game_interface.ItemTransitionService/TransitionBetweenContainer"
-	ItemTransitionService_TransitionToContainer_FullMethodName      = "/redlader.game_control.game_interface.ItemTransitionService/TransitionToContainer"
-	ItemTransitionService_TransitionToInventory_FullMethodName      = "/redlader.game_control.game_interface.ItemTransitionService/TransitionToInventory"
+	ItemTransitionService_Transition_FullMethodName                 = "/honlader.game_control.game_interface.ItemTransitionService/Transition"
+	ItemTransitionService_TransitionBetweenInventory_FullMethodName = "/honlader.game_control.game_interface.ItemTransitionService/TransitionBetweenInventory"
+	ItemTransitionService_TransitionBetweenContainer_FullMethodName = "/honlader.game_control.game_interface.ItemTransitionService/TransitionBetweenContainer"
+	ItemTransitionService_TransitionToContainer_FullMethodName      = "/honlader.game_control.game_interface.ItemTransitionService/TransitionToContainer"
+	ItemTransitionService_TransitionToInventory_FullMethodName      = "/honlader.game_control.game_interface.ItemTransitionService/TransitionToInventory"
 )
 
 // ItemTransitionServiceClient is the client API for ItemTransitionService service.
@@ -370,7 +370,7 @@ func _ItemTransitionService_TransitionToInventory_Handler(srv interface{}, ctx c
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var ItemTransitionService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "redlader.game_control.game_interface.ItemTransitionService",
+	ServiceName: "honlader.game_control.game_interface.ItemTransitionService",
 	HandlerType: (*ItemTransitionServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

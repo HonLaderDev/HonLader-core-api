@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package redlader.frame;
+package honlader.frame;
 
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb;api_pb";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb;api_pb";
 
 import "google/protobuf/empty.proto";
 
@@ -53,7 +53,7 @@ message ClosedEvent {
   string Reason = 1;
 }
 
-// FrameService 管理 RedLaderCore 与 Minecraft 服务端之间的受管连接。
+// FrameService 管理 HonLaderCore 与 Minecraft 服务端之间的受管连接。
 service FrameService {
   // StartConnection 使用登录参数启动连接。
   rpc StartConnection(StartConnectionRequest) returns (StartConnectionResponse);

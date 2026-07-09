@@ -7,7 +7,7 @@
 package resources_control_pb
 
 import (
-	packet "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
+	packet "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -218,7 +218,7 @@ var File_game_control_resources_control_container_proto protoreflect.FileDescrip
 
 const file_game_control_resources_control_container_proto_rawDesc = "" +
 	"\n" +
-	".game_control/resources_control/container.proto\x12'redlader.game_control.resources_control\x1a\x1bpacket/container_open.proto\"\x1a\n" +
+	".game_control/resources_control/container.proto\x12'honlader.game_control.resources_control\x1a\x1bpacket/container_open.proto\"\x1a\n" +
 	"\x18GetContainerStateRequest\"1\n" +
 	"\x19GetContainerStateResponse\x12\x14\n" +
 	"\x05State\x18\x01 \x01(\rR\x05State\"\x19\n" +
@@ -228,8 +228,8 @@ const file_game_control_resources_control_container_proto_rawDesc = "" +
 	"\x04Data\x18\x02 \x01(\v2C.mousetunnel.minecraft.protocol.packet.container_open.ContainerOpenR\x04Data\x12 \n" +
 	"\vContainerID\x18\x03 \x01(\rR\vContainerID2\xd1\x02\n" +
 	"\x18ContainerResourceService\x12\x9a\x01\n" +
-	"\x11GetContainerState\x12A.redlader.game_control.resources_control.GetContainerStateRequest\x1aB.redlader.game_control.resources_control.GetContainerStateResponse\x12\x97\x01\n" +
-	"\x10GetContainerData\x12@.redlader.game_control.resources_control.GetContainerDataRequest\x1aA.redlader.game_control.resources_control.GetContainerDataResponseBcZagithub.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
+	"\x11GetContainerState\x12A.honlader.game_control.resources_control.GetContainerStateRequest\x1aB.honlader.game_control.resources_control.GetContainerStateResponse\x12\x97\x01\n" +
+	"\x10GetContainerData\x12@.honlader.game_control.resources_control.GetContainerDataRequest\x1aA.honlader.game_control.resources_control.GetContainerDataResponseBaZ_github.com/HonLaderDev/HonLader-core-api/pb/game_control/resources_control;resources_control_pbb\x06proto3"
 
 var (
 	file_game_control_resources_control_container_proto_rawDescOnce sync.Once
@@ -245,18 +245,18 @@ func file_game_control_resources_control_container_proto_rawDescGZIP() []byte {
 
 var file_game_control_resources_control_container_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_game_control_resources_control_container_proto_goTypes = []any{
-	(*GetContainerStateRequest)(nil),  // 0: redlader.game_control.resources_control.GetContainerStateRequest
-	(*GetContainerStateResponse)(nil), // 1: redlader.game_control.resources_control.GetContainerStateResponse
-	(*GetContainerDataRequest)(nil),   // 2: redlader.game_control.resources_control.GetContainerDataRequest
-	(*GetContainerDataResponse)(nil),  // 3: redlader.game_control.resources_control.GetContainerDataResponse
+	(*GetContainerStateRequest)(nil),  // 0: honlader.game_control.resources_control.GetContainerStateRequest
+	(*GetContainerStateResponse)(nil), // 1: honlader.game_control.resources_control.GetContainerStateResponse
+	(*GetContainerDataRequest)(nil),   // 2: honlader.game_control.resources_control.GetContainerDataRequest
+	(*GetContainerDataResponse)(nil),  // 3: honlader.game_control.resources_control.GetContainerDataResponse
 	(*packet.ContainerOpen)(nil),      // 4: mousetunnel.minecraft.protocol.packet.container_open.ContainerOpen
 }
 var file_game_control_resources_control_container_proto_depIdxs = []int32{
-	4, // 0: redlader.game_control.resources_control.GetContainerDataResponse.Data:type_name -> mousetunnel.minecraft.protocol.packet.container_open.ContainerOpen
-	0, // 1: redlader.game_control.resources_control.ContainerResourceService.GetContainerState:input_type -> redlader.game_control.resources_control.GetContainerStateRequest
-	2, // 2: redlader.game_control.resources_control.ContainerResourceService.GetContainerData:input_type -> redlader.game_control.resources_control.GetContainerDataRequest
-	1, // 3: redlader.game_control.resources_control.ContainerResourceService.GetContainerState:output_type -> redlader.game_control.resources_control.GetContainerStateResponse
-	3, // 4: redlader.game_control.resources_control.ContainerResourceService.GetContainerData:output_type -> redlader.game_control.resources_control.GetContainerDataResponse
+	4, // 0: honlader.game_control.resources_control.GetContainerDataResponse.Data:type_name -> mousetunnel.minecraft.protocol.packet.container_open.ContainerOpen
+	0, // 1: honlader.game_control.resources_control.ContainerResourceService.GetContainerState:input_type -> honlader.game_control.resources_control.GetContainerStateRequest
+	2, // 2: honlader.game_control.resources_control.ContainerResourceService.GetContainerData:input_type -> honlader.game_control.resources_control.GetContainerDataRequest
+	1, // 3: honlader.game_control.resources_control.ContainerResourceService.GetContainerState:output_type -> honlader.game_control.resources_control.GetContainerStateResponse
+	3, // 4: honlader.game_control.resources_control.ContainerResourceService.GetContainerData:output_type -> honlader.game_control.resources_control.GetContainerDataResponse
 	3, // [3:5] is the sub-list for method output_type
 	1, // [1:3] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

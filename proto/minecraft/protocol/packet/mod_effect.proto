@@ -1,7 +1,7 @@
 syntax = "proto3";
 
 package mousetunnel.minecraft.protocol.packet.mod_effect;
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packet";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
 import "netease.proto";
 import "packet_options.proto";

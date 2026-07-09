@@ -7,7 +7,7 @@
 package packet
 
 import (
-	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
+	protocol "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -183,7 +183,7 @@ const file_packet_camera_aim_assist_presets_proto_rawDesc = "" +
 	"\tOperation\x18\x04 \x01(\rR\tOperation:\x05\xc0\xc8\x05\xc0\x02*|\n" +
 	"\"CameraAunAssistPresetOperationEnum\x12%\n" +
 	"!CameraAunAssistPresetOperationSet\x10\x00\x12/\n" +
-	"+CameraAunAssistPresetOperationAddToExisting\x10\x01BPZNgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"+CameraAunAssistPresetOperationAddToExisting\x10\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_camera_aim_assist_presets_proto_rawDescOnce sync.Once

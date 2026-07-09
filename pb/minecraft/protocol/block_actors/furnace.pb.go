@@ -7,7 +7,7 @@
 package block_actors
 
 import (
-	general_actors "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
+	general_actors "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors/general_actors"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -75,7 +75,7 @@ const file_block_actors_furnace_proto_rawDesc = "" +
 	"\n" +
 	"\x1ablock_actors/furnace.proto\x123mousetunnel.minecraft.protocol.block_actors.furnace\x1a5block_actors/general_actors/furnace_block_actor.proto\"\x9b\x01\n" +
 	"\aFurnace\x12\x8f\x01\n" +
-	"\x11FurnaceBlockActor\x18\x01 \x01(\v2a.mousetunnel.minecraft.protocol.block_actors.general_actors.furnace_block_actor.FurnaceBlockActorR\x11FurnaceBlockActorB\\ZZgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
+	"\x11FurnaceBlockActor\x18\x01 \x01(\v2a.mousetunnel.minecraft.protocol.block_actors.general_actors.furnace_block_actor.FurnaceBlockActorR\x11FurnaceBlockActorBZZXgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/block_actors;block_actorsb\x06proto3"
 
 var (
 	file_block_actors_furnace_proto_rawDescOnce sync.Once

@@ -19,14 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CommandsService_SendSettingsCommand_FullMethodName           = "/redlader.game_control.game_interface.CommandsService/SendSettingsCommand"
-	CommandsService_SendPlayerCommand_FullMethodName             = "/redlader.game_control.game_interface.CommandsService/SendPlayerCommand"
-	CommandsService_SendWSCommand_FullMethodName                 = "/redlader.game_control.game_interface.CommandsService/SendWSCommand"
-	CommandsService_SendPlayerCommandWithResponse_FullMethodName = "/redlader.game_control.game_interface.CommandsService/SendPlayerCommandWithResponse"
-	CommandsService_SendWSCommandWithResponse_FullMethodName     = "/redlader.game_control.game_interface.CommandsService/SendWSCommandWithResponse"
-	CommandsService_AwaitChangesGeneral_FullMethodName           = "/redlader.game_control.game_interface.CommandsService/AwaitChangesGeneral"
-	CommandsService_SendChat_FullMethodName                      = "/redlader.game_control.game_interface.CommandsService/SendChat"
-	CommandsService_Title_FullMethodName                         = "/redlader.game_control.game_interface.CommandsService/Title"
+	CommandsService_SendSettingsCommand_FullMethodName           = "/honlader.game_control.game_interface.CommandsService/SendSettingsCommand"
+	CommandsService_SendPlayerCommand_FullMethodName             = "/honlader.game_control.game_interface.CommandsService/SendPlayerCommand"
+	CommandsService_SendWSCommand_FullMethodName                 = "/honlader.game_control.game_interface.CommandsService/SendWSCommand"
+	CommandsService_SendPlayerCommandWithResponse_FullMethodName = "/honlader.game_control.game_interface.CommandsService/SendPlayerCommandWithResponse"
+	CommandsService_SendWSCommandWithResponse_FullMethodName     = "/honlader.game_control.game_interface.CommandsService/SendWSCommandWithResponse"
+	CommandsService_AwaitChangesGeneral_FullMethodName           = "/honlader.game_control.game_interface.CommandsService/AwaitChangesGeneral"
+	CommandsService_SendChat_FullMethodName                      = "/honlader.game_control.game_interface.CommandsService/SendChat"
+	CommandsService_Title_FullMethodName                         = "/honlader.game_control.game_interface.CommandsService/Title"
 )
 
 // CommandsServiceClient is the client API for CommandsService service.
@@ -386,7 +386,7 @@ func _CommandsService_Title_Handler(srv interface{}, ctx context.Context, dec fu
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var CommandsService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "redlader.game_control.game_interface.CommandsService",
+	ServiceName: "honlader.game_control.game_interface.CommandsService",
 	HandlerType: (*CommandsServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

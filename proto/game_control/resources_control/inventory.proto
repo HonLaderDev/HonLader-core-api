@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package redlader.game_control.resources_control;
+package honlader.game_control.resources_control;
 
-option go_package = "github.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control;resources_control_pb";
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/game_control/resources_control;resources_control_pb";
 
 import "item.proto";
 

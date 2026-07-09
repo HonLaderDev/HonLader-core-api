@@ -7,8 +7,8 @@
 package packet
 
 import (
-	protocol "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol"
-	mgl32 "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/mgl32"
+	protocol "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
+	mgl32 "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/mgl32"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -2145,7 +2145,7 @@ const file_packet_start_game_proto_rawDesc = "" +
 	"\x18EditorWorldTypeNotEditor\x10\x00\x12\x1a\n" +
 	"\x16EditorWorldTypeProject\x10\x01\x12\x1c\n" +
 	"\x18EditorWorldTypeTestLevel\x10\x02\x12\x1f\n" +
-	"\x1bEditorWorldTypeRealmsUpload\x10\x03BPZNgithub.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x1bEditorWorldTypeRealmsUpload\x10\x03BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_start_game_proto_rawDescOnce sync.Once

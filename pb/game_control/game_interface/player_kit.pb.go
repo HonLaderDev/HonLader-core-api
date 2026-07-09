@@ -7,8 +7,8 @@
 package game_interface_pb
 
 import (
-	game_control "github.com/RedLaderDev/RedLader-core-api/pb/game_control"
-	resources_control "github.com/RedLaderDev/RedLader-core-api/pb/game_control/resources_control"
+	game_control "github.com/HonLaderDev/HonLader-core-api/pb/game_control"
+	resources_control "github.com/HonLaderDev/HonLader-core-api/pb/game_control/resources_control"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -890,7 +890,7 @@ var File_game_control_game_interface_player_kit_proto protoreflect.FileDescripto
 
 const file_game_control_game_interface_player_kit_proto_rawDesc = "" +
 	"\n" +
-	",game_control/game_interface/player_kit.proto\x12$redlader.game_control.game_interface\x1a\x19game_control/common.proto\x1a-game_control/resources_control/uqholder.proto\",\n" +
+	",game_control/game_interface/player_kit.proto\x12$honlader.game_control.game_interface\x1a\x19game_control/common.proto\x1a-game_control/resources_control/uqholder.proto\",\n" +
 	"\x16GetPlayerByNameRequest\x12\x12\n" +
 	"\x04Name\x18\x01 \x01(\tR\x04Name\",\n" +
 	"\x16GetPlayerByUUIDRequest\x12\x12\n" +
@@ -901,62 +901,62 @@ const file_game_control_game_interface_player_kit_proto_rawDesc = "" +
 	"\tRuntimeID\x18\x01 \x01(\x04R\tRuntimeID\"x\n" +
 	"\x14PlayerLookupResponse\x12\x14\n" +
 	"\x05Found\x18\x01 \x01(\bR\x05Found\x12J\n" +
-	"\x06Player\x18\x02 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\"b\n" +
+	"\x06Player\x18\x02 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\"b\n" +
 	"\x12PlayerRefsResponse\x12L\n" +
-	"\aPlayers\x18\x01 \x03(\v22.redlader.game_control.resources_control.PlayerRefR\aPlayers\"y\n" +
+	"\aPlayers\x18\x01 \x03(\v22.honlader.game_control.resources_control.PlayerRefR\aPlayers\"y\n" +
 	"\x11PlayerChatRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12\x18\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12\x18\n" +
 	"\aMessage\x18\x02 \x01(\tR\aMessage\"|\n" +
 	"\x14PlayerRawChatRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12\x18\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12\x18\n" +
 	"\aRawText\x18\x02 \x01(\tR\aRawText\"v\n" +
 	"\x12PlayerTitleRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12\x14\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12\x14\n" +
 	"\x05Title\x18\x02 \x01(\tR\x05Title\"\x7f\n" +
 	"\x15PlayerRawTitleRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12\x1a\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12\x1a\n" +
 	"\bRawTitle\x18\x02 \x01(\tR\bRawTitle\"\x7f\n" +
 	"\x15PlayerSubTitleRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12\x1a\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12\x1a\n" +
 	"\bSubtitle\x18\x02 \x01(\tR\bSubtitle\"\x88\x01\n" +
 	"\x18PlayerRawSubTitleRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12 \n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12 \n" +
 	"\vRawSubtitle\x18\x02 \x01(\tR\vRawSubtitle\"\x82\x01\n" +
 	"\x16PlayerActionBarRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12\x1c\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12\x1c\n" +
 	"\tActionBar\x18\x02 \x01(\tR\tActionBar\"\x81\x01\n" +
 	"\x19PlayerRawActionBarRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12\x18\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12\x18\n" +
 	"\aRawText\x18\x02 \x01(\tR\aRawText\"x\n" +
 	"\x14PlayerAbilityRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\x12\x14\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\x12\x14\n" +
 	"\x05Allow\x18\x02 \x01(\bR\x05Allow\"h\n" +
 	"\x1aPlayerCommitAbilityRequest\x12J\n" +
-	"\x06Player\x18\x01 \x01(\v22.redlader.game_control.resources_control.PlayerRefR\x06Player\"\x16\n" +
+	"\x06Player\x18\x01 \x01(\v22.honlader.game_control.resources_control.PlayerRefR\x06Player\"\x16\n" +
 	"\x14PlayerActionResponse2\xbc\x18\n" +
 	"\x10PlayerKitService\x12k\n" +
-	"\x11ListOnlinePlayers\x12\x1c.redlader.game_control.Empty\x1a8.redlader.game_control.game_interface.PlayerRefsResponse\x12\x8b\x01\n" +
-	"\x0fGetPlayerByName\x12<.redlader.game_control.game_interface.GetPlayerByNameRequest\x1a:.redlader.game_control.game_interface.PlayerLookupResponse\x12\x91\x01\n" +
-	"\x15GetPlayerByUUIDString\x12<.redlader.game_control.game_interface.GetPlayerByUUIDRequest\x1a:.redlader.game_control.game_interface.PlayerLookupResponse\x12\x93\x01\n" +
-	"\x13GetPlayerByUniqueID\x12@.redlader.game_control.game_interface.GetPlayerByUniqueIDRequest\x1a:.redlader.game_control.game_interface.PlayerLookupResponse\x12\x95\x01\n" +
-	"\x14GetPlayerByRuntimeID\x12A.redlader.game_control.game_interface.GetPlayerByRuntimeIDRequest\x1a:.redlader.game_control.game_interface.PlayerLookupResponse\x12\x7f\n" +
-	"\bSendChat\x127.redlader.game_control.game_interface.PlayerChatRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x85\x01\n" +
-	"\vSendRawChat\x12:.redlader.game_control.game_interface.PlayerRawChatRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x81\x01\n" +
-	"\tSendTitle\x128.redlader.game_control.game_interface.PlayerTitleRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x87\x01\n" +
-	"\fSendRawTitle\x12;.redlader.game_control.game_interface.PlayerRawTitleRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x87\x01\n" +
-	"\fSendSubTitle\x12;.redlader.game_control.game_interface.PlayerSubTitleRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x8d\x01\n" +
-	"\x0fSendRawSubTitle\x12>.redlader.game_control.game_interface.PlayerRawSubTitleRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x89\x01\n" +
-	"\rSendActionBar\x12<.redlader.game_control.game_interface.PlayerActionBarRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x8f\x01\n" +
-	"\x10SendRawActionBar\x12?.redlader.game_control.game_interface.PlayerRawActionBarRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x89\x01\n" +
-	"\x0fSetBuildAbility\x12:.redlader.game_control.game_interface.PlayerAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x88\x01\n" +
-	"\x0eSetMineAbility\x12:.redlader.game_control.game_interface.PlayerAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x94\x01\n" +
-	"\x1aSetDoorsAndSwitchesAbility\x12:.redlader.game_control.game_interface.PlayerAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x92\x01\n" +
-	"\x18SetOpenContainersAbility\x12:.redlader.game_control.game_interface.PlayerAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x91\x01\n" +
-	"\x17SetAttackPlayersAbility\x12:.redlader.game_control.game_interface.PlayerAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x8e\x01\n" +
-	"\x14SetAttackMobsAbility\x12:.redlader.game_control.game_interface.PlayerAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x94\x01\n" +
-	"\x1aSetOperatorCommandsAbility\x12:.redlader.game_control.game_interface.PlayerAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x8c\x01\n" +
-	"\x12SetTeleportAbility\x12:.redlader.game_control.game_interface.PlayerAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponse\x12\x8d\x01\n" +
-	"\rCommitAbility\x12@.redlader.game_control.game_interface.PlayerCommitAbilityRequest\x1a:.redlader.game_control.game_interface.PlayerActionResponseB]Z[github.com/RedLaderDev/RedLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
+	"\x11ListOnlinePlayers\x12\x1c.honlader.game_control.Empty\x1a8.honlader.game_control.game_interface.PlayerRefsResponse\x12\x8b\x01\n" +
+	"\x0fGetPlayerByName\x12<.honlader.game_control.game_interface.GetPlayerByNameRequest\x1a:.honlader.game_control.game_interface.PlayerLookupResponse\x12\x91\x01\n" +
+	"\x15GetPlayerByUUIDString\x12<.honlader.game_control.game_interface.GetPlayerByUUIDRequest\x1a:.honlader.game_control.game_interface.PlayerLookupResponse\x12\x93\x01\n" +
+	"\x13GetPlayerByUniqueID\x12@.honlader.game_control.game_interface.GetPlayerByUniqueIDRequest\x1a:.honlader.game_control.game_interface.PlayerLookupResponse\x12\x95\x01\n" +
+	"\x14GetPlayerByRuntimeID\x12A.honlader.game_control.game_interface.GetPlayerByRuntimeIDRequest\x1a:.honlader.game_control.game_interface.PlayerLookupResponse\x12\x7f\n" +
+	"\bSendChat\x127.honlader.game_control.game_interface.PlayerChatRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x85\x01\n" +
+	"\vSendRawChat\x12:.honlader.game_control.game_interface.PlayerRawChatRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x81\x01\n" +
+	"\tSendTitle\x128.honlader.game_control.game_interface.PlayerTitleRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x87\x01\n" +
+	"\fSendRawTitle\x12;.honlader.game_control.game_interface.PlayerRawTitleRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x87\x01\n" +
+	"\fSendSubTitle\x12;.honlader.game_control.game_interface.PlayerSubTitleRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x8d\x01\n" +
+	"\x0fSendRawSubTitle\x12>.honlader.game_control.game_interface.PlayerRawSubTitleRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x89\x01\n" +
+	"\rSendActionBar\x12<.honlader.game_control.game_interface.PlayerActionBarRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x8f\x01\n" +
+	"\x10SendRawActionBar\x12?.honlader.game_control.game_interface.PlayerRawActionBarRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x89\x01\n" +
+	"\x0fSetBuildAbility\x12:.honlader.game_control.game_interface.PlayerAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x88\x01\n" +
+	"\x0eSetMineAbility\x12:.honlader.game_control.game_interface.PlayerAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x94\x01\n" +
+	"\x1aSetDoorsAndSwitchesAbility\x12:.honlader.game_control.game_interface.PlayerAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x92\x01\n" +
+	"\x18SetOpenContainersAbility\x12:.honlader.game_control.game_interface.PlayerAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x91\x01\n" +
+	"\x17SetAttackPlayersAbility\x12:.honlader.game_control.game_interface.PlayerAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x8e\x01\n" +
+	"\x14SetAttackMobsAbility\x12:.honlader.game_control.game_interface.PlayerAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x94\x01\n" +
+	"\x1aSetOperatorCommandsAbility\x12:.honlader.game_control.game_interface.PlayerAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x8c\x01\n" +
+	"\x12SetTeleportAbility\x12:.honlader.game_control.game_interface.PlayerAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponse\x12\x8d\x01\n" +
+	"\rCommitAbility\x12@.honlader.game_control.game_interface.PlayerCommitAbilityRequest\x1a:.honlader.game_control.game_interface.PlayerActionResponseB[ZYgithub.com/HonLaderDev/HonLader-core-api/pb/game_control/game_interface;game_interface_pbb\x06proto3"
 
 var (
 	file_game_control_game_interface_player_kit_proto_rawDescOnce sync.Once
@@ -972,83 +972,83 @@ func file_game_control_game_interface_player_kit_proto_rawDescGZIP() []byte {
 
 var file_game_control_game_interface_player_kit_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_game_control_game_interface_player_kit_proto_goTypes = []any{
-	(*GetPlayerByNameRequest)(nil),      // 0: redlader.game_control.game_interface.GetPlayerByNameRequest
-	(*GetPlayerByUUIDRequest)(nil),      // 1: redlader.game_control.game_interface.GetPlayerByUUIDRequest
-	(*GetPlayerByUniqueIDRequest)(nil),  // 2: redlader.game_control.game_interface.GetPlayerByUniqueIDRequest
-	(*GetPlayerByRuntimeIDRequest)(nil), // 3: redlader.game_control.game_interface.GetPlayerByRuntimeIDRequest
-	(*PlayerLookupResponse)(nil),        // 4: redlader.game_control.game_interface.PlayerLookupResponse
-	(*PlayerRefsResponse)(nil),          // 5: redlader.game_control.game_interface.PlayerRefsResponse
-	(*PlayerChatRequest)(nil),           // 6: redlader.game_control.game_interface.PlayerChatRequest
-	(*PlayerRawChatRequest)(nil),        // 7: redlader.game_control.game_interface.PlayerRawChatRequest
-	(*PlayerTitleRequest)(nil),          // 8: redlader.game_control.game_interface.PlayerTitleRequest
-	(*PlayerRawTitleRequest)(nil),       // 9: redlader.game_control.game_interface.PlayerRawTitleRequest
-	(*PlayerSubTitleRequest)(nil),       // 10: redlader.game_control.game_interface.PlayerSubTitleRequest
-	(*PlayerRawSubTitleRequest)(nil),    // 11: redlader.game_control.game_interface.PlayerRawSubTitleRequest
-	(*PlayerActionBarRequest)(nil),      // 12: redlader.game_control.game_interface.PlayerActionBarRequest
-	(*PlayerRawActionBarRequest)(nil),   // 13: redlader.game_control.game_interface.PlayerRawActionBarRequest
-	(*PlayerAbilityRequest)(nil),        // 14: redlader.game_control.game_interface.PlayerAbilityRequest
-	(*PlayerCommitAbilityRequest)(nil),  // 15: redlader.game_control.game_interface.PlayerCommitAbilityRequest
-	(*PlayerActionResponse)(nil),        // 16: redlader.game_control.game_interface.PlayerActionResponse
-	(*resources_control.PlayerRef)(nil), // 17: redlader.game_control.resources_control.PlayerRef
-	(*game_control.Empty)(nil),          // 18: redlader.game_control.Empty
+	(*GetPlayerByNameRequest)(nil),      // 0: honlader.game_control.game_interface.GetPlayerByNameRequest
+	(*GetPlayerByUUIDRequest)(nil),      // 1: honlader.game_control.game_interface.GetPlayerByUUIDRequest
+	(*GetPlayerByUniqueIDRequest)(nil),  // 2: honlader.game_control.game_interface.GetPlayerByUniqueIDRequest
+	(*GetPlayerByRuntimeIDRequest)(nil), // 3: honlader.game_control.game_interface.GetPlayerByRuntimeIDRequest
+	(*PlayerLookupResponse)(nil),        // 4: honlader.game_control.game_interface.PlayerLookupResponse
+	(*PlayerRefsResponse)(nil),          // 5: honlader.game_control.game_interface.PlayerRefsResponse
+	(*PlayerChatRequest)(nil),           // 6: honlader.game_control.game_interface.PlayerChatRequest
+	(*PlayerRawChatRequest)(nil),        // 7: honlader.game_control.game_interface.PlayerRawChatRequest
+	(*PlayerTitleRequest)(nil),          // 8: honlader.game_control.game_interface.PlayerTitleRequest
+	(*PlayerRawTitleRequest)(nil),       // 9: honlader.game_control.game_interface.PlayerRawTitleRequest
+	(*PlayerSubTitleRequest)(nil),       // 10: honlader.game_control.game_interface.PlayerSubTitleRequest
+	(*PlayerRawSubTitleRequest)(nil),    // 11: honlader.game_control.game_interface.PlayerRawSubTitleRequest
+	(*PlayerActionBarRequest)(nil),      // 12: honlader.game_control.game_interface.PlayerActionBarRequest
+	(*PlayerRawActionBarRequest)(nil),   // 13: honlader.game_control.game_interface.PlayerRawActionBarRequest
+	(*PlayerAbilityRequest)(nil),        // 14: honlader.game_control.game_interface.PlayerAbilityRequest
+	(*PlayerCommitAbilityRequest)(nil),  // 15: honlader.game_control.game_interface.PlayerCommitAbilityRequest
+	(*PlayerActionResponse)(nil),        // 16: honlader.game_control.game_interface.PlayerActionResponse
+	(*resources_control.PlayerRef)(nil), // 17: honlader.game_control.resources_control.PlayerRef
+	(*game_control.Empty)(nil),          // 18: honlader.game_control.Empty
 }
 var file_game_control_game_interface_player_kit_proto_depIdxs = []int32{
-	17, // 0: redlader.game_control.game_interface.PlayerLookupResponse.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 1: redlader.game_control.game_interface.PlayerRefsResponse.Players:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 2: redlader.game_control.game_interface.PlayerChatRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 3: redlader.game_control.game_interface.PlayerRawChatRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 4: redlader.game_control.game_interface.PlayerTitleRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 5: redlader.game_control.game_interface.PlayerRawTitleRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 6: redlader.game_control.game_interface.PlayerSubTitleRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 7: redlader.game_control.game_interface.PlayerRawSubTitleRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 8: redlader.game_control.game_interface.PlayerActionBarRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 9: redlader.game_control.game_interface.PlayerRawActionBarRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 10: redlader.game_control.game_interface.PlayerAbilityRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	17, // 11: redlader.game_control.game_interface.PlayerCommitAbilityRequest.Player:type_name -> redlader.game_control.resources_control.PlayerRef
-	18, // 12: redlader.game_control.game_interface.PlayerKitService.ListOnlinePlayers:input_type -> redlader.game_control.Empty
-	0,  // 13: redlader.game_control.game_interface.PlayerKitService.GetPlayerByName:input_type -> redlader.game_control.game_interface.GetPlayerByNameRequest
-	1,  // 14: redlader.game_control.game_interface.PlayerKitService.GetPlayerByUUIDString:input_type -> redlader.game_control.game_interface.GetPlayerByUUIDRequest
-	2,  // 15: redlader.game_control.game_interface.PlayerKitService.GetPlayerByUniqueID:input_type -> redlader.game_control.game_interface.GetPlayerByUniqueIDRequest
-	3,  // 16: redlader.game_control.game_interface.PlayerKitService.GetPlayerByRuntimeID:input_type -> redlader.game_control.game_interface.GetPlayerByRuntimeIDRequest
-	6,  // 17: redlader.game_control.game_interface.PlayerKitService.SendChat:input_type -> redlader.game_control.game_interface.PlayerChatRequest
-	7,  // 18: redlader.game_control.game_interface.PlayerKitService.SendRawChat:input_type -> redlader.game_control.game_interface.PlayerRawChatRequest
-	8,  // 19: redlader.game_control.game_interface.PlayerKitService.SendTitle:input_type -> redlader.game_control.game_interface.PlayerTitleRequest
-	9,  // 20: redlader.game_control.game_interface.PlayerKitService.SendRawTitle:input_type -> redlader.game_control.game_interface.PlayerRawTitleRequest
-	10, // 21: redlader.game_control.game_interface.PlayerKitService.SendSubTitle:input_type -> redlader.game_control.game_interface.PlayerSubTitleRequest
-	11, // 22: redlader.game_control.game_interface.PlayerKitService.SendRawSubTitle:input_type -> redlader.game_control.game_interface.PlayerRawSubTitleRequest
-	12, // 23: redlader.game_control.game_interface.PlayerKitService.SendActionBar:input_type -> redlader.game_control.game_interface.PlayerActionBarRequest
-	13, // 24: redlader.game_control.game_interface.PlayerKitService.SendRawActionBar:input_type -> redlader.game_control.game_interface.PlayerRawActionBarRequest
-	14, // 25: redlader.game_control.game_interface.PlayerKitService.SetBuildAbility:input_type -> redlader.game_control.game_interface.PlayerAbilityRequest
-	14, // 26: redlader.game_control.game_interface.PlayerKitService.SetMineAbility:input_type -> redlader.game_control.game_interface.PlayerAbilityRequest
-	14, // 27: redlader.game_control.game_interface.PlayerKitService.SetDoorsAndSwitchesAbility:input_type -> redlader.game_control.game_interface.PlayerAbilityRequest
-	14, // 28: redlader.game_control.game_interface.PlayerKitService.SetOpenContainersAbility:input_type -> redlader.game_control.game_interface.PlayerAbilityRequest
-	14, // 29: redlader.game_control.game_interface.PlayerKitService.SetAttackPlayersAbility:input_type -> redlader.game_control.game_interface.PlayerAbilityRequest
-	14, // 30: redlader.game_control.game_interface.PlayerKitService.SetAttackMobsAbility:input_type -> redlader.game_control.game_interface.PlayerAbilityRequest
-	14, // 31: redlader.game_control.game_interface.PlayerKitService.SetOperatorCommandsAbility:input_type -> redlader.game_control.game_interface.PlayerAbilityRequest
-	14, // 32: redlader.game_control.game_interface.PlayerKitService.SetTeleportAbility:input_type -> redlader.game_control.game_interface.PlayerAbilityRequest
-	15, // 33: redlader.game_control.game_interface.PlayerKitService.CommitAbility:input_type -> redlader.game_control.game_interface.PlayerCommitAbilityRequest
-	5,  // 34: redlader.game_control.game_interface.PlayerKitService.ListOnlinePlayers:output_type -> redlader.game_control.game_interface.PlayerRefsResponse
-	4,  // 35: redlader.game_control.game_interface.PlayerKitService.GetPlayerByName:output_type -> redlader.game_control.game_interface.PlayerLookupResponse
-	4,  // 36: redlader.game_control.game_interface.PlayerKitService.GetPlayerByUUIDString:output_type -> redlader.game_control.game_interface.PlayerLookupResponse
-	4,  // 37: redlader.game_control.game_interface.PlayerKitService.GetPlayerByUniqueID:output_type -> redlader.game_control.game_interface.PlayerLookupResponse
-	4,  // 38: redlader.game_control.game_interface.PlayerKitService.GetPlayerByRuntimeID:output_type -> redlader.game_control.game_interface.PlayerLookupResponse
-	16, // 39: redlader.game_control.game_interface.PlayerKitService.SendChat:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 40: redlader.game_control.game_interface.PlayerKitService.SendRawChat:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 41: redlader.game_control.game_interface.PlayerKitService.SendTitle:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 42: redlader.game_control.game_interface.PlayerKitService.SendRawTitle:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 43: redlader.game_control.game_interface.PlayerKitService.SendSubTitle:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 44: redlader.game_control.game_interface.PlayerKitService.SendRawSubTitle:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 45: redlader.game_control.game_interface.PlayerKitService.SendActionBar:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 46: redlader.game_control.game_interface.PlayerKitService.SendRawActionBar:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 47: redlader.game_control.game_interface.PlayerKitService.SetBuildAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 48: redlader.game_control.game_interface.PlayerKitService.SetMineAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 49: redlader.game_control.game_interface.PlayerKitService.SetDoorsAndSwitchesAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 50: redlader.game_control.game_interface.PlayerKitService.SetOpenContainersAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 51: redlader.game_control.game_interface.PlayerKitService.SetAttackPlayersAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 52: redlader.game_control.game_interface.PlayerKitService.SetAttackMobsAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 53: redlader.game_control.game_interface.PlayerKitService.SetOperatorCommandsAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 54: redlader.game_control.game_interface.PlayerKitService.SetTeleportAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
-	16, // 55: redlader.game_control.game_interface.PlayerKitService.CommitAbility:output_type -> redlader.game_control.game_interface.PlayerActionResponse
+	17, // 0: honlader.game_control.game_interface.PlayerLookupResponse.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 1: honlader.game_control.game_interface.PlayerRefsResponse.Players:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 2: honlader.game_control.game_interface.PlayerChatRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 3: honlader.game_control.game_interface.PlayerRawChatRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 4: honlader.game_control.game_interface.PlayerTitleRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 5: honlader.game_control.game_interface.PlayerRawTitleRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 6: honlader.game_control.game_interface.PlayerSubTitleRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 7: honlader.game_control.game_interface.PlayerRawSubTitleRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 8: honlader.game_control.game_interface.PlayerActionBarRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 9: honlader.game_control.game_interface.PlayerRawActionBarRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 10: honlader.game_control.game_interface.PlayerAbilityRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	17, // 11: honlader.game_control.game_interface.PlayerCommitAbilityRequest.Player:type_name -> honlader.game_control.resources_control.PlayerRef
+	18, // 12: honlader.game_control.game_interface.PlayerKitService.ListOnlinePlayers:input_type -> honlader.game_control.Empty
+	0,  // 13: honlader.game_control.game_interface.PlayerKitService.GetPlayerByName:input_type -> honlader.game_control.game_interface.GetPlayerByNameRequest
+	1,  // 14: honlader.game_control.game_interface.PlayerKitService.GetPlayerByUUIDString:input_type -> honlader.game_control.game_interface.GetPlayerByUUIDRequest
+	2,  // 15: honlader.game_control.game_interface.PlayerKitService.GetPlayerByUniqueID:input_type -> honlader.game_control.game_interface.GetPlayerByUniqueIDRequest
+	3,  // 16: honlader.game_control.game_interface.PlayerKitService.GetPlayerByRuntimeID:input_type -> honlader.game_control.game_interface.GetPlayerByRuntimeIDRequest
+	6,  // 17: honlader.game_control.game_interface.PlayerKitService.SendChat:input_type -> honlader.game_control.game_interface.PlayerChatRequest
+	7,  // 18: honlader.game_control.game_interface.PlayerKitService.SendRawChat:input_type -> honlader.game_control.game_interface.PlayerRawChatRequest
+	8,  // 19: honlader.game_control.game_interface.PlayerKitService.SendTitle:input_type -> honlader.game_control.game_interface.PlayerTitleRequest
+	9,  // 20: honlader.game_control.game_interface.PlayerKitService.SendRawTitle:input_type -> honlader.game_control.game_interface.PlayerRawTitleRequest
+	10, // 21: honlader.game_control.game_interface.PlayerKitService.SendSubTitle:input_type -> honlader.game_control.game_interface.PlayerSubTitleRequest
+	11, // 22: honlader.game_control.game_interface.PlayerKitService.SendRawSubTitle:input_type -> honlader.game_control.game_interface.PlayerRawSubTitleRequest
+	12, // 23: honlader.game_control.game_interface.PlayerKitService.SendActionBar:input_type -> honlader.game_control.game_interface.PlayerActionBarRequest
+	13, // 24: honlader.game_control.game_interface.PlayerKitService.SendRawActionBar:input_type -> honlader.game_control.game_interface.PlayerRawActionBarRequest
+	14, // 25: honlader.game_control.game_interface.PlayerKitService.SetBuildAbility:input_type -> honlader.game_control.game_interface.PlayerAbilityRequest
+	14, // 26: honlader.game_control.game_interface.PlayerKitService.SetMineAbility:input_type -> honlader.game_control.game_interface.PlayerAbilityRequest
+	14, // 27: honlader.game_control.game_interface.PlayerKitService.SetDoorsAndSwitchesAbility:input_type -> honlader.game_control.game_interface.PlayerAbilityRequest
+	14, // 28: honlader.game_control.game_interface.PlayerKitService.SetOpenContainersAbility:input_type -> honlader.game_control.game_interface.PlayerAbilityRequest
+	14, // 29: honlader.game_control.game_interface.PlayerKitService.SetAttackPlayersAbility:input_type -> honlader.game_control.game_interface.PlayerAbilityRequest
+	14, // 30: honlader.game_control.game_interface.PlayerKitService.SetAttackMobsAbility:input_type -> honlader.game_control.game_interface.PlayerAbilityRequest
+	14, // 31: honlader.game_control.game_interface.PlayerKitService.SetOperatorCommandsAbility:input_type -> honlader.game_control.game_interface.PlayerAbilityRequest
+	14, // 32: honlader.game_control.game_interface.PlayerKitService.SetTeleportAbility:input_type -> honlader.game_control.game_interface.PlayerAbilityRequest
+	15, // 33: honlader.game_control.game_interface.PlayerKitService.CommitAbility:input_type -> honlader.game_control.game_interface.PlayerCommitAbilityRequest
+	5,  // 34: honlader.game_control.game_interface.PlayerKitService.ListOnlinePlayers:output_type -> honlader.game_control.game_interface.PlayerRefsResponse
+	4,  // 35: honlader.game_control.game_interface.PlayerKitService.GetPlayerByName:output_type -> honlader.game_control.game_interface.PlayerLookupResponse
+	4,  // 36: honlader.game_control.game_interface.PlayerKitService.GetPlayerByUUIDString:output_type -> honlader.game_control.game_interface.PlayerLookupResponse
+	4,  // 37: honlader.game_control.game_interface.PlayerKitService.GetPlayerByUniqueID:output_type -> honlader.game_control.game_interface.PlayerLookupResponse
+	4,  // 38: honlader.game_control.game_interface.PlayerKitService.GetPlayerByRuntimeID:output_type -> honlader.game_control.game_interface.PlayerLookupResponse
+	16, // 39: honlader.game_control.game_interface.PlayerKitService.SendChat:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 40: honlader.game_control.game_interface.PlayerKitService.SendRawChat:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 41: honlader.game_control.game_interface.PlayerKitService.SendTitle:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 42: honlader.game_control.game_interface.PlayerKitService.SendRawTitle:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 43: honlader.game_control.game_interface.PlayerKitService.SendSubTitle:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 44: honlader.game_control.game_interface.PlayerKitService.SendRawSubTitle:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 45: honlader.game_control.game_interface.PlayerKitService.SendActionBar:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 46: honlader.game_control.game_interface.PlayerKitService.SendRawActionBar:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 47: honlader.game_control.game_interface.PlayerKitService.SetBuildAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 48: honlader.game_control.game_interface.PlayerKitService.SetMineAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 49: honlader.game_control.game_interface.PlayerKitService.SetDoorsAndSwitchesAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 50: honlader.game_control.game_interface.PlayerKitService.SetOpenContainersAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 51: honlader.game_control.game_interface.PlayerKitService.SetAttackPlayersAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 52: honlader.game_control.game_interface.PlayerKitService.SetAttackMobsAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 53: honlader.game_control.game_interface.PlayerKitService.SetOperatorCommandsAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 54: honlader.game_control.game_interface.PlayerKitService.SetTeleportAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
+	16, // 55: honlader.game_control.game_interface.PlayerKitService.CommitAbility:output_type -> honlader.game_control.game_interface.PlayerActionResponse
 	34, // [34:56] is the sub-list for method output_type
 	12, // [12:34] is the sub-list for method input_type
 	12, // [12:12] is the sub-list for extension type_name

@@ -2,8 +2,8 @@ package resources_control
 
 import (
 	"context"
-	uqholder "github.com/RedLaderDev/RedLader-core-api/frame/resources_control/uqholder"
-	packet_pb "github.com/RedLaderDev/RedLader-core-api/pb/minecraft/protocol/packet"
+	uqholder "github.com/HonLaderDev/HonLader-core-api/frame/resources_control/uqholder"
+	packet_pb "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet"
 )
 
 // Resources 规定资源层客户端集合的标准能力。
