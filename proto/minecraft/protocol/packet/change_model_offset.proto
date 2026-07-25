@@ -12,8 +12,24 @@ import "packet_options.proto";
 // Added: NetEase.
 message ChangeModelOffset {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeModelOffset;
-  int64 Unknown1 = 1;
-  // Go type: []byte
-  bytes Unknown2 = 2;
+  // ActorUniqueID 是要变更模型偏移的实体唯一 ID。
+  //
+  // ActorUniqueID is the unique ID of the actor whose model offset should be changed.
+  int64 ActorUniqueID = 1;
+  // OffsetX 是模型 X 轴偏移。
+  //
+  // OffsetX is the model offset on the X axis.
+  // Go type: float64
+  double OffsetX = 2;
+  // OffsetY 是模型 Y 轴偏移。
+  //
+  // OffsetY is the model offset on the Y axis.
+  // Go type: float64
+  double OffsetY = 3;
+  // OffsetZ 是模型 Z 轴偏移。
+  //
+  // OffsetZ is the model offset on the Z axis.
+  // Go type: float64
+  double OffsetZ = 4;
 }
 

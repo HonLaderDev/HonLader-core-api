@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner.utils;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner/utils;nbt_assigner_utils_pb";
+
+import "google/protobuf/struct.proto";
+
+// EmptyBlockData 指示一个空的方块，
+// 它可以是空的容器，如箱子或者酿造台。
+message EmptyBlockData {
+  // Name 是这个方块的名称。
+  string Name = 1;
+  // States 是这个方块的方块状态。
+  map<string, google.protobuf.Value> States = 2;
+  // IsCanOpenConatiner 指示这个方块是否是可以打开且打开后可以操作物品的容器。
+  bool IsCanOpenConatiner = 3;
+  // ConsiderOpenDirection 指示打开这个容器时是否考虑其打开方向上是否存在障碍物。
+  bool ConsiderOpenDirection = 4;
+  // ShulkerFacing 指示潜影盒的朝向。
+  uint32 ShulkerFacing = 5;
+  // BlockCustomName 是这个方块的自定义名称。
+  string BlockCustomName = 6;
+}
+
+// SpawnNewEmptyBlockRequest 是在操作台中心生成空方块的请求。
+message SpawnNewEmptyBlockRequest {
+  EmptyBlockData Data = 1;
+}
+
+// SpawnNewEmptyBlockResponse 是生成空方块后的空响应。
+message SpawnNewEmptyBlockResponse {}
+
+// ItemTransitionRequest 是将已置于操作台中心的 srcContainer 转移为 dstContainer 的请求。
+message ItemTransitionRequest {
+  bytes SrcContainer = 1;
+  bytes DstContainer = 2;
+}
+
+// ItemTransitionResponse 是容器物品转移后的空响应。
+message ItemTransitionResponse {}
+
+// UtilsService 暴露 NBT Assigner 的通用辅助操作。
+service UtilsService {
+  // SpawnNewEmptyBlock 在操作台中心生成 data 所指示的方块。
+  rpc SpawnNewEmptyBlock(SpawnNewEmptyBlockRequest) returns (SpawnNewEmptyBlockResponse);
+  // ItemTransition 将已置于操作台中心的 srcContainer 转移为 dstContainer。
+  rpc ItemTransition(ItemTransitionRequest) returns (ItemTransitionResponse);
+}

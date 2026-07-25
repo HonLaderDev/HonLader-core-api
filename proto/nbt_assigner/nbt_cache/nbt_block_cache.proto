@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner.nbt_cache.nbt_block_cache;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner/nbt_cache/nbt_block_cache;nbt_block_cache_pb";
+
+import "block_pos.proto";
+
+// CompletelyHashNumber 描述 NBT 方块的完整哈希与集合哈希。
+message CompletelyHashNumber {
+  uint64 HashNumber = 1;
+  uint64 SetHashNumber = 2;
+}
+
+// StructureNBTBlock 指示了一个保存在结构中的 NBT 方块。
+message StructureNBTBlock {
+  // UniqueID 是这个方块的唯一标识符。
+  string UniqueID = 1;
+  // HashNumber 是这个方块的哈希校验和。
+  CompletelyHashNumber HashNumber = 2;
+  // Offset 用于该 NBT 方块的偏移。
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Offset = 3;
+  // BlockData 是这个结构储存的方块实体数据。
+  NBTBlockData BlockData = 4;
+}
+
+// NBTBlockData 是可跨进程表达的 NBT 方块数据。
+message NBTBlockData {
+  string BlockName = 1;
+  string BlockStatesString = 2;
+  bytes BlockNBT = 3;
+}
+
+// CheckCacheRequest 是检索 NBT 方块缓存的请求。
+message CheckCacheRequest {
+  CompletelyHashNumber HashNumber = 1;
+}
+
+// CheckCacheResponse 是检索 NBT 方块缓存的响应。
+message CheckCacheResponse {
+  StructureNBTBlock Structure = 1;
+  bool Hit = 2;
+  bool IsSetHashHit = 3;
+}
+
+// LoadCacheRequest 是加载 NBT 方块缓存到操作台中心的请求。
+message LoadCacheRequest {
+  CompletelyHashNumber HashNumber = 1;
+}
+
+// LoadCacheResponse 是加载 NBT 方块缓存的响应。
+message LoadCacheResponse {
+  StructureNBTBlock Structure = 1;
+  bool Hit = 2;
+  bool IsSetHashHit = 3;
+}
+
+// StoreCacheRequest 是保存 NBT 方块缓存的请求。
+message StoreCacheRequest {
+  NBTBlockData BlockData = 1;
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Offset = 2;
+}
+
+// StoreCacheResponse 是保存 NBT 方块缓存后的空响应。
+message StoreCacheResponse {}
+
+// CleanCacheRequest 是清理 NBT 方块缓存的请求。
+message CleanCacheRequest {}
+
+// CleanCacheResponse 是清理 NBT 方块缓存后的空响应。
+message CleanCacheResponse {}
+
+// NBTBlockCacheService 是基于操作台实现的 NBT 方块缓存命中系统。
+service NBTBlockCacheService {
+  // CheckCache 检索整个缓存命中系统，查询 hashNumber 是否存在。
+  rpc CheckCache(CheckCacheRequest) returns (CheckCacheResponse);
+  // LoadCache 尝试加载一个已缓存的 NBT 方块到操作台中心。
+  rpc LoadCache(LoadCacheRequest) returns (LoadCacheResponse);
+  // StoreCache 将操作台中心处的 NBT 方块保存到当前的缓存命中系统。
+  rpc StoreCache(StoreCacheRequest) returns (StoreCacheResponse);
+  // CleanCache 清除该缓存命中系统中已有的全部缓存。
+  rpc CleanCache(CleanCacheRequest) returns (CleanCacheResponse);
+}

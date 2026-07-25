@@ -51,29 +51,29 @@ message ContainerOpen {
   //
   // Added: v1.11.1
   int64 ContainerEntityUniqueID = 4;
-  // NetEaseUnknown1 是网易额外的容器打开字段。
+  // HasCustomWindowName 指定是否存在网易自定义窗口名。
   //
-  // NetEaseUnknown1 is an extra NetEase container open field.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown1 = 5;
-  // NetEaseUnknown2 是网易额外的容器打开字段。
-  //
-  // NetEaseUnknown2 is an extra NetEase container open field.
+  // HasCustomWindowName specifies if a NetEase custom window name is present.
   //
   // Added: NetEase.
-  string NetEaseUnknown2 = 6;
-  // NetEaseUnknown3 是网易额外的容器打开字段。
+  bool HasCustomWindowName = 5;
+  // WindowName 是网易客户端从窗口名初始化的字符串。
   //
-  // NetEaseUnknown3 is an extra NetEase container open field.
-  //
-  // Added: NetEase.
-  string NetEaseUnknown3 = 7;
-  // NetEaseUnknown4 是网易额外的容器打开字段。
-  //
-  // NetEaseUnknown4 is an extra NetEase container open field.
+  // WindowName is the string initialised from the window name by the NetEase client.
   //
   // Added: NetEase.
-  bool NetEaseUnknown4 = 8;
+  string WindowName = 6;
+  // FilteredWindowName 是网易客户端从窗口名初始化的过滤后字符串。
+  //
+  // FilteredWindowName is the filtered string initialised from the window name by the NetEase client.
+  //
+  // Added: NetEase.
+  string FilteredWindowName = 7;
+  // ServerInitiated 是网易额外的容器打开标志。
+  //
+  // ServerInitiated is an extra NetEase container open flag.
+  //
+  // Added: NetEase.
+  bool ServerInitiated = 8;
 }
 

@@ -10,22 +10,26 @@ import "py_rpc/mod_event/minecraft/ai_command/basic.proto";
 // ExecuteCommandEvent requests execution of an AI command.
 message ExecuteCommandEvent {
   .mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.ai_command.basic.Basic Basic = 1;
+  // PlayerID 是执行命令的玩家运行时 ID 字符串。
+  //
+  // PlayerID is the runtime ID string of the player executing the command.
+  string PlayerID = 2;
   // CommandLine 是要执行的命令文本。
   //
   // CommandLine is the command text to execute.
-  string CommandLine = 2;
+  string CommandLine = 3;
   // CommandRequestID 是命令请求 UUID。
   //
   // CommandRequestID is the command request UUID.
   // Go type: uuid.UUID
-  string CommandRequestID = 3;
+  string CommandRequestID = 4;
   // AIModel 是请求使用的 AI 模型标识。
   //
   // AIModel is the requested AI model identifier.
-  string AIModel = 4;
+  string AIModel = 5;
   // IsReExecute 表示这是否是重新执行请求。
   //
   // IsReExecute indicates whether this is a re-execution request.
-  bool IsReExecute = 5;
+  bool IsReExecute = 6;
 }
 

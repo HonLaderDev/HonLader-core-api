@@ -354,6 +354,260 @@ func (x *PotionRecipe) GetOutputPotionMetadata() int32 {
 	return 0
 }
 
+// NetEaseRecipeModData 表示一个网易额外配方材料 mod 数据值。
+//
+// NetEaseRecipeModData represents one NetEase extra recipe ingredient mod data value.
+type NetEaseRecipeModData struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	IngredientIndex uint32                 `protobuf:"varint,1,opt,name=IngredientIndex,proto3" json:"IngredientIndex,omitempty"`
+	NetEaseUnknown1 int32                  `protobuf:"varint,2,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
+	NetEaseUnknown2 int32                  `protobuf:"varint,3,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
+	NetEaseUnknown3 int32                  `protobuf:"varint,4,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
+	ModDataName     string                 `protobuf:"bytes,5,opt,name=ModDataName,proto3" json:"ModDataName,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *NetEaseRecipeModData) Reset() {
+	*x = NetEaseRecipeModData{}
+	mi := &file_recipe_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NetEaseRecipeModData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NetEaseRecipeModData) ProtoMessage() {}
+
+func (x *NetEaseRecipeModData) ProtoReflect() protoreflect.Message {
+	mi := &file_recipe_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NetEaseRecipeModData.ProtoReflect.Descriptor instead.
+func (*NetEaseRecipeModData) Descriptor() ([]byte, []int) {
+	return file_recipe_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *NetEaseRecipeModData) GetIngredientIndex() uint32 {
+	if x != nil {
+		return x.IngredientIndex
+	}
+	return 0
+}
+
+func (x *NetEaseRecipeModData) GetNetEaseUnknown1() int32 {
+	if x != nil {
+		return x.NetEaseUnknown1
+	}
+	return 0
+}
+
+func (x *NetEaseRecipeModData) GetNetEaseUnknown2() int32 {
+	if x != nil {
+		return x.NetEaseUnknown2
+	}
+	return 0
+}
+
+func (x *NetEaseRecipeModData) GetNetEaseUnknown3() int32 {
+	if x != nil {
+		return x.NetEaseUnknown3
+	}
+	return 0
+}
+
+func (x *NetEaseRecipeModData) GetModDataName() string {
+	if x != nil {
+		return x.ModDataName
+	}
+	return ""
+}
+
+// NetEaseRecipeModDataEntry 表示 CraftingData 中单个配方的网易额外材料 mod 数据。
+//
+// NetEaseRecipeModDataEntry represents NetEase's extra recipe ingredient mod data for one recipe in CraftingData.
+type NetEaseRecipeModDataEntry struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	RecipeIndex uint32                 `protobuf:"varint,1,opt,name=RecipeIndex,proto3" json:"RecipeIndex,omitempty"`
+	// Go type: []NetEaseRecipeModData
+	Entries       []*NetEaseRecipeModData `protobuf:"bytes,2,rep,name=Entries,proto3" json:"Entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NetEaseRecipeModDataEntry) Reset() {
+	*x = NetEaseRecipeModDataEntry{}
+	mi := &file_recipe_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NetEaseRecipeModDataEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NetEaseRecipeModDataEntry) ProtoMessage() {}
+
+func (x *NetEaseRecipeModDataEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_recipe_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NetEaseRecipeModDataEntry.ProtoReflect.Descriptor instead.
+func (*NetEaseRecipeModDataEntry) Descriptor() ([]byte, []int) {
+	return file_recipe_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *NetEaseRecipeModDataEntry) GetRecipeIndex() uint32 {
+	if x != nil {
+		return x.RecipeIndex
+	}
+	return 0
+}
+
+func (x *NetEaseRecipeModDataEntry) GetEntries() []*NetEaseRecipeModData {
+	if x != nil {
+		return x.Entries
+	}
+	return nil
+}
+
+// NetEaseRecipeAuxData 表示一个网易额外配方 aux 数据值。
+//
+// NetEaseRecipeAuxData represents one NetEase extra recipe aux data value.
+type NetEaseRecipeAuxData struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	IngredientIndex uint32                 `protobuf:"varint,1,opt,name=IngredientIndex,proto3" json:"IngredientIndex,omitempty"`
+	NetEaseUnknown1 int32                  `protobuf:"varint,2,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
+	NetEaseUnknown2 int32                  `protobuf:"varint,3,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *NetEaseRecipeAuxData) Reset() {
+	*x = NetEaseRecipeAuxData{}
+	mi := &file_recipe_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NetEaseRecipeAuxData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NetEaseRecipeAuxData) ProtoMessage() {}
+
+func (x *NetEaseRecipeAuxData) ProtoReflect() protoreflect.Message {
+	mi := &file_recipe_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NetEaseRecipeAuxData.ProtoReflect.Descriptor instead.
+func (*NetEaseRecipeAuxData) Descriptor() ([]byte, []int) {
+	return file_recipe_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *NetEaseRecipeAuxData) GetIngredientIndex() uint32 {
+	if x != nil {
+		return x.IngredientIndex
+	}
+	return 0
+}
+
+func (x *NetEaseRecipeAuxData) GetNetEaseUnknown1() int32 {
+	if x != nil {
+		return x.NetEaseUnknown1
+	}
+	return 0
+}
+
+func (x *NetEaseRecipeAuxData) GetNetEaseUnknown2() int32 {
+	if x != nil {
+		return x.NetEaseUnknown2
+	}
+	return 0
+}
+
+// NetEaseRecipeAuxDataEntry 表示 CraftingData 中单个配方的网易额外 aux 数据。
+//
+// NetEaseRecipeAuxDataEntry represents NetEase's extra recipe aux data for one recipe in CraftingData.
+type NetEaseRecipeAuxDataEntry struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	RecipeIndex uint32                 `protobuf:"varint,1,opt,name=RecipeIndex,proto3" json:"RecipeIndex,omitempty"`
+	// Go type: []NetEaseRecipeAuxData
+	Entries       []*NetEaseRecipeAuxData `protobuf:"bytes,2,rep,name=Entries,proto3" json:"Entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NetEaseRecipeAuxDataEntry) Reset() {
+	*x = NetEaseRecipeAuxDataEntry{}
+	mi := &file_recipe_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NetEaseRecipeAuxDataEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NetEaseRecipeAuxDataEntry) ProtoMessage() {}
+
+func (x *NetEaseRecipeAuxDataEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_recipe_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NetEaseRecipeAuxDataEntry.ProtoReflect.Descriptor instead.
+func (*NetEaseRecipeAuxDataEntry) Descriptor() ([]byte, []int) {
+	return file_recipe_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *NetEaseRecipeAuxDataEntry) GetRecipeIndex() uint32 {
+	if x != nil {
+		return x.RecipeIndex
+	}
+	return 0
+}
+
+func (x *NetEaseRecipeAuxDataEntry) GetEntries() []*NetEaseRecipeAuxData {
+	if x != nil {
+		return x.Entries
+	}
+	return nil
+}
+
 // RecipeUnlockRequirement 表示解锁配方必须满足的条件。
 // 它同时用于有形配方和无形配方。
 //
@@ -383,7 +637,7 @@ type RecipeUnlockRequirement struct {
 
 func (x *RecipeUnlockRequirement) Reset() {
 	*x = RecipeUnlockRequirement{}
-	mi := &file_recipe_proto_msgTypes[2]
+	mi := &file_recipe_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -395,7 +649,7 @@ func (x *RecipeUnlockRequirement) String() string {
 func (*RecipeUnlockRequirement) ProtoMessage() {}
 
 func (x *RecipeUnlockRequirement) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[2]
+	mi := &file_recipe_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -408,7 +662,7 @@ func (x *RecipeUnlockRequirement) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecipeUnlockRequirement.ProtoReflect.Descriptor instead.
 func (*RecipeUnlockRequirement) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{2}
+	return file_recipe_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *RecipeUnlockRequirement) GetContext() uint32 {
@@ -507,7 +761,7 @@ type ShapelessRecipe struct {
 
 func (x *ShapelessRecipe) Reset() {
 	*x = ShapelessRecipe{}
-	mi := &file_recipe_proto_msgTypes[3]
+	mi := &file_recipe_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -519,7 +773,7 @@ func (x *ShapelessRecipe) String() string {
 func (*ShapelessRecipe) ProtoMessage() {}
 
 func (x *ShapelessRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[3]
+	mi := &file_recipe_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -532,7 +786,7 @@ func (x *ShapelessRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShapelessRecipe.ProtoReflect.Descriptor instead.
 func (*ShapelessRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{3}
+	return file_recipe_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ShapelessRecipe) GetRecipeID() string {
@@ -611,7 +865,7 @@ type ShulkerBoxRecipe struct {
 
 func (x *ShulkerBoxRecipe) Reset() {
 	*x = ShulkerBoxRecipe{}
-	mi := &file_recipe_proto_msgTypes[4]
+	mi := &file_recipe_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -623,7 +877,7 @@ func (x *ShulkerBoxRecipe) String() string {
 func (*ShulkerBoxRecipe) ProtoMessage() {}
 
 func (x *ShulkerBoxRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[4]
+	mi := &file_recipe_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -636,7 +890,7 @@ func (x *ShulkerBoxRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShulkerBoxRecipe.ProtoReflect.Descriptor instead.
 func (*ShulkerBoxRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{4}
+	return file_recipe_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ShulkerBoxRecipe) GetShapelessRecipe() *ShapelessRecipe {
@@ -667,7 +921,7 @@ type ShapelessChemistryRecipe struct {
 
 func (x *ShapelessChemistryRecipe) Reset() {
 	*x = ShapelessChemistryRecipe{}
-	mi := &file_recipe_proto_msgTypes[5]
+	mi := &file_recipe_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -679,7 +933,7 @@ func (x *ShapelessChemistryRecipe) String() string {
 func (*ShapelessChemistryRecipe) ProtoMessage() {}
 
 func (x *ShapelessChemistryRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[5]
+	mi := &file_recipe_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -692,7 +946,7 @@ func (x *ShapelessChemistryRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShapelessChemistryRecipe.ProtoReflect.Descriptor instead.
 func (*ShapelessChemistryRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{5}
+	return file_recipe_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ShapelessChemistryRecipe) GetShapelessRecipe() *ShapelessRecipe {
@@ -798,7 +1052,7 @@ type ShapedRecipe struct {
 
 func (x *ShapedRecipe) Reset() {
 	*x = ShapedRecipe{}
-	mi := &file_recipe_proto_msgTypes[6]
+	mi := &file_recipe_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -810,7 +1064,7 @@ func (x *ShapedRecipe) String() string {
 func (*ShapedRecipe) ProtoMessage() {}
 
 func (x *ShapedRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[6]
+	mi := &file_recipe_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -823,7 +1077,7 @@ func (x *ShapedRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShapedRecipe.ProtoReflect.Descriptor instead.
 func (*ShapedRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{6}
+	return file_recipe_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ShapedRecipe) GetRecipeID() string {
@@ -924,7 +1178,7 @@ type ShapedChemistryRecipe struct {
 
 func (x *ShapedChemistryRecipe) Reset() {
 	*x = ShapedChemistryRecipe{}
-	mi := &file_recipe_proto_msgTypes[7]
+	mi := &file_recipe_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -936,7 +1190,7 @@ func (x *ShapedChemistryRecipe) String() string {
 func (*ShapedChemistryRecipe) ProtoMessage() {}
 
 func (x *ShapedChemistryRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[7]
+	mi := &file_recipe_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -949,7 +1203,7 @@ func (x *ShapedChemistryRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShapedChemistryRecipe.ProtoReflect.Descriptor instead.
 func (*ShapedChemistryRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{7}
+	return file_recipe_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ShapedChemistryRecipe) GetShapedRecipe() *ShapedRecipe {
@@ -1028,7 +1282,7 @@ type FurnaceRecipe struct {
 
 func (x *FurnaceRecipe) Reset() {
 	*x = FurnaceRecipe{}
-	mi := &file_recipe_proto_msgTypes[8]
+	mi := &file_recipe_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1040,7 +1294,7 @@ func (x *FurnaceRecipe) String() string {
 func (*FurnaceRecipe) ProtoMessage() {}
 
 func (x *FurnaceRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[8]
+	mi := &file_recipe_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1053,7 +1307,7 @@ func (x *FurnaceRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FurnaceRecipe.ProtoReflect.Descriptor instead.
 func (*FurnaceRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{8}
+	return file_recipe_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *FurnaceRecipe) GetRecipeID() string {
@@ -1140,7 +1394,7 @@ type FurnaceDataRecipe struct {
 
 func (x *FurnaceDataRecipe) Reset() {
 	*x = FurnaceDataRecipe{}
-	mi := &file_recipe_proto_msgTypes[9]
+	mi := &file_recipe_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1152,7 +1406,7 @@ func (x *FurnaceDataRecipe) String() string {
 func (*FurnaceDataRecipe) ProtoMessage() {}
 
 func (x *FurnaceDataRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[9]
+	mi := &file_recipe_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1165,7 +1419,7 @@ func (x *FurnaceDataRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FurnaceDataRecipe.ProtoReflect.Descriptor instead.
 func (*FurnaceDataRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{9}
+	return file_recipe_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *FurnaceDataRecipe) GetFurnaceRecipe() *FurnaceRecipe {
@@ -1204,7 +1458,7 @@ type MultiRecipe struct {
 
 func (x *MultiRecipe) Reset() {
 	*x = MultiRecipe{}
-	mi := &file_recipe_proto_msgTypes[10]
+	mi := &file_recipe_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1216,7 +1470,7 @@ func (x *MultiRecipe) String() string {
 func (*MultiRecipe) ProtoMessage() {}
 
 func (x *MultiRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[10]
+	mi := &file_recipe_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1229,7 +1483,7 @@ func (x *MultiRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRecipe.ProtoReflect.Descriptor instead.
 func (*MultiRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{10}
+	return file_recipe_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MultiRecipe) GetUUID() string {
@@ -1310,7 +1564,7 @@ type SmithingTransformRecipe struct {
 
 func (x *SmithingTransformRecipe) Reset() {
 	*x = SmithingTransformRecipe{}
-	mi := &file_recipe_proto_msgTypes[11]
+	mi := &file_recipe_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1322,7 +1576,7 @@ func (x *SmithingTransformRecipe) String() string {
 func (*SmithingTransformRecipe) ProtoMessage() {}
 
 func (x *SmithingTransformRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[11]
+	mi := &file_recipe_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1335,7 +1589,7 @@ func (x *SmithingTransformRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmithingTransformRecipe.ProtoReflect.Descriptor instead.
 func (*SmithingTransformRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{11}
+	return file_recipe_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *SmithingTransformRecipe) GetRecipeNetworkID() uint32 {
@@ -1443,7 +1697,7 @@ type SmithingTrimRecipe struct {
 
 func (x *SmithingTrimRecipe) Reset() {
 	*x = SmithingTrimRecipe{}
-	mi := &file_recipe_proto_msgTypes[12]
+	mi := &file_recipe_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1455,7 +1709,7 @@ func (x *SmithingTrimRecipe) String() string {
 func (*SmithingTrimRecipe) ProtoMessage() {}
 
 func (x *SmithingTrimRecipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[12]
+	mi := &file_recipe_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1468,7 +1722,7 @@ func (x *SmithingTrimRecipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SmithingTrimRecipe.ProtoReflect.Descriptor instead.
 func (*SmithingTrimRecipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{12}
+	return file_recipe_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *SmithingTrimRecipe) GetRecipeNetworkID() uint32 {
@@ -1536,7 +1790,7 @@ type Recipe struct {
 
 func (x *Recipe) Reset() {
 	*x = Recipe{}
-	mi := &file_recipe_proto_msgTypes[13]
+	mi := &file_recipe_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1548,7 +1802,7 @@ func (x *Recipe) String() string {
 func (*Recipe) ProtoMessage() {}
 
 func (x *Recipe) ProtoReflect() protoreflect.Message {
-	mi := &file_recipe_proto_msgTypes[13]
+	mi := &file_recipe_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1561,7 +1815,7 @@ func (x *Recipe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Recipe.ProtoReflect.Descriptor instead.
 func (*Recipe) Descriptor() ([]byte, []int) {
-	return file_recipe_proto_rawDescGZIP(), []int{13}
+	return file_recipe_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *Recipe) GetType() int64 {
@@ -1657,7 +1911,23 @@ const file_recipe_proto_rawDesc = "" +
 	"\rReagentItemID\x18\x03 \x01(\x05R\rReagentItemID\x120\n" +
 	"\x13ReagentItemMetadata\x18\x04 \x01(\x05R\x13ReagentItemMetadata\x12&\n" +
 	"\x0eOutputPotionID\x18\x05 \x01(\x05R\x0eOutputPotionID\x122\n" +
-	"\x14OutputPotionMetadata\x18\x06 \x01(\x05R\x14OutputPotionMetadata\"\x9a\x01\n" +
+	"\x14OutputPotionMetadata\x18\x06 \x01(\x05R\x14OutputPotionMetadata\"\xe0\x01\n" +
+	"\x14NetEaseRecipeModData\x12(\n" +
+	"\x0fIngredientIndex\x18\x01 \x01(\rR\x0fIngredientIndex\x12(\n" +
+	"\x0fNetEaseUnknown1\x18\x02 \x01(\x05R\x0fNetEaseUnknown1\x12(\n" +
+	"\x0fNetEaseUnknown2\x18\x03 \x01(\x05R\x0fNetEaseUnknown2\x12(\n" +
+	"\x0fNetEaseUnknown3\x18\x04 \x01(\x05R\x0fNetEaseUnknown3\x12 \n" +
+	"\vModDataName\x18\x05 \x01(\tR\vModDataName\"\x94\x01\n" +
+	"\x19NetEaseRecipeModDataEntry\x12 \n" +
+	"\vRecipeIndex\x18\x01 \x01(\rR\vRecipeIndex\x12U\n" +
+	"\aEntries\x18\x02 \x03(\v2;.mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataR\aEntries\"\x94\x01\n" +
+	"\x14NetEaseRecipeAuxData\x12(\n" +
+	"\x0fIngredientIndex\x18\x01 \x01(\rR\x0fIngredientIndex\x12(\n" +
+	"\x0fNetEaseUnknown1\x18\x02 \x01(\x05R\x0fNetEaseUnknown1\x12(\n" +
+	"\x0fNetEaseUnknown2\x18\x03 \x01(\x05R\x0fNetEaseUnknown2\"\x94\x01\n" +
+	"\x19NetEaseRecipeAuxDataEntry\x12 \n" +
+	"\vRecipeIndex\x18\x01 \x01(\rR\vRecipeIndex\x12U\n" +
+	"\aEntries\x18\x02 \x03(\v2;.mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataR\aEntries\"\x9a\x01\n" +
 	"\x17RecipeUnlockRequirement\x12\x18\n" +
 	"\aContext\x18\x01 \x01(\rR\aContext\x12e\n" +
 	"\vIngredients\x18\x02 \x03(\v2C.mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCountR\vIngredients\"\xae\x03\n" +
@@ -1765,66 +2035,72 @@ func file_recipe_proto_rawDescGZIP() []byte {
 }
 
 var file_recipe_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_recipe_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_recipe_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_recipe_proto_goTypes = []any{
 	(RecipeUnlockContextEnum)(0),        // 0: mousetunnel.minecraft.protocol.recipe.RecipeUnlockContextEnum
 	(RecipeEnum)(0),                     // 1: mousetunnel.minecraft.protocol.recipe.RecipeEnum
 	(*PotionContainerChangeRecipe)(nil), // 2: mousetunnel.minecraft.protocol.recipe.PotionContainerChangeRecipe
 	(*PotionRecipe)(nil),                // 3: mousetunnel.minecraft.protocol.recipe.PotionRecipe
-	(*RecipeUnlockRequirement)(nil),     // 4: mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
-	(*ShapelessRecipe)(nil),             // 5: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
-	(*ShulkerBoxRecipe)(nil),            // 6: mousetunnel.minecraft.protocol.recipe.ShulkerBoxRecipe
-	(*ShapelessChemistryRecipe)(nil),    // 7: mousetunnel.minecraft.protocol.recipe.ShapelessChemistryRecipe
-	(*ShapedRecipe)(nil),                // 8: mousetunnel.minecraft.protocol.recipe.ShapedRecipe
-	(*ShapedChemistryRecipe)(nil),       // 9: mousetunnel.minecraft.protocol.recipe.ShapedChemistryRecipe
-	(*FurnaceRecipe)(nil),               // 10: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe
-	(*FurnaceDataRecipe)(nil),           // 11: mousetunnel.minecraft.protocol.recipe.FurnaceDataRecipe
-	(*MultiRecipe)(nil),                 // 12: mousetunnel.minecraft.protocol.recipe.MultiRecipe
-	(*SmithingTransformRecipe)(nil),     // 13: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe
-	(*SmithingTrimRecipe)(nil),          // 14: mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe
-	(*Recipe)(nil),                      // 15: mousetunnel.minecraft.protocol.recipe.Recipe
-	(*ItemDescriptorCount)(nil),         // 16: mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	(*ItemStack)(nil),                   // 17: mousetunnel.minecraft.protocol.item.ItemStack
-	(*ItemType)(nil),                    // 18: mousetunnel.minecraft.protocol.item.ItemType
+	(*NetEaseRecipeModData)(nil),        // 4: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModData
+	(*NetEaseRecipeModDataEntry)(nil),   // 5: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataEntry
+	(*NetEaseRecipeAuxData)(nil),        // 6: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxData
+	(*NetEaseRecipeAuxDataEntry)(nil),   // 7: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataEntry
+	(*RecipeUnlockRequirement)(nil),     // 8: mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
+	(*ShapelessRecipe)(nil),             // 9: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
+	(*ShulkerBoxRecipe)(nil),            // 10: mousetunnel.minecraft.protocol.recipe.ShulkerBoxRecipe
+	(*ShapelessChemistryRecipe)(nil),    // 11: mousetunnel.minecraft.protocol.recipe.ShapelessChemistryRecipe
+	(*ShapedRecipe)(nil),                // 12: mousetunnel.minecraft.protocol.recipe.ShapedRecipe
+	(*ShapedChemistryRecipe)(nil),       // 13: mousetunnel.minecraft.protocol.recipe.ShapedChemistryRecipe
+	(*FurnaceRecipe)(nil),               // 14: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe
+	(*FurnaceDataRecipe)(nil),           // 15: mousetunnel.minecraft.protocol.recipe.FurnaceDataRecipe
+	(*MultiRecipe)(nil),                 // 16: mousetunnel.minecraft.protocol.recipe.MultiRecipe
+	(*SmithingTransformRecipe)(nil),     // 17: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe
+	(*SmithingTrimRecipe)(nil),          // 18: mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe
+	(*Recipe)(nil),                      // 19: mousetunnel.minecraft.protocol.recipe.Recipe
+	(*ItemDescriptorCount)(nil),         // 20: mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	(*ItemStack)(nil),                   // 21: mousetunnel.minecraft.protocol.item.ItemStack
+	(*ItemType)(nil),                    // 22: mousetunnel.minecraft.protocol.item.ItemType
 }
 var file_recipe_proto_depIdxs = []int32{
-	16, // 0: mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement.Ingredients:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	16, // 1: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe.Input:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	17, // 2: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe.Output:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
-	4,  // 3: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe.UnlockRequirement:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
-	5,  // 4: mousetunnel.minecraft.protocol.recipe.ShulkerBoxRecipe.ShapelessRecipe:type_name -> mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
-	5,  // 5: mousetunnel.minecraft.protocol.recipe.ShapelessChemistryRecipe.ShapelessRecipe:type_name -> mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
-	16, // 6: mousetunnel.minecraft.protocol.recipe.ShapedRecipe.Input:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	17, // 7: mousetunnel.minecraft.protocol.recipe.ShapedRecipe.Output:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
-	4,  // 8: mousetunnel.minecraft.protocol.recipe.ShapedRecipe.UnlockRequirement:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
-	8,  // 9: mousetunnel.minecraft.protocol.recipe.ShapedChemistryRecipe.ShapedRecipe:type_name -> mousetunnel.minecraft.protocol.recipe.ShapedRecipe
-	18, // 10: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe.InputType:type_name -> mousetunnel.minecraft.protocol.item.ItemType
-	16, // 11: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe.Input:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	17, // 12: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe.Output:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
-	4,  // 13: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe.UnlockRequirement:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
-	10, // 14: mousetunnel.minecraft.protocol.recipe.FurnaceDataRecipe.FurnaceRecipe:type_name -> mousetunnel.minecraft.protocol.recipe.FurnaceRecipe
-	16, // 15: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe.Template:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	16, // 16: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe.Base:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	16, // 17: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe.Addition:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	17, // 18: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe.Result:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
-	16, // 19: mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe.Template:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	16, // 20: mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe.Base:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	16, // 21: mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe.Addition:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
-	5,  // 22: mousetunnel.minecraft.protocol.recipe.Recipe.Shapeless:type_name -> mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
-	8,  // 23: mousetunnel.minecraft.protocol.recipe.Recipe.Shaped:type_name -> mousetunnel.minecraft.protocol.recipe.ShapedRecipe
-	10, // 24: mousetunnel.minecraft.protocol.recipe.Recipe.Furnace:type_name -> mousetunnel.minecraft.protocol.recipe.FurnaceRecipe
-	11, // 25: mousetunnel.minecraft.protocol.recipe.Recipe.FurnaceData:type_name -> mousetunnel.minecraft.protocol.recipe.FurnaceDataRecipe
-	12, // 26: mousetunnel.minecraft.protocol.recipe.Recipe.Multi:type_name -> mousetunnel.minecraft.protocol.recipe.MultiRecipe
-	6,  // 27: mousetunnel.minecraft.protocol.recipe.Recipe.ShulkerBox:type_name -> mousetunnel.minecraft.protocol.recipe.ShulkerBoxRecipe
-	7,  // 28: mousetunnel.minecraft.protocol.recipe.Recipe.ShapelessChemistry:type_name -> mousetunnel.minecraft.protocol.recipe.ShapelessChemistryRecipe
-	9,  // 29: mousetunnel.minecraft.protocol.recipe.Recipe.ShapedChemistry:type_name -> mousetunnel.minecraft.protocol.recipe.ShapedChemistryRecipe
-	13, // 30: mousetunnel.minecraft.protocol.recipe.Recipe.SmithingTransform:type_name -> mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe
-	14, // 31: mousetunnel.minecraft.protocol.recipe.Recipe.SmithingTrim:type_name -> mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe
-	32, // [32:32] is the sub-list for method output_type
-	32, // [32:32] is the sub-list for method input_type
-	32, // [32:32] is the sub-list for extension type_name
-	32, // [32:32] is the sub-list for extension extendee
-	0,  // [0:32] is the sub-list for field type_name
+	4,  // 0: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataEntry.Entries:type_name -> mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModData
+	6,  // 1: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataEntry.Entries:type_name -> mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxData
+	20, // 2: mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement.Ingredients:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	20, // 3: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe.Input:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	21, // 4: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe.Output:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
+	8,  // 5: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe.UnlockRequirement:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
+	9,  // 6: mousetunnel.minecraft.protocol.recipe.ShulkerBoxRecipe.ShapelessRecipe:type_name -> mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
+	9,  // 7: mousetunnel.minecraft.protocol.recipe.ShapelessChemistryRecipe.ShapelessRecipe:type_name -> mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
+	20, // 8: mousetunnel.minecraft.protocol.recipe.ShapedRecipe.Input:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	21, // 9: mousetunnel.minecraft.protocol.recipe.ShapedRecipe.Output:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
+	8,  // 10: mousetunnel.minecraft.protocol.recipe.ShapedRecipe.UnlockRequirement:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
+	12, // 11: mousetunnel.minecraft.protocol.recipe.ShapedChemistryRecipe.ShapedRecipe:type_name -> mousetunnel.minecraft.protocol.recipe.ShapedRecipe
+	22, // 12: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe.InputType:type_name -> mousetunnel.minecraft.protocol.item.ItemType
+	20, // 13: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe.Input:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	21, // 14: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe.Output:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
+	8,  // 15: mousetunnel.minecraft.protocol.recipe.FurnaceRecipe.UnlockRequirement:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
+	14, // 16: mousetunnel.minecraft.protocol.recipe.FurnaceDataRecipe.FurnaceRecipe:type_name -> mousetunnel.minecraft.protocol.recipe.FurnaceRecipe
+	20, // 17: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe.Template:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	20, // 18: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe.Base:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	20, // 19: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe.Addition:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	21, // 20: mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe.Result:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
+	20, // 21: mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe.Template:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	20, // 22: mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe.Base:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	20, // 23: mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe.Addition:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
+	9,  // 24: mousetunnel.minecraft.protocol.recipe.Recipe.Shapeless:type_name -> mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
+	12, // 25: mousetunnel.minecraft.protocol.recipe.Recipe.Shaped:type_name -> mousetunnel.minecraft.protocol.recipe.ShapedRecipe
+	14, // 26: mousetunnel.minecraft.protocol.recipe.Recipe.Furnace:type_name -> mousetunnel.minecraft.protocol.recipe.FurnaceRecipe
+	15, // 27: mousetunnel.minecraft.protocol.recipe.Recipe.FurnaceData:type_name -> mousetunnel.minecraft.protocol.recipe.FurnaceDataRecipe
+	16, // 28: mousetunnel.minecraft.protocol.recipe.Recipe.Multi:type_name -> mousetunnel.minecraft.protocol.recipe.MultiRecipe
+	10, // 29: mousetunnel.minecraft.protocol.recipe.Recipe.ShulkerBox:type_name -> mousetunnel.minecraft.protocol.recipe.ShulkerBoxRecipe
+	11, // 30: mousetunnel.minecraft.protocol.recipe.Recipe.ShapelessChemistry:type_name -> mousetunnel.minecraft.protocol.recipe.ShapelessChemistryRecipe
+	13, // 31: mousetunnel.minecraft.protocol.recipe.Recipe.ShapedChemistry:type_name -> mousetunnel.minecraft.protocol.recipe.ShapedChemistryRecipe
+	17, // 32: mousetunnel.minecraft.protocol.recipe.Recipe.SmithingTransform:type_name -> mousetunnel.minecraft.protocol.recipe.SmithingTransformRecipe
+	18, // 33: mousetunnel.minecraft.protocol.recipe.Recipe.SmithingTrim:type_name -> mousetunnel.minecraft.protocol.recipe.SmithingTrimRecipe
+	34, // [34:34] is the sub-list for method output_type
+	34, // [34:34] is the sub-list for method input_type
+	34, // [34:34] is the sub-list for extension type_name
+	34, // [34:34] is the sub-list for extension extendee
+	0,  // [0:34] is the sub-list for field type_name
 }
 
 func init() { file_recipe_proto_init() }
@@ -1840,7 +2116,7 @@ func file_recipe_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_recipe_proto_rawDesc), len(file_recipe_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   14,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

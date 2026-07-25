@@ -125,6 +125,24 @@ message GetTrimRecipeNetworkIDResponse {
   uint32 NetworkID = 1;
 }
 
+// GetShieldDecorationRecipeNetworkIDRequest 是查询盾牌旗帜装饰操作对应合成 ID 的空请求。
+message GetShieldDecorationRecipeNetworkIDRequest {}
+
+// GetShieldDecorationRecipeNetworkIDResponse 是盾牌旗帜装饰操作对应的合成 ID。
+message GetShieldDecorationRecipeNetworkIDResponse {
+  // NetworkID 是盾牌旗帜装饰操作对应的合成 ID。
+  uint32 NetworkID = 1;
+}
+
+// GetDecoratedPotRecipeNetworkIDRequest 是查询纹饰陶罐操作对应合成 ID 的空请求。
+message GetDecoratedPotRecipeNetworkIDRequest {}
+
+// GetDecoratedPotRecipeNetworkIDResponse 是纹饰陶罐操作对应的合成 ID。
+message GetDecoratedPotRecipeNetworkIDResponse {
+  // NetworkID 是纹饰陶罐操作对应的合成 ID。
+  uint32 NetworkID = 1;
+}
+
 // ConstantPacketService 查询在登录序列期间，
 // 由租赁服发送的在整个连接期间不会变化的常量。
 service ConstantPacketService {
@@ -166,4 +184,8 @@ service ConstantPacketService {
   rpc ItemCanGetByCommand(ItemCanGetByCommandRequest) returns (ItemCanGetByCommandResponse);
   // GetTrimRecipeNetworkID 返回锻造台纹饰操作对应的合成 ID。
   rpc GetTrimRecipeNetworkID(GetTrimRecipeNetworkIDRequest) returns (GetTrimRecipeNetworkIDResponse);
+  // GetShieldDecorationRecipeNetworkID 返回盾牌旗帜装饰操作对应的合成 ID。
+  rpc GetShieldDecorationRecipeNetworkID(GetShieldDecorationRecipeNetworkIDRequest) returns (GetShieldDecorationRecipeNetworkIDResponse);
+  // GetDecoratedPotRecipeNetworkID 返回纹饰陶罐操作对应的合成 ID。
+  rpc GetDecoratedPotRecipeNetworkID(GetDecoratedPotRecipeNetworkIDRequest) returns (GetDecoratedPotRecipeNetworkIDResponse);
 }

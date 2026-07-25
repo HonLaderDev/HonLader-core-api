@@ -126,12 +126,18 @@ type AddPlayer struct {
 	//
 	// Added: v1.16
 	HeldItem *protocol.ItemInstance `protobuf:"bytes,11,opt,name=HeldItem,proto3" json:"HeldItem,omitempty"`
+	// NetEaseHeldItemDescriptor 是网易 AddPlayer 扩展使用的紧凑手持物描述符。
+	//
+	// NetEaseHeldItemDescriptor is the compact held item descriptor used by NetEase's AddPlayer extension.
+	//
+	// Added: NetEase.
+	NetEaseHeldItemDescriptor *protocol.NetEaseNetworkItemStackDescriptor `protobuf:"bytes,12,opt,name=NetEaseHeldItemDescriptor,proto3" json:"NetEaseHeldItemDescriptor,omitempty"`
 	// GameType 是玩家的游戏类型。如果设为 GameTypeSpectator，玩家不会显示给观察者。
 	//
 	// GameType is the game type of the player. If set to GameTypeSpectator, the player will not be shown to viewers.
 	//
 	// Added: v1.18.30
-	GameType int32 `protobuf:"varint,12,opt,name=GameType,proto3" json:"GameType,omitempty"`
+	GameType int32 `protobuf:"varint,13,opt,name=GameType,proto3" json:"GameType,omitempty"`
 	// EntityMetadata 是实体元数据映射，包含会改变玩家外观等行为的标志和数据属性。
 	// 标志包括“着火”“疾跑”等，元数据值按属性键索引。
 	//
@@ -140,14 +146,20 @@ type AddPlayer struct {
 	// The metadata values are indexed by their property key.
 	//
 	// Added: v1.16
-	EntityMetadata *protocol.EntityMetadata `protobuf:"bytes,13,opt,name=EntityMetadata,proto3" json:"EntityMetadata,omitempty"`
+	EntityMetadata *protocol.EntityMetadata `protobuf:"bytes,14,opt,name=EntityMetadata,proto3" json:"EntityMetadata,omitempty"`
+	// NetEaseEntityMetadataWrapper 是网易写在实体元数据前的包装存在标志。
+	//
+	// NetEaseEntityMetadataWrapper is the NetEase wrapper-present flag written before entity metadata.
+	//
+	// Added: NetEase.
+	NetEaseEntityMetadataWrapper bool `protobuf:"varint,15,opt,name=NetEaseEntityMetadataWrapper,proto3" json:"NetEaseEntityMetadataWrapper,omitempty"`
 	// EntityProperties 是该实体具有的属性列表。这些属性定义并改变实体的特定属性。
 	//
 	// EntityProperties is a list of properties that the entity inhibits. These properties define and alter specific
 	// attributes of the entity.
 	//
 	// Added: v1.19.40
-	EntityProperties *protocol.EntityProperties `protobuf:"bytes,14,opt,name=EntityProperties,proto3" json:"EntityProperties,omitempty"`
+	EntityProperties *protocol.EntityProperties `protobuf:"bytes,16,opt,name=EntityProperties,proto3" json:"EntityProperties,omitempty"`
 	// LegacyAbilityFlags 是一组指定玩家特定属性的标志，例如是否可飞行或穿过方块。
 	//
 	// LegacyAbilityFlags is a set of flags that specify certain properties of the player, such as whether it can fly
@@ -155,7 +167,7 @@ type AddPlayer struct {
 	//
 	// Added: v1.16
 	// Removed: v1.19.10
-	LegacyAbilityFlags uint32 `protobuf:"varint,15,opt,name=LegacyAbilityFlags,proto3" json:"LegacyAbilityFlags,omitempty"`
+	LegacyAbilityFlags uint32 `protobuf:"varint,17,opt,name=LegacyAbilityFlags,proto3" json:"LegacyAbilityFlags,omitempty"`
 	// LegacyCommandPermissionLevel 指定能力数据移入独立结构前玩家允许执行哪些命令。
 	//
 	// LegacyCommandPermissionLevel specifies what commands a player is allowed to execute before ability data was moved
@@ -163,14 +175,14 @@ type AddPlayer struct {
 	//
 	// Added: v1.16
 	// Removed: v1.19.10
-	LegacyCommandPermissionLevel uint32 `protobuf:"varint,16,opt,name=LegacyCommandPermissionLevel,proto3" json:"LegacyCommandPermissionLevel,omitempty"`
+	LegacyCommandPermissionLevel uint32 `protobuf:"varint,18,opt,name=LegacyCommandPermissionLevel,proto3" json:"LegacyCommandPermissionLevel,omitempty"`
 	// LegacyActionPermissions 是一组标志，用于指定玩家允许执行的动作。
 	//
 	// LegacyActionPermissions is a set of flags that specify actions that the player is allowed to undertake.
 	//
 	// Added: v1.16
 	// Removed: v1.19.10
-	LegacyActionPermissions uint32 `protobuf:"varint,17,opt,name=LegacyActionPermissions,proto3" json:"LegacyActionPermissions,omitempty"`
+	LegacyActionPermissions uint32 `protobuf:"varint,19,opt,name=LegacyActionPermissions,proto3" json:"LegacyActionPermissions,omitempty"`
 	// LegacyPermissionLevel 是玩家在通过 PlayerList 数据包构建的玩家列表中显示的权限等级。
 	//
 	// LegacyPermissionLevel is the permission level of the player as it shows up in the player list built up using the
@@ -178,20 +190,20 @@ type AddPlayer struct {
 	//
 	// Added: v1.16
 	// Removed: v1.19.10
-	LegacyPermissionLevel uint32 `protobuf:"varint,18,opt,name=LegacyPermissionLevel,proto3" json:"LegacyPermissionLevel,omitempty"`
+	LegacyPermissionLevel uint32 `protobuf:"varint,20,opt,name=LegacyPermissionLevel,proto3" json:"LegacyPermissionLevel,omitempty"`
 	// LegacyCustomStoredPermissions 是已被 AbilityData 取代的旧权限字段。
 	//
 	// LegacyCustomStoredPermissions is an old permission field that was replaced by AbilityData.
 	//
 	// Added: v1.16
 	// Removed: v1.19.10
-	LegacyCustomStoredPermissions uint32 `protobuf:"varint,19,opt,name=LegacyCustomStoredPermissions,proto3" json:"LegacyCustomStoredPermissions,omitempty"`
+	LegacyCustomStoredPermissions uint32 `protobuf:"varint,21,opt,name=LegacyCustomStoredPermissions,proto3" json:"LegacyCustomStoredPermissions,omitempty"`
 	// AbilityData 表示玩家能力的各种数据，例如能力层或权限。
 	//
 	// AbilityData represents various data about the abilities of a player, such as ability layers or permissions.
 	//
 	// Added: v1.19.10
-	AbilityData *protocol.AbilityData `protobuf:"bytes,20,opt,name=AbilityData,proto3" json:"AbilityData,omitempty"`
+	AbilityData *protocol.AbilityData `protobuf:"bytes,22,opt,name=AbilityData,proto3" json:"AbilityData,omitempty"`
 	// EntityLinks 是玩家当前激活的实体链接列表。这些链接会改变玩家首次生成时的显示方式，
 	// 例如显示为正在骑乘某个实体。设置这些链接对新观察者看到玩家正骑乘另一个实体很重要。
 	//
@@ -201,7 +213,7 @@ type AddPlayer struct {
 	//
 	// Added: v1.16
 	// Go type: []protocol.EntityLink
-	EntityLinks []*protocol.EntityLink `protobuf:"bytes,21,rep,name=EntityLinks,proto3" json:"EntityLinks,omitempty"`
+	EntityLinks []*protocol.EntityLink `protobuf:"bytes,23,rep,name=EntityLinks,proto3" json:"EntityLinks,omitempty"`
 	// DeviceID 是玩家设备存储中某个文件里设置的设备 ID。
 	// 它可以被自由更改，因此不应依赖它做任何判断。
 	//
@@ -209,7 +221,7 @@ type AddPlayer struct {
 	// may be changed freely, so it should not be relied on for anything.
 	//
 	// Added: v1.16
-	DeviceID string `protobuf:"bytes,22,opt,name=DeviceID,proto3" json:"DeviceID,omitempty"`
+	DeviceID string `protobuf:"bytes,24,opt,name=DeviceID,proto3" json:"DeviceID,omitempty"`
 	// BuildPlatform 是即将被添加玩家的构建平台或设备 OS，
 	// 也就是其加入时在 Login 数据包中发送的值。
 	//
@@ -217,43 +229,44 @@ type AddPlayer struct {
 	// the Login packet when joining.
 	//
 	// Added: v1.16
-	BuildPlatform int32 `protobuf:"varint,23,opt,name=BuildPlatform,proto3" json:"BuildPlatform,omitempty"`
-	// NetEaseUnknown1 是网易额外的添加玩家字段。
+	BuildPlatform int32 `protobuf:"varint,25,opt,name=BuildPlatform,proto3" json:"BuildPlatform,omitempty"`
+	// ModelName 是网易额外的玩家模型名称。
 	//
-	// NetEaseUnknown1 is an extra NetEase add player field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown1 string `protobuf:"bytes,24,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是网易额外的添加玩家字段。
-	//
-	// NetEaseUnknown2 is an extra NetEase add player field.
+	// ModelName is an extra NetEase player model name.
 	//
 	// Added: NetEase.
-	NetEaseUnknown2 string `protobuf:"bytes,25,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	// NetEaseUnknown3 是网易额外的添加玩家字段。
+	ModelName string `protobuf:"bytes,26,opt,name=ModelName,proto3" json:"ModelName,omitempty"`
+	// ModelTexture 是网易额外的玩家模型贴图。
 	//
-	// NetEaseUnknown3 is an extra NetEase add player field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown3 bool `protobuf:"varint,26,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
-	// NetEaseUnknown4 是网易额外的添加玩家字段。
-	//
-	// NetEaseUnknown4 is an extra NetEase add player field.
+	// ModelTexture is an extra NetEase player model texture.
 	//
 	// Added: NetEase.
-	NetEaseUnknown4 bool `protobuf:"varint,27,opt,name=NetEaseUnknown4,proto3" json:"NetEaseUnknown4,omitempty"`
-	// NetEaseUnknown5 是网易额外的添加玩家字段。
+	ModelTexture string `protobuf:"bytes,27,opt,name=ModelTexture,proto3" json:"ModelTexture,omitempty"`
+	// UseModelSkin 是网易额外的模型皮肤标志。
 	//
-	// NetEaseUnknown5 is an extra NetEase add player field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown5 uint32 `protobuf:"varint,28,opt,name=NetEaseUnknown5,proto3" json:"NetEaseUnknown5,omitempty"`
-	// NetEaseUnknown6 是网易额外的添加玩家字段。
-	//
-	// NetEaseUnknown6 is an extra NetEase add player field.
+	// UseModelSkin is an extra NetEase model skin flag.
 	//
 	// Added: NetEase.
-	NetEaseUnknown6 int64 `protobuf:"varint,29,opt,name=NetEaseUnknown6,proto3" json:"NetEaseUnknown6,omitempty"`
+	UseModelSkin bool `protobuf:"varint,28,opt,name=UseModelSkin,proto3" json:"UseModelSkin,omitempty"`
+	// SendNotify 是网易额外的通知标志。
+	//
+	// SendNotify is an extra NetEase notify flag.
+	//
+	// Added: NetEase.
+	SendNotify bool `protobuf:"varint,29,opt,name=SendNotify,proto3" json:"SendNotify,omitempty"`
+	// NetEaseUnknown1 是网易额外的容器窗口 ID，语义仍未知。
+	//
+	// NetEaseUnknown1 is an extra NetEase container window ID with unknown semantics.
+	//
+	// Added: NetEase.
+	// Go type: uint16
+	NetEaseUnknown1 uint32 `protobuf:"varint,30,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
+	// NetEaseUnknown2 是网易额外的容器运行时 ID，语义仍未知。
+	//
+	// NetEaseUnknown2 is an extra NetEase container runtime ID with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown2 int64 `protobuf:"varint,31,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -365,6 +378,13 @@ func (x *AddPlayer) GetHeldItem() *protocol.ItemInstance {
 	return nil
 }
 
+func (x *AddPlayer) GetNetEaseHeldItemDescriptor() *protocol.NetEaseNetworkItemStackDescriptor {
+	if x != nil {
+		return x.NetEaseHeldItemDescriptor
+	}
+	return nil
+}
+
 func (x *AddPlayer) GetGameType() int32 {
 	if x != nil {
 		return x.GameType
@@ -377,6 +397,13 @@ func (x *AddPlayer) GetEntityMetadata() *protocol.EntityMetadata {
 		return x.EntityMetadata
 	}
 	return nil
+}
+
+func (x *AddPlayer) GetNetEaseEntityMetadataWrapper() bool {
+	if x != nil {
+		return x.NetEaseEntityMetadataWrapper
+	}
+	return false
 }
 
 func (x *AddPlayer) GetEntityProperties() *protocol.EntityProperties {
@@ -449,44 +476,44 @@ func (x *AddPlayer) GetBuildPlatform() int32 {
 	return 0
 }
 
-func (x *AddPlayer) GetNetEaseUnknown1() string {
+func (x *AddPlayer) GetModelName() string {
+	if x != nil {
+		return x.ModelName
+	}
+	return ""
+}
+
+func (x *AddPlayer) GetModelTexture() string {
+	if x != nil {
+		return x.ModelTexture
+	}
+	return ""
+}
+
+func (x *AddPlayer) GetUseModelSkin() bool {
+	if x != nil {
+		return x.UseModelSkin
+	}
+	return false
+}
+
+func (x *AddPlayer) GetSendNotify() bool {
+	if x != nil {
+		return x.SendNotify
+	}
+	return false
+}
+
+func (x *AddPlayer) GetNetEaseUnknown1() uint32 {
 	if x != nil {
 		return x.NetEaseUnknown1
-	}
-	return ""
-}
-
-func (x *AddPlayer) GetNetEaseUnknown2() string {
-	if x != nil {
-		return x.NetEaseUnknown2
-	}
-	return ""
-}
-
-func (x *AddPlayer) GetNetEaseUnknown3() bool {
-	if x != nil {
-		return x.NetEaseUnknown3
-	}
-	return false
-}
-
-func (x *AddPlayer) GetNetEaseUnknown4() bool {
-	if x != nil {
-		return x.NetEaseUnknown4
-	}
-	return false
-}
-
-func (x *AddPlayer) GetNetEaseUnknown5() uint32 {
-	if x != nil {
-		return x.NetEaseUnknown5
 	}
 	return 0
 }
 
-func (x *AddPlayer) GetNetEaseUnknown6() int64 {
+func (x *AddPlayer) GetNetEaseUnknown2() int64 {
 	if x != nil {
-		return x.NetEaseUnknown6
+		return x.NetEaseUnknown2
 	}
 	return 0
 }
@@ -496,7 +523,7 @@ var File_packet_add_player_proto protoreflect.FileDescriptor
 const file_packet_add_player_proto_rawDesc = "" +
 	"\n" +
 	"\x17packet/add_player.proto\x120mousetunnel.minecraft.protocol.packet.add_player\x1a\rability.proto\x1a\x11entity_link.proto\x1a\x15entity_metadata.proto\x1a\x17entity_properties.proto\x1a\n" +
-	"item.proto\x1a\vmgl32.proto\x1a\x14packet_options.proto\"\xe9\v\n" +
+	"item.proto\x1a\vmgl32.proto\x1a\x18netease_item_stack.proto\x1a\x14packet_options.proto\"\xa0\r\n" +
 	"\tAddPlayer\x12\x12\n" +
 	"\x04UUID\x18\x01 \x01(\tR\x04UUID\x12\x1a\n" +
 	"\bUsername\x18\x02 \x01(\tR\bUsername\x12&\n" +
@@ -509,25 +536,29 @@ const file_packet_add_player_proto_rawDesc = "" +
 	"\x03Yaw\x18\t \x01(\x02R\x03Yaw\x12\x18\n" +
 	"\aHeadYaw\x18\n" +
 	" \x01(\x02R\aHeadYaw\x12M\n" +
-	"\bHeldItem\x18\v \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\bHeldItem\x12\x1a\n" +
-	"\bGameType\x18\f \x01(\x05R\bGameType\x12f\n" +
-	"\x0eEntityMetadata\x18\r \x01(\v2>.mousetunnel.minecraft.protocol.entity_metadata.EntityMetadataR\x0eEntityMetadata\x12n\n" +
-	"\x10EntityProperties\x18\x0e \x01(\v2B.mousetunnel.minecraft.protocol.entity_properties.EntityPropertiesR\x10EntityProperties\x12.\n" +
-	"\x12LegacyAbilityFlags\x18\x0f \x01(\rR\x12LegacyAbilityFlags\x12B\n" +
-	"\x1cLegacyCommandPermissionLevel\x18\x10 \x01(\rR\x1cLegacyCommandPermissionLevel\x128\n" +
-	"\x17LegacyActionPermissions\x18\x11 \x01(\rR\x17LegacyActionPermissions\x124\n" +
-	"\x15LegacyPermissionLevel\x18\x12 \x01(\rR\x15LegacyPermissionLevel\x12D\n" +
-	"\x1dLegacyCustomStoredPermissions\x18\x13 \x01(\rR\x1dLegacyCustomStoredPermissions\x12U\n" +
-	"\vAbilityData\x18\x14 \x01(\v23.mousetunnel.minecraft.protocol.ability.AbilityDataR\vAbilityData\x12X\n" +
-	"\vEntityLinks\x18\x15 \x03(\v26.mousetunnel.minecraft.protocol.entity_link.EntityLinkR\vEntityLinks\x12\x1a\n" +
-	"\bDeviceID\x18\x16 \x01(\tR\bDeviceID\x12$\n" +
-	"\rBuildPlatform\x18\x17 \x01(\x05R\rBuildPlatform\x12(\n" +
-	"\x0fNetEaseUnknown1\x18\x18 \x01(\tR\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\x19 \x01(\tR\x0fNetEaseUnknown2\x12(\n" +
-	"\x0fNetEaseUnknown3\x18\x1a \x01(\bR\x0fNetEaseUnknown3\x12(\n" +
-	"\x0fNetEaseUnknown4\x18\x1b \x01(\bR\x0fNetEaseUnknown4\x12(\n" +
-	"\x0fNetEaseUnknown5\x18\x1c \x01(\rR\x0fNetEaseUnknown5\x12(\n" +
-	"\x0fNetEaseUnknown6\x18\x1d \x01(\x03R\x0fNetEaseUnknown6:\x04\xc0\xc8\x05\fBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\bHeldItem\x18\v \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\bHeldItem\x12\x92\x01\n" +
+	"\x19NetEaseHeldItemDescriptor\x18\f \x01(\v2T.mousetunnel.minecraft.protocol.netease_item_stack.NetEaseNetworkItemStackDescriptorR\x19NetEaseHeldItemDescriptor\x12\x1a\n" +
+	"\bGameType\x18\r \x01(\x05R\bGameType\x12f\n" +
+	"\x0eEntityMetadata\x18\x0e \x01(\v2>.mousetunnel.minecraft.protocol.entity_metadata.EntityMetadataR\x0eEntityMetadata\x12B\n" +
+	"\x1cNetEaseEntityMetadataWrapper\x18\x0f \x01(\bR\x1cNetEaseEntityMetadataWrapper\x12n\n" +
+	"\x10EntityProperties\x18\x10 \x01(\v2B.mousetunnel.minecraft.protocol.entity_properties.EntityPropertiesR\x10EntityProperties\x12.\n" +
+	"\x12LegacyAbilityFlags\x18\x11 \x01(\rR\x12LegacyAbilityFlags\x12B\n" +
+	"\x1cLegacyCommandPermissionLevel\x18\x12 \x01(\rR\x1cLegacyCommandPermissionLevel\x128\n" +
+	"\x17LegacyActionPermissions\x18\x13 \x01(\rR\x17LegacyActionPermissions\x124\n" +
+	"\x15LegacyPermissionLevel\x18\x14 \x01(\rR\x15LegacyPermissionLevel\x12D\n" +
+	"\x1dLegacyCustomStoredPermissions\x18\x15 \x01(\rR\x1dLegacyCustomStoredPermissions\x12U\n" +
+	"\vAbilityData\x18\x16 \x01(\v23.mousetunnel.minecraft.protocol.ability.AbilityDataR\vAbilityData\x12X\n" +
+	"\vEntityLinks\x18\x17 \x03(\v26.mousetunnel.minecraft.protocol.entity_link.EntityLinkR\vEntityLinks\x12\x1a\n" +
+	"\bDeviceID\x18\x18 \x01(\tR\bDeviceID\x12$\n" +
+	"\rBuildPlatform\x18\x19 \x01(\x05R\rBuildPlatform\x12\x1c\n" +
+	"\tModelName\x18\x1a \x01(\tR\tModelName\x12\"\n" +
+	"\fModelTexture\x18\x1b \x01(\tR\fModelTexture\x12\"\n" +
+	"\fUseModelSkin\x18\x1c \x01(\bR\fUseModelSkin\x12\x1e\n" +
+	"\n" +
+	"SendNotify\x18\x1d \x01(\bR\n" +
+	"SendNotify\x12(\n" +
+	"\x0fNetEaseUnknown1\x18\x1e \x01(\rR\x0fNetEaseUnknown1\x12(\n" +
+	"\x0fNetEaseUnknown2\x18\x1f \x01(\x03R\x0fNetEaseUnknown2:\x04\xc0\xc8\x05\fBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_add_player_proto_rawDescOnce sync.Once
@@ -543,27 +574,29 @@ func file_packet_add_player_proto_rawDescGZIP() []byte {
 
 var file_packet_add_player_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_add_player_proto_goTypes = []any{
-	(*AddPlayer)(nil),                 // 0: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer
-	(*mgl32.Vec3)(nil),                // 1: mousetunnel.minecraft.protocol.mgl32.Vec3
-	(*protocol.ItemInstance)(nil),     // 2: mousetunnel.minecraft.protocol.item.ItemInstance
-	(*protocol.EntityMetadata)(nil),   // 3: mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
-	(*protocol.EntityProperties)(nil), // 4: mousetunnel.minecraft.protocol.entity_properties.EntityProperties
-	(*protocol.AbilityData)(nil),      // 5: mousetunnel.minecraft.protocol.ability.AbilityData
-	(*protocol.EntityLink)(nil),       // 6: mousetunnel.minecraft.protocol.entity_link.EntityLink
+	(*AddPlayer)(nil),                                  // 0: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer
+	(*mgl32.Vec3)(nil),                                 // 1: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(*protocol.ItemInstance)(nil),                      // 2: mousetunnel.minecraft.protocol.item.ItemInstance
+	(*protocol.NetEaseNetworkItemStackDescriptor)(nil), // 3: mousetunnel.minecraft.protocol.netease_item_stack.NetEaseNetworkItemStackDescriptor
+	(*protocol.EntityMetadata)(nil),                    // 4: mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
+	(*protocol.EntityProperties)(nil),                  // 5: mousetunnel.minecraft.protocol.entity_properties.EntityProperties
+	(*protocol.AbilityData)(nil),                       // 6: mousetunnel.minecraft.protocol.ability.AbilityData
+	(*protocol.EntityLink)(nil),                        // 7: mousetunnel.minecraft.protocol.entity_link.EntityLink
 }
 var file_packet_add_player_proto_depIdxs = []int32{
 	1, // 0: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.Position:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
 	1, // 1: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.Velocity:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
 	2, // 2: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.HeldItem:type_name -> mousetunnel.minecraft.protocol.item.ItemInstance
-	3, // 3: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.EntityMetadata:type_name -> mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
-	4, // 4: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.EntityProperties:type_name -> mousetunnel.minecraft.protocol.entity_properties.EntityProperties
-	5, // 5: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.AbilityData:type_name -> mousetunnel.minecraft.protocol.ability.AbilityData
-	6, // 6: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.EntityLinks:type_name -> mousetunnel.minecraft.protocol.entity_link.EntityLink
-	7, // [7:7] is the sub-list for method output_type
-	7, // [7:7] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	3, // 3: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.NetEaseHeldItemDescriptor:type_name -> mousetunnel.minecraft.protocol.netease_item_stack.NetEaseNetworkItemStackDescriptor
+	4, // 4: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.EntityMetadata:type_name -> mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
+	5, // 5: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.EntityProperties:type_name -> mousetunnel.minecraft.protocol.entity_properties.EntityProperties
+	6, // 6: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.AbilityData:type_name -> mousetunnel.minecraft.protocol.ability.AbilityData
+	7, // 7: mousetunnel.minecraft.protocol.packet.add_player.AddPlayer.EntityLinks:type_name -> mousetunnel.minecraft.protocol.entity_link.EntityLink
+	8, // [8:8] is the sub-list for method output_type
+	8, // [8:8] is the sub-list for method input_type
+	8, // [8:8] is the sub-list for extension type_name
+	8, // [8:8] is the sub-list for extension extendee
+	0, // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_packet_add_player_proto_init() }

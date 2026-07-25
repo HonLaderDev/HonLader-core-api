@@ -19,17 +19,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ConstantPacketService_ListCreativeItems_FullMethodName            = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItems"
-	ConstantPacketService_GetCreativeItemByCNI_FullMethodName         = "/honlader.game_control.resources_control.ConstantPacketService/GetCreativeItemByCNI"
-	ConstantPacketService_ListCreativeItemsByNetworkID_FullMethodName = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItemsByNetworkID"
-	ConstantPacketService_ListCreativeItemsByName_FullMethodName      = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItemsByName"
-	ConstantPacketService_ListAvailableItems_FullMethodName           = "/honlader.game_control.resources_control.ConstantPacketService/ListAvailableItems"
-	ConstantPacketService_GetItemByNetworkID_FullMethodName           = "/honlader.game_control.resources_control.ConstantPacketService/GetItemByNetworkID"
-	ConstantPacketService_GetItemByName_FullMethodName                = "/honlader.game_control.resources_control.ConstantPacketService/GetItemByName"
-	ConstantPacketService_GetItemNameByNetworkID_FullMethodName       = "/honlader.game_control.resources_control.ConstantPacketService/GetItemNameByNetworkID"
-	ConstantPacketService_ListCommandItems_FullMethodName             = "/honlader.game_control.resources_control.ConstantPacketService/ListCommandItems"
-	ConstantPacketService_ItemCanGetByCommand_FullMethodName          = "/honlader.game_control.resources_control.ConstantPacketService/ItemCanGetByCommand"
-	ConstantPacketService_GetTrimRecipeNetworkID_FullMethodName       = "/honlader.game_control.resources_control.ConstantPacketService/GetTrimRecipeNetworkID"
+	ConstantPacketService_ListCreativeItems_FullMethodName                  = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItems"
+	ConstantPacketService_GetCreativeItemByCNI_FullMethodName               = "/honlader.game_control.resources_control.ConstantPacketService/GetCreativeItemByCNI"
+	ConstantPacketService_ListCreativeItemsByNetworkID_FullMethodName       = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItemsByNetworkID"
+	ConstantPacketService_ListCreativeItemsByName_FullMethodName            = "/honlader.game_control.resources_control.ConstantPacketService/ListCreativeItemsByName"
+	ConstantPacketService_ListAvailableItems_FullMethodName                 = "/honlader.game_control.resources_control.ConstantPacketService/ListAvailableItems"
+	ConstantPacketService_GetItemByNetworkID_FullMethodName                 = "/honlader.game_control.resources_control.ConstantPacketService/GetItemByNetworkID"
+	ConstantPacketService_GetItemByName_FullMethodName                      = "/honlader.game_control.resources_control.ConstantPacketService/GetItemByName"
+	ConstantPacketService_GetItemNameByNetworkID_FullMethodName             = "/honlader.game_control.resources_control.ConstantPacketService/GetItemNameByNetworkID"
+	ConstantPacketService_ListCommandItems_FullMethodName                   = "/honlader.game_control.resources_control.ConstantPacketService/ListCommandItems"
+	ConstantPacketService_ItemCanGetByCommand_FullMethodName                = "/honlader.game_control.resources_control.ConstantPacketService/ItemCanGetByCommand"
+	ConstantPacketService_GetTrimRecipeNetworkID_FullMethodName             = "/honlader.game_control.resources_control.ConstantPacketService/GetTrimRecipeNetworkID"
+	ConstantPacketService_GetShieldDecorationRecipeNetworkID_FullMethodName = "/honlader.game_control.resources_control.ConstantPacketService/GetShieldDecorationRecipeNetworkID"
+	ConstantPacketService_GetDecoratedPotRecipeNetworkID_FullMethodName     = "/honlader.game_control.resources_control.ConstantPacketService/GetDecoratedPotRecipeNetworkID"
 )
 
 // ConstantPacketServiceClient is the client API for ConstantPacketService service.
@@ -77,6 +79,10 @@ type ConstantPacketServiceClient interface {
 	ItemCanGetByCommand(ctx context.Context, in *ItemCanGetByCommandRequest, opts ...grpc.CallOption) (*ItemCanGetByCommandResponse, error)
 	// GetTrimRecipeNetworkID 返回锻造台纹饰操作对应的合成 ID。
 	GetTrimRecipeNetworkID(ctx context.Context, in *GetTrimRecipeNetworkIDRequest, opts ...grpc.CallOption) (*GetTrimRecipeNetworkIDResponse, error)
+	// GetShieldDecorationRecipeNetworkID 返回盾牌旗帜装饰操作对应的合成 ID。
+	GetShieldDecorationRecipeNetworkID(ctx context.Context, in *GetShieldDecorationRecipeNetworkIDRequest, opts ...grpc.CallOption) (*GetShieldDecorationRecipeNetworkIDResponse, error)
+	// GetDecoratedPotRecipeNetworkID 返回纹饰陶罐操作对应的合成 ID。
+	GetDecoratedPotRecipeNetworkID(ctx context.Context, in *GetDecoratedPotRecipeNetworkIDRequest, opts ...grpc.CallOption) (*GetDecoratedPotRecipeNetworkIDResponse, error)
 }
 
 type constantPacketServiceClient struct {
@@ -197,6 +203,26 @@ func (c *constantPacketServiceClient) GetTrimRecipeNetworkID(ctx context.Context
 	return out, nil
 }
 
+func (c *constantPacketServiceClient) GetShieldDecorationRecipeNetworkID(ctx context.Context, in *GetShieldDecorationRecipeNetworkIDRequest, opts ...grpc.CallOption) (*GetShieldDecorationRecipeNetworkIDResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetShieldDecorationRecipeNetworkIDResponse)
+	err := c.cc.Invoke(ctx, ConstantPacketService_GetShieldDecorationRecipeNetworkID_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *constantPacketServiceClient) GetDecoratedPotRecipeNetworkID(ctx context.Context, in *GetDecoratedPotRecipeNetworkIDRequest, opts ...grpc.CallOption) (*GetDecoratedPotRecipeNetworkIDResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDecoratedPotRecipeNetworkIDResponse)
+	err := c.cc.Invoke(ctx, ConstantPacketService_GetDecoratedPotRecipeNetworkID_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ConstantPacketServiceServer is the server API for ConstantPacketService service.
 // All implementations must embed UnimplementedConstantPacketServiceServer
 // for forward compatibility.
@@ -242,6 +268,10 @@ type ConstantPacketServiceServer interface {
 	ItemCanGetByCommand(context.Context, *ItemCanGetByCommandRequest) (*ItemCanGetByCommandResponse, error)
 	// GetTrimRecipeNetworkID 返回锻造台纹饰操作对应的合成 ID。
 	GetTrimRecipeNetworkID(context.Context, *GetTrimRecipeNetworkIDRequest) (*GetTrimRecipeNetworkIDResponse, error)
+	// GetShieldDecorationRecipeNetworkID 返回盾牌旗帜装饰操作对应的合成 ID。
+	GetShieldDecorationRecipeNetworkID(context.Context, *GetShieldDecorationRecipeNetworkIDRequest) (*GetShieldDecorationRecipeNetworkIDResponse, error)
+	// GetDecoratedPotRecipeNetworkID 返回纹饰陶罐操作对应的合成 ID。
+	GetDecoratedPotRecipeNetworkID(context.Context, *GetDecoratedPotRecipeNetworkIDRequest) (*GetDecoratedPotRecipeNetworkIDResponse, error)
 	mustEmbedUnimplementedConstantPacketServiceServer()
 }
 
@@ -284,6 +314,12 @@ func (UnimplementedConstantPacketServiceServer) ItemCanGetByCommand(context.Cont
 }
 func (UnimplementedConstantPacketServiceServer) GetTrimRecipeNetworkID(context.Context, *GetTrimRecipeNetworkIDRequest) (*GetTrimRecipeNetworkIDResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetTrimRecipeNetworkID not implemented")
+}
+func (UnimplementedConstantPacketServiceServer) GetShieldDecorationRecipeNetworkID(context.Context, *GetShieldDecorationRecipeNetworkIDRequest) (*GetShieldDecorationRecipeNetworkIDResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetShieldDecorationRecipeNetworkID not implemented")
+}
+func (UnimplementedConstantPacketServiceServer) GetDecoratedPotRecipeNetworkID(context.Context, *GetDecoratedPotRecipeNetworkIDRequest) (*GetDecoratedPotRecipeNetworkIDResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetDecoratedPotRecipeNetworkID not implemented")
 }
 func (UnimplementedConstantPacketServiceServer) mustEmbedUnimplementedConstantPacketServiceServer() {}
 func (UnimplementedConstantPacketServiceServer) testEmbeddedByValue()                               {}
@@ -504,6 +540,42 @@ func _ConstantPacketService_GetTrimRecipeNetworkID_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ConstantPacketService_GetShieldDecorationRecipeNetworkID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetShieldDecorationRecipeNetworkIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ConstantPacketServiceServer).GetShieldDecorationRecipeNetworkID(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ConstantPacketService_GetShieldDecorationRecipeNetworkID_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ConstantPacketServiceServer).GetShieldDecorationRecipeNetworkID(ctx, req.(*GetShieldDecorationRecipeNetworkIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ConstantPacketService_GetDecoratedPotRecipeNetworkID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDecoratedPotRecipeNetworkIDRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ConstantPacketServiceServer).GetDecoratedPotRecipeNetworkID(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ConstantPacketService_GetDecoratedPotRecipeNetworkID_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ConstantPacketServiceServer).GetDecoratedPotRecipeNetworkID(ctx, req.(*GetDecoratedPotRecipeNetworkIDRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ConstantPacketService_ServiceDesc is the grpc.ServiceDesc for ConstantPacketService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -554,6 +626,14 @@ var ConstantPacketService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTrimRecipeNetworkID",
 			Handler:    _ConstantPacketService_GetTrimRecipeNetworkID_Handler,
+		},
+		{
+			MethodName: "GetShieldDecorationRecipeNetworkID",
+			Handler:    _ConstantPacketService_GetShieldDecorationRecipeNetworkID_Handler,
+		},
+		{
+			MethodName: "GetDecoratedPotRecipeNetworkID",
+			Handler:    _ConstantPacketService_GetDecoratedPotRecipeNetworkID_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

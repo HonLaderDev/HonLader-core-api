@@ -12,13 +12,31 @@ import "packet_options.proto";
 // Added: NetEase.
 message SetDimensionLocalWeather {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDSetDimensionLocalWeather;
-  bool Unknown1 = 1;
+  // Raining 表示本地维度是否正在下雨。
+  //
+  // Raining specifies if the local dimension is raining.
+  bool Raining = 1;
+  // RainLevel 是本地维度雨量等级。
+  //
+  // RainLevel is the rain level of the local dimension.
   // Go type: float32
-  float Unknown2 = 2;
-  int32 Unknown3 = 3;
+  float RainLevel = 2;
+  // RainTime 是本地维度雨天持续时间。
+  //
+  // RainTime is the rain duration of the local dimension.
+  int32 RainTime = 3;
+  // LightningLevel 是本地维度雷暴等级。
+  //
+  // LightningLevel is the lightning level of the local dimension.
   // Go type: float32
-  float Unknown4 = 4;
-  int32 Unknown5 = 5;
-  bool Unknown6 = 6;
+  float LightningLevel = 4;
+  // LightningTime 是本地维度雷暴持续时间。
+  //
+  // LightningTime is the lightning duration of the local dimension.
+  int32 LightningTime = 5;
+  // Lightning 表示本地维度是否正在打雷。
+  //
+  // Lightning specifies if the local dimension has lightning.
+  bool Lightning = 6;
 }
 

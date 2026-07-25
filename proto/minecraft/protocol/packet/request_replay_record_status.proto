@@ -12,12 +12,24 @@ import "packet_options.proto";
 // Added: NetEase.
 message RequestReplayRecordStatus {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDRequestReplayRecordStatus;
+  // Operation 是请求的回放记录操作。
+  //
+  // Operation is the requested replay record operation.
   // Go type: uint8
-  uint32 Unknown1 = 1;
+  uint32 Operation = 1;
+  // Status 是回放记录状态。
+  //
+  // Status is the replay record status.
   // Go type: uint8
-  uint32 Unknown2 = 2;
+  uint32 Status = 2;
+  // Progress 是回放记录进度。
+  //
+  // Progress is the replay record progress.
   // Go type: float32
-  float Unknown3 = 3;
-  string Unknown4 = 4;
+  float Progress = 3;
+  // RecordName 是回放记录名称。
+  //
+  // RecordName is the replay record name.
+  string RecordName = 4;
 }
 

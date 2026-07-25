@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner.nbt_cache.base_container_cache;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner/nbt_cache/base_container_cache;base_container_cache_pb";
+
+import "google/protobuf/struct.proto";
+import "nbt_assigner/block_helper/block_helper.proto";
+
+// BaseContainer 描述一个空的容器，并且我们将这样的容器称为“基容器”。
+message BaseContainer {
+  string BlockName = 1;
+  string BlockStatesString = 2;
+  string CustomeName = 3;
+  uint32 ShulkerFacing = 4;
+}
+
+// StructureBaseContainer 指示了一个保存在结构中的基容器。
+message StructureBaseContainer {
+  // UniqueID 是该容器所在结构的唯一标识符。
+  string UniqueID = 1;
+  // Container 是该容器应当如何打开。
+  honlader.nbt_assigner.block_helper.ContainerBlockOpenInfo Container = 2;
+}
+
+// CheckCacheRequest 是检索基容器缓存的请求。
+message CheckCacheRequest {
+  string Name = 1;
+  map<string, google.protobuf.Value> States = 2;
+}
+
+// CheckCacheResponse 是检索基容器缓存的响应。
+message CheckCacheResponse {
+  bool Hit = 1;
+}
+
+// LoadCacheRequest 是加载基容器缓存的请求。
+message LoadCacheRequest {
+  string Name = 1;
+  map<string, google.protobuf.Value> States = 2;
+  string CustomName = 3;
+  uint32 ShulkerFacing = 4;
+}
+
+// LoadCacheResponse 是加载基容器缓存的响应。
+message LoadCacheResponse {
+  bool Hit = 1;
+}
+
+// StoreCacheRequest 是保存基容器缓存的请求。
+message StoreCacheRequest {
+  string CustomName = 1;
+  uint32 ShulkerFacing = 2;
+}
+
+// StoreCacheResponse 是保存基容器缓存后的空响应。
+message StoreCacheResponse {}
+
+// CleanCacheRequest 是清理基容器缓存的请求。
+message CleanCacheRequest {}
+
+// CleanCacheResponse 是清理基容器缓存后的空响应。
+message CleanCacheResponse {}
+
+// BaseContainerCacheService 是基于操作台实现的基容器缓存命中系统。
+service BaseContainerCacheService {
+  // CheckCache 检索整个缓存命中系统。
+  rpc CheckCache(CheckCacheRequest) returns (CheckCacheResponse);
+  // LoadCache 加载名为 name 且方块状态为 states 的基容器。
+  rpc LoadCache(LoadCacheRequest) returns (LoadCacheResponse);
+  // StoreCache 将操作台中心处的方块保存到当前缓存命中系统。
+  rpc StoreCache(StoreCacheRequest) returns (StoreCacheResponse);
+  // CleanCache 清除该缓存命中系统中已有的全部缓存。
+  rpc CleanCache(CleanCacheRequest) returns (CleanCacheResponse);
+}

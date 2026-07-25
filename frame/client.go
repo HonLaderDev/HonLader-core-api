@@ -2,6 +2,7 @@ package frame
 
 import (
 	game_interface "github.com/HonLaderDev/HonLader-core-api/frame/game_interface"
+	nbt_assigner "github.com/HonLaderDev/HonLader-core-api/frame/nbt_assigner"
 	resources_control "github.com/HonLaderDev/HonLader-core-api/frame/resources_control"
 	"google.golang.org/grpc"
 )
@@ -16,6 +17,8 @@ type Client interface {
 	Resources() resources_control.Resources
 	// GameInterface 返回游戏交互层客户端集合。
 	GameInterface() game_interface.GameInterface
+	// NBTAssigner 返回 NBT 方块放置客户端。
+	NBTAssigner() nbt_assigner.NBTAssigner
 	// Close 关闭客户端持有的底层连接。
 	Close() error
 }

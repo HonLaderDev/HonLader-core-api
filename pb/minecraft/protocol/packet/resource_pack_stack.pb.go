@@ -97,22 +97,22 @@ type ResourcePackStack struct {
 	// Added: v1.20.80
 	// Changed: v1.21.130.28, retained after behaviour packs were removed from this packet.
 	IncludeEditorPacks bool `protobuf:"varint,8,opt,name=IncludeEditorPacks,proto3" json:"IncludeEditorPacks,omitempty"`
-	// NetEaseUnknownBehaviourPacks 是网易额外的行为包栈。
+	// NetEaseBehaviourPacks 是网易额外的行为包栈。
 	//
-	// NetEaseUnknownBehaviourPacks is an extra NetEase behaviour pack stack.
-	//
-	// Added: NetEase.
-	// Go type: []protocol.StackResourcePack
-	NetEaseUnknownBehaviourPacks []*protocol.StackResourcePack `protobuf:"bytes,9,rep,name=NetEaseUnknownBehaviourPacks,proto3" json:"NetEaseUnknownBehaviourPacks,omitempty"`
-	// NetEaseUnknownTexturePacks 是网易额外的材质包栈。
-	//
-	// NetEaseUnknownTexturePacks is an extra NetEase texture pack stack.
+	// NetEaseBehaviourPacks is an extra NetEase behaviour pack stack.
 	//
 	// Added: NetEase.
 	// Go type: []protocol.StackResourcePack
-	NetEaseUnknownTexturePacks []*protocol.StackResourcePack `protobuf:"bytes,10,rep,name=NetEaseUnknownTexturePacks,proto3" json:"NetEaseUnknownTexturePacks,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	NetEaseBehaviourPacks []*protocol.StackResourcePack `protobuf:"bytes,9,rep,name=NetEaseBehaviourPacks,proto3" json:"NetEaseBehaviourPacks,omitempty"`
+	// NetEaseTexturePacks 是网易额外的材质包栈。
+	//
+	// NetEaseTexturePacks is an extra NetEase texture pack stack.
+	//
+	// Added: NetEase.
+	// Go type: []protocol.StackResourcePack
+	NetEaseTexturePacks []*protocol.StackResourcePack `protobuf:"bytes,10,rep,name=NetEaseTexturePacks,proto3" json:"NetEaseTexturePacks,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *ResourcePackStack) Reset() {
@@ -201,16 +201,16 @@ func (x *ResourcePackStack) GetIncludeEditorPacks() bool {
 	return false
 }
 
-func (x *ResourcePackStack) GetNetEaseUnknownBehaviourPacks() []*protocol.StackResourcePack {
+func (x *ResourcePackStack) GetNetEaseBehaviourPacks() []*protocol.StackResourcePack {
 	if x != nil {
-		return x.NetEaseUnknownBehaviourPacks
+		return x.NetEaseBehaviourPacks
 	}
 	return nil
 }
 
-func (x *ResourcePackStack) GetNetEaseUnknownTexturePacks() []*protocol.StackResourcePack {
+func (x *ResourcePackStack) GetNetEaseTexturePacks() []*protocol.StackResourcePack {
 	if x != nil {
-		return x.NetEaseUnknownTexturePacks
+		return x.NetEaseTexturePacks
 	}
 	return nil
 }
@@ -219,7 +219,7 @@ var File_packet_resource_pack_stack_proto protoreflect.FileDescriptor
 
 const file_packet_resource_pack_stack_proto_rawDesc = "" +
 	"\n" +
-	" packet/resource_pack_stack.proto\x129mousetunnel.minecraft.protocol.packet.resource_pack_stack\x1a\x11experiments.proto\x1a\x14packet_options.proto\x1a\x13resource_pack.proto\"\xc0\x06\n" +
+	" packet/resource_pack_stack.proto\x129mousetunnel.minecraft.protocol.packet.resource_pack_stack\x1a\x11experiments.proto\x1a\x14packet_options.proto\x1a\x13resource_pack.proto\"\xa3\x06\n" +
 	"\x11ResourcePackStack\x120\n" +
 	"\x13TexturePackRequired\x18\x01 \x01(\bR\x13TexturePackRequired\x12g\n" +
 	"\x0eBehaviourPacks\x18\x02 \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x0eBehaviourPacks\x12c\n" +
@@ -228,10 +228,10 @@ const file_packet_resource_pack_stack_proto_rawDesc = "" +
 	"\x0fBaseGameVersion\x18\x05 \x01(\tR\x0fBaseGameVersion\x12\\\n" +
 	"\vExperiments\x18\x06 \x03(\v2:.mousetunnel.minecraft.protocol.experiments.ExperimentDataR\vExperiments\x12B\n" +
 	"\x1cExperimentsPreviouslyToggled\x18\a \x01(\bR\x1cExperimentsPreviouslyToggled\x12.\n" +
-	"\x12IncludeEditorPacks\x18\b \x01(\bR\x12IncludeEditorPacks\x12\x83\x01\n" +
-	"\x1cNetEaseUnknownBehaviourPacks\x18\t \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x1cNetEaseUnknownBehaviourPacks\x12\x7f\n" +
-	"\x1aNetEaseUnknownTexturePacks\x18\n" +
-	" \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x1aNetEaseUnknownTexturePacks:\x04\xc0\xc8\x05\aBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x12IncludeEditorPacks\x18\b \x01(\bR\x12IncludeEditorPacks\x12u\n" +
+	"\x15NetEaseBehaviourPacks\x18\t \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x15NetEaseBehaviourPacks\x12q\n" +
+	"\x13NetEaseTexturePacks\x18\n" +
+	" \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x13NetEaseTexturePacks:\x04\xc0\xc8\x05\aBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_resource_pack_stack_proto_rawDescOnce sync.Once
@@ -255,8 +255,8 @@ var file_packet_resource_pack_stack_proto_depIdxs = []int32{
 	1, // 0: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.BehaviourPacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
 	1, // 1: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.TexturePacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
 	2, // 2: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.Experiments:type_name -> mousetunnel.minecraft.protocol.experiments.ExperimentData
-	1, // 3: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.NetEaseUnknownBehaviourPacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
-	1, // 4: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.NetEaseUnknownTexturePacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
+	1, // 3: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.NetEaseBehaviourPacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
+	1, // 4: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.NetEaseTexturePacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
 	5, // [5:5] is the sub-list for method output_type
 	5, // [5:5] is the sub-list for method input_type
 	5, // [5:5] is the sub-list for extension type_name

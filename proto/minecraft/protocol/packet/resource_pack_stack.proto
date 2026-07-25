@@ -82,19 +82,19 @@ message ResourcePackStack {
   // Added: v1.20.80
   // Changed: v1.21.130.28, retained after behaviour packs were removed from this packet.
   bool IncludeEditorPacks = 8;
-  // NetEaseUnknownBehaviourPacks 是网易额外的行为包栈。
+  // NetEaseBehaviourPacks 是网易额外的行为包栈。
   //
-  // NetEaseUnknownBehaviourPacks is an extra NetEase behaviour pack stack.
-  //
-  // Added: NetEase.
-  // Go type: []protocol.StackResourcePack
-  repeated .mousetunnel.minecraft.protocol.resource_pack.StackResourcePack NetEaseUnknownBehaviourPacks = 9;
-  // NetEaseUnknownTexturePacks 是网易额外的材质包栈。
-  //
-  // NetEaseUnknownTexturePacks is an extra NetEase texture pack stack.
+  // NetEaseBehaviourPacks is an extra NetEase behaviour pack stack.
   //
   // Added: NetEase.
   // Go type: []protocol.StackResourcePack
-  repeated .mousetunnel.minecraft.protocol.resource_pack.StackResourcePack NetEaseUnknownTexturePacks = 10;
+  repeated .mousetunnel.minecraft.protocol.resource_pack.StackResourcePack NetEaseBehaviourPacks = 9;
+  // NetEaseTexturePacks 是网易额外的材质包栈。
+  //
+  // NetEaseTexturePacks is an extra NetEase texture pack stack.
+  //
+  // Added: NetEase.
+  // Go type: []protocol.StackResourcePack
+  repeated .mousetunnel.minecraft.protocol.resource_pack.StackResourcePack NetEaseTexturePacks = 10;
 }
 

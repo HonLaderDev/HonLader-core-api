@@ -942,199 +942,199 @@ type StartGame struct {
 	//
 	// Added: v1.26.0
 	OwnerID string `protobuf:"bytes,85,opt,name=OwnerID,proto3" json:"OwnerID,omitempty"`
-	// NetEaseUnknown1 是额外的网易 StartGame 数据。
+	// HardcodedFalse 是网易 StartGame 尾部固定写入 false 的兼容标志。
 	//
-	// NetEaseUnknown1 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown1 bool `protobuf:"varint,86,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown2 is extra NetEase start game data.
+	// HardcodedFalse is the NetEase StartGame tail compatibility flag written as false.
 	//
 	// Added: NetEase.
-	NetEaseUnknown2 string `protobuf:"bytes,87,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	// NetEaseUnknown3 是额外的网易 StartGame 数据。
+	HardcodedFalse bool `protobuf:"varint,86,opt,name=HardcodedFalse,proto3" json:"HardcodedFalse,omitempty"`
+	// ModelName 是网易客户端使用的模型名称。
 	//
-	// NetEaseUnknown3 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown3 string `protobuf:"bytes,88,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
-	// NetEaseUnknown4 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown4 is extra NetEase start game data.
+	// ModelName is the model name used by the NetEase client.
 	//
 	// Added: NetEase.
-	NetEaseUnknown4 bool `protobuf:"varint,89,opt,name=NetEaseUnknown4,proto3" json:"NetEaseUnknown4,omitempty"`
-	// NetEaseUnknown5 是额外的网易 StartGame 数据。
+	ModelName string `protobuf:"bytes,87,opt,name=ModelName,proto3" json:"ModelName,omitempty"`
+	// ModelTexture 是网易客户端使用的模型纹理。
 	//
-	// NetEaseUnknown5 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown5 bool `protobuf:"varint,90,opt,name=NetEaseUnknown5,proto3" json:"NetEaseUnknown5,omitempty"`
-	// NetEaseUnknown6 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown6 is extra NetEase start game data.
+	// ModelTexture is the model texture used by the NetEase client.
 	//
 	// Added: NetEase.
-	NetEaseUnknown6 int32 `protobuf:"varint,91,opt,name=NetEaseUnknown6,proto3" json:"NetEaseUnknown6,omitempty"`
-	// NetEaseUnknown7 是额外的网易 StartGame 数据。
+	ModelTexture string `protobuf:"bytes,88,opt,name=ModelTexture,proto3" json:"ModelTexture,omitempty"`
+	// UseModelSkin 表示网易客户端是否使用模型皮肤。
 	//
-	// NetEaseUnknown7 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown7 int32 `protobuf:"varint,92,opt,name=NetEaseUnknown7,proto3" json:"NetEaseUnknown7,omitempty"`
-	// NetEaseUnknown8 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown8 is extra NetEase start game data.
+	// UseModelSkin specifies if the NetEase client should use the model skin.
 	//
 	// Added: NetEase.
-	NetEaseUnknown8 int32 `protobuf:"varint,93,opt,name=NetEaseUnknown8,proto3" json:"NetEaseUnknown8,omitempty"`
-	// NetEaseUnknown9 是额外的网易 StartGame 数据。
+	UseModelSkin bool `protobuf:"varint,89,opt,name=UseModelSkin,proto3" json:"UseModelSkin,omitempty"`
+	// UseLimitArea 表示网易客户端是否启用限制区域。
 	//
-	// NetEaseUnknown9 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown9 int32 `protobuf:"varint,94,opt,name=NetEaseUnknown9,proto3" json:"NetEaseUnknown9,omitempty"`
-	// NetEaseUnknown10 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown10 is extra NetEase start game data.
+	// UseLimitArea specifies if the NetEase client should enable the limit area.
 	//
 	// Added: NetEase.
-	NetEaseUnknown10 int32 `protobuf:"varint,95,opt,name=NetEaseUnknown10,proto3" json:"NetEaseUnknown10,omitempty"`
-	// NetEaseUnknown11 是额外的网易 StartGame 数据。
+	UseLimitArea bool `protobuf:"varint,90,opt,name=UseLimitArea,proto3" json:"UseLimitArea,omitempty"`
+	// LimitAreaCenterX 是网易限制区域中心 X 坐标。
 	//
-	// NetEaseUnknown11 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown11 bool `protobuf:"varint,96,opt,name=NetEaseUnknown11,proto3" json:"NetEaseUnknown11,omitempty"`
-	// NetEaseUnknown12 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown12 is extra NetEase start game data.
+	// LimitAreaCenterX is the X coordinate of the NetEase limit area centre.
 	//
 	// Added: NetEase.
-	NetEaseUnknown12 bool `protobuf:"varint,97,opt,name=NetEaseUnknown12,proto3" json:"NetEaseUnknown12,omitempty"`
-	// NetEaseUnknown13 是额外的网易 StartGame 数据。
+	LimitAreaCenterX int32 `protobuf:"varint,91,opt,name=LimitAreaCenterX,proto3" json:"LimitAreaCenterX,omitempty"`
+	// LimitAreaCenterY 是网易限制区域中心 Y 坐标。
 	//
-	// NetEaseUnknown13 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown13 bool `protobuf:"varint,98,opt,name=NetEaseUnknown13,proto3" json:"NetEaseUnknown13,omitempty"`
-	// NetEaseUnknown14 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown14 is extra NetEase start game data.
+	// LimitAreaCenterY is the Y coordinate of the NetEase limit area centre.
 	//
 	// Added: NetEase.
-	NetEaseUnknown14 int32 `protobuf:"varint,99,opt,name=NetEaseUnknown14,proto3" json:"NetEaseUnknown14,omitempty"`
-	// NetEaseUnknown15 是额外的网易 StartGame 数据。
+	LimitAreaCenterY int32 `protobuf:"varint,92,opt,name=LimitAreaCenterY,proto3" json:"LimitAreaCenterY,omitempty"`
+	// LimitAreaCenterZ 是网易限制区域中心 Z 坐标。
 	//
-	// NetEaseUnknown15 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown15 bool `protobuf:"varint,100,opt,name=NetEaseUnknown15,proto3" json:"NetEaseUnknown15,omitempty"`
-	// NetEaseUnknown16 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown16 is extra NetEase start game data.
+	// LimitAreaCenterZ is the Z coordinate of the NetEase limit area centre.
 	//
 	// Added: NetEase.
-	NetEaseUnknown16 bool `protobuf:"varint,101,opt,name=NetEaseUnknown16,proto3" json:"NetEaseUnknown16,omitempty"`
-	// NetEaseUnknown17 是额外的网易 StartGame 数据。
+	LimitAreaCenterZ int32 `protobuf:"varint,93,opt,name=LimitAreaCenterZ,proto3" json:"LimitAreaCenterZ,omitempty"`
+	// LimitAreaOffsetX 是网易限制区域 X 轴偏移。
 	//
-	// NetEaseUnknown17 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown17 bool `protobuf:"varint,102,opt,name=NetEaseUnknown17,proto3" json:"NetEaseUnknown17,omitempty"`
-	// NetEaseUnknown18 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown18 is extra NetEase start game data.
+	// LimitAreaOffsetX is the X-axis offset of the NetEase limit area.
 	//
 	// Added: NetEase.
-	NetEaseUnknown18 bool `protobuf:"varint,103,opt,name=NetEaseUnknown18,proto3" json:"NetEaseUnknown18,omitempty"`
-	// NetEaseUnknown19 是额外的网易 StartGame 数据。
+	LimitAreaOffsetX int32 `protobuf:"varint,94,opt,name=LimitAreaOffsetX,proto3" json:"LimitAreaOffsetX,omitempty"`
+	// LimitAreaOffsetZ 是网易限制区域 Z 轴偏移。
 	//
-	// NetEaseUnknown19 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown19 bool `protobuf:"varint,104,opt,name=NetEaseUnknown19,proto3" json:"NetEaseUnknown19,omitempty"`
-	// NetEaseUnknown20 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown20 is extra NetEase start game data.
+	// LimitAreaOffsetZ is the Z-axis offset of the NetEase limit area.
 	//
 	// Added: NetEase.
-	NetEaseUnknown20 bool `protobuf:"varint,105,opt,name=NetEaseUnknown20,proto3" json:"NetEaseUnknown20,omitempty"`
-	// NetEaseUnknown21 是额外的网易 StartGame 数据。
+	LimitAreaOffsetZ int32 `protobuf:"varint,95,opt,name=LimitAreaOffsetZ,proto3" json:"LimitAreaOffsetZ,omitempty"`
+	// DisableHunger 表示网易客户端是否禁用饥饿。
 	//
-	// NetEaseUnknown21 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown21 bool `protobuf:"varint,106,opt,name=NetEaseUnknown21,proto3" json:"NetEaseUnknown21,omitempty"`
-	// NetEaseUnknown22 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown22 is extra NetEase start game data.
+	// DisableHunger specifies if hunger is disabled for the NetEase client.
 	//
 	// Added: NetEase.
-	NetEaseUnknown22 bool `protobuf:"varint,107,opt,name=NetEaseUnknown22,proto3" json:"NetEaseUnknown22,omitempty"`
-	// NetEaseUnknown23 是额外的网易 StartGame 数据。
+	DisableHunger bool `protobuf:"varint,96,opt,name=DisableHunger,proto3" json:"DisableHunger,omitempty"`
+	// LoadSubChunkFromClient 表示网易客户端是否从客户端加载子区块。
 	//
-	// NetEaseUnknown23 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	// Go type: []protocol.NetEaseStartGameData
-	NetEaseUnknown23 []*protocol.NetEaseStartGameData `protobuf:"bytes,108,rep,name=NetEaseUnknown23,proto3" json:"NetEaseUnknown23,omitempty"`
-	// NetEaseUnknown24 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown24 is extra NetEase start game data.
+	// LoadSubChunkFromClient specifies if sub-chunks are loaded from the NetEase client.
 	//
 	// Added: NetEase.
-	NetEaseUnknown24 bool `protobuf:"varint,109,opt,name=NetEaseUnknown24,proto3" json:"NetEaseUnknown24,omitempty"`
-	// NetEaseUnknown25 是额外的网易 StartGame 数据。
+	LoadSubChunkFromClient bool `protobuf:"varint,97,opt,name=LoadSubChunkFromClient,proto3" json:"LoadSubChunkFromClient,omitempty"`
+	// LevelVersion 是网易存档版本。
 	//
-	// NetEaseUnknown25 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown25 bool `protobuf:"varint,110,opt,name=NetEaseUnknown25,proto3" json:"NetEaseUnknown25,omitempty"`
-	// NetEaseUnknown26 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown26 is extra NetEase start game data.
+	// LevelVersion is the NetEase level version.
 	//
 	// Added: NetEase.
-	NetEaseUnknown26 bool `protobuf:"varint,111,opt,name=NetEaseUnknown26,proto3" json:"NetEaseUnknown26,omitempty"`
-	// NetEaseUnknown27 是额外的网易 StartGame 数据。
+	LevelVersion int32 `protobuf:"varint,98,opt,name=LevelVersion,proto3" json:"LevelVersion,omitempty"`
+	// DisableDropItem 表示网易客户端是否禁用丢弃物品。
 	//
-	// NetEaseUnknown27 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown27 string `protobuf:"bytes,112,opt,name=NetEaseUnknown27,proto3" json:"NetEaseUnknown27,omitempty"`
-	// NetEaseUnknown28 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown28 is extra NetEase start game data.
+	// DisableDropItem specifies if item dropping is disabled for the NetEase client.
 	//
 	// Added: NetEase.
-	NetEaseUnknown28 bool `protobuf:"varint,113,opt,name=NetEaseUnknown28,proto3" json:"NetEaseUnknown28,omitempty"`
-	// NetEaseUnknown29 是额外的网易 StartGame 数据。
+	DisableDropItem bool `protobuf:"varint,99,opt,name=DisableDropItem,proto3" json:"DisableDropItem,omitempty"`
+	// DisableContainers 表示网易客户端是否禁用容器。
 	//
-	// NetEaseUnknown29 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown29 bool `protobuf:"varint,114,opt,name=NetEaseUnknown29,proto3" json:"NetEaseUnknown29,omitempty"`
-	// NetEaseUnknown30 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown30 is extra NetEase start game data.
+	// DisableContainers specifies if containers are disabled for the NetEase client.
 	//
 	// Added: NetEase.
-	NetEaseUnknown30 bool `protobuf:"varint,115,opt,name=NetEaseUnknown30,proto3" json:"NetEaseUnknown30,omitempty"`
-	// NetEaseUnknown31 是额外的网易 StartGame 数据。
+	DisableContainers bool `protobuf:"varint,100,opt,name=DisableContainers,proto3" json:"DisableContainers,omitempty"`
+	// DisableSolidify 表示网易客户端是否禁用固化。
 	//
-	// NetEaseUnknown31 is extra NetEase start game data.
-	//
-	// Added: NetEase.
-	NetEaseUnknown31 bool `protobuf:"varint,116,opt,name=NetEaseUnknown31,proto3" json:"NetEaseUnknown31,omitempty"`
-	// NetEaseUnknown32 是额外的网易 StartGame 数据。
-	//
-	// NetEaseUnknown32 is extra NetEase start game data.
+	// DisableSolidify specifies if solidify behaviour is disabled for the NetEase client.
 	//
 	// Added: NetEase.
-	NetEaseUnknown32 bool `protobuf:"varint,117,opt,name=NetEaseUnknown32,proto3" json:"NetEaseUnknown32,omitempty"`
+	DisableSolidify bool `protobuf:"varint,101,opt,name=DisableSolidify,proto3" json:"DisableSolidify,omitempty"`
+	// DisableGravityInLiquid 表示网易客户端是否禁用液体中的重力。
+	//
+	// DisableGravityInLiquid specifies if gravity in liquid is disabled for the NetEase client.
+	//
+	// Added: NetEase.
+	DisableGravityInLiquid bool `protobuf:"varint,102,opt,name=DisableGravityInLiquid,proto3" json:"DisableGravityInLiquid,omitempty"`
+	// LockDifficulty 表示网易客户端是否锁定难度。
+	//
+	// LockDifficulty specifies if difficulty is locked for the NetEase client.
+	//
+	// Added: NetEase.
+	LockDifficulty bool `protobuf:"varint,103,opt,name=LockDifficulty,proto3" json:"LockDifficulty,omitempty"`
+	// DisableItemUse 表示网易客户端是否禁用物品使用。
+	//
+	// DisableItemUse specifies if item use is disabled for the NetEase client.
+	//
+	// Added: NetEase.
+	DisableItemUse bool `protobuf:"varint,104,opt,name=DisableItemUse,proto3" json:"DisableItemUse,omitempty"`
+	// DisableItemUseOnBlock 表示网易客户端是否禁用对方块使用物品。
+	//
+	// DisableItemUseOnBlock specifies if using items on blocks is disabled for the NetEase client.
+	//
+	// Added: NetEase.
+	DisableItemUseOnBlock bool `protobuf:"varint,105,opt,name=DisableItemUseOnBlock,proto3" json:"DisableItemUseOnBlock,omitempty"`
+	// NetEaseUnknown1 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown1 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown1 bool `protobuf:"varint,106,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
+	// NetEaseUnknown2 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown2 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown2 bool `protobuf:"varint,107,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
+	// ShearsDestroySpeeds 是网易剪刀破坏速度条目列表。
+	//
+	// ShearsDestroySpeeds is the list of NetEase shears destroy speed entries.
+	//
+	// Added: NetEase.
+	// Go type: []protocol.NeteaseShearsDestroySpeedEntry
+	ShearsDestroySpeeds []*protocol.NeteaseShearsDestroySpeedEntry `protobuf:"bytes,108,rep,name=ShearsDestroySpeeds,proto3" json:"ShearsDestroySpeeds,omitempty"`
+	// NetEaseUnknown3 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown3 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown3 bool `protobuf:"varint,109,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
+	// NetEaseUnknown4 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown4 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown4 bool `protobuf:"varint,110,opt,name=NetEaseUnknown4,proto3" json:"NetEaseUnknown4,omitempty"`
+	// NetEaseUnknown5 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown5 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown5 bool `protobuf:"varint,111,opt,name=NetEaseUnknown5,proto3" json:"NetEaseUnknown5,omitempty"`
+	// NetEaseUnknown6 是网易额外的 StartGame 字符串，语义仍未知。
+	//
+	// NetEaseUnknown6 is an extra NetEase StartGame string with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown6 string `protobuf:"bytes,112,opt,name=NetEaseUnknown6,proto3" json:"NetEaseUnknown6,omitempty"`
+	// NetEaseUnknown7 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown7 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown7 bool `protobuf:"varint,113,opt,name=NetEaseUnknown7,proto3" json:"NetEaseUnknown7,omitempty"`
+	// NetEaseUnknown8 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown8 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown8 bool `protobuf:"varint,114,opt,name=NetEaseUnknown8,proto3" json:"NetEaseUnknown8,omitempty"`
+	// NetEaseUnknown9 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown9 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown9 bool `protobuf:"varint,115,opt,name=NetEaseUnknown9,proto3" json:"NetEaseUnknown9,omitempty"`
+	// HardcodedTrue 是网易 StartGame 尾部固定写入 true 的兼容标志。
+	//
+	// HardcodedTrue is the NetEase StartGame tail compatibility flag written as true.
+	//
+	// Added: NetEase.
+	HardcodedTrue bool `protobuf:"varint,116,opt,name=HardcodedTrue,proto3" json:"HardcodedTrue,omitempty"`
+	// NetEaseUnknown10 是网易额外的 StartGame 标志，语义仍未知。
+	//
+	// NetEaseUnknown10 is an extra NetEase StartGame flag with unknown semantics.
+	//
+	// Added: NetEase.
+	NetEaseUnknown10 bool `protobuf:"varint,117,opt,name=NetEaseUnknown10,proto3" json:"NetEaseUnknown10,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1764,6 +1764,146 @@ func (x *StartGame) GetOwnerID() string {
 	return ""
 }
 
+func (x *StartGame) GetHardcodedFalse() bool {
+	if x != nil {
+		return x.HardcodedFalse
+	}
+	return false
+}
+
+func (x *StartGame) GetModelName() string {
+	if x != nil {
+		return x.ModelName
+	}
+	return ""
+}
+
+func (x *StartGame) GetModelTexture() string {
+	if x != nil {
+		return x.ModelTexture
+	}
+	return ""
+}
+
+func (x *StartGame) GetUseModelSkin() bool {
+	if x != nil {
+		return x.UseModelSkin
+	}
+	return false
+}
+
+func (x *StartGame) GetUseLimitArea() bool {
+	if x != nil {
+		return x.UseLimitArea
+	}
+	return false
+}
+
+func (x *StartGame) GetLimitAreaCenterX() int32 {
+	if x != nil {
+		return x.LimitAreaCenterX
+	}
+	return 0
+}
+
+func (x *StartGame) GetLimitAreaCenterY() int32 {
+	if x != nil {
+		return x.LimitAreaCenterY
+	}
+	return 0
+}
+
+func (x *StartGame) GetLimitAreaCenterZ() int32 {
+	if x != nil {
+		return x.LimitAreaCenterZ
+	}
+	return 0
+}
+
+func (x *StartGame) GetLimitAreaOffsetX() int32 {
+	if x != nil {
+		return x.LimitAreaOffsetX
+	}
+	return 0
+}
+
+func (x *StartGame) GetLimitAreaOffsetZ() int32 {
+	if x != nil {
+		return x.LimitAreaOffsetZ
+	}
+	return 0
+}
+
+func (x *StartGame) GetDisableHunger() bool {
+	if x != nil {
+		return x.DisableHunger
+	}
+	return false
+}
+
+func (x *StartGame) GetLoadSubChunkFromClient() bool {
+	if x != nil {
+		return x.LoadSubChunkFromClient
+	}
+	return false
+}
+
+func (x *StartGame) GetLevelVersion() int32 {
+	if x != nil {
+		return x.LevelVersion
+	}
+	return 0
+}
+
+func (x *StartGame) GetDisableDropItem() bool {
+	if x != nil {
+		return x.DisableDropItem
+	}
+	return false
+}
+
+func (x *StartGame) GetDisableContainers() bool {
+	if x != nil {
+		return x.DisableContainers
+	}
+	return false
+}
+
+func (x *StartGame) GetDisableSolidify() bool {
+	if x != nil {
+		return x.DisableSolidify
+	}
+	return false
+}
+
+func (x *StartGame) GetDisableGravityInLiquid() bool {
+	if x != nil {
+		return x.DisableGravityInLiquid
+	}
+	return false
+}
+
+func (x *StartGame) GetLockDifficulty() bool {
+	if x != nil {
+		return x.LockDifficulty
+	}
+	return false
+}
+
+func (x *StartGame) GetDisableItemUse() bool {
+	if x != nil {
+		return x.DisableItemUse
+	}
+	return false
+}
+
+func (x *StartGame) GetDisableItemUseOnBlock() bool {
+	if x != nil {
+		return x.DisableItemUseOnBlock
+	}
+	return false
+}
+
 func (x *StartGame) GetNetEaseUnknown1() bool {
 	if x != nil {
 		return x.NetEaseUnknown1
@@ -1771,18 +1911,25 @@ func (x *StartGame) GetNetEaseUnknown1() bool {
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown2() string {
+func (x *StartGame) GetNetEaseUnknown2() bool {
 	if x != nil {
 		return x.NetEaseUnknown2
 	}
-	return ""
+	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown3() string {
+func (x *StartGame) GetShearsDestroySpeeds() []*protocol.NeteaseShearsDestroySpeedEntry {
+	if x != nil {
+		return x.ShearsDestroySpeeds
+	}
+	return nil
+}
+
+func (x *StartGame) GetNetEaseUnknown3() bool {
 	if x != nil {
 		return x.NetEaseUnknown3
 	}
-	return ""
+	return false
 }
 
 func (x *StartGame) GetNetEaseUnknown4() bool {
@@ -1799,191 +1946,44 @@ func (x *StartGame) GetNetEaseUnknown5() bool {
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown6() int32 {
+func (x *StartGame) GetNetEaseUnknown6() string {
 	if x != nil {
 		return x.NetEaseUnknown6
-	}
-	return 0
-}
-
-func (x *StartGame) GetNetEaseUnknown7() int32 {
-	if x != nil {
-		return x.NetEaseUnknown7
-	}
-	return 0
-}
-
-func (x *StartGame) GetNetEaseUnknown8() int32 {
-	if x != nil {
-		return x.NetEaseUnknown8
-	}
-	return 0
-}
-
-func (x *StartGame) GetNetEaseUnknown9() int32 {
-	if x != nil {
-		return x.NetEaseUnknown9
-	}
-	return 0
-}
-
-func (x *StartGame) GetNetEaseUnknown10() int32 {
-	if x != nil {
-		return x.NetEaseUnknown10
-	}
-	return 0
-}
-
-func (x *StartGame) GetNetEaseUnknown11() bool {
-	if x != nil {
-		return x.NetEaseUnknown11
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown12() bool {
-	if x != nil {
-		return x.NetEaseUnknown12
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown13() bool {
-	if x != nil {
-		return x.NetEaseUnknown13
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown14() int32 {
-	if x != nil {
-		return x.NetEaseUnknown14
-	}
-	return 0
-}
-
-func (x *StartGame) GetNetEaseUnknown15() bool {
-	if x != nil {
-		return x.NetEaseUnknown15
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown16() bool {
-	if x != nil {
-		return x.NetEaseUnknown16
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown17() bool {
-	if x != nil {
-		return x.NetEaseUnknown17
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown18() bool {
-	if x != nil {
-		return x.NetEaseUnknown18
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown19() bool {
-	if x != nil {
-		return x.NetEaseUnknown19
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown20() bool {
-	if x != nil {
-		return x.NetEaseUnknown20
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown21() bool {
-	if x != nil {
-		return x.NetEaseUnknown21
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown22() bool {
-	if x != nil {
-		return x.NetEaseUnknown22
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown23() []*protocol.NetEaseStartGameData {
-	if x != nil {
-		return x.NetEaseUnknown23
-	}
-	return nil
-}
-
-func (x *StartGame) GetNetEaseUnknown24() bool {
-	if x != nil {
-		return x.NetEaseUnknown24
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown25() bool {
-	if x != nil {
-		return x.NetEaseUnknown25
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown26() bool {
-	if x != nil {
-		return x.NetEaseUnknown26
-	}
-	return false
-}
-
-func (x *StartGame) GetNetEaseUnknown27() string {
-	if x != nil {
-		return x.NetEaseUnknown27
 	}
 	return ""
 }
 
-func (x *StartGame) GetNetEaseUnknown28() bool {
+func (x *StartGame) GetNetEaseUnknown7() bool {
 	if x != nil {
-		return x.NetEaseUnknown28
+		return x.NetEaseUnknown7
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown29() bool {
+func (x *StartGame) GetNetEaseUnknown8() bool {
 	if x != nil {
-		return x.NetEaseUnknown29
+		return x.NetEaseUnknown8
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown30() bool {
+func (x *StartGame) GetNetEaseUnknown9() bool {
 	if x != nil {
-		return x.NetEaseUnknown30
+		return x.NetEaseUnknown9
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown31() bool {
+func (x *StartGame) GetHardcodedTrue() bool {
 	if x != nil {
-		return x.NetEaseUnknown31
+		return x.HardcodedTrue
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown32() bool {
+func (x *StartGame) GetNetEaseUnknown10() bool {
 	if x != nil {
-		return x.NetEaseUnknown32
+		return x.NetEaseUnknown10
 	}
 	return false
 }
@@ -1999,7 +1999,7 @@ const file_packet_start_game_proto_rawDesc = "" +
 	"\x05Value\x18\x02 \x01(\bR\x05Value\"\xa7\x01\n" +
 	"&StartGameOptionalServerJoinInformation\x12\x18\n" +
 	"\aPresent\x18\x01 \x01(\bR\aPresent\x12c\n" +
-	"\x05Value\x18\x02 \x01(\v2M.mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformationR\x05Value\"\xce.\n" +
+	"\x05Value\x18\x02 \x01(\v2M.mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformationR\x05Value\"\xb8.\n" +
 	"\tStartGame\x12&\n" +
 	"\x0eEntityUniqueID\x18\x01 \x01(\x03R\x0eEntityUniqueID\x12(\n" +
 	"\x0fEntityRuntimeID\x18\x02 \x01(\x04R\x0fEntityRuntimeID\x12&\n" +
@@ -2092,39 +2092,39 @@ const file_packet_start_game_proto_rawDesc = "" +
 	"ScenarioID\x18S \x01(\tR\n" +
 	"ScenarioID\x12\x18\n" +
 	"\aWorldID\x18T \x01(\tR\aWorldID\x12\x18\n" +
-	"\aOwnerID\x18U \x01(\tR\aOwnerID\x12(\n" +
-	"\x0fNetEaseUnknown1\x18V \x01(\bR\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18W \x01(\tR\x0fNetEaseUnknown2\x12(\n" +
-	"\x0fNetEaseUnknown3\x18X \x01(\tR\x0fNetEaseUnknown3\x12(\n" +
-	"\x0fNetEaseUnknown4\x18Y \x01(\bR\x0fNetEaseUnknown4\x12(\n" +
-	"\x0fNetEaseUnknown5\x18Z \x01(\bR\x0fNetEaseUnknown5\x12(\n" +
-	"\x0fNetEaseUnknown6\x18[ \x01(\x05R\x0fNetEaseUnknown6\x12(\n" +
-	"\x0fNetEaseUnknown7\x18\\ \x01(\x05R\x0fNetEaseUnknown7\x12(\n" +
-	"\x0fNetEaseUnknown8\x18] \x01(\x05R\x0fNetEaseUnknown8\x12(\n" +
-	"\x0fNetEaseUnknown9\x18^ \x01(\x05R\x0fNetEaseUnknown9\x12*\n" +
-	"\x10NetEaseUnknown10\x18_ \x01(\x05R\x10NetEaseUnknown10\x12*\n" +
-	"\x10NetEaseUnknown11\x18` \x01(\bR\x10NetEaseUnknown11\x12*\n" +
-	"\x10NetEaseUnknown12\x18a \x01(\bR\x10NetEaseUnknown12\x12*\n" +
-	"\x10NetEaseUnknown13\x18b \x01(\bR\x10NetEaseUnknown13\x12*\n" +
-	"\x10NetEaseUnknown14\x18c \x01(\x05R\x10NetEaseUnknown14\x12*\n" +
-	"\x10NetEaseUnknown15\x18d \x01(\bR\x10NetEaseUnknown15\x12*\n" +
-	"\x10NetEaseUnknown16\x18e \x01(\bR\x10NetEaseUnknown16\x12*\n" +
-	"\x10NetEaseUnknown17\x18f \x01(\bR\x10NetEaseUnknown17\x12*\n" +
-	"\x10NetEaseUnknown18\x18g \x01(\bR\x10NetEaseUnknown18\x12*\n" +
-	"\x10NetEaseUnknown19\x18h \x01(\bR\x10NetEaseUnknown19\x12*\n" +
-	"\x10NetEaseUnknown20\x18i \x01(\bR\x10NetEaseUnknown20\x12*\n" +
-	"\x10NetEaseUnknown21\x18j \x01(\bR\x10NetEaseUnknown21\x12*\n" +
-	"\x10NetEaseUnknown22\x18k \x01(\bR\x10NetEaseUnknown22\x12h\n" +
-	"\x10NetEaseUnknown23\x18l \x03(\v2<.mousetunnel.minecraft.protocol.netease.NetEaseStartGameDataR\x10NetEaseUnknown23\x12*\n" +
-	"\x10NetEaseUnknown24\x18m \x01(\bR\x10NetEaseUnknown24\x12*\n" +
-	"\x10NetEaseUnknown25\x18n \x01(\bR\x10NetEaseUnknown25\x12*\n" +
-	"\x10NetEaseUnknown26\x18o \x01(\bR\x10NetEaseUnknown26\x12*\n" +
-	"\x10NetEaseUnknown27\x18p \x01(\tR\x10NetEaseUnknown27\x12*\n" +
-	"\x10NetEaseUnknown28\x18q \x01(\bR\x10NetEaseUnknown28\x12*\n" +
-	"\x10NetEaseUnknown29\x18r \x01(\bR\x10NetEaseUnknown29\x12*\n" +
-	"\x10NetEaseUnknown30\x18s \x01(\bR\x10NetEaseUnknown30\x12*\n" +
-	"\x10NetEaseUnknown31\x18t \x01(\bR\x10NetEaseUnknown31\x12*\n" +
-	"\x10NetEaseUnknown32\x18u \x01(\bR\x10NetEaseUnknown32\x1aW\n" +
+	"\aOwnerID\x18U \x01(\tR\aOwnerID\x12&\n" +
+	"\x0eHardcodedFalse\x18V \x01(\bR\x0eHardcodedFalse\x12\x1c\n" +
+	"\tModelName\x18W \x01(\tR\tModelName\x12\"\n" +
+	"\fModelTexture\x18X \x01(\tR\fModelTexture\x12\"\n" +
+	"\fUseModelSkin\x18Y \x01(\bR\fUseModelSkin\x12\"\n" +
+	"\fUseLimitArea\x18Z \x01(\bR\fUseLimitArea\x12*\n" +
+	"\x10LimitAreaCenterX\x18[ \x01(\x05R\x10LimitAreaCenterX\x12*\n" +
+	"\x10LimitAreaCenterY\x18\\ \x01(\x05R\x10LimitAreaCenterY\x12*\n" +
+	"\x10LimitAreaCenterZ\x18] \x01(\x05R\x10LimitAreaCenterZ\x12*\n" +
+	"\x10LimitAreaOffsetX\x18^ \x01(\x05R\x10LimitAreaOffsetX\x12*\n" +
+	"\x10LimitAreaOffsetZ\x18_ \x01(\x05R\x10LimitAreaOffsetZ\x12$\n" +
+	"\rDisableHunger\x18` \x01(\bR\rDisableHunger\x126\n" +
+	"\x16LoadSubChunkFromClient\x18a \x01(\bR\x16LoadSubChunkFromClient\x12\"\n" +
+	"\fLevelVersion\x18b \x01(\x05R\fLevelVersion\x12(\n" +
+	"\x0fDisableDropItem\x18c \x01(\bR\x0fDisableDropItem\x12,\n" +
+	"\x11DisableContainers\x18d \x01(\bR\x11DisableContainers\x12(\n" +
+	"\x0fDisableSolidify\x18e \x01(\bR\x0fDisableSolidify\x126\n" +
+	"\x16DisableGravityInLiquid\x18f \x01(\bR\x16DisableGravityInLiquid\x12&\n" +
+	"\x0eLockDifficulty\x18g \x01(\bR\x0eLockDifficulty\x12&\n" +
+	"\x0eDisableItemUse\x18h \x01(\bR\x0eDisableItemUse\x124\n" +
+	"\x15DisableItemUseOnBlock\x18i \x01(\bR\x15DisableItemUseOnBlock\x12(\n" +
+	"\x0fNetEaseUnknown1\x18j \x01(\bR\x0fNetEaseUnknown1\x12(\n" +
+	"\x0fNetEaseUnknown2\x18k \x01(\bR\x0fNetEaseUnknown2\x12x\n" +
+	"\x13ShearsDestroySpeeds\x18l \x03(\v2F.mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntryR\x13ShearsDestroySpeeds\x12(\n" +
+	"\x0fNetEaseUnknown3\x18m \x01(\bR\x0fNetEaseUnknown3\x12(\n" +
+	"\x0fNetEaseUnknown4\x18n \x01(\bR\x0fNetEaseUnknown4\x12(\n" +
+	"\x0fNetEaseUnknown5\x18o \x01(\bR\x0fNetEaseUnknown5\x12(\n" +
+	"\x0fNetEaseUnknown6\x18p \x01(\tR\x0fNetEaseUnknown6\x12(\n" +
+	"\x0fNetEaseUnknown7\x18q \x01(\bR\x0fNetEaseUnknown7\x12(\n" +
+	"\x0fNetEaseUnknown8\x18r \x01(\bR\x0fNetEaseUnknown8\x12(\n" +
+	"\x0fNetEaseUnknown9\x18s \x01(\bR\x0fNetEaseUnknown9\x12$\n" +
+	"\rHardcodedTrue\x18t \x01(\bR\rHardcodedTrue\x12*\n" +
+	"\x10NetEaseUnknown10\x18u \x01(\bR\x10NetEaseUnknown10\x1aW\n" +
 	"\x11PropertyDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
 	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:\x04\xc0\xc8\x05\v*N\n" +
@@ -2162,25 +2162,25 @@ func file_packet_start_game_proto_rawDescGZIP() []byte {
 var file_packet_start_game_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
 var file_packet_start_game_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_packet_start_game_proto_goTypes = []any{
-	(SpawnBiomeTypeEnum)(0),                        // 0: mousetunnel.minecraft.protocol.packet.start_game.SpawnBiomeTypeEnum
-	(XBLBroadcastModeEnum)(0),                      // 1: mousetunnel.minecraft.protocol.packet.start_game.XBLBroadcastModeEnum
-	(ChatRestrictionLevelEnum)(0),                  // 2: mousetunnel.minecraft.protocol.packet.start_game.ChatRestrictionLevelEnum
-	(EditorWorldTypeEnum)(0),                       // 3: mousetunnel.minecraft.protocol.packet.start_game.EditorWorldTypeEnum
-	(*StartGameOptionalBool)(nil),                  // 4: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalBool
-	(*StartGameOptionalServerJoinInformation)(nil), // 5: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformation
-	(*StartGame)(nil),                              // 6: mousetunnel.minecraft.protocol.packet.start_game.StartGame
-	nil,                                            // 7: mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntry
-	(*protocol.ServerJoinInformation)(nil),         // 8: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation
-	(*mgl32.Vec3)(nil),                             // 9: mousetunnel.minecraft.protocol.mgl32.Vec3
-	(*protocol.BlockPos)(nil),                      // 10: mousetunnel.minecraft.protocol.block_pos.BlockPos
-	(*protocol.GameRule)(nil),                      // 11: mousetunnel.minecraft.protocol.game_rule.GameRule
-	(*protocol.ExperimentData)(nil),                // 12: mousetunnel.minecraft.protocol.experiments.ExperimentData
-	(*protocol.EducationSharedResourceURI)(nil),    // 13: mousetunnel.minecraft.protocol.education.EducationSharedResourceURI
-	(*protocol.PlayerMovementSettings)(nil),        // 14: mousetunnel.minecraft.protocol.player.PlayerMovementSettings
-	(*protocol.BlockEntry)(nil),                    // 15: mousetunnel.minecraft.protocol.block.BlockEntry
-	(*protocol.ItemEntry)(nil),                     // 16: mousetunnel.minecraft.protocol.item.ItemEntry
-	(*protocol.NetEaseStartGameData)(nil),          // 17: mousetunnel.minecraft.protocol.netease.NetEaseStartGameData
-	(*structpb.Value)(nil),                         // 18: google.protobuf.Value
+	(SpawnBiomeTypeEnum)(0),                         // 0: mousetunnel.minecraft.protocol.packet.start_game.SpawnBiomeTypeEnum
+	(XBLBroadcastModeEnum)(0),                       // 1: mousetunnel.minecraft.protocol.packet.start_game.XBLBroadcastModeEnum
+	(ChatRestrictionLevelEnum)(0),                   // 2: mousetunnel.minecraft.protocol.packet.start_game.ChatRestrictionLevelEnum
+	(EditorWorldTypeEnum)(0),                        // 3: mousetunnel.minecraft.protocol.packet.start_game.EditorWorldTypeEnum
+	(*StartGameOptionalBool)(nil),                   // 4: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalBool
+	(*StartGameOptionalServerJoinInformation)(nil),  // 5: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformation
+	(*StartGame)(nil),                               // 6: mousetunnel.minecraft.protocol.packet.start_game.StartGame
+	nil,                                             // 7: mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntry
+	(*protocol.ServerJoinInformation)(nil),          // 8: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation
+	(*mgl32.Vec3)(nil),                              // 9: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(*protocol.BlockPos)(nil),                       // 10: mousetunnel.minecraft.protocol.block_pos.BlockPos
+	(*protocol.GameRule)(nil),                       // 11: mousetunnel.minecraft.protocol.game_rule.GameRule
+	(*protocol.ExperimentData)(nil),                 // 12: mousetunnel.minecraft.protocol.experiments.ExperimentData
+	(*protocol.EducationSharedResourceURI)(nil),     // 13: mousetunnel.minecraft.protocol.education.EducationSharedResourceURI
+	(*protocol.PlayerMovementSettings)(nil),         // 14: mousetunnel.minecraft.protocol.player.PlayerMovementSettings
+	(*protocol.BlockEntry)(nil),                     // 15: mousetunnel.minecraft.protocol.block.BlockEntry
+	(*protocol.ItemEntry)(nil),                      // 16: mousetunnel.minecraft.protocol.item.ItemEntry
+	(*protocol.NeteaseShearsDestroySpeedEntry)(nil), // 17: mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntry
+	(*structpb.Value)(nil),                          // 18: google.protobuf.Value
 }
 var file_packet_start_game_proto_depIdxs = []int32{
 	8,  // 0: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformation.Value:type_name -> mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation
@@ -2195,7 +2195,7 @@ var file_packet_start_game_proto_depIdxs = []int32{
 	16, // 9: mousetunnel.minecraft.protocol.packet.start_game.StartGame.Items:type_name -> mousetunnel.minecraft.protocol.item.ItemEntry
 	7,  // 10: mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyData:type_name -> mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntry
 	5,  // 11: mousetunnel.minecraft.protocol.packet.start_game.StartGame.ServerJoinInformation:type_name -> mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformation
-	17, // 12: mousetunnel.minecraft.protocol.packet.start_game.StartGame.NetEaseUnknown23:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseStartGameData
+	17, // 12: mousetunnel.minecraft.protocol.packet.start_game.StartGame.ShearsDestroySpeeds:type_name -> mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntry
 	18, // 13: mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntry.value:type_name -> google.protobuf.Value
 	14, // [14:14] is the sub-list for method output_type
 	14, // [14:14] is the sub-list for method input_type

@@ -37,20 +37,20 @@ type UpdateAbilities struct {
 	//
 	// Added: v1.19.10
 	AbilityData *protocol.AbilityData `protobuf:"bytes,1,opt,name=AbilityData,proto3" json:"AbilityData,omitempty"`
-	// NetEaseUnknown1 是网易额外的能力字段。
+	// NetEaseAbilityDataValue 是网易从序列化能力数据起始位置读取的额外能力值。
 	//
-	// NetEaseUnknown1 is an extra NetEase ability field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown1 uint32 `protobuf:"varint,2,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是网易额外的能力字段。
-	//
-	// NetEaseUnknown2 is an extra NetEase ability field.
+	// NetEaseAbilityDataValue is an extra NetEase ability value read from the start of serialised ability data.
 	//
 	// Added: NetEase.
-	NetEaseUnknown2 int64 `protobuf:"varint,3,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	NetEaseAbilityDataValue uint32 `protobuf:"varint,2,opt,name=NetEaseAbilityDataValue,proto3" json:"NetEaseAbilityDataValue,omitempty"`
+	// NetEaseActorUniqueID 是网易从能力数据读取的实体唯一 ID。
+	//
+	// NetEaseActorUniqueID is the actor unique ID read by NetEase from ability data.
+	//
+	// Added: NetEase.
+	NetEaseActorUniqueID int64 `protobuf:"varint,3,opt,name=NetEaseActorUniqueID,proto3" json:"NetEaseActorUniqueID,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *UpdateAbilities) Reset() {
@@ -90,16 +90,16 @@ func (x *UpdateAbilities) GetAbilityData() *protocol.AbilityData {
 	return nil
 }
 
-func (x *UpdateAbilities) GetNetEaseUnknown1() uint32 {
+func (x *UpdateAbilities) GetNetEaseAbilityDataValue() uint32 {
 	if x != nil {
-		return x.NetEaseUnknown1
+		return x.NetEaseAbilityDataValue
 	}
 	return 0
 }
 
-func (x *UpdateAbilities) GetNetEaseUnknown2() int64 {
+func (x *UpdateAbilities) GetNetEaseActorUniqueID() int64 {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.NetEaseActorUniqueID
 	}
 	return 0
 }
@@ -108,11 +108,11 @@ var File_packet_update_abilities_proto protoreflect.FileDescriptor
 
 const file_packet_update_abilities_proto_rawDesc = "" +
 	"\n" +
-	"\x1dpacket/update_abilities.proto\x126mousetunnel.minecraft.protocol.packet.update_abilities\x1a\rability.proto\x1a\x14packet_options.proto\"\xc3\x01\n" +
+	"\x1dpacket/update_abilities.proto\x126mousetunnel.minecraft.protocol.packet.update_abilities\x1a\rability.proto\x1a\x14packet_options.proto\"\xdd\x01\n" +
 	"\x0fUpdateAbilities\x12U\n" +
-	"\vAbilityData\x18\x01 \x01(\v23.mousetunnel.minecraft.protocol.ability.AbilityDataR\vAbilityData\x12(\n" +
-	"\x0fNetEaseUnknown1\x18\x02 \x01(\rR\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\x03 \x01(\x03R\x0fNetEaseUnknown2:\x05\xc0\xc8\x05\xbb\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\vAbilityData\x18\x01 \x01(\v23.mousetunnel.minecraft.protocol.ability.AbilityDataR\vAbilityData\x128\n" +
+	"\x17NetEaseAbilityDataValue\x18\x02 \x01(\rR\x17NetEaseAbilityDataValue\x122\n" +
+	"\x14NetEaseActorUniqueID\x18\x03 \x01(\x03R\x14NetEaseActorUniqueID:\x05\xc0\xc8\x05\xbb\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_update_abilities_proto_rawDescOnce sync.Once

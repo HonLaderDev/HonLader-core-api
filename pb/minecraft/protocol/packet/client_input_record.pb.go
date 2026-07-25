@@ -28,17 +28,34 @@ const (
 //
 // Added: NetEase.
 type ClientInputRecord struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 string                 `protobuf:"bytes,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2 bool                   `protobuf:"varint,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// RecordName 是回放输入记录名称。
+	//
+	// RecordName is the replay input record name.
+	RecordName string `protobuf:"bytes,1,opt,name=RecordName,proto3" json:"RecordName,omitempty"`
+	// Enabled 表示该回放输入记录是否启用。
+	//
+	// Enabled specifies if this replay input record is enabled.
+	Enabled bool `protobuf:"varint,2,opt,name=Enabled,proto3" json:"Enabled,omitempty"`
+	// Value1 是回放输入记录的第一个浮点值。
+	//
+	// Value1 is the first float value of the replay input record.
 	// Go type: float32
-	Unknown3 float32 `protobuf:"fixed32,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	Value1 float32 `protobuf:"fixed32,3,opt,name=Value1,proto3" json:"Value1,omitempty"`
+	// Value2 是回放输入记录的第二个浮点值。
+	//
+	// Value2 is the second float value of the replay input record.
 	// Go type: float32
-	Unknown4      float32                                `protobuf:"fixed32,4,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
-	Unknown5      uint32                                 `protobuf:"varint,5,opt,name=Unknown5,proto3" json:"Unknown5,omitempty"`
-	Unknown6      uint32                                 `protobuf:"varint,6,opt,name=Unknown6,proto3" json:"Unknown6,omitempty"`
-	Unknown7      string                                 `protobuf:"bytes,7,opt,name=Unknown7,proto3" json:"Unknown7,omitempty"`
-	Unknown8      *protocol.NetEaseClientInputRecordData `protobuf:"bytes,8,opt,name=Unknown8,proto3" json:"Unknown8,omitempty"`
+	Value2 float32 `protobuf:"fixed32,4,opt,name=Value2,proto3" json:"Value2,omitempty"`
+	// StartTick 是回放输入记录的起始刻。
+	//
+	// StartTick is the start tick of the replay input record.
+	StartTick uint32 `protobuf:"varint,5,opt,name=StartTick,proto3" json:"StartTick,omitempty"`
+	// Entries 是回放输入记录的数据块列表。
+	//
+	// Entries is the list of replay input record data blocks.
+	// Go type: []protocol.NeteaseClientInputRecordEntry
+	Entries       []*protocol.NeteaseClientInputRecordEntry `protobuf:"bytes,6,rep,name=Entries,proto3" json:"Entries,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -73,58 +90,44 @@ func (*ClientInputRecord) Descriptor() ([]byte, []int) {
 	return file_packet_client_input_record_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ClientInputRecord) GetUnknown1() string {
+func (x *ClientInputRecord) GetRecordName() string {
 	if x != nil {
-		return x.Unknown1
+		return x.RecordName
 	}
 	return ""
 }
 
-func (x *ClientInputRecord) GetUnknown2() bool {
+func (x *ClientInputRecord) GetEnabled() bool {
 	if x != nil {
-		return x.Unknown2
+		return x.Enabled
 	}
 	return false
 }
 
-func (x *ClientInputRecord) GetUnknown3() float32 {
+func (x *ClientInputRecord) GetValue1() float32 {
 	if x != nil {
-		return x.Unknown3
+		return x.Value1
 	}
 	return 0
 }
 
-func (x *ClientInputRecord) GetUnknown4() float32 {
+func (x *ClientInputRecord) GetValue2() float32 {
 	if x != nil {
-		return x.Unknown4
+		return x.Value2
 	}
 	return 0
 }
 
-func (x *ClientInputRecord) GetUnknown5() uint32 {
+func (x *ClientInputRecord) GetStartTick() uint32 {
 	if x != nil {
-		return x.Unknown5
+		return x.StartTick
 	}
 	return 0
 }
 
-func (x *ClientInputRecord) GetUnknown6() uint32 {
+func (x *ClientInputRecord) GetEntries() []*protocol.NeteaseClientInputRecordEntry {
 	if x != nil {
-		return x.Unknown6
-	}
-	return 0
-}
-
-func (x *ClientInputRecord) GetUnknown7() string {
-	if x != nil {
-		return x.Unknown7
-	}
-	return ""
-}
-
-func (x *ClientInputRecord) GetUnknown8() *protocol.NetEaseClientInputRecordData {
-	if x != nil {
-		return x.Unknown8
+		return x.Entries
 	}
 	return nil
 }
@@ -133,16 +136,16 @@ var File_packet_client_input_record_proto protoreflect.FileDescriptor
 
 const file_packet_client_input_record_proto_rawDesc = "" +
 	"\n" +
-	" packet/client_input_record.proto\x129mousetunnel.minecraft.protocol.packet.client_input_record\x1a\rnetease.proto\x1a\x14packet_options.proto\"\xc0\x02\n" +
-	"\x11ClientInputRecord\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\tR\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\bR\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\x02R\bUnknown3\x12\x1a\n" +
-	"\bUnknown4\x18\x04 \x01(\x02R\bUnknown4\x12\x1a\n" +
-	"\bUnknown5\x18\x05 \x01(\rR\bUnknown5\x12\x1a\n" +
-	"\bUnknown6\x18\x06 \x01(\rR\bUnknown6\x12\x1a\n" +
-	"\bUnknown7\x18\a \x01(\tR\bUnknown7\x12`\n" +
-	"\bUnknown8\x18\b \x01(\v2D.mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordDataR\bUnknown8:\x05\xc0\xc8\x05\xd4\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	" packet/client_input_record.proto\x129mousetunnel.minecraft.protocol.packet.client_input_record\x1a\rnetease.proto\x1a\x14packet_options.proto\"\x83\x02\n" +
+	"\x11ClientInputRecord\x12\x1e\n" +
+	"\n" +
+	"RecordName\x18\x01 \x01(\tR\n" +
+	"RecordName\x12\x18\n" +
+	"\aEnabled\x18\x02 \x01(\bR\aEnabled\x12\x16\n" +
+	"\x06Value1\x18\x03 \x01(\x02R\x06Value1\x12\x16\n" +
+	"\x06Value2\x18\x04 \x01(\x02R\x06Value2\x12\x1c\n" +
+	"\tStartTick\x18\x05 \x01(\rR\tStartTick\x12_\n" +
+	"\aEntries\x18\x06 \x03(\v2E.mousetunnel.minecraft.protocol.netease.NeteaseClientInputRecordEntryR\aEntries:\x05\xc0\xc8\x05\xd4\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_client_input_record_proto_rawDescOnce sync.Once
@@ -158,11 +161,11 @@ func file_packet_client_input_record_proto_rawDescGZIP() []byte {
 
 var file_packet_client_input_record_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_client_input_record_proto_goTypes = []any{
-	(*ClientInputRecord)(nil),                     // 0: mousetunnel.minecraft.protocol.packet.client_input_record.ClientInputRecord
-	(*protocol.NetEaseClientInputRecordData)(nil), // 1: mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData
+	(*ClientInputRecord)(nil),                      // 0: mousetunnel.minecraft.protocol.packet.client_input_record.ClientInputRecord
+	(*protocol.NeteaseClientInputRecordEntry)(nil), // 1: mousetunnel.minecraft.protocol.netease.NeteaseClientInputRecordEntry
 }
 var file_packet_client_input_record_proto_depIdxs = []int32{
-	1, // 0: mousetunnel.minecraft.protocol.packet.client_input_record.ClientInputRecord.Unknown8:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData
+	1, // 0: mousetunnel.minecraft.protocol.packet.client_input_record.ClientInputRecord.Entries:type_name -> mousetunnel.minecraft.protocol.netease.NeteaseClientInputRecordEntry
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

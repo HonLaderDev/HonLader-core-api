@@ -27,12 +27,24 @@ const (
 //
 // Added: NetEase.
 type ChangeModelTexture struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 int64                  `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2 string                 `protobuf:"bytes,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	Unknown3 int64                  `protobuf:"varint,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ActorUniqueID 是要变更纹理的实体唯一 ID。
+	//
+	// ActorUniqueID is the unique ID of the actor whose texture should be changed.
+	ActorUniqueID int64 `protobuf:"varint,1,opt,name=ActorUniqueID,proto3" json:"ActorUniqueID,omitempty"`
+	// Texture 是要应用的模型纹理。
+	//
+	// Texture is the model texture to apply.
+	Texture string `protobuf:"bytes,2,opt,name=Texture,proto3" json:"Texture,omitempty"`
+	// TargetActorUniqueID 是纹理变更关联的目标实体唯一 ID。
+	//
+	// TargetActorUniqueID is the target actor unique ID associated with the texture change.
+	TargetActorUniqueID int64 `protobuf:"varint,3,opt,name=TargetActorUniqueID,proto3" json:"TargetActorUniqueID,omitempty"`
+	// Mode 是纹理变更模式。
+	//
+	// Mode is the texture change mode.
 	// Go type: uint8
-	Unknown4      uint32 `protobuf:"varint,4,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
+	Mode          uint32 `protobuf:"varint,4,opt,name=Mode,proto3" json:"Mode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -67,30 +79,30 @@ func (*ChangeModelTexture) Descriptor() ([]byte, []int) {
 	return file_packet_change_model_texture_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ChangeModelTexture) GetUnknown1() int64 {
+func (x *ChangeModelTexture) GetActorUniqueID() int64 {
 	if x != nil {
-		return x.Unknown1
+		return x.ActorUniqueID
 	}
 	return 0
 }
 
-func (x *ChangeModelTexture) GetUnknown2() string {
+func (x *ChangeModelTexture) GetTexture() string {
 	if x != nil {
-		return x.Unknown2
+		return x.Texture
 	}
 	return ""
 }
 
-func (x *ChangeModelTexture) GetUnknown3() int64 {
+func (x *ChangeModelTexture) GetTargetActorUniqueID() int64 {
 	if x != nil {
-		return x.Unknown3
+		return x.TargetActorUniqueID
 	}
 	return 0
 }
 
-func (x *ChangeModelTexture) GetUnknown4() uint32 {
+func (x *ChangeModelTexture) GetMode() uint32 {
 	if x != nil {
-		return x.Unknown4
+		return x.Mode
 	}
 	return 0
 }
@@ -99,12 +111,12 @@ var File_packet_change_model_texture_proto protoreflect.FileDescriptor
 
 const file_packet_change_model_texture_proto_rawDesc = "" +
 	"\n" +
-	"!packet/change_model_texture.proto\x12:mousetunnel.minecraft.protocol.packet.change_model_texture\x1a\x14packet_options.proto\"\x8b\x01\n" +
-	"\x12ChangeModelTexture\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\x03R\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\tR\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\x03R\bUnknown3\x12\x1a\n" +
-	"\bUnknown4\x18\x04 \x01(\rR\bUnknown4:\x05\xc0\xc8\x05\xcc\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"!packet/change_model_texture.proto\x12:mousetunnel.minecraft.protocol.packet.change_model_texture\x1a\x14packet_options.proto\"\xa1\x01\n" +
+	"\x12ChangeModelTexture\x12$\n" +
+	"\rActorUniqueID\x18\x01 \x01(\x03R\rActorUniqueID\x12\x18\n" +
+	"\aTexture\x18\x02 \x01(\tR\aTexture\x120\n" +
+	"\x13TargetActorUniqueID\x18\x03 \x01(\x03R\x13TargetActorUniqueID\x12\x12\n" +
+	"\x04Mode\x18\x04 \x01(\rR\x04Mode:\x05\xc0\xc8\x05\xcc\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_change_model_texture_proto_rawDescOnce sync.Once

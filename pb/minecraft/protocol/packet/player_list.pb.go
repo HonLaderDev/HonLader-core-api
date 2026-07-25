@@ -100,27 +100,27 @@ type PlayerList struct {
 	// Changed: v1.14.60, add entries have their trusted skin booleans appended after the entry list.
 	// Go type: []protocol.PlayerListEntry
 	Entries []*protocol.PlayerListEntry `protobuf:"bytes,2,rep,name=Entries,proto3" json:"Entries,omitempty"`
-	// NetEaseUnknown1 是网易额外的玩家列表数据。
+	// NetEaseNameTagInfos 是网易额外的玩家列表名称标签数据。
 	//
-	// NetEaseUnknown1 is extra NetEase player list data.
-	//
-	// Added: NetEase.
-	// Go type: []protocol.NetEaseUnknownPlayerListEntry
-	NetEaseUnknown1 []*protocol.NetEaseUnknownPlayerListEntry `protobuf:"bytes,3,rep,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是网易额外的玩家列表数据。
-	//
-	// NetEaseUnknown2 is extra NetEase player list data.
+	// NetEaseNameTagInfos is extra NetEase player list name tag data.
 	//
 	// Added: NetEase.
 	// Go type: []protocol.NetEaseUnknownPlayerListEntry
-	NetEaseUnknown2 []*protocol.NetEaseUnknownPlayerListEntry `protobuf:"bytes,4,rep,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	// NetEaseUnknown3 是网易额外的玩家列表数据。
+	NetEaseNameTagInfos []*protocol.NetEaseUnknownPlayerListEntry `protobuf:"bytes,3,rep,name=NetEaseNameTagInfos,proto3" json:"NetEaseNameTagInfos,omitempty"`
+	// NetEaseSecondaryNameTagInfos 是网易额外的玩家列表备用名称标签数据。
 	//
-	// NetEaseUnknown3 is extra NetEase player list data.
+	// NetEaseSecondaryNameTagInfos is extra NetEase player list secondary name tag data.
+	//
+	// Added: NetEase.
+	// Go type: []protocol.NetEaseUnknownPlayerListEntry
+	NetEaseSecondaryNameTagInfos []*protocol.NetEaseUnknownPlayerListEntry `protobuf:"bytes,4,rep,name=NetEaseSecondaryNameTagInfos,proto3" json:"NetEaseSecondaryNameTagInfos,omitempty"`
+	// NetEaseExtraIDs 是网易额外的玩家列表 ID 字符串。
+	//
+	// NetEaseExtraIDs is extra NetEase player list ID string data.
 	//
 	// Added: NetEase.
 	// Go type: []string
-	NetEaseUnknown3 []string `protobuf:"bytes,5,rep,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
+	NetEaseExtraIDs []string `protobuf:"bytes,5,rep,name=NetEaseExtraIDs,proto3" json:"NetEaseExtraIDs,omitempty"`
 	// NetEaseGrowthLevels 是网易额外的玩家列表成长等级数据。
 	//
 	// NetEaseGrowthLevels is extra NetEase player list growth level data.
@@ -128,15 +128,15 @@ type PlayerList struct {
 	// Added: NetEase.
 	// Go type: []uint32
 	NetEaseGrowthLevels []uint32 `protobuf:"varint,6,rep,packed,name=NetEaseGrowthLevels,proto3" json:"NetEaseGrowthLevels,omitempty"`
-	// NetEaseUnknown4 是网易额外的玩家列表数据。
+	// NetEaseGrowthLevelVisible 是网易额外的成长等级可见性数据。
 	//
-	// NetEaseUnknown4 is extra NetEase player list data.
+	// NetEaseGrowthLevelVisible is extra NetEase growth level visibility data.
 	//
 	// Added: NetEase.
 	// Go type: []bool
-	NetEaseUnknown4 []bool `protobuf:"varint,7,rep,packed,name=NetEaseUnknown4,proto3" json:"NetEaseUnknown4,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	NetEaseGrowthLevelVisible []bool `protobuf:"varint,7,rep,packed,name=NetEaseGrowthLevelVisible,proto3" json:"NetEaseGrowthLevelVisible,omitempty"`
+	unknownFields             protoimpl.UnknownFields
+	sizeCache                 protoimpl.SizeCache
 }
 
 func (x *PlayerList) Reset() {
@@ -183,23 +183,23 @@ func (x *PlayerList) GetEntries() []*protocol.PlayerListEntry {
 	return nil
 }
 
-func (x *PlayerList) GetNetEaseUnknown1() []*protocol.NetEaseUnknownPlayerListEntry {
+func (x *PlayerList) GetNetEaseNameTagInfos() []*protocol.NetEaseUnknownPlayerListEntry {
 	if x != nil {
-		return x.NetEaseUnknown1
+		return x.NetEaseNameTagInfos
 	}
 	return nil
 }
 
-func (x *PlayerList) GetNetEaseUnknown2() []*protocol.NetEaseUnknownPlayerListEntry {
+func (x *PlayerList) GetNetEaseSecondaryNameTagInfos() []*protocol.NetEaseUnknownPlayerListEntry {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.NetEaseSecondaryNameTagInfos
 	}
 	return nil
 }
 
-func (x *PlayerList) GetNetEaseUnknown3() []string {
+func (x *PlayerList) GetNetEaseExtraIDs() []string {
 	if x != nil {
-		return x.NetEaseUnknown3
+		return x.NetEaseExtraIDs
 	}
 	return nil
 }
@@ -211,9 +211,9 @@ func (x *PlayerList) GetNetEaseGrowthLevels() []uint32 {
 	return nil
 }
 
-func (x *PlayerList) GetNetEaseUnknown4() []bool {
+func (x *PlayerList) GetNetEaseGrowthLevelVisible() []bool {
 	if x != nil {
-		return x.NetEaseUnknown4
+		return x.NetEaseGrowthLevelVisible
 	}
 	return nil
 }
@@ -222,18 +222,18 @@ var File_packet_player_list_proto protoreflect.FileDescriptor
 
 const file_packet_player_list_proto_rawDesc = "" +
 	"\n" +
-	"\x18packet/player_list.proto\x121mousetunnel.minecraft.protocol.packet.player_list\x1a\rnetease.proto\x1a\x14packet_options.proto\x1a\fplayer.proto\"\xec\x03\n" +
+	"\x18packet/player_list.proto\x121mousetunnel.minecraft.protocol.packet.player_list\x1a\rnetease.proto\x1a\x14packet_options.proto\x1a\fplayer.proto\"\xa3\x04\n" +
 	"\n" +
 	"PlayerList\x12\x1e\n" +
 	"\n" +
 	"ActionType\x18\x01 \x01(\rR\n" +
 	"ActionType\x12P\n" +
-	"\aEntries\x18\x02 \x03(\v26.mousetunnel.minecraft.protocol.player.PlayerListEntryR\aEntries\x12o\n" +
-	"\x0fNetEaseUnknown1\x18\x03 \x03(\v2E.mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntryR\x0fNetEaseUnknown1\x12o\n" +
-	"\x0fNetEaseUnknown2\x18\x04 \x03(\v2E.mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntryR\x0fNetEaseUnknown2\x12(\n" +
-	"\x0fNetEaseUnknown3\x18\x05 \x03(\tR\x0fNetEaseUnknown3\x120\n" +
-	"\x13NetEaseGrowthLevels\x18\x06 \x03(\rR\x13NetEaseGrowthLevels\x12(\n" +
-	"\x0fNetEaseUnknown4\x18\a \x03(\bR\x0fNetEaseUnknown4:\x04\xc0\xc8\x05?*K\n" +
+	"\aEntries\x18\x02 \x03(\v26.mousetunnel.minecraft.protocol.player.PlayerListEntryR\aEntries\x12w\n" +
+	"\x13NetEaseNameTagInfos\x18\x03 \x03(\v2E.mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntryR\x13NetEaseNameTagInfos\x12\x89\x01\n" +
+	"\x1cNetEaseSecondaryNameTagInfos\x18\x04 \x03(\v2E.mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntryR\x1cNetEaseSecondaryNameTagInfos\x12(\n" +
+	"\x0fNetEaseExtraIDs\x18\x05 \x03(\tR\x0fNetEaseExtraIDs\x120\n" +
+	"\x13NetEaseGrowthLevels\x18\x06 \x03(\rR\x13NetEaseGrowthLevels\x12<\n" +
+	"\x19NetEaseGrowthLevelVisible\x18\a \x03(\bR\x19NetEaseGrowthLevelVisible:\x04\xc0\xc8\x05?*K\n" +
 	"\x14PlayerListActionEnum\x12\x17\n" +
 	"\x13PlayerListActionAdd\x10\x00\x12\x1a\n" +
 	"\x16PlayerListActionRemove\x10\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
@@ -260,8 +260,8 @@ var file_packet_player_list_proto_goTypes = []any{
 }
 var file_packet_player_list_proto_depIdxs = []int32{
 	2, // 0: mousetunnel.minecraft.protocol.packet.player_list.PlayerList.Entries:type_name -> mousetunnel.minecraft.protocol.player.PlayerListEntry
-	3, // 1: mousetunnel.minecraft.protocol.packet.player_list.PlayerList.NetEaseUnknown1:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry
-	3, // 2: mousetunnel.minecraft.protocol.packet.player_list.PlayerList.NetEaseUnknown2:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry
+	3, // 1: mousetunnel.minecraft.protocol.packet.player_list.PlayerList.NetEaseNameTagInfos:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry
+	3, // 2: mousetunnel.minecraft.protocol.packet.player_list.PlayerList.NetEaseSecondaryNameTagInfos:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry
 	3, // [3:3] is the sub-list for method output_type
 	3, // [3:3] is the sub-list for method input_type
 	3, // [3:3] is the sub-list for extension type_name

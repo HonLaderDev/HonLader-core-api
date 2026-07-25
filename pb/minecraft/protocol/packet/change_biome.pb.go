@@ -27,17 +27,35 @@ const (
 //
 // Added: NetEase.
 type ChangeBiome struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 string                 `protobuf:"bytes,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// BiomeName 是要应用的生物群系名称。
+	//
+	// BiomeName is the biome name to apply.
+	BiomeName string `protobuf:"bytes,1,opt,name=BiomeName,proto3" json:"BiomeName,omitempty"`
+	// Value1 是网易生物群系变更数据中的第一个浮点值。
+	//
+	// Value1 is the first float value in the NetEase biome change data.
 	// Go type: float32
-	Unknown2 float32 `protobuf:"fixed32,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	Value1 float32 `protobuf:"fixed32,2,opt,name=Value1,proto3" json:"Value1,omitempty"`
+	// Value2 是网易生物群系变更数据中的第二个浮点值。
+	//
+	// Value2 is the second float value in the NetEase biome change data.
 	// Go type: float32
-	Unknown3 float32 `protobuf:"fixed32,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	Value2 float32 `protobuf:"fixed32,3,opt,name=Value2,proto3" json:"Value2,omitempty"`
+	// Value3 是网易生物群系变更数据中的第三个浮点值。
+	//
+	// Value3 is the third float value in the NetEase biome change data.
 	// Go type: float32
-	Unknown4 float32 `protobuf:"fixed32,4,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
+	Value3 float32 `protobuf:"fixed32,4,opt,name=Value3,proto3" json:"Value3,omitempty"`
+	// Value4 是网易生物群系变更数据中的第四个浮点值。
+	//
+	// Value4 is the fourth float value in the NetEase biome change data.
 	// Go type: float32
-	Unknown5      float32 `protobuf:"fixed32,5,opt,name=Unknown5,proto3" json:"Unknown5,omitempty"`
-	Unknown6      bool    `protobuf:"varint,6,opt,name=Unknown6,proto3" json:"Unknown6,omitempty"`
+	Value4 float32 `protobuf:"fixed32,5,opt,name=Value4,proto3" json:"Value4,omitempty"`
+	// Enabled 表示该生物群系变更是否启用。
+	//
+	// Enabled specifies if this biome change is enabled.
+	Enabled       bool `protobuf:"varint,6,opt,name=Enabled,proto3" json:"Enabled,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -72,44 +90,44 @@ func (*ChangeBiome) Descriptor() ([]byte, []int) {
 	return file_packet_change_biome_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ChangeBiome) GetUnknown1() string {
+func (x *ChangeBiome) GetBiomeName() string {
 	if x != nil {
-		return x.Unknown1
+		return x.BiomeName
 	}
 	return ""
 }
 
-func (x *ChangeBiome) GetUnknown2() float32 {
+func (x *ChangeBiome) GetValue1() float32 {
 	if x != nil {
-		return x.Unknown2
+		return x.Value1
 	}
 	return 0
 }
 
-func (x *ChangeBiome) GetUnknown3() float32 {
+func (x *ChangeBiome) GetValue2() float32 {
 	if x != nil {
-		return x.Unknown3
+		return x.Value2
 	}
 	return 0
 }
 
-func (x *ChangeBiome) GetUnknown4() float32 {
+func (x *ChangeBiome) GetValue3() float32 {
 	if x != nil {
-		return x.Unknown4
+		return x.Value3
 	}
 	return 0
 }
 
-func (x *ChangeBiome) GetUnknown5() float32 {
+func (x *ChangeBiome) GetValue4() float32 {
 	if x != nil {
-		return x.Unknown5
+		return x.Value4
 	}
 	return 0
 }
 
-func (x *ChangeBiome) GetUnknown6() bool {
+func (x *ChangeBiome) GetEnabled() bool {
 	if x != nil {
-		return x.Unknown6
+		return x.Enabled
 	}
 	return false
 }
@@ -118,14 +136,14 @@ var File_packet_change_biome_proto protoreflect.FileDescriptor
 
 const file_packet_change_biome_proto_rawDesc = "" +
 	"\n" +
-	"\x19packet/change_biome.proto\x122mousetunnel.minecraft.protocol.packet.change_biome\x1a\x14packet_options.proto\"\xbc\x01\n" +
-	"\vChangeBiome\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\tR\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\x02R\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\x02R\bUnknown3\x12\x1a\n" +
-	"\bUnknown4\x18\x04 \x01(\x02R\bUnknown4\x12\x1a\n" +
-	"\bUnknown5\x18\x05 \x01(\x02R\bUnknown5\x12\x1a\n" +
-	"\bUnknown6\x18\x06 \x01(\bR\bUnknown6:\x05\xc0\xc8\x05\xea\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x19packet/change_biome.proto\x122mousetunnel.minecraft.protocol.packet.change_biome\x1a\x14packet_options.proto\"\xac\x01\n" +
+	"\vChangeBiome\x12\x1c\n" +
+	"\tBiomeName\x18\x01 \x01(\tR\tBiomeName\x12\x16\n" +
+	"\x06Value1\x18\x02 \x01(\x02R\x06Value1\x12\x16\n" +
+	"\x06Value2\x18\x03 \x01(\x02R\x06Value2\x12\x16\n" +
+	"\x06Value3\x18\x04 \x01(\x02R\x06Value3\x12\x16\n" +
+	"\x06Value4\x18\x05 \x01(\x02R\x06Value4\x12\x18\n" +
+	"\aEnabled\x18\x06 \x01(\bR\aEnabled:\x05\xc0\xc8\x05\xea\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_change_biome_proto_rawDescOnce sync.Once

@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner;nbt_assigner_pb";
+
+import "block_pos.proto";
+
+// PlaceNBTBlockRequest 是制作一个新的 NBT 方块的请求。
+message PlaceNBTBlockRequest {
+  // BlockName 是要制作的 NBT 方块的方块名称。
+  string BlockName = 1;
+  // BlockStates 是编码后的方块状态 NBT。
+  bytes BlockStates = 2;
+  // BlockNBT 是编码后的方块实体 NBT。
+  bytes BlockNBT = 3;
+}
+
+// PlaceNBTBlockResponse 是制作 NBT 方块后的结果。
+message PlaceNBTBlockResponse {
+  // CanFast 指示目标方块是否可以直接通过 setblock 放置。
+  bool CanFast = 1;
+  // UniqueID 指示目标方块所在结构的唯一标识。
+  string UniqueID = 2;
+  // Offset 指示其相邻的可能的方块，例如床的尾方块相对于头方块的偏移。
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Offset = 3;
+}
+
+// NBTAssignerService 是封装好的 NBT 方块放置实现。
+service NBTAssignerService {
+  // PlaceNBTBlock 试图制作一个新的 NBT 方块，制作位置是在操作台的中心方块处。
+  rpc PlaceNBTBlock(PlaceNBTBlockRequest) returns (PlaceNBTBlockResponse);
+}

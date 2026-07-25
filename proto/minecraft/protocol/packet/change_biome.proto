@@ -12,15 +12,33 @@ import "packet_options.proto";
 // Added: NetEase.
 message ChangeBiome {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeBiome;
-  string Unknown1 = 1;
+  // BiomeName 是要应用的生物群系名称。
+  //
+  // BiomeName is the biome name to apply.
+  string BiomeName = 1;
+  // Value1 是网易生物群系变更数据中的第一个浮点值。
+  //
+  // Value1 is the first float value in the NetEase biome change data.
   // Go type: float32
-  float Unknown2 = 2;
+  float Value1 = 2;
+  // Value2 是网易生物群系变更数据中的第二个浮点值。
+  //
+  // Value2 is the second float value in the NetEase biome change data.
   // Go type: float32
-  float Unknown3 = 3;
+  float Value2 = 3;
+  // Value3 是网易生物群系变更数据中的第三个浮点值。
+  //
+  // Value3 is the third float value in the NetEase biome change data.
   // Go type: float32
-  float Unknown4 = 4;
+  float Value3 = 4;
+  // Value4 是网易生物群系变更数据中的第四个浮点值。
+  //
+  // Value4 is the fourth float value in the NetEase biome change data.
   // Go type: float32
-  float Unknown5 = 5;
-  bool Unknown6 = 6;
+  float Value4 = 5;
+  // Enabled 表示该生物群系变更是否启用。
+  //
+  // Enabled specifies if this biome change is enabled.
+  bool Enabled = 6;
 }
 

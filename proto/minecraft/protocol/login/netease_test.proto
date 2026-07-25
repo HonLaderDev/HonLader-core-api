@@ -1,5 +1,0 @@
-syntax = "proto3";
-
-package mousetunnel.minecraft.protocol.login.netease_test;
-option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/login;login";
-

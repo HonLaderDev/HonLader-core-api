@@ -1,0 +1,134 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner.nbt_console;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner/nbt_console;nbt_console_pb";
+
+import "block_pos.proto";
+import "mgl32.proto";
+import "nbt_assigner/block_helper/block_helper.proto";
+
+// Console 是机器人导入 NBT 方块所使用的操作台。
+// 它目前被定义为以操作台中心为中心的 11*5*11 的全空气区域。
+message Console {
+  // Dimension 是操作台所在的维度 ID。
+  uint32 Dimension = 1;
+  // Center 是操作台的中心位置。
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Center = 2;
+  // Position 是机器人目前所在的方块位置。
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Position = 3;
+  // CurrentHotBar 是机器人当前的手持物品栏。
+  uint32 CurrentHotBar = 4;
+  // AirSlotInInventory 记录机器人槽位中哪些地方的槽位已经存在物品。
+  repeated bool AirSlotInInventory = 5;
+  // HelperBlocks 是操作台中心及其不远处等分布均匀的 8 个帮助方块。
+  repeated honlader.nbt_assigner.block_helper.BlockHelper HelperBlocks = 6;
+  // NearBlocks 是操作台中心方块及另外 8 个帮助方块相邻的方块。
+  repeated NearBlockGroup NearBlocks = 7;
+}
+
+// NearBlockGroup 表示一个 master 方块周围 6 个相邻方块。
+message NearBlockGroup {
+  repeated honlader.nbt_assigner.block_helper.BlockHelper Blocks = 1;
+}
+
+// NewConsoleRequest 是创建操作台的请求。
+message NewConsoleRequest {
+  // DimensionID 是操作台所在维度 ID。
+  uint32 DimensionID = 1;
+  // Center 是操作台中心处的方块坐标。
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Center = 2;
+}
+
+// NewConsoleResponse 是创建操作台后的响应。
+message NewConsoleResponse {
+  Console Console = 1;
+}
+
+// ChangeConsolePositionRequest 是切换操作台位置的请求。
+message ChangeConsolePositionRequest {
+  // DimensionID 是新位置所在维度的 ID。
+  uint32 DimensionID = 1;
+  // Center 是新位置的方块坐标。
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Center = 2;
+}
+
+// ConsoleResponse 是返回操作台状态的通用响应。
+message ConsoleResponse {
+  Console Console = 1;
+}
+
+// UpdatePositionRequest 是设置机器人当前所处坐标的请求。
+message UpdatePositionRequest {
+  mousetunnel.minecraft.protocol.block_pos.BlockPos BlockPos = 1;
+}
+
+// UpdateHotbarSlotIDRequest 是设置机器人当前手持物品栏槽位索引的请求。
+message UpdateHotbarSlotIDRequest {
+  uint32 SlotID = 1;
+}
+
+// ChangeAndUpdateHotbarSlotIDRequest 是切换手持物品栏并同步状态的请求。
+message ChangeAndUpdateHotbarSlotIDRequest {
+  uint32 SlotID = 1;
+}
+
+// BlockPosByIndexRequest 是通过操作台方块索引查询方块坐标的请求。
+message BlockPosByIndexRequest {
+  int32 Index = 1;
+}
+
+// BlockPosByOffsetRequest 是通过相对操作台中心偏移查询方块坐标的请求。
+message BlockPosByOffsetRequest {
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Offset = 1;
+}
+
+// NearBlockPosRequest 是查询相邻方块坐标的请求。
+message NearBlockPosRequest {
+  int32 Index = 1;
+  mousetunnel.minecraft.protocol.block_pos.BlockPos NearOffset = 2;
+}
+
+// BlockPosResponse 是方块坐标响应。
+message BlockPosResponse {
+  mousetunnel.minecraft.protocol.block_pos.BlockPos BlockPos = 1;
+}
+
+// PositionResponse 是机器人位置响应。
+message PositionResponse {
+  mousetunnel.minecraft.protocol.mgl32.Vec3 Position = 1;
+}
+
+// HotbarSlotIDResponse 是当前手持物品栏槽位响应。
+message HotbarSlotIDResponse {
+  uint32 SlotID = 1;
+}
+
+// ConsoleService 管理 NBT 操作台的状态和位置。
+service ConsoleService {
+  // NewConsole 根据交互接口和操作台中心创建并返回一个新的操作台实例。
+  rpc NewConsole(NewConsoleRequest) returns (NewConsoleResponse);
+  // ChangeConsolePosition 切换操作台的位置。
+  rpc ChangeConsolePosition(ChangeConsolePositionRequest) returns (ConsoleResponse);
+  // GetConsole 返回当前操作台状态。
+  rpc GetConsole(EmptyConsoleRequest) returns (ConsoleResponse);
+  // Position 返回机器人当前的坐标。
+  rpc Position(EmptyConsoleRequest) returns (PositionResponse);
+  // HotbarSlotID 返回机器人当前所手持物品的快捷栏槽位索引。
+  rpc HotbarSlotID(EmptyConsoleRequest) returns (HotbarSlotIDResponse);
+  // UpdatePosition 设置机器人当前所处的坐标。
+  rpc UpdatePosition(UpdatePositionRequest) returns (ConsoleResponse);
+  // UpdateHotbarSlotID 设置机器人当前所手持物品栏的槽位索引。
+  rpc UpdateHotbarSlotID(UpdateHotbarSlotIDRequest) returns (ConsoleResponse);
+  // ChangeAndUpdateHotbarSlotID 将机器人的手持物品栏切换为 slotID 并同步状态。
+  rpc ChangeAndUpdateHotbarSlotID(ChangeAndUpdateHotbarSlotIDRequest) returns (ConsoleResponse);
+  // BlockPosByIndex 通过操作台方块索引查询方块坐标。
+  rpc BlockPosByIndex(BlockPosByIndexRequest) returns (BlockPosResponse);
+  // BlockPosByOffset 通过相对操作台中心偏移查询方块坐标。
+  rpc BlockPosByOffset(BlockPosByOffsetRequest) returns (BlockPosResponse);
+  // NearBlockPosByIndex 查询指定帮助方块附近的相邻方块坐标。
+  rpc NearBlockPosByIndex(NearBlockPosRequest) returns (BlockPosResponse);
+}
+
+// EmptyConsoleRequest 是不需要参数的操作台请求。
+message EmptyConsoleRequest {}

@@ -27,10 +27,26 @@ const (
 //
 // Added: NetEase.
 type ChangeModelOffset struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 int64                  `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	// Go type: []byte
-	Unknown2      []byte `protobuf:"bytes,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ActorUniqueID 是要变更模型偏移的实体唯一 ID。
+	//
+	// ActorUniqueID is the unique ID of the actor whose model offset should be changed.
+	ActorUniqueID int64 `protobuf:"varint,1,opt,name=ActorUniqueID,proto3" json:"ActorUniqueID,omitempty"`
+	// OffsetX 是模型 X 轴偏移。
+	//
+	// OffsetX is the model offset on the X axis.
+	// Go type: float64
+	OffsetX float64 `protobuf:"fixed64,2,opt,name=OffsetX,proto3" json:"OffsetX,omitempty"`
+	// OffsetY 是模型 Y 轴偏移。
+	//
+	// OffsetY is the model offset on the Y axis.
+	// Go type: float64
+	OffsetY float64 `protobuf:"fixed64,3,opt,name=OffsetY,proto3" json:"OffsetY,omitempty"`
+	// OffsetZ 是模型 Z 轴偏移。
+	//
+	// OffsetZ is the model offset on the Z axis.
+	// Go type: float64
+	OffsetZ       float64 `protobuf:"fixed64,4,opt,name=OffsetZ,proto3" json:"OffsetZ,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,28 +81,44 @@ func (*ChangeModelOffset) Descriptor() ([]byte, []int) {
 	return file_packet_change_model_offset_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ChangeModelOffset) GetUnknown1() int64 {
+func (x *ChangeModelOffset) GetActorUniqueID() int64 {
 	if x != nil {
-		return x.Unknown1
+		return x.ActorUniqueID
 	}
 	return 0
 }
 
-func (x *ChangeModelOffset) GetUnknown2() []byte {
+func (x *ChangeModelOffset) GetOffsetX() float64 {
 	if x != nil {
-		return x.Unknown2
+		return x.OffsetX
 	}
-	return nil
+	return 0
+}
+
+func (x *ChangeModelOffset) GetOffsetY() float64 {
+	if x != nil {
+		return x.OffsetY
+	}
+	return 0
+}
+
+func (x *ChangeModelOffset) GetOffsetZ() float64 {
+	if x != nil {
+		return x.OffsetZ
+	}
+	return 0
 }
 
 var File_packet_change_model_offset_proto protoreflect.FileDescriptor
 
 const file_packet_change_model_offset_proto_rawDesc = "" +
 	"\n" +
-	" packet/change_model_offset.proto\x129mousetunnel.minecraft.protocol.packet.change_model_offset\x1a\x14packet_options.proto\"R\n" +
-	"\x11ChangeModelOffset\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\x03R\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\fR\bUnknown2:\x05\xc0\xc8\x05\xcd\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	" packet/change_model_offset.proto\x129mousetunnel.minecraft.protocol.packet.change_model_offset\x1a\x14packet_options.proto\"\x8e\x01\n" +
+	"\x11ChangeModelOffset\x12$\n" +
+	"\rActorUniqueID\x18\x01 \x01(\x03R\rActorUniqueID\x12\x18\n" +
+	"\aOffsetX\x18\x02 \x01(\x01R\aOffsetX\x12\x18\n" +
+	"\aOffsetY\x18\x03 \x01(\x01R\aOffsetY\x12\x18\n" +
+	"\aOffsetZ\x18\x04 \x01(\x01R\aOffsetZ:\x05\xc0\xc8\x05\xcd\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_change_model_offset_proto_rawDescOnce sync.Once

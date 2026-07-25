@@ -27,15 +27,33 @@ const (
 //
 // Added: NetEase.
 type SetDimensionLocalWeather struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 bool                   `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Raining 表示本地维度是否正在下雨。
+	//
+	// Raining specifies if the local dimension is raining.
+	Raining bool `protobuf:"varint,1,opt,name=Raining,proto3" json:"Raining,omitempty"`
+	// RainLevel 是本地维度雨量等级。
+	//
+	// RainLevel is the rain level of the local dimension.
 	// Go type: float32
-	Unknown2 float32 `protobuf:"fixed32,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	Unknown3 int32   `protobuf:"varint,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	RainLevel float32 `protobuf:"fixed32,2,opt,name=RainLevel,proto3" json:"RainLevel,omitempty"`
+	// RainTime 是本地维度雨天持续时间。
+	//
+	// RainTime is the rain duration of the local dimension.
+	RainTime int32 `protobuf:"varint,3,opt,name=RainTime,proto3" json:"RainTime,omitempty"`
+	// LightningLevel 是本地维度雷暴等级。
+	//
+	// LightningLevel is the lightning level of the local dimension.
 	// Go type: float32
-	Unknown4      float32 `protobuf:"fixed32,4,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
-	Unknown5      int32   `protobuf:"varint,5,opt,name=Unknown5,proto3" json:"Unknown5,omitempty"`
-	Unknown6      bool    `protobuf:"varint,6,opt,name=Unknown6,proto3" json:"Unknown6,omitempty"`
+	LightningLevel float32 `protobuf:"fixed32,4,opt,name=LightningLevel,proto3" json:"LightningLevel,omitempty"`
+	// LightningTime 是本地维度雷暴持续时间。
+	//
+	// LightningTime is the lightning duration of the local dimension.
+	LightningTime int32 `protobuf:"varint,5,opt,name=LightningTime,proto3" json:"LightningTime,omitempty"`
+	// Lightning 表示本地维度是否正在打雷。
+	//
+	// Lightning specifies if the local dimension has lightning.
+	Lightning     bool `protobuf:"varint,6,opt,name=Lightning,proto3" json:"Lightning,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -70,44 +88,44 @@ func (*SetDimensionLocalWeather) Descriptor() ([]byte, []int) {
 	return file_packet_set_dimension_local_weather_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *SetDimensionLocalWeather) GetUnknown1() bool {
+func (x *SetDimensionLocalWeather) GetRaining() bool {
 	if x != nil {
-		return x.Unknown1
+		return x.Raining
 	}
 	return false
 }
 
-func (x *SetDimensionLocalWeather) GetUnknown2() float32 {
+func (x *SetDimensionLocalWeather) GetRainLevel() float32 {
 	if x != nil {
-		return x.Unknown2
+		return x.RainLevel
 	}
 	return 0
 }
 
-func (x *SetDimensionLocalWeather) GetUnknown3() int32 {
+func (x *SetDimensionLocalWeather) GetRainTime() int32 {
 	if x != nil {
-		return x.Unknown3
+		return x.RainTime
 	}
 	return 0
 }
 
-func (x *SetDimensionLocalWeather) GetUnknown4() float32 {
+func (x *SetDimensionLocalWeather) GetLightningLevel() float32 {
 	if x != nil {
-		return x.Unknown4
+		return x.LightningLevel
 	}
 	return 0
 }
 
-func (x *SetDimensionLocalWeather) GetUnknown5() int32 {
+func (x *SetDimensionLocalWeather) GetLightningTime() int32 {
 	if x != nil {
-		return x.Unknown5
+		return x.LightningTime
 	}
 	return 0
 }
 
-func (x *SetDimensionLocalWeather) GetUnknown6() bool {
+func (x *SetDimensionLocalWeather) GetLightning() bool {
 	if x != nil {
-		return x.Unknown6
+		return x.Lightning
 	}
 	return false
 }
@@ -116,14 +134,14 @@ var File_packet_set_dimension_local_weather_proto protoreflect.FileDescriptor
 
 const file_packet_set_dimension_local_weather_proto_rawDesc = "" +
 	"\n" +
-	"(packet/set_dimension_local_weather.proto\x12Amousetunnel.minecraft.protocol.packet.set_dimension_local_weather\x1a\x14packet_options.proto\"\xc9\x01\n" +
-	"\x18SetDimensionLocalWeather\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\bR\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\x02R\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\x05R\bUnknown3\x12\x1a\n" +
-	"\bUnknown4\x18\x04 \x01(\x02R\bUnknown4\x12\x1a\n" +
-	"\bUnknown5\x18\x05 \x01(\x05R\bUnknown5\x12\x1a\n" +
-	"\bUnknown6\x18\x06 \x01(\bR\bUnknown6:\x05\xc0\xc8\x05\xd2\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"(packet/set_dimension_local_weather.proto\x12Amousetunnel.minecraft.protocol.packet.set_dimension_local_weather\x1a\x14packet_options.proto\"\xe1\x01\n" +
+	"\x18SetDimensionLocalWeather\x12\x18\n" +
+	"\aRaining\x18\x01 \x01(\bR\aRaining\x12\x1c\n" +
+	"\tRainLevel\x18\x02 \x01(\x02R\tRainLevel\x12\x1a\n" +
+	"\bRainTime\x18\x03 \x01(\x05R\bRainTime\x12&\n" +
+	"\x0eLightningLevel\x18\x04 \x01(\x02R\x0eLightningLevel\x12$\n" +
+	"\rLightningTime\x18\x05 \x01(\x05R\rLightningTime\x12\x1c\n" +
+	"\tLightning\x18\x06 \x01(\bR\tLightning:\x05\xc0\xc8\x05\xd2\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_set_dimension_local_weather_proto_rawDescOnce sync.Once

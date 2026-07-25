@@ -28,10 +28,20 @@ const (
 // Added: NetEase.
 type SetDimensionLocalTime struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Go type: []byte
-	Unknown3      []byte `protobuf:"bytes,1,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// HasTime 表示数据包是否包含本地时间更新。网易也可能发送空载荷。
+	//
+	// HasTime specifies if the packet contains a local time update. NetEase may also send this packet with an empty payload.
+	HasTime bool `protobuf:"varint,1,opt,name=HasTime,proto3" json:"HasTime,omitempty"`
+	// Time 是要应用的维度本地时间。
+	//
+	// Time is the local dimension time to apply.
+	Time int32 `protobuf:"varint,2,opt,name=Time,proto3" json:"Time,omitempty"`
+	// DoDaylightCycle 表示本地维度日夜循环是否应运行。
+	//
+	// DoDaylightCycle specifies if the local dimension daylight cycle should run.
+	DoDaylightCycle bool `protobuf:"varint,3,opt,name=DoDaylightCycle,proto3" json:"DoDaylightCycle,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *SetDimensionLocalTime) Reset() {
@@ -64,20 +74,36 @@ func (*SetDimensionLocalTime) Descriptor() ([]byte, []int) {
 	return file_packet_set_dimension_local_time_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *SetDimensionLocalTime) GetUnknown3() []byte {
+func (x *SetDimensionLocalTime) GetHasTime() bool {
 	if x != nil {
-		return x.Unknown3
+		return x.HasTime
 	}
-	return nil
+	return false
+}
+
+func (x *SetDimensionLocalTime) GetTime() int32 {
+	if x != nil {
+		return x.Time
+	}
+	return 0
+}
+
+func (x *SetDimensionLocalTime) GetDoDaylightCycle() bool {
+	if x != nil {
+		return x.DoDaylightCycle
+	}
+	return false
 }
 
 var File_packet_set_dimension_local_time_proto protoreflect.FileDescriptor
 
 const file_packet_set_dimension_local_time_proto_rawDesc = "" +
 	"\n" +
-	"%packet/set_dimension_local_time.proto\x12>mousetunnel.minecraft.protocol.packet.set_dimension_local_time\x1a\x14packet_options.proto\":\n" +
-	"\x15SetDimensionLocalTime\x12\x1a\n" +
-	"\bUnknown3\x18\x01 \x01(\fR\bUnknown3:\x05\xc0\xc8\x05\xd0\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"%packet/set_dimension_local_time.proto\x12>mousetunnel.minecraft.protocol.packet.set_dimension_local_time\x1a\x14packet_options.proto\"v\n" +
+	"\x15SetDimensionLocalTime\x12\x18\n" +
+	"\aHasTime\x18\x01 \x01(\bR\aHasTime\x12\x12\n" +
+	"\x04Time\x18\x02 \x01(\x05R\x04Time\x12(\n" +
+	"\x0fDoDaylightCycle\x18\x03 \x01(\bR\x0fDoDaylightCycle:\x05\xc0\xc8\x05\xd0\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_set_dimension_local_time_proto_rawDescOnce sync.Once

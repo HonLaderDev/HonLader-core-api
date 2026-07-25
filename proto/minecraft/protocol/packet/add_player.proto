@@ -9,6 +9,7 @@ import "entity_metadata.proto";
 import "entity_properties.proto";
 import "item.proto";
 import "mgl32.proto";
+import "netease_item_stack.proto";
 import "packet_options.proto";
 
 // AddPlayer 由服务器发送给客户端，用于让玩家实体在客户端侧显示。
@@ -114,12 +115,18 @@ message AddPlayer {
   //
   // Added: v1.16
   .mousetunnel.minecraft.protocol.item.ItemInstance HeldItem = 11;
+  // NetEaseHeldItemDescriptor 是网易 AddPlayer 扩展使用的紧凑手持物描述符。
+  //
+  // NetEaseHeldItemDescriptor is the compact held item descriptor used by NetEase's AddPlayer extension.
+  //
+  // Added: NetEase.
+  .mousetunnel.minecraft.protocol.netease_item_stack.NetEaseNetworkItemStackDescriptor NetEaseHeldItemDescriptor = 12;
   // GameType 是玩家的游戏类型。如果设为 GameTypeSpectator，玩家不会显示给观察者。
   //
   // GameType is the game type of the player. If set to GameTypeSpectator, the player will not be shown to viewers.
   //
   // Added: v1.18.30
-  int32 GameType = 12;
+  int32 GameType = 13;
   // EntityMetadata 是实体元数据映射，包含会改变玩家外观等行为的标志和数据属性。
   // 标志包括“着火”“疾跑”等，元数据值按属性键索引。
   //
@@ -128,14 +135,20 @@ message AddPlayer {
   // The metadata values are indexed by their property key.
   //
   // Added: v1.16
-  .mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata EntityMetadata = 13;
+  .mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata EntityMetadata = 14;
+  // NetEaseEntityMetadataWrapper 是网易写在实体元数据前的包装存在标志。
+  //
+  // NetEaseEntityMetadataWrapper is the NetEase wrapper-present flag written before entity metadata.
+  //
+  // Added: NetEase.
+  bool NetEaseEntityMetadataWrapper = 15;
   // EntityProperties 是该实体具有的属性列表。这些属性定义并改变实体的特定属性。
   //
   // EntityProperties is a list of properties that the entity inhibits. These properties define and alter specific
   // attributes of the entity.
   //
   // Added: v1.19.40
-  .mousetunnel.minecraft.protocol.entity_properties.EntityProperties EntityProperties = 14;
+  .mousetunnel.minecraft.protocol.entity_properties.EntityProperties EntityProperties = 16;
   // LegacyAbilityFlags 是一组指定玩家特定属性的标志，例如是否可飞行或穿过方块。
   //
   // LegacyAbilityFlags is a set of flags that specify certain properties of the player, such as whether it can fly
@@ -143,7 +156,7 @@ message AddPlayer {
   //
   // Added: v1.16
   // Removed: v1.19.10
-  uint32 LegacyAbilityFlags = 15;
+  uint32 LegacyAbilityFlags = 17;
   // LegacyCommandPermissionLevel 指定能力数据移入独立结构前玩家允许执行哪些命令。
   //
   // LegacyCommandPermissionLevel specifies what commands a player is allowed to execute before ability data was moved
@@ -151,14 +164,14 @@ message AddPlayer {
   //
   // Added: v1.16
   // Removed: v1.19.10
-  uint32 LegacyCommandPermissionLevel = 16;
+  uint32 LegacyCommandPermissionLevel = 18;
   // LegacyActionPermissions 是一组标志，用于指定玩家允许执行的动作。
   //
   // LegacyActionPermissions is a set of flags that specify actions that the player is allowed to undertake.
   //
   // Added: v1.16
   // Removed: v1.19.10
-  uint32 LegacyActionPermissions = 17;
+  uint32 LegacyActionPermissions = 19;
   // LegacyPermissionLevel 是玩家在通过 PlayerList 数据包构建的玩家列表中显示的权限等级。
   //
   // LegacyPermissionLevel is the permission level of the player as it shows up in the player list built up using the
@@ -166,20 +179,20 @@ message AddPlayer {
   //
   // Added: v1.16
   // Removed: v1.19.10
-  uint32 LegacyPermissionLevel = 18;
+  uint32 LegacyPermissionLevel = 20;
   // LegacyCustomStoredPermissions 是已被 AbilityData 取代的旧权限字段。
   //
   // LegacyCustomStoredPermissions is an old permission field that was replaced by AbilityData.
   //
   // Added: v1.16
   // Removed: v1.19.10
-  uint32 LegacyCustomStoredPermissions = 19;
+  uint32 LegacyCustomStoredPermissions = 21;
   // AbilityData 表示玩家能力的各种数据，例如能力层或权限。
   //
   // AbilityData represents various data about the abilities of a player, such as ability layers or permissions.
   //
   // Added: v1.19.10
-  .mousetunnel.minecraft.protocol.ability.AbilityData AbilityData = 20;
+  .mousetunnel.minecraft.protocol.ability.AbilityData AbilityData = 22;
   // EntityLinks 是玩家当前激活的实体链接列表。这些链接会改变玩家首次生成时的显示方式，
   // 例如显示为正在骑乘某个实体。设置这些链接对新观察者看到玩家正骑乘另一个实体很重要。
   //
@@ -189,7 +202,7 @@ message AddPlayer {
   //
   // Added: v1.16
   // Go type: []protocol.EntityLink
-  repeated .mousetunnel.minecraft.protocol.entity_link.EntityLink EntityLinks = 21;
+  repeated .mousetunnel.minecraft.protocol.entity_link.EntityLink EntityLinks = 23;
   // DeviceID 是玩家设备存储中某个文件里设置的设备 ID。
   // 它可以被自由更改，因此不应依赖它做任何判断。
   //
@@ -197,7 +210,7 @@ message AddPlayer {
   // may be changed freely, so it should not be relied on for anything.
   //
   // Added: v1.16
-  string DeviceID = 22;
+  string DeviceID = 24;
   // BuildPlatform 是即将被添加玩家的构建平台或设备 OS，
   // 也就是其加入时在 Login 数据包中发送的值。
   //
@@ -205,42 +218,43 @@ message AddPlayer {
   // the Login packet when joining.
   //
   // Added: v1.16
-  int32 BuildPlatform = 23;
-  // NetEaseUnknown1 是网易额外的添加玩家字段。
+  int32 BuildPlatform = 25;
+  // ModelName 是网易额外的玩家模型名称。
   //
-  // NetEaseUnknown1 is an extra NetEase add player field.
-  //
-  // Added: NetEase.
-  string NetEaseUnknown1 = 24;
-  // NetEaseUnknown2 是网易额外的添加玩家字段。
-  //
-  // NetEaseUnknown2 is an extra NetEase add player field.
+  // ModelName is an extra NetEase player model name.
   //
   // Added: NetEase.
-  string NetEaseUnknown2 = 25;
-  // NetEaseUnknown3 是网易额外的添加玩家字段。
+  string ModelName = 26;
+  // ModelTexture 是网易额外的玩家模型贴图。
   //
-  // NetEaseUnknown3 is an extra NetEase add player field.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown3 = 26;
-  // NetEaseUnknown4 是网易额外的添加玩家字段。
-  //
-  // NetEaseUnknown4 is an extra NetEase add player field.
+  // ModelTexture is an extra NetEase player model texture.
   //
   // Added: NetEase.
-  bool NetEaseUnknown4 = 27;
-  // NetEaseUnknown5 是网易额外的添加玩家字段。
+  string ModelTexture = 27;
+  // UseModelSkin 是网易额外的模型皮肤标志。
   //
-  // NetEaseUnknown5 is an extra NetEase add player field.
-  //
-  // Added: NetEase.
-  uint32 NetEaseUnknown5 = 28;
-  // NetEaseUnknown6 是网易额外的添加玩家字段。
-  //
-  // NetEaseUnknown6 is an extra NetEase add player field.
+  // UseModelSkin is an extra NetEase model skin flag.
   //
   // Added: NetEase.
-  int64 NetEaseUnknown6 = 29;
+  bool UseModelSkin = 28;
+  // SendNotify 是网易额外的通知标志。
+  //
+  // SendNotify is an extra NetEase notify flag.
+  //
+  // Added: NetEase.
+  bool SendNotify = 29;
+  // NetEaseUnknown1 是网易额外的容器窗口 ID，语义仍未知。
+  //
+  // NetEaseUnknown1 is an extra NetEase container window ID with unknown semantics.
+  //
+  // Added: NetEase.
+  // Go type: uint16
+  uint32 NetEaseUnknown1 = 30;
+  // NetEaseUnknown2 是网易额外的容器运行时 ID，语义仍未知。
+  //
+  // NetEaseUnknown2 is an extra NetEase container runtime ID with unknown semantics.
+  //
+  // Added: NetEase.
+  int64 NetEaseUnknown2 = 31;
 }
 

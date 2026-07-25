@@ -27,23 +27,27 @@ const (
 type ExecuteCommandEvent struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Basic *Basic                 `protobuf:"bytes,1,opt,name=Basic,proto3" json:"Basic,omitempty"`
+	// PlayerID 是执行命令的玩家运行时 ID 字符串。
+	//
+	// PlayerID is the runtime ID string of the player executing the command.
+	PlayerID string `protobuf:"bytes,2,opt,name=PlayerID,proto3" json:"PlayerID,omitempty"`
 	// CommandLine 是要执行的命令文本。
 	//
 	// CommandLine is the command text to execute.
-	CommandLine string `protobuf:"bytes,2,opt,name=CommandLine,proto3" json:"CommandLine,omitempty"`
+	CommandLine string `protobuf:"bytes,3,opt,name=CommandLine,proto3" json:"CommandLine,omitempty"`
 	// CommandRequestID 是命令请求 UUID。
 	//
 	// CommandRequestID is the command request UUID.
 	// Go type: uuid.UUID
-	CommandRequestID string `protobuf:"bytes,3,opt,name=CommandRequestID,proto3" json:"CommandRequestID,omitempty"`
+	CommandRequestID string `protobuf:"bytes,4,opt,name=CommandRequestID,proto3" json:"CommandRequestID,omitempty"`
 	// AIModel 是请求使用的 AI 模型标识。
 	//
 	// AIModel is the requested AI model identifier.
-	AIModel string `protobuf:"bytes,4,opt,name=AIModel,proto3" json:"AIModel,omitempty"`
+	AIModel string `protobuf:"bytes,5,opt,name=AIModel,proto3" json:"AIModel,omitempty"`
 	// IsReExecute 表示这是否是重新执行请求。
 	//
 	// IsReExecute indicates whether this is a re-execution request.
-	IsReExecute   bool `protobuf:"varint,5,opt,name=IsReExecute,proto3" json:"IsReExecute,omitempty"`
+	IsReExecute   bool `protobuf:"varint,6,opt,name=IsReExecute,proto3" json:"IsReExecute,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -85,6 +89,13 @@ func (x *ExecuteCommandEvent) GetBasic() *Basic {
 	return nil
 }
 
+func (x *ExecuteCommandEvent) GetPlayerID() string {
+	if x != nil {
+		return x.PlayerID
+	}
+	return ""
+}
+
 func (x *ExecuteCommandEvent) GetCommandLine() string {
 	if x != nil {
 		return x.CommandLine
@@ -117,13 +128,14 @@ var File_py_rpc_mod_event_minecraft_ai_command_execute_command_event_proto proto
 
 const file_py_rpc_mod_event_minecraft_ai_command_execute_command_event_proto_rawDesc = "" +
 	"\n" +
-	"Apy_rpc/mod_event/minecraft/ai_command/execute_command_event.proto\x12Zmousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.ai_command.execute_command_event\x1a1py_rpc/mod_event/minecraft/ai_command/basic.proto\"\x88\x02\n" +
+	"Apy_rpc/mod_event/minecraft/ai_command/execute_command_event.proto\x12Zmousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.ai_command.execute_command_event\x1a1py_rpc/mod_event/minecraft/ai_command/basic.proto\"\xa4\x02\n" +
 	"\x13ExecuteCommandEvent\x12g\n" +
-	"\x05Basic\x18\x01 \x01(\v2Q.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.ai_command.basic.BasicR\x05Basic\x12 \n" +
-	"\vCommandLine\x18\x02 \x01(\tR\vCommandLine\x12*\n" +
-	"\x10CommandRequestID\x18\x03 \x01(\tR\x10CommandRequestID\x12\x18\n" +
-	"\aAIModel\x18\x04 \x01(\tR\aAIModel\x12 \n" +
-	"\vIsReExecute\x18\x05 \x01(\bR\vIsReExecuteBqZogithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/ai_command;ai_commandb\x06proto3"
+	"\x05Basic\x18\x01 \x01(\v2Q.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.ai_command.basic.BasicR\x05Basic\x12\x1a\n" +
+	"\bPlayerID\x18\x02 \x01(\tR\bPlayerID\x12 \n" +
+	"\vCommandLine\x18\x03 \x01(\tR\vCommandLine\x12*\n" +
+	"\x10CommandRequestID\x18\x04 \x01(\tR\x10CommandRequestID\x12\x18\n" +
+	"\aAIModel\x18\x05 \x01(\tR\aAIModel\x12 \n" +
+	"\vIsReExecute\x18\x06 \x01(\bR\vIsReExecuteBqZogithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/ai_command;ai_commandb\x06proto3"
 
 var (
 	file_py_rpc_mod_event_minecraft_ai_command_execute_command_event_proto_rawDescOnce sync.Once

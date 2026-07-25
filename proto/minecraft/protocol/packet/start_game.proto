@@ -664,198 +664,198 @@ message StartGame {
   //
   // Added: v1.26.0
   string OwnerID = 85;
-  // NetEaseUnknown1 是额外的网易 StartGame 数据。
+  // HardcodedFalse 是网易 StartGame 尾部固定写入 false 的兼容标志。
   //
-  // NetEaseUnknown1 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown1 = 86;
-  // NetEaseUnknown2 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown2 is extra NetEase start game data.
+  // HardcodedFalse is the NetEase StartGame tail compatibility flag written as false.
   //
   // Added: NetEase.
-  string NetEaseUnknown2 = 87;
-  // NetEaseUnknown3 是额外的网易 StartGame 数据。
+  bool HardcodedFalse = 86;
+  // ModelName 是网易客户端使用的模型名称。
   //
-  // NetEaseUnknown3 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  string NetEaseUnknown3 = 88;
-  // NetEaseUnknown4 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown4 is extra NetEase start game data.
+  // ModelName is the model name used by the NetEase client.
   //
   // Added: NetEase.
-  bool NetEaseUnknown4 = 89;
-  // NetEaseUnknown5 是额外的网易 StartGame 数据。
+  string ModelName = 87;
+  // ModelTexture 是网易客户端使用的模型纹理。
   //
-  // NetEaseUnknown5 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown5 = 90;
-  // NetEaseUnknown6 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown6 is extra NetEase start game data.
+  // ModelTexture is the model texture used by the NetEase client.
   //
   // Added: NetEase.
-  int32 NetEaseUnknown6 = 91;
-  // NetEaseUnknown7 是额外的网易 StartGame 数据。
+  string ModelTexture = 88;
+  // UseModelSkin 表示网易客户端是否使用模型皮肤。
   //
-  // NetEaseUnknown7 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  int32 NetEaseUnknown7 = 92;
-  // NetEaseUnknown8 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown8 is extra NetEase start game data.
+  // UseModelSkin specifies if the NetEase client should use the model skin.
   //
   // Added: NetEase.
-  int32 NetEaseUnknown8 = 93;
-  // NetEaseUnknown9 是额外的网易 StartGame 数据。
+  bool UseModelSkin = 89;
+  // UseLimitArea 表示网易客户端是否启用限制区域。
   //
-  // NetEaseUnknown9 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  int32 NetEaseUnknown9 = 94;
-  // NetEaseUnknown10 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown10 is extra NetEase start game data.
+  // UseLimitArea specifies if the NetEase client should enable the limit area.
   //
   // Added: NetEase.
-  int32 NetEaseUnknown10 = 95;
-  // NetEaseUnknown11 是额外的网易 StartGame 数据。
+  bool UseLimitArea = 90;
+  // LimitAreaCenterX 是网易限制区域中心 X 坐标。
   //
-  // NetEaseUnknown11 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown11 = 96;
-  // NetEaseUnknown12 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown12 is extra NetEase start game data.
+  // LimitAreaCenterX is the X coordinate of the NetEase limit area centre.
   //
   // Added: NetEase.
-  bool NetEaseUnknown12 = 97;
-  // NetEaseUnknown13 是额外的网易 StartGame 数据。
+  int32 LimitAreaCenterX = 91;
+  // LimitAreaCenterY 是网易限制区域中心 Y 坐标。
   //
-  // NetEaseUnknown13 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown13 = 98;
-  // NetEaseUnknown14 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown14 is extra NetEase start game data.
+  // LimitAreaCenterY is the Y coordinate of the NetEase limit area centre.
   //
   // Added: NetEase.
-  int32 NetEaseUnknown14 = 99;
-  // NetEaseUnknown15 是额外的网易 StartGame 数据。
+  int32 LimitAreaCenterY = 92;
+  // LimitAreaCenterZ 是网易限制区域中心 Z 坐标。
   //
-  // NetEaseUnknown15 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown15 = 100;
-  // NetEaseUnknown16 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown16 is extra NetEase start game data.
+  // LimitAreaCenterZ is the Z coordinate of the NetEase limit area centre.
   //
   // Added: NetEase.
-  bool NetEaseUnknown16 = 101;
-  // NetEaseUnknown17 是额外的网易 StartGame 数据。
+  int32 LimitAreaCenterZ = 93;
+  // LimitAreaOffsetX 是网易限制区域 X 轴偏移。
   //
-  // NetEaseUnknown17 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown17 = 102;
-  // NetEaseUnknown18 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown18 is extra NetEase start game data.
+  // LimitAreaOffsetX is the X-axis offset of the NetEase limit area.
   //
   // Added: NetEase.
-  bool NetEaseUnknown18 = 103;
-  // NetEaseUnknown19 是额外的网易 StartGame 数据。
+  int32 LimitAreaOffsetX = 94;
+  // LimitAreaOffsetZ 是网易限制区域 Z 轴偏移。
   //
-  // NetEaseUnknown19 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown19 = 104;
-  // NetEaseUnknown20 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown20 is extra NetEase start game data.
+  // LimitAreaOffsetZ is the Z-axis offset of the NetEase limit area.
   //
   // Added: NetEase.
-  bool NetEaseUnknown20 = 105;
-  // NetEaseUnknown21 是额外的网易 StartGame 数据。
+  int32 LimitAreaOffsetZ = 95;
+  // DisableHunger 表示网易客户端是否禁用饥饿。
   //
-  // NetEaseUnknown21 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown21 = 106;
-  // NetEaseUnknown22 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown22 is extra NetEase start game data.
+  // DisableHunger specifies if hunger is disabled for the NetEase client.
   //
   // Added: NetEase.
-  bool NetEaseUnknown22 = 107;
-  // NetEaseUnknown23 是额外的网易 StartGame 数据。
+  bool DisableHunger = 96;
+  // LoadSubChunkFromClient 表示网易客户端是否从客户端加载子区块。
   //
-  // NetEaseUnknown23 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  // Go type: []protocol.NetEaseStartGameData
-  repeated .mousetunnel.minecraft.protocol.netease.NetEaseStartGameData NetEaseUnknown23 = 108;
-  // NetEaseUnknown24 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown24 is extra NetEase start game data.
+  // LoadSubChunkFromClient specifies if sub-chunks are loaded from the NetEase client.
   //
   // Added: NetEase.
-  bool NetEaseUnknown24 = 109;
-  // NetEaseUnknown25 是额外的网易 StartGame 数据。
+  bool LoadSubChunkFromClient = 97;
+  // LevelVersion 是网易存档版本。
   //
-  // NetEaseUnknown25 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown25 = 110;
-  // NetEaseUnknown26 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown26 is extra NetEase start game data.
+  // LevelVersion is the NetEase level version.
   //
   // Added: NetEase.
-  bool NetEaseUnknown26 = 111;
-  // NetEaseUnknown27 是额外的网易 StartGame 数据。
+  int32 LevelVersion = 98;
+  // DisableDropItem 表示网易客户端是否禁用丢弃物品。
   //
-  // NetEaseUnknown27 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  string NetEaseUnknown27 = 112;
-  // NetEaseUnknown28 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown28 is extra NetEase start game data.
+  // DisableDropItem specifies if item dropping is disabled for the NetEase client.
   //
   // Added: NetEase.
-  bool NetEaseUnknown28 = 113;
-  // NetEaseUnknown29 是额外的网易 StartGame 数据。
+  bool DisableDropItem = 99;
+  // DisableContainers 表示网易客户端是否禁用容器。
   //
-  // NetEaseUnknown29 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown29 = 114;
-  // NetEaseUnknown30 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown30 is extra NetEase start game data.
+  // DisableContainers specifies if containers are disabled for the NetEase client.
   //
   // Added: NetEase.
-  bool NetEaseUnknown30 = 115;
-  // NetEaseUnknown31 是额外的网易 StartGame 数据。
+  bool DisableContainers = 100;
+  // DisableSolidify 表示网易客户端是否禁用固化。
   //
-  // NetEaseUnknown31 is extra NetEase start game data.
-  //
-  // Added: NetEase.
-  bool NetEaseUnknown31 = 116;
-  // NetEaseUnknown32 是额外的网易 StartGame 数据。
-  //
-  // NetEaseUnknown32 is extra NetEase start game data.
+  // DisableSolidify specifies if solidify behaviour is disabled for the NetEase client.
   //
   // Added: NetEase.
-  bool NetEaseUnknown32 = 117;
+  bool DisableSolidify = 101;
+  // DisableGravityInLiquid 表示网易客户端是否禁用液体中的重力。
+  //
+  // DisableGravityInLiquid specifies if gravity in liquid is disabled for the NetEase client.
+  //
+  // Added: NetEase.
+  bool DisableGravityInLiquid = 102;
+  // LockDifficulty 表示网易客户端是否锁定难度。
+  //
+  // LockDifficulty specifies if difficulty is locked for the NetEase client.
+  //
+  // Added: NetEase.
+  bool LockDifficulty = 103;
+  // DisableItemUse 表示网易客户端是否禁用物品使用。
+  //
+  // DisableItemUse specifies if item use is disabled for the NetEase client.
+  //
+  // Added: NetEase.
+  bool DisableItemUse = 104;
+  // DisableItemUseOnBlock 表示网易客户端是否禁用对方块使用物品。
+  //
+  // DisableItemUseOnBlock specifies if using items on blocks is disabled for the NetEase client.
+  //
+  // Added: NetEase.
+  bool DisableItemUseOnBlock = 105;
+  // NetEaseUnknown1 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown1 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown1 = 106;
+  // NetEaseUnknown2 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown2 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown2 = 107;
+  // ShearsDestroySpeeds 是网易剪刀破坏速度条目列表。
+  //
+  // ShearsDestroySpeeds is the list of NetEase shears destroy speed entries.
+  //
+  // Added: NetEase.
+  // Go type: []protocol.NeteaseShearsDestroySpeedEntry
+  repeated .mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntry ShearsDestroySpeeds = 108;
+  // NetEaseUnknown3 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown3 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown3 = 109;
+  // NetEaseUnknown4 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown4 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown4 = 110;
+  // NetEaseUnknown5 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown5 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown5 = 111;
+  // NetEaseUnknown6 是网易额外的 StartGame 字符串，语义仍未知。
+  //
+  // NetEaseUnknown6 is an extra NetEase StartGame string with unknown semantics.
+  //
+  // Added: NetEase.
+  string NetEaseUnknown6 = 112;
+  // NetEaseUnknown7 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown7 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown7 = 113;
+  // NetEaseUnknown8 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown8 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown8 = 114;
+  // NetEaseUnknown9 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown9 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown9 = 115;
+  // HardcodedTrue 是网易 StartGame 尾部固定写入 true 的兼容标志。
+  //
+  // HardcodedTrue is the NetEase StartGame tail compatibility flag written as true.
+  //
+  // Added: NetEase.
+  bool HardcodedTrue = 116;
+  // NetEaseUnknown10 是网易额外的 StartGame 标志，语义仍未知。
+  //
+  // NetEaseUnknown10 is an extra NetEase StartGame flag with unknown semantics.
+  //
+  // Added: NetEase.
+  bool NetEaseUnknown10 = 117;
 }
 

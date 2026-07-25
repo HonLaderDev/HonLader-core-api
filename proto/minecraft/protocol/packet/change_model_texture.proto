@@ -12,10 +12,22 @@ import "packet_options.proto";
 // Added: NetEase.
 message ChangeModelTexture {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeModelTexture;
-  int64 Unknown1 = 1;
-  string Unknown2 = 2;
-  int64 Unknown3 = 3;
+  // ActorUniqueID 是要变更纹理的实体唯一 ID。
+  //
+  // ActorUniqueID is the unique ID of the actor whose texture should be changed.
+  int64 ActorUniqueID = 1;
+  // Texture 是要应用的模型纹理。
+  //
+  // Texture is the model texture to apply.
+  string Texture = 2;
+  // TargetActorUniqueID 是纹理变更关联的目标实体唯一 ID。
+  //
+  // TargetActorUniqueID is the target actor unique ID associated with the texture change.
+  int64 TargetActorUniqueID = 3;
+  // Mode 是纹理变更模式。
+  //
+  // Mode is the texture change mode.
   // Go type: uint8
-  uint32 Unknown4 = 4;
+  uint32 Mode = 4;
 }
 

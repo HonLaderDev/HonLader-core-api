@@ -285,14 +285,14 @@ type Text struct {
 	// Added: NetEase.
 	// Go type: []string
 	NetEaseExtraData []string `protobuf:"bytes,9,rep,name=NetEaseExtraData,proto3" json:"NetEaseExtraData,omitempty"`
-	// NetEaseUnknown2 是 TextType 为 TextTypePopup 时网易附加的额外字符串。
+	// NetEasePopupExtra 是 TextType 为 TextTypePopup 时网易附加的额外字符串。
 	//
-	// NetEaseUnknown2 is an extra string appended by NetEase when TextType is TextTypePopup.
+	// NetEasePopupExtra is an extra string appended by NetEase when TextType is TextTypePopup.
 	//
 	// Added: NetEase.
-	NetEaseUnknown2 string `protobuf:"bytes,10,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	NetEasePopupExtra string `protobuf:"bytes,10,opt,name=NetEasePopupExtra,proto3" json:"NetEasePopupExtra,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *Text) Reset() {
@@ -388,9 +388,9 @@ func (x *Text) GetNetEaseExtraData() []string {
 	return nil
 }
 
-func (x *Text) GetNetEaseUnknown2() string {
+func (x *Text) GetNetEasePopupExtra() string {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.NetEasePopupExtra
 	}
 	return ""
 }
@@ -402,7 +402,7 @@ const file_packet_text_proto_rawDesc = "" +
 	"\x11packet/text.proto\x12*mousetunnel.minecraft.protocol.packet.text\x1a\x14packet_options.proto\"D\n" +
 	"\x12TextOptionalString\x12\x18\n" +
 	"\aPresent\x18\x01 \x01(\bR\aPresent\x12\x14\n" +
-	"\x05Value\x18\x02 \x01(\tR\x05Value\"\xaa\x03\n" +
+	"\x05Value\x18\x02 \x01(\tR\x05Value\"\xae\x03\n" +
 	"\x04Text\x12\x1a\n" +
 	"\bTextType\x18\x01 \x01(\rR\bTextType\x12*\n" +
 	"\x10NeedsTranslation\x18\x02 \x01(\bR\x10NeedsTranslation\x12\x1e\n" +
@@ -416,9 +416,9 @@ const file_packet_text_proto_rawDesc = "" +
 	"\x04XUID\x18\x06 \x01(\tR\x04XUID\x12&\n" +
 	"\x0ePlatformChatID\x18\a \x01(\tR\x0ePlatformChatID\x12h\n" +
 	"\x0fFilteredMessage\x18\b \x01(\v2>.mousetunnel.minecraft.protocol.packet.text.TextOptionalStringR\x0fFilteredMessage\x12*\n" +
-	"\x10NetEaseExtraData\x18\t \x03(\tR\x10NetEaseExtraData\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\n" +
-	" \x01(\tR\x0fNetEaseUnknown2:\x04\xc0\xc8\x05\t*\x9a\x02\n" +
+	"\x10NetEaseExtraData\x18\t \x03(\tR\x10NetEaseExtraData\x12,\n" +
+	"\x11NetEasePopupExtra\x18\n" +
+	" \x01(\tR\x11NetEasePopupExtra:\x04\xc0\xc8\x05\t*\x9a\x02\n" +
 	"\fTextTypeEnum\x12\x0f\n" +
 	"\vTextTypeRaw\x10\x00\x12\x10\n" +
 	"\fTextTypeChat\x10\x01\x12\x17\n" +

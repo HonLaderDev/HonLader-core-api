@@ -22,84 +22,99 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type NetEaseRecordUnknownFlagEnum int32
+type NeteaseRecordFlagEnum int32
 
 const (
-	NetEaseRecordUnknownFlagEnum_NETEASERECORDUNKNOWNFLAGENUM_UNSPECIFIED NetEaseRecordUnknownFlagEnum = 0
-	NetEaseRecordUnknownFlagEnum_NetEaseRecordUnknownFlag1                NetEaseRecordUnknownFlagEnum = 1
-	NetEaseRecordUnknownFlagEnum_NetEaseRecordUnknownFlag2                NetEaseRecordUnknownFlagEnum = 2
+	NeteaseRecordFlagEnum_NETEASERECORDFLAGENUM_UNSPECIFIED NeteaseRecordFlagEnum = 0
+	NeteaseRecordFlagEnum_NeteaseRecordFlagScrollViewData   NeteaseRecordFlagEnum = 1
+	NeteaseRecordFlagEnum_NeteaseRecordFlagBaseData         NeteaseRecordFlagEnum = 2
+	NeteaseRecordFlagEnum_NeteaseRecordFlagUnused4          NeteaseRecordFlagEnum = 4
+	NeteaseRecordFlagEnum_NeteaseRecordFlagPropertyBagData  NeteaseRecordFlagEnum = 8
 )
 
-// Enum value maps for NetEaseRecordUnknownFlagEnum.
+// Enum value maps for NeteaseRecordFlagEnum.
 var (
-	NetEaseRecordUnknownFlagEnum_name = map[int32]string{
-		0: "NETEASERECORDUNKNOWNFLAGENUM_UNSPECIFIED",
-		1: "NetEaseRecordUnknownFlag1",
-		2: "NetEaseRecordUnknownFlag2",
+	NeteaseRecordFlagEnum_name = map[int32]string{
+		0: "NETEASERECORDFLAGENUM_UNSPECIFIED",
+		1: "NeteaseRecordFlagScrollViewData",
+		2: "NeteaseRecordFlagBaseData",
+		4: "NeteaseRecordFlagUnused4",
+		8: "NeteaseRecordFlagPropertyBagData",
 	}
-	NetEaseRecordUnknownFlagEnum_value = map[string]int32{
-		"NETEASERECORDUNKNOWNFLAGENUM_UNSPECIFIED": 0,
-		"NetEaseRecordUnknownFlag1":                1,
-		"NetEaseRecordUnknownFlag2":                2,
+	NeteaseRecordFlagEnum_value = map[string]int32{
+		"NETEASERECORDFLAGENUM_UNSPECIFIED": 0,
+		"NeteaseRecordFlagScrollViewData":   1,
+		"NeteaseRecordFlagBaseData":         2,
+		"NeteaseRecordFlagUnused4":          4,
+		"NeteaseRecordFlagPropertyBagData":  8,
 	}
 )
 
-func (x NetEaseRecordUnknownFlagEnum) Enum() *NetEaseRecordUnknownFlagEnum {
-	p := new(NetEaseRecordUnknownFlagEnum)
+func (x NeteaseRecordFlagEnum) Enum() *NeteaseRecordFlagEnum {
+	p := new(NeteaseRecordFlagEnum)
 	*p = x
 	return p
 }
 
-func (x NetEaseRecordUnknownFlagEnum) String() string {
+func (x NeteaseRecordFlagEnum) String() string {
 	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
 }
 
-func (NetEaseRecordUnknownFlagEnum) Descriptor() protoreflect.EnumDescriptor {
+func (NeteaseRecordFlagEnum) Descriptor() protoreflect.EnumDescriptor {
 	return file_netease_proto_enumTypes[0].Descriptor()
 }
 
-func (NetEaseRecordUnknownFlagEnum) Type() protoreflect.EnumType {
+func (NeteaseRecordFlagEnum) Type() protoreflect.EnumType {
 	return &file_netease_proto_enumTypes[0]
 }
 
-func (x NetEaseRecordUnknownFlagEnum) Number() protoreflect.EnumNumber {
+func (x NeteaseRecordFlagEnum) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Use NetEaseRecordUnknownFlagEnum.Descriptor instead.
-func (NetEaseRecordUnknownFlagEnum) EnumDescriptor() ([]byte, []int) {
+// Deprecated: Use NeteaseRecordFlagEnum.Descriptor instead.
+func (NeteaseRecordFlagEnum) EnumDescriptor() ([]byte, []int) {
 	return file_netease_proto_rawDescGZIP(), []int{0}
 }
 
-// NetEaseRecordUnknownEntry1 是网易回放输入数据的一部分。
+// NeteaseRecordUIScrollViewData 是网易回放输入中的 UI 滚动视图数据。
 //
-// NetEaseRecordUnknownEntry1 is part of NetEase replay input data.
+// NeteaseRecordUIScrollViewData holds one keyed replay UI scroll-view value.
 //
 // Added: NetEase.
-type NetEaseRecordUnknownEntry1 struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 uint32                 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+type NeteaseRecordUIScrollViewData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Key 是该回放 UI 滚动视图数据的键。
+	//
+	// Key is the key of this replay UI scroll-view value.
+	Key uint32 `protobuf:"varint,1,opt,name=Key,proto3" json:"Key,omitempty"`
+	// Offset 是 UI 滚动视图偏移。
+	//
+	// Offset is the UI scroll-view offset.
 	// Go type: float32
-	Unknown2      float32 `protobuf:"fixed32,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	Unknown3      uint32  `protobuf:"varint,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	Offset float32 `protobuf:"fixed32,2,opt,name=Offset,proto3" json:"Offset,omitempty"`
+	// Selected 是 UI 滚动视图选中项。
+	//
+	// Selected is the selected UI scroll-view value.
+	Selected      uint32 `protobuf:"varint,3,opt,name=Selected,proto3" json:"Selected,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NetEaseRecordUnknownEntry1) Reset() {
-	*x = NetEaseRecordUnknownEntry1{}
+func (x *NeteaseRecordUIScrollViewData) Reset() {
+	*x = NeteaseRecordUIScrollViewData{}
 	mi := &file_netease_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseRecordUnknownEntry1) String() string {
+func (x *NeteaseRecordUIScrollViewData) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseRecordUnknownEntry1) ProtoMessage() {}
+func (*NeteaseRecordUIScrollViewData) ProtoMessage() {}
 
-func (x *NetEaseRecordUnknownEntry1) ProtoReflect() protoreflect.Message {
+func (x *NeteaseRecordUIScrollViewData) ProtoReflect() protoreflect.Message {
 	mi := &file_netease_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -111,60 +126,69 @@ func (x *NetEaseRecordUnknownEntry1) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseRecordUnknownEntry1.ProtoReflect.Descriptor instead.
-func (*NetEaseRecordUnknownEntry1) Descriptor() ([]byte, []int) {
+// Deprecated: Use NeteaseRecordUIScrollViewData.ProtoReflect.Descriptor instead.
+func (*NeteaseRecordUIScrollViewData) Descriptor() ([]byte, []int) {
 	return file_netease_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *NetEaseRecordUnknownEntry1) GetUnknown1() uint32 {
+func (x *NeteaseRecordUIScrollViewData) GetKey() uint32 {
 	if x != nil {
-		return x.Unknown1
+		return x.Key
 	}
 	return 0
 }
 
-func (x *NetEaseRecordUnknownEntry1) GetUnknown2() float32 {
+func (x *NeteaseRecordUIScrollViewData) GetOffset() float32 {
 	if x != nil {
-		return x.Unknown2
+		return x.Offset
 	}
 	return 0
 }
 
-func (x *NetEaseRecordUnknownEntry1) GetUnknown3() uint32 {
+func (x *NeteaseRecordUIScrollViewData) GetSelected() uint32 {
 	if x != nil {
-		return x.Unknown3
+		return x.Selected
 	}
 	return 0
 }
 
-// NetEaseRecordUnknownEntry2 是网易回放输入数据的一部分。
+// NeteaseRecordPropertyBagData 是网易回放输入中的属性包数据。
 //
-// NetEaseRecordUnknownEntry2 is part of NetEase replay input data.
+// NeteaseRecordPropertyBagData holds one keyed replay property-bag value.
 //
 // Added: NetEase.
-type NetEaseRecordUnknownEntry2 struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1      uint32                 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2      uint32                 `protobuf:"varint,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	Unknown3      uint32                 `protobuf:"varint,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+type NeteaseRecordPropertyBagData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Key 是该回放属性包数据的键。
+	//
+	// Key is the key of this replay property-bag value.
+	Key uint32 `protobuf:"varint,1,opt,name=Key,proto3" json:"Key,omitempty"`
+	// TradeTiers 是属性包中的交易层级值。
+	//
+	// TradeTiers is the trade tiers value in the property bag.
+	TradeTiers uint32 `protobuf:"varint,2,opt,name=TradeTiers,proto3" json:"TradeTiers,omitempty"`
+	// Trades 是属性包中的交易值。
+	//
+	// Trades is the trades value in the property bag.
+	Trades        uint32 `protobuf:"varint,3,opt,name=Trades,proto3" json:"Trades,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NetEaseRecordUnknownEntry2) Reset() {
-	*x = NetEaseRecordUnknownEntry2{}
+func (x *NeteaseRecordPropertyBagData) Reset() {
+	*x = NeteaseRecordPropertyBagData{}
 	mi := &file_netease_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseRecordUnknownEntry2) String() string {
+func (x *NeteaseRecordPropertyBagData) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseRecordUnknownEntry2) ProtoMessage() {}
+func (*NeteaseRecordPropertyBagData) ProtoMessage() {}
 
-func (x *NetEaseRecordUnknownEntry2) ProtoReflect() protoreflect.Message {
+func (x *NeteaseRecordPropertyBagData) ProtoReflect() protoreflect.Message {
 	mi := &file_netease_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -176,28 +200,28 @@ func (x *NetEaseRecordUnknownEntry2) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseRecordUnknownEntry2.ProtoReflect.Descriptor instead.
-func (*NetEaseRecordUnknownEntry2) Descriptor() ([]byte, []int) {
+// Deprecated: Use NeteaseRecordPropertyBagData.ProtoReflect.Descriptor instead.
+func (*NeteaseRecordPropertyBagData) Descriptor() ([]byte, []int) {
 	return file_netease_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *NetEaseRecordUnknownEntry2) GetUnknown1() uint32 {
+func (x *NeteaseRecordPropertyBagData) GetKey() uint32 {
 	if x != nil {
-		return x.Unknown1
+		return x.Key
 	}
 	return 0
 }
 
-func (x *NetEaseRecordUnknownEntry2) GetUnknown2() uint32 {
+func (x *NeteaseRecordPropertyBagData) GetTradeTiers() uint32 {
 	if x != nil {
-		return x.Unknown2
+		return x.TradeTiers
 	}
 	return 0
 }
 
-func (x *NetEaseRecordUnknownEntry2) GetUnknown3() uint32 {
+func (x *NeteaseRecordPropertyBagData) GetTrades() uint32 {
 	if x != nil {
-		return x.Unknown3
+		return x.Trades
 	}
 	return 0
 }
@@ -208,20 +232,41 @@ func (x *NetEaseRecordUnknownEntry2) GetUnknown3() uint32 {
 //
 // Added: NetEase.
 type NetEaseClientInputRecordData struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 uint32                 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2 uint32                 `protobuf:"varint,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Flags 是指示后续回放输入数据块是否存在的位标志。
+	//
+	// Flags is a bitset indicating which replay input data blocks are present.
+	Flags uint32 `protobuf:"varint,1,opt,name=Flags,proto3" json:"Flags,omitempty"`
+	// RecordType 是基础回放输入数据中的记录类型。
+	//
+	// RecordType is the record type in the base replay input data.
+	RecordType uint32 `protobuf:"varint,2,opt,name=RecordType,proto3" json:"RecordType,omitempty"`
+	// Value1 是基础回放输入数据中的第一个浮点值。
+	//
+	// Value1 is the first float value in the base replay input data.
 	// Go type: float32
-	Unknown3 float32 `protobuf:"fixed32,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	Value1 float32 `protobuf:"fixed32,3,opt,name=Value1,proto3" json:"Value1,omitempty"`
+	// Value2 是基础回放输入数据中的第二个浮点值。
+	//
+	// Value2 is the second float value in the base replay input data.
 	// Go type: float32
-	Unknown4 float32 `protobuf:"fixed32,4,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
-	Unknown5 uint32  `protobuf:"varint,5,opt,name=Unknown5,proto3" json:"Unknown5,omitempty"`
-	// Go type: []NetEaseRecordUnknownEntry1
-	Unknown6 []*NetEaseRecordUnknownEntry1 `protobuf:"bytes,6,rep,name=Unknown6,proto3" json:"Unknown6,omitempty"`
-	// Go type: []NetEaseRecordUnknownEntry2
-	Unknown7      []*NetEaseRecordUnknownEntry2 `protobuf:"bytes,7,rep,name=Unknown7,proto3" json:"Unknown7,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Value2 float32 `protobuf:"fixed32,4,opt,name=Value2,proto3" json:"Value2,omitempty"`
+	// Value3 是基础回放输入数据中的附加整数值。
+	//
+	// Value3 is the additional integer value in the base replay input data.
+	Value3 uint32 `protobuf:"varint,5,opt,name=Value3,proto3" json:"Value3,omitempty"`
+	// ScrollViewData 是回放 UI 滚动视图数据列表。
+	//
+	// ScrollViewData is the replay UI scroll-view data list.
+	// Go type: []NeteaseRecordUIScrollViewData
+	ScrollViewData []*NeteaseRecordUIScrollViewData `protobuf:"bytes,6,rep,name=ScrollViewData,proto3" json:"ScrollViewData,omitempty"`
+	// PropertyBagData 是回放属性包数据列表。
+	//
+	// PropertyBagData is the replay property-bag data list.
+	// Go type: []NeteaseRecordPropertyBagData
+	PropertyBagData []*NeteaseRecordPropertyBagData `protobuf:"bytes,7,rep,name=PropertyBagData,proto3" json:"PropertyBagData,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *NetEaseClientInputRecordData) Reset() {
@@ -254,85 +299,90 @@ func (*NetEaseClientInputRecordData) Descriptor() ([]byte, []int) {
 	return file_netease_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *NetEaseClientInputRecordData) GetUnknown1() uint32 {
+func (x *NetEaseClientInputRecordData) GetFlags() uint32 {
 	if x != nil {
-		return x.Unknown1
+		return x.Flags
 	}
 	return 0
 }
 
-func (x *NetEaseClientInputRecordData) GetUnknown2() uint32 {
+func (x *NetEaseClientInputRecordData) GetRecordType() uint32 {
 	if x != nil {
-		return x.Unknown2
+		return x.RecordType
 	}
 	return 0
 }
 
-func (x *NetEaseClientInputRecordData) GetUnknown3() float32 {
+func (x *NetEaseClientInputRecordData) GetValue1() float32 {
 	if x != nil {
-		return x.Unknown3
+		return x.Value1
 	}
 	return 0
 }
 
-func (x *NetEaseClientInputRecordData) GetUnknown4() float32 {
+func (x *NetEaseClientInputRecordData) GetValue2() float32 {
 	if x != nil {
-		return x.Unknown4
+		return x.Value2
 	}
 	return 0
 }
 
-func (x *NetEaseClientInputRecordData) GetUnknown5() uint32 {
+func (x *NetEaseClientInputRecordData) GetValue3() uint32 {
 	if x != nil {
-		return x.Unknown5
+		return x.Value3
 	}
 	return 0
 }
 
-func (x *NetEaseClientInputRecordData) GetUnknown6() []*NetEaseRecordUnknownEntry1 {
+func (x *NetEaseClientInputRecordData) GetScrollViewData() []*NeteaseRecordUIScrollViewData {
 	if x != nil {
-		return x.Unknown6
+		return x.ScrollViewData
 	}
 	return nil
 }
 
-func (x *NetEaseClientInputRecordData) GetUnknown7() []*NetEaseRecordUnknownEntry2 {
+func (x *NetEaseClientInputRecordData) GetPropertyBagData() []*NeteaseRecordPropertyBagData {
 	if x != nil {
-		return x.Unknown7
+		return x.PropertyBagData
 	}
 	return nil
 }
 
-// ClientAdditionalReplayUnknownData 是网易回放保存数据的一部分。
+// NeteaseClientInputRecordEntry 是一段命名的客户端输入回放数据。
 //
-// ClientAdditionalReplayUnknownData is part of NetEase replay save data.
-//
-// Added: NetEase.
-type ClientAdditionalReplayUnknownData struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 bool                   `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	// Go type: byte
-	Unknown2      uint32 `protobuf:"varint,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	Unknown3      string `protobuf:"bytes,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
-	Unknown4      string `protobuf:"bytes,4,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
+// NeteaseClientInputRecordEntry holds one named client input record data block.
+type NeteaseClientInputRecordEntry struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Key 是该输入回放数据块的键。
+	//
+	// Key is the key of this input record data block.
+	Key uint32 `protobuf:"varint,1,opt,name=Key,proto3" json:"Key,omitempty"`
+	// Name 是该输入回放数据块的名称。
+	//
+	// Name is the name of this input record data block.
+	Name string `protobuf:"bytes,2,opt,name=Name,proto3" json:"Name,omitempty"`
+	// Data 是该输入回放数据块的内容。
+	//
+	// Data is the content of this input record data block.
+	Data          *NetEaseClientInputRecordData `protobuf:"bytes,3,opt,name=Data,proto3" json:"Data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ClientAdditionalReplayUnknownData) Reset() {
-	*x = ClientAdditionalReplayUnknownData{}
+func (x *NeteaseClientInputRecordEntry) Reset() {
+	*x = NeteaseClientInputRecordEntry{}
 	mi := &file_netease_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ClientAdditionalReplayUnknownData) String() string {
+func (x *NeteaseClientInputRecordEntry) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ClientAdditionalReplayUnknownData) ProtoMessage() {}
+func (*NeteaseClientInputRecordEntry) ProtoMessage() {}
 
-func (x *ClientAdditionalReplayUnknownData) ProtoReflect() protoreflect.Message {
+func (x *NeteaseClientInputRecordEntry) ProtoReflect() protoreflect.Message {
 	mi := &file_netease_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -344,35 +394,114 @@ func (x *ClientAdditionalReplayUnknownData) ProtoReflect() protoreflect.Message 
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ClientAdditionalReplayUnknownData.ProtoReflect.Descriptor instead.
-func (*ClientAdditionalReplayUnknownData) Descriptor() ([]byte, []int) {
+// Deprecated: Use NeteaseClientInputRecordEntry.ProtoReflect.Descriptor instead.
+func (*NeteaseClientInputRecordEntry) Descriptor() ([]byte, []int) {
 	return file_netease_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *ClientAdditionalReplayUnknownData) GetUnknown1() bool {
+func (x *NeteaseClientInputRecordEntry) GetKey() uint32 {
 	if x != nil {
-		return x.Unknown1
-	}
-	return false
-}
-
-func (x *ClientAdditionalReplayUnknownData) GetUnknown2() uint32 {
-	if x != nil {
-		return x.Unknown2
+		return x.Key
 	}
 	return 0
 }
 
-func (x *ClientAdditionalReplayUnknownData) GetUnknown3() string {
+func (x *NeteaseClientInputRecordEntry) GetName() string {
 	if x != nil {
-		return x.Unknown3
+		return x.Name
 	}
 	return ""
 }
 
-func (x *ClientAdditionalReplayUnknownData) GetUnknown4() string {
+func (x *NeteaseClientInputRecordEntry) GetData() *NetEaseClientInputRecordData {
 	if x != nil {
-		return x.Unknown4
+		return x.Data
+	}
+	return nil
+}
+
+// ClientAdditionalReplayData 是网易回放保存数据的一部分。
+//
+// ClientAdditionalReplayData is part of NetEase replay save data.
+//
+// Added: NetEase.
+type ClientAdditionalReplayData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Enabled 表示该附加回放数据是否启用。
+	//
+	// Enabled specifies if this additional replay data is enabled.
+	Enabled bool `protobuf:"varint,1,opt,name=Enabled,proto3" json:"Enabled,omitempty"`
+	// DataType 是该附加回放数据的类型。
+	//
+	// DataType is the type of this additional replay data.
+	// Go type: byte
+	DataType uint32 `protobuf:"varint,2,opt,name=DataType,proto3" json:"DataType,omitempty"`
+	// Name 是该附加回放数据的名称。
+	//
+	// Name is the name of this additional replay data.
+	Name string `protobuf:"bytes,3,opt,name=Name,proto3" json:"Name,omitempty"`
+	// ScriptData 是名称为 scriptData 时携带的脚本数据。
+	//
+	// ScriptData is the script payload carried when Name is scriptData.
+	ScriptData    string `protobuf:"bytes,4,opt,name=ScriptData,proto3" json:"ScriptData,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ClientAdditionalReplayData) Reset() {
+	*x = ClientAdditionalReplayData{}
+	mi := &file_netease_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ClientAdditionalReplayData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ClientAdditionalReplayData) ProtoMessage() {}
+
+func (x *ClientAdditionalReplayData) ProtoReflect() protoreflect.Message {
+	mi := &file_netease_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ClientAdditionalReplayData.ProtoReflect.Descriptor instead.
+func (*ClientAdditionalReplayData) Descriptor() ([]byte, []int) {
+	return file_netease_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ClientAdditionalReplayData) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *ClientAdditionalReplayData) GetDataType() uint32 {
+	if x != nil {
+		return x.DataType
+	}
+	return 0
+}
+
+func (x *ClientAdditionalReplayData) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ClientAdditionalReplayData) GetScriptData() string {
+	if x != nil {
+		return x.ScriptData
 	}
 	return ""
 }
@@ -383,10 +512,19 @@ func (x *ClientAdditionalReplayUnknownData) GetUnknown4() string {
 //
 // Added: NetEase.
 type NetEasePlayerData struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 bool                   `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unknown1 是网易玩家数据中的额外标志，语义仍未知。
+	//
+	// Unknown1 is an extra flag in NetEase player data with unknown semantics.
+	Unknown1 bool `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	// UUID 是该网易玩家数据关联的玩家 UUID。
+	//
+	// UUID is the player UUID associated with this NetEase player data.
 	// Go type: uuid.UUID
-	UUID          string `protobuf:"bytes,2,opt,name=UUID,proto3" json:"UUID,omitempty"`
+	UUID string `protobuf:"bytes,2,opt,name=UUID,proto3" json:"UUID,omitempty"`
+	// Unknown2 是网易玩家数据中的额外字符串，语义仍未知。
+	//
+	// Unknown2 is an extra string in NetEase player data with unknown semantics.
 	Unknown2      string `protobuf:"bytes,3,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -394,7 +532,7 @@ type NetEasePlayerData struct {
 
 func (x *NetEasePlayerData) Reset() {
 	*x = NetEasePlayerData{}
-	mi := &file_netease_proto_msgTypes[4]
+	mi := &file_netease_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -406,7 +544,7 @@ func (x *NetEasePlayerData) String() string {
 func (*NetEasePlayerData) ProtoMessage() {}
 
 func (x *NetEasePlayerData) ProtoReflect() protoreflect.Message {
-	mi := &file_netease_proto_msgTypes[4]
+	mi := &file_netease_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -419,7 +557,7 @@ func (x *NetEasePlayerData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetEasePlayerData.ProtoReflect.Descriptor instead.
 func (*NetEasePlayerData) Descriptor() ([]byte, []int) {
-	return file_netease_proto_rawDescGZIP(), []int{4}
+	return file_netease_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *NetEasePlayerData) GetUnknown1() bool {
@@ -449,21 +587,42 @@ func (x *NetEasePlayerData) GetUnknown2() string {
 //
 // Added: NetEase.
 type NetEaseUnknownPlayerListEntry struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	HasValue      bool                   `protobuf:"varint,1,opt,name=HasValue,proto3" json:"HasValue,omitempty"`
-	Unknown1      bool                   `protobuf:"varint,2,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2      string                 `protobuf:"bytes,3,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	Unknown3      string                 `protobuf:"bytes,4,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
-	Unknown4      string                 `protobuf:"bytes,5,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
-	Unknown5      string                 `protobuf:"bytes,6,opt,name=Unknown5,proto3" json:"Unknown5,omitempty"`
-	Unknown6      string                 `protobuf:"bytes,7,opt,name=Unknown6,proto3" json:"Unknown6,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// HasValue 表示该可选网易玩家列表条目是否存在。
+	//
+	// HasValue specifies if this optional NetEase player list entry is present.
+	HasValue bool `protobuf:"varint,1,opt,name=HasValue,proto3" json:"HasValue,omitempty"`
+	// Unknown1 是网易玩家列表条目中的额外标志，语义仍未知。
+	//
+	// Unknown1 is an extra flag in the NetEase player list entry with unknown semantics.
+	Unknown1 bool `protobuf:"varint,2,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	// Unknown2 是网易玩家列表条目中的额外字符串，语义仍未知。
+	//
+	// Unknown2 is an extra string in the NetEase player list entry with unknown semantics.
+	Unknown2 string `protobuf:"bytes,3,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	// Unknown3 是网易玩家列表条目中的额外字符串，语义仍未知。
+	//
+	// Unknown3 is an extra string in the NetEase player list entry with unknown semantics.
+	Unknown3 string `protobuf:"bytes,4,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	// Unknown4 是网易玩家列表条目中的额外字符串，语义仍未知。
+	//
+	// Unknown4 is an extra string in the NetEase player list entry with unknown semantics.
+	Unknown4 string `protobuf:"bytes,5,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
+	// Unknown5 是网易玩家列表条目中的额外字符串，语义仍未知。
+	//
+	// Unknown5 is an extra string in the NetEase player list entry with unknown semantics.
+	Unknown5 string `protobuf:"bytes,6,opt,name=Unknown5,proto3" json:"Unknown5,omitempty"`
+	// Unknown6 是网易玩家列表条目中的额外字符串，语义仍未知。
+	//
+	// Unknown6 is an extra string in the NetEase player list entry with unknown semantics.
+	Unknown6      string `protobuf:"bytes,7,opt,name=Unknown6,proto3" json:"Unknown6,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *NetEaseUnknownPlayerListEntry) Reset() {
 	*x = NetEaseUnknownPlayerListEntry{}
-	mi := &file_netease_proto_msgTypes[5]
+	mi := &file_netease_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -475,7 +634,7 @@ func (x *NetEaseUnknownPlayerListEntry) String() string {
 func (*NetEaseUnknownPlayerListEntry) ProtoMessage() {}
 
 func (x *NetEaseUnknownPlayerListEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_netease_proto_msgTypes[5]
+	mi := &file_netease_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -488,7 +647,7 @@ func (x *NetEaseUnknownPlayerListEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetEaseUnknownPlayerListEntry.ProtoReflect.Descriptor instead.
 func (*NetEaseUnknownPlayerListEntry) Descriptor() ([]byte, []int) {
-	return file_netease_proto_rawDescGZIP(), []int{5}
+	return file_netease_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *NetEaseUnknownPlayerListEntry) GetHasValue() bool {
@@ -547,11 +706,26 @@ func (x *NetEaseUnknownPlayerListEntry) GetUnknown6() string {
 // Added: NetEase.
 type NetEaseBiomeData struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Flag 是网易生物群系数据中的额外标志。
+	//
+	// Flag is an extra flag in NetEase biome data.
 	// Go type: uint8
-	Flag          uint32    `protobuf:"varint,1,opt,name=Flag,proto3" json:"Flag,omitempty"`
-	Unknown1      int32     `protobuf:"varint,2,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2      string    `protobuf:"bytes,3,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	Pos1          *BlockPos `protobuf:"bytes,4,opt,name=Pos1,proto3" json:"Pos1,omitempty"`
+	Flag uint32 `protobuf:"varint,1,opt,name=Flag,proto3" json:"Flag,omitempty"`
+	// Unknown1 是网易生物群系数据中的额外整数，语义仍未知。
+	//
+	// Unknown1 is an extra integer in NetEase biome data with unknown semantics.
+	Unknown1 int32 `protobuf:"varint,2,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	// Unknown2 是网易生物群系数据中的额外字符串，语义仍未知。
+	//
+	// Unknown2 is an extra string in NetEase biome data with unknown semantics.
+	Unknown2 string `protobuf:"bytes,3,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	// Pos1 是网易生物群系数据中的第一个方块位置。
+	//
+	// Pos1 is the first block position in NetEase biome data.
+	Pos1 *BlockPos `protobuf:"bytes,4,opt,name=Pos1,proto3" json:"Pos1,omitempty"`
+	// Pos2 是网易生物群系数据中的第二个方块位置，仅在 Flag 为 1 时写入。
+	//
+	// Pos2 is the second block position in NetEase biome data, written only when Flag is 1.
 	Pos2          *BlockPos `protobuf:"bytes,5,opt,name=Pos2,proto3" json:"Pos2,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -559,7 +733,7 @@ type NetEaseBiomeData struct {
 
 func (x *NetEaseBiomeData) Reset() {
 	*x = NetEaseBiomeData{}
-	mi := &file_netease_proto_msgTypes[6]
+	mi := &file_netease_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -571,7 +745,7 @@ func (x *NetEaseBiomeData) String() string {
 func (*NetEaseBiomeData) ProtoMessage() {}
 
 func (x *NetEaseBiomeData) ProtoReflect() protoreflect.Message {
-	mi := &file_netease_proto_msgTypes[6]
+	mi := &file_netease_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -584,7 +758,7 @@ func (x *NetEaseBiomeData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NetEaseBiomeData.ProtoReflect.Descriptor instead.
 func (*NetEaseBiomeData) Descriptor() ([]byte, []int) {
-	return file_netease_proto_rawDescGZIP(), []int{6}
+	return file_netease_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *NetEaseBiomeData) GetFlag() uint32 {
@@ -628,19 +802,31 @@ func (x *NetEaseBiomeData) GetPos2() *BlockPos {
 //
 // Added: NetEase.
 type MobEffectV2UnknownEntry struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 int32                  `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unknown1 是网易模组效果条目中的额外整数，语义仍未知。
+	//
+	// Unknown1 is an extra integer in the NetEase mod effect entry with unknown semantics.
+	Unknown1 int32 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	// Position 是网易模组效果条目的位置。
+	//
+	// Position is the position of the NetEase mod effect entry.
 	// Go type: mgl32.Vec3
-	Position      *mgl32.Vec3 `protobuf:"bytes,2,opt,name=Position,proto3" json:"Position,omitempty"`
-	Unknown2      string      `protobuf:"bytes,3,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	Unknown3      string      `protobuf:"bytes,4,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	Position *mgl32.Vec3 `protobuf:"bytes,2,opt,name=Position,proto3" json:"Position,omitempty"`
+	// Unknown2 是网易模组效果条目中的额外字符串，语义仍未知。
+	//
+	// Unknown2 is an extra string in the NetEase mod effect entry with unknown semantics.
+	Unknown2 string `protobuf:"bytes,3,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	// Unknown3 是网易模组效果条目中的额外字符串，语义仍未知。
+	//
+	// Unknown3 is an extra string in the NetEase mod effect entry with unknown semantics.
+	Unknown3      string `protobuf:"bytes,4,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MobEffectV2UnknownEntry) Reset() {
 	*x = MobEffectV2UnknownEntry{}
-	mi := &file_netease_proto_msgTypes[7]
+	mi := &file_netease_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -652,7 +838,7 @@ func (x *MobEffectV2UnknownEntry) String() string {
 func (*MobEffectV2UnknownEntry) ProtoMessage() {}
 
 func (x *MobEffectV2UnknownEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_netease_proto_msgTypes[7]
+	mi := &file_netease_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -665,7 +851,7 @@ func (x *MobEffectV2UnknownEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MobEffectV2UnknownEntry.ProtoReflect.Descriptor instead.
 func (*MobEffectV2UnknownEntry) Descriptor() ([]byte, []int) {
-	return file_netease_proto_rawDescGZIP(), []int{7}
+	return file_netease_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *MobEffectV2UnknownEntry) GetUnknown1() int32 {
@@ -703,25 +889,58 @@ func (x *MobEffectV2UnknownEntry) GetUnknown3() string {
 // Added: NetEase.
 type EntityPhysxShapes struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unknown1 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown1 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
 	Unknown1 float32 `protobuf:"fixed32,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	// Unknown2 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown2 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
 	Unknown2 float32 `protobuf:"fixed32,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	// Unknown3 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown3 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
 	Unknown3 float32 `protobuf:"fixed32,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	// Unknown4 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown4 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
 	Unknown4 float32 `protobuf:"fixed32,4,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
+	// Unknown5 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown5 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
 	Unknown5 float32 `protobuf:"fixed32,5,opt,name=Unknown5,proto3" json:"Unknown5,omitempty"`
+	// Unknown6 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown6 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
 	Unknown6 float32 `protobuf:"fixed32,6,opt,name=Unknown6,proto3" json:"Unknown6,omitempty"`
+	// Unknown7 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown7 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
 	Unknown7 float32 `protobuf:"fixed32,7,opt,name=Unknown7,proto3" json:"Unknown7,omitempty"`
+	// Unknown8 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown8 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
 	Unknown8 float32 `protobuf:"fixed32,8,opt,name=Unknown8,proto3" json:"Unknown8,omitempty"`
+	// Unknown9 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+	//
+	// Unknown9 is an extra float in NetEase entity physics shape data with unknown semantics.
 	// Go type: float32
-	Unknown9  float32 `protobuf:"fixed32,9,opt,name=Unknown9,proto3" json:"Unknown9,omitempty"`
-	Unknown10 uint32  `protobuf:"varint,10,opt,name=Unknown10,proto3" json:"Unknown10,omitempty"`
+	Unknown9 float32 `protobuf:"fixed32,9,opt,name=Unknown9,proto3" json:"Unknown9,omitempty"`
+	// Unknown10 是网易实体物理形状数据中的额外整数，语义仍未知。
+	//
+	// Unknown10 is an extra integer in NetEase entity physics shape data with unknown semantics.
+	Unknown10 uint32 `protobuf:"varint,10,opt,name=Unknown10,proto3" json:"Unknown10,omitempty"`
+	// UserData 是网易实体物理形状数据中的用户数据。
+	//
+	// UserData is the user data in NetEase entity physics shape data.
 	// Go type: []byte
 	UserData      []byte `protobuf:"bytes,11,opt,name=UserData,proto3" json:"UserData,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -730,7 +949,7 @@ type EntityPhysxShapes struct {
 
 func (x *EntityPhysxShapes) Reset() {
 	*x = EntityPhysxShapes{}
-	mi := &file_netease_proto_msgTypes[8]
+	mi := &file_netease_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -742,7 +961,7 @@ func (x *EntityPhysxShapes) String() string {
 func (*EntityPhysxShapes) ProtoMessage() {}
 
 func (x *EntityPhysxShapes) ProtoReflect() protoreflect.Message {
-	mi := &file_netease_proto_msgTypes[8]
+	mi := &file_netease_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -755,7 +974,7 @@ func (x *EntityPhysxShapes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityPhysxShapes.ProtoReflect.Descriptor instead.
 func (*EntityPhysxShapes) Descriptor() ([]byte, []int) {
-	return file_netease_proto_rawDescGZIP(), []int{8}
+	return file_netease_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *EntityPhysxShapes) GetUnknown1() float32 {
@@ -835,35 +1054,41 @@ func (x *EntityPhysxShapes) GetUserData() []byte {
 	return nil
 }
 
-// NetEaseStartGameData 是网易使用的额外 StartGame 数据。
+// NeteaseShearsDestroySpeedEntry 是网易 StartGame 扩展中的剪刀破坏速度条目。
 //
-// NetEaseStartGameData is extra StartGame data used by NetEase.
+// NeteaseShearsDestroySpeedEntry is a shears destroy speed entry used by the NetEase StartGame extension.
 //
 // Added: NetEase.
-type NetEaseStartGameData struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 uint64                 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+type NeteaseShearsDestroySpeedEntry struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// BlockRuntimeID 是方块运行时 ID。
+	//
+	// BlockRuntimeID is the block runtime ID.
+	BlockRuntimeID uint64 `protobuf:"varint,1,opt,name=BlockRuntimeID,proto3" json:"BlockRuntimeID,omitempty"`
+	// DestroySpeed 是剪刀破坏该方块的速度。
+	//
+	// DestroySpeed is the shears destroy speed for the block.
 	// Go type: float32
-	Unknown2      float32 `protobuf:"fixed32,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	DestroySpeed  float32 `protobuf:"fixed32,2,opt,name=DestroySpeed,proto3" json:"DestroySpeed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NetEaseStartGameData) Reset() {
-	*x = NetEaseStartGameData{}
-	mi := &file_netease_proto_msgTypes[9]
+func (x *NeteaseShearsDestroySpeedEntry) Reset() {
+	*x = NeteaseShearsDestroySpeedEntry{}
+	mi := &file_netease_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseStartGameData) String() string {
+func (x *NeteaseShearsDestroySpeedEntry) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseStartGameData) ProtoMessage() {}
+func (*NeteaseShearsDestroySpeedEntry) ProtoMessage() {}
 
-func (x *NetEaseStartGameData) ProtoReflect() protoreflect.Message {
-	mi := &file_netease_proto_msgTypes[9]
+func (x *NeteaseShearsDestroySpeedEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_netease_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -874,21 +1099,21 @@ func (x *NetEaseStartGameData) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseStartGameData.ProtoReflect.Descriptor instead.
-func (*NetEaseStartGameData) Descriptor() ([]byte, []int) {
-	return file_netease_proto_rawDescGZIP(), []int{9}
+// Deprecated: Use NeteaseShearsDestroySpeedEntry.ProtoReflect.Descriptor instead.
+func (*NeteaseShearsDestroySpeedEntry) Descriptor() ([]byte, []int) {
+	return file_netease_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *NetEaseStartGameData) GetUnknown1() uint64 {
+func (x *NeteaseShearsDestroySpeedEntry) GetBlockRuntimeID() uint64 {
 	if x != nil {
-		return x.Unknown1
+		return x.BlockRuntimeID
 	}
 	return 0
 }
 
-func (x *NetEaseStartGameData) GetUnknown2() float32 {
+func (x *NeteaseShearsDestroySpeedEntry) GetDestroySpeed() float32 {
 	if x != nil {
-		return x.Unknown2
+		return x.DestroySpeed
 	}
 	return 0
 }
@@ -897,28 +1122,38 @@ var File_netease_proto protoreflect.FileDescriptor
 
 const file_netease_proto_rawDesc = "" +
 	"\n" +
-	"\rnetease.proto\x12&mousetunnel.minecraft.protocol.netease\x1a\x0fblock_pos.proto\x1a\vmgl32.proto\"p\n" +
-	"\x1aNetEaseRecordUnknownEntry1\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\rR\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\x02R\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\rR\bUnknown3\"p\n" +
-	"\x1aNetEaseRecordUnknownEntry2\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\rR\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\rR\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\rR\bUnknown3\"\xea\x02\n" +
-	"\x1cNetEaseClientInputRecordData\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\rR\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\rR\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\x02R\bUnknown3\x12\x1a\n" +
-	"\bUnknown4\x18\x04 \x01(\x02R\bUnknown4\x12\x1a\n" +
-	"\bUnknown5\x18\x05 \x01(\rR\bUnknown5\x12^\n" +
-	"\bUnknown6\x18\x06 \x03(\v2B.mousetunnel.minecraft.protocol.netease.NetEaseRecordUnknownEntry1R\bUnknown6\x12^\n" +
-	"\bUnknown7\x18\a \x03(\v2B.mousetunnel.minecraft.protocol.netease.NetEaseRecordUnknownEntry2R\bUnknown7\"\x93\x01\n" +
-	"!ClientAdditionalReplayUnknownData\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\bR\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\rR\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\tR\bUnknown3\x12\x1a\n" +
-	"\bUnknown4\x18\x04 \x01(\tR\bUnknown4\"_\n" +
+	"\rnetease.proto\x12&mousetunnel.minecraft.protocol.netease\x1a\x0fblock_pos.proto\x1a\vmgl32.proto\"e\n" +
+	"\x1dNeteaseRecordUIScrollViewData\x12\x10\n" +
+	"\x03Key\x18\x01 \x01(\rR\x03Key\x12\x16\n" +
+	"\x06Offset\x18\x02 \x01(\x02R\x06Offset\x12\x1a\n" +
+	"\bSelected\x18\x03 \x01(\rR\bSelected\"h\n" +
+	"\x1cNeteaseRecordPropertyBagData\x12\x10\n" +
+	"\x03Key\x18\x01 \x01(\rR\x03Key\x12\x1e\n" +
+	"\n" +
+	"TradeTiers\x18\x02 \x01(\rR\n" +
+	"TradeTiers\x12\x16\n" +
+	"\x06Trades\x18\x03 \x01(\rR\x06Trades\"\xfb\x02\n" +
+	"\x1cNetEaseClientInputRecordData\x12\x14\n" +
+	"\x05Flags\x18\x01 \x01(\rR\x05Flags\x12\x1e\n" +
+	"\n" +
+	"RecordType\x18\x02 \x01(\rR\n" +
+	"RecordType\x12\x16\n" +
+	"\x06Value1\x18\x03 \x01(\x02R\x06Value1\x12\x16\n" +
+	"\x06Value2\x18\x04 \x01(\x02R\x06Value2\x12\x16\n" +
+	"\x06Value3\x18\x05 \x01(\rR\x06Value3\x12m\n" +
+	"\x0eScrollViewData\x18\x06 \x03(\v2E.mousetunnel.minecraft.protocol.netease.NeteaseRecordUIScrollViewDataR\x0eScrollViewData\x12n\n" +
+	"\x0fPropertyBagData\x18\a \x03(\v2D.mousetunnel.minecraft.protocol.netease.NeteaseRecordPropertyBagDataR\x0fPropertyBagData\"\x9f\x01\n" +
+	"\x1dNeteaseClientInputRecordEntry\x12\x10\n" +
+	"\x03Key\x18\x01 \x01(\rR\x03Key\x12\x12\n" +
+	"\x04Name\x18\x02 \x01(\tR\x04Name\x12X\n" +
+	"\x04Data\x18\x03 \x01(\v2D.mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordDataR\x04Data\"\x86\x01\n" +
+	"\x1aClientAdditionalReplayData\x12\x18\n" +
+	"\aEnabled\x18\x01 \x01(\bR\aEnabled\x12\x1a\n" +
+	"\bDataType\x18\x02 \x01(\rR\bDataType\x12\x12\n" +
+	"\x04Name\x18\x03 \x01(\tR\x04Name\x12\x1e\n" +
+	"\n" +
+	"ScriptData\x18\x04 \x01(\tR\n" +
+	"ScriptData\"_\n" +
 	"\x11NetEasePlayerData\x12\x1a\n" +
 	"\bUnknown1\x18\x01 \x01(\bR\bUnknown1\x12\x12\n" +
 	"\x04UUID\x18\x02 \x01(\tR\x04UUID\x12\x1a\n" +
@@ -954,14 +1189,16 @@ const file_netease_proto_rawDesc = "" +
 	"\bUnknown9\x18\t \x01(\x02R\bUnknown9\x12\x1c\n" +
 	"\tUnknown10\x18\n" +
 	" \x01(\rR\tUnknown10\x12\x1a\n" +
-	"\bUserData\x18\v \x01(\fR\bUserData\"N\n" +
-	"\x14NetEaseStartGameData\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\x04R\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\x02R\bUnknown2*\x8a\x01\n" +
-	"\x1cNetEaseRecordUnknownFlagEnum\x12,\n" +
-	"(NETEASERECORDUNKNOWNFLAGENUM_UNSPECIFIED\x10\x00\x12\x1d\n" +
-	"\x19NetEaseRecordUnknownFlag1\x10\x01\x12\x1d\n" +
-	"\x19NetEaseRecordUnknownFlag2\x10\x02BIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
+	"\bUserData\x18\v \x01(\fR\bUserData\"l\n" +
+	"\x1eNeteaseShearsDestroySpeedEntry\x12&\n" +
+	"\x0eBlockRuntimeID\x18\x01 \x01(\x04R\x0eBlockRuntimeID\x12\"\n" +
+	"\fDestroySpeed\x18\x02 \x01(\x02R\fDestroySpeed*\xc6\x01\n" +
+	"\x15NeteaseRecordFlagEnum\x12%\n" +
+	"!NETEASERECORDFLAGENUM_UNSPECIFIED\x10\x00\x12#\n" +
+	"\x1fNeteaseRecordFlagScrollViewData\x10\x01\x12\x1d\n" +
+	"\x19NeteaseRecordFlagBaseData\x10\x02\x12\x1c\n" +
+	"\x18NeteaseRecordFlagUnused4\x10\x04\x12$\n" +
+	" NeteaseRecordFlagPropertyBagData\x10\bBIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
 
 var (
 	file_netease_proto_rawDescOnce sync.Once
@@ -976,33 +1213,35 @@ func file_netease_proto_rawDescGZIP() []byte {
 }
 
 var file_netease_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_netease_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_netease_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_netease_proto_goTypes = []any{
-	(NetEaseRecordUnknownFlagEnum)(0),         // 0: mousetunnel.minecraft.protocol.netease.NetEaseRecordUnknownFlagEnum
-	(*NetEaseRecordUnknownEntry1)(nil),        // 1: mousetunnel.minecraft.protocol.netease.NetEaseRecordUnknownEntry1
-	(*NetEaseRecordUnknownEntry2)(nil),        // 2: mousetunnel.minecraft.protocol.netease.NetEaseRecordUnknownEntry2
-	(*NetEaseClientInputRecordData)(nil),      // 3: mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData
-	(*ClientAdditionalReplayUnknownData)(nil), // 4: mousetunnel.minecraft.protocol.netease.ClientAdditionalReplayUnknownData
-	(*NetEasePlayerData)(nil),                 // 5: mousetunnel.minecraft.protocol.netease.NetEasePlayerData
-	(*NetEaseUnknownPlayerListEntry)(nil),     // 6: mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry
-	(*NetEaseBiomeData)(nil),                  // 7: mousetunnel.minecraft.protocol.netease.NetEaseBiomeData
-	(*MobEffectV2UnknownEntry)(nil),           // 8: mousetunnel.minecraft.protocol.netease.MobEffectV2UnknownEntry
-	(*EntityPhysxShapes)(nil),                 // 9: mousetunnel.minecraft.protocol.netease.EntityPhysxShapes
-	(*NetEaseStartGameData)(nil),              // 10: mousetunnel.minecraft.protocol.netease.NetEaseStartGameData
-	(*BlockPos)(nil),                          // 11: mousetunnel.minecraft.protocol.block_pos.BlockPos
-	(*mgl32.Vec3)(nil),                        // 12: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(NeteaseRecordFlagEnum)(0),             // 0: mousetunnel.minecraft.protocol.netease.NeteaseRecordFlagEnum
+	(*NeteaseRecordUIScrollViewData)(nil),  // 1: mousetunnel.minecraft.protocol.netease.NeteaseRecordUIScrollViewData
+	(*NeteaseRecordPropertyBagData)(nil),   // 2: mousetunnel.minecraft.protocol.netease.NeteaseRecordPropertyBagData
+	(*NetEaseClientInputRecordData)(nil),   // 3: mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData
+	(*NeteaseClientInputRecordEntry)(nil),  // 4: mousetunnel.minecraft.protocol.netease.NeteaseClientInputRecordEntry
+	(*ClientAdditionalReplayData)(nil),     // 5: mousetunnel.minecraft.protocol.netease.ClientAdditionalReplayData
+	(*NetEasePlayerData)(nil),              // 6: mousetunnel.minecraft.protocol.netease.NetEasePlayerData
+	(*NetEaseUnknownPlayerListEntry)(nil),  // 7: mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry
+	(*NetEaseBiomeData)(nil),               // 8: mousetunnel.minecraft.protocol.netease.NetEaseBiomeData
+	(*MobEffectV2UnknownEntry)(nil),        // 9: mousetunnel.minecraft.protocol.netease.MobEffectV2UnknownEntry
+	(*EntityPhysxShapes)(nil),              // 10: mousetunnel.minecraft.protocol.netease.EntityPhysxShapes
+	(*NeteaseShearsDestroySpeedEntry)(nil), // 11: mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntry
+	(*BlockPos)(nil),                       // 12: mousetunnel.minecraft.protocol.block_pos.BlockPos
+	(*mgl32.Vec3)(nil),                     // 13: mousetunnel.minecraft.protocol.mgl32.Vec3
 }
 var file_netease_proto_depIdxs = []int32{
-	1,  // 0: mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData.Unknown6:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseRecordUnknownEntry1
-	2,  // 1: mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData.Unknown7:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseRecordUnknownEntry2
-	11, // 2: mousetunnel.minecraft.protocol.netease.NetEaseBiomeData.Pos1:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	11, // 3: mousetunnel.minecraft.protocol.netease.NetEaseBiomeData.Pos2:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	12, // 4: mousetunnel.minecraft.protocol.netease.MobEffectV2UnknownEntry.Position:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	5,  // [5:5] is the sub-list for method output_type
-	5,  // [5:5] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	1,  // 0: mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData.ScrollViewData:type_name -> mousetunnel.minecraft.protocol.netease.NeteaseRecordUIScrollViewData
+	2,  // 1: mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData.PropertyBagData:type_name -> mousetunnel.minecraft.protocol.netease.NeteaseRecordPropertyBagData
+	3,  // 2: mousetunnel.minecraft.protocol.netease.NeteaseClientInputRecordEntry.Data:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData
+	12, // 3: mousetunnel.minecraft.protocol.netease.NetEaseBiomeData.Pos1:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	12, // 4: mousetunnel.minecraft.protocol.netease.NetEaseBiomeData.Pos2:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	13, // 5: mousetunnel.minecraft.protocol.netease.MobEffectV2UnknownEntry.Position:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	6,  // [6:6] is the sub-list for method output_type
+	6,  // [6:6] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_netease_proto_init() }
@@ -1017,7 +1256,7 @@ func file_netease_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_netease_proto_rawDesc), len(file_netease_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

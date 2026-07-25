@@ -59,38 +59,38 @@ message CraftingData {
   //
   // Added: v1.13
   bool ClearRecipes = 5;
-  // NetEaseUnknown1 是网易额外的合成数据。
+  // NetEaseRecipeModDataEntries 是网易额外的配方材料 mod 数据。
   //
-  // NetEaseUnknown1 is extra NetEase crafting data.
-  //
-  // Added: NetEase.
-  // Go type: []byte
-  bytes NetEaseUnknown1 = 6;
-  // NetEaseUnknown2 是网易额外的合成数据。
-  //
-  // NetEaseUnknown2 is extra NetEase crafting data.
+  // NetEaseRecipeModDataEntries is extra NetEase recipe ingredient mod data.
   //
   // Added: NetEase.
-  // Go type: []byte
-  bytes NetEaseUnknown2 = 7;
-  // NetEaseUnknown3 是网易额外的合成数据。
+  // Go type: []protocol.NetEaseRecipeModDataEntry
+  repeated .mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataEntry NetEaseRecipeModDataEntries = 6;
+  // NetEaseRecipeAuxDataEntries 是网易额外的配方 aux 数据。
   //
-  // NetEaseUnknown3 is extra NetEase crafting data.
-  //
-  // Added: NetEase.
-  // Go type: []byte
-  bytes NetEaseUnknown3 = 8;
-  // NetEaseUnknown4 是网易额外的合成数据。
-  //
-  // NetEaseUnknown4 is extra NetEase crafting data.
+  // NetEaseRecipeAuxDataEntries is extra NetEase recipe aux data.
   //
   // Added: NetEase.
-  string NetEaseUnknown4 = 9;
-  // NetEaseUnknown5 是网易额外的合成数据。
+  // Go type: []protocol.NetEaseRecipeAuxDataEntry
+  repeated .mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataEntry NetEaseRecipeAuxDataEntries = 7;
+  // NetEaseDurabilityDataEntries 是网易额外的配方耐久范围数据。
   //
-  // NetEaseUnknown5 is extra NetEase crafting data.
+  // NetEaseDurabilityDataEntries is extra NetEase recipe durability bounds data.
   //
   // Added: NetEase.
-  bool NetEaseUnknown5 = 10;
+  // Go type: []protocol.DurabilityDataEntry
+  repeated .mousetunnel.minecraft.protocol.item.DurabilityDataEntry NetEaseDurabilityDataEntries = 8;
+  // NetEaseExtraDataJSON 是网易额外的可选 JSON 数据。
+  //
+  // NetEaseExtraDataJSON is extra optional NetEase JSON data.
+  //
+  // Added: NetEase.
+  string NetEaseExtraDataJSON = 9;
+  // HasNetEaseExtraData 指定是否存在网易额外 JSON 数据。
+  //
+  // HasNetEaseExtraData specifies if extra NetEase JSON data is present.
+  //
+  // Added: NetEase.
+  bool HasNetEaseExtraData = 10;
 }
 

@@ -12,7 +12,13 @@ import "packet_options.proto";
 // Added: NetEase.
 message ChangeModelBind {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeModelBind;
-  int64 Unknown1 = 1;
-  int64 Unknown2 = 2;
+  // ActorUniqueID 是要绑定模型的实体唯一 ID。
+  //
+  // ActorUniqueID is the unique ID of the actor whose model should be bound.
+  int64 ActorUniqueID = 1;
+  // BindActorUniqueID 是要绑定到的实体唯一 ID。
+  //
+  // BindActorUniqueID is the unique ID of the actor to bind to.
+  int64 BindActorUniqueID = 2;
 }
 

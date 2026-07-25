@@ -12,7 +12,13 @@ import "packet_options.proto";
 // Added: NetEase.
 message ChangeModel {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeModel;
-  int64 Unknown1 = 1;
-  string Unknown2 = 2;
+  // ActorUniqueID 是要变更模型的实体唯一 ID。
+  //
+  // ActorUniqueID is the unique ID of the actor whose model should be changed.
+  int64 ActorUniqueID = 1;
+  // ModelName 是要应用的模型名称。
+  //
+  // ModelName is the model name to apply.
+  string ModelName = 2;
 }
 

@@ -27,11 +27,17 @@ const (
 //
 // Added: NetEase.
 type ChangeModelBind struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1      int64                  `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2      int64                  `protobuf:"varint,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ActorUniqueID 是要绑定模型的实体唯一 ID。
+	//
+	// ActorUniqueID is the unique ID of the actor whose model should be bound.
+	ActorUniqueID int64 `protobuf:"varint,1,opt,name=ActorUniqueID,proto3" json:"ActorUniqueID,omitempty"`
+	// BindActorUniqueID 是要绑定到的实体唯一 ID。
+	//
+	// BindActorUniqueID is the unique ID of the actor to bind to.
+	BindActorUniqueID int64 `protobuf:"varint,2,opt,name=BindActorUniqueID,proto3" json:"BindActorUniqueID,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ChangeModelBind) Reset() {
@@ -64,16 +70,16 @@ func (*ChangeModelBind) Descriptor() ([]byte, []int) {
 	return file_packet_change_model_bind_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ChangeModelBind) GetUnknown1() int64 {
+func (x *ChangeModelBind) GetActorUniqueID() int64 {
 	if x != nil {
-		return x.Unknown1
+		return x.ActorUniqueID
 	}
 	return 0
 }
 
-func (x *ChangeModelBind) GetUnknown2() int64 {
+func (x *ChangeModelBind) GetBindActorUniqueID() int64 {
 	if x != nil {
-		return x.Unknown2
+		return x.BindActorUniqueID
 	}
 	return 0
 }
@@ -82,10 +88,10 @@ var File_packet_change_model_bind_proto protoreflect.FileDescriptor
 
 const file_packet_change_model_bind_proto_rawDesc = "" +
 	"\n" +
-	"\x1epacket/change_model_bind.proto\x127mousetunnel.minecraft.protocol.packet.change_model_bind\x1a\x14packet_options.proto\"P\n" +
-	"\x0fChangeModelBind\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\x03R\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\x03R\bUnknown2:\x05\xc0\xc8\x05\xce\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x1epacket/change_model_bind.proto\x127mousetunnel.minecraft.protocol.packet.change_model_bind\x1a\x14packet_options.proto\"l\n" +
+	"\x0fChangeModelBind\x12$\n" +
+	"\rActorUniqueID\x18\x01 \x01(\x03R\rActorUniqueID\x12,\n" +
+	"\x11BindActorUniqueID\x18\x02 \x01(\x03R\x11BindActorUniqueID:\x05\xc0\xc8\x05\xce\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_change_model_bind_proto_rawDescOnce sync.Once

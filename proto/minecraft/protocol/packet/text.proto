@@ -118,11 +118,11 @@ message Text {
   // Added: NetEase.
   // Go type: []string
   repeated string NetEaseExtraData = 9;
-  // NetEaseUnknown2 是 TextType 为 TextTypePopup 时网易附加的额外字符串。
+  // NetEasePopupExtra 是 TextType 为 TextTypePopup 时网易附加的额外字符串。
   //
-  // NetEaseUnknown2 is an extra string appended by NetEase when TextType is TextTypePopup.
+  // NetEasePopupExtra is an extra string appended by NetEase when TextType is TextTypePopup.
   //
   // Added: NetEase.
-  string NetEaseUnknown2 = 10;
+  string NetEasePopupExtra = 10;
 }
 

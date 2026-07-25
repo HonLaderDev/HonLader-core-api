@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner.nbt_block;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner/nbt_block;nbt_block_pb";
+
+import "block_pos.proto";
+
+// MaxRetryPlaceNBTBlock 指示重复制作这个 NBT 方块的最大次数。
+message Constants {
+  uint32 MaxRetryPlaceNBTBlock = 1;
+}
+
+// NBTBlockKind 是当前 nbt_block 包支持的 NBT 方块实现类型。
+enum NBTBlockKind {
+  NBTBLOCKKIND_UNSPECIFIED = 0;
+  CommandBlock = 1;
+  Sign = 2;
+  StructureBlock = 3;
+  Container = 4;
+  Banner = 5;
+  Frame = 6;
+  Lectern = 7;
+  JukeBox = 8;
+  BrewingStand = 9;
+  Crafter = 10;
+}
+
+// NBTBlock 是所有 NBT 方块在制作时的统称。
+message NBTBlock {
+  // Kind 是具体的 NBT 方块实现类型。
+  NBTBlockKind Kind = 1;
+  // Data 是对应 nbt_parser_block 的已解析方块数据。
+  bytes Data = 2;
+}
+
+// OffsetResponse 指示这个 NBT 方块的偏移。
+message OffsetResponse {
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Offset = 1;
+}
+
+// MakeBlockRequest 是制作 NBT 方块的请求。
+message MakeBlockRequest {
+  NBTBlock Block = 1;
+}
+
+// MakeBlockResponse 是制作 NBT 方块后的空响应。
+message MakeBlockResponse {}
+
+// PlaceNBTBlockRequest 是调用 nbt_block.PlaceNBTBlock 的请求。
+message PlaceNBTBlockRequest {
+  NBTBlock Block = 1;
+}
+
+// PlaceNBTBlockResponse 是调用 nbt_block.PlaceNBTBlock 的响应。
+message PlaceNBTBlockResponse {
+  bool CanFast = 1;
+  string UniqueID = 2;
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Offset = 3;
+}
+
+// NBTBlockService 对应 nbt_assigner/nbt_block 包中的制作入口。
+service NBTBlockService {
+  // Make 试图制作这个 NBT 方块。
+  rpc Make(MakeBlockRequest) returns (MakeBlockResponse);
+  // Offset 指示这个 NBT 方块的偏移。
+  rpc Offset(NBTBlock) returns (OffsetResponse);
+  // PlaceNBTBlock 根据传入的操作台和缓存命中系统制作一个 NBT 方块。
+  rpc PlaceNBTBlock(PlaceNBTBlockRequest) returns (PlaceNBTBlockResponse);
+}

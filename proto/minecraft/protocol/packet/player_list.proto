@@ -44,27 +44,27 @@ message PlayerList {
   // Changed: v1.14.60, add entries have their trusted skin booleans appended after the entry list.
   // Go type: []protocol.PlayerListEntry
   repeated .mousetunnel.minecraft.protocol.player.PlayerListEntry Entries = 2;
-  // NetEaseUnknown1 是网易额外的玩家列表数据。
+  // NetEaseNameTagInfos 是网易额外的玩家列表名称标签数据。
   //
-  // NetEaseUnknown1 is extra NetEase player list data.
-  //
-  // Added: NetEase.
-  // Go type: []protocol.NetEaseUnknownPlayerListEntry
-  repeated .mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry NetEaseUnknown1 = 3;
-  // NetEaseUnknown2 是网易额外的玩家列表数据。
-  //
-  // NetEaseUnknown2 is extra NetEase player list data.
+  // NetEaseNameTagInfos is extra NetEase player list name tag data.
   //
   // Added: NetEase.
   // Go type: []protocol.NetEaseUnknownPlayerListEntry
-  repeated .mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry NetEaseUnknown2 = 4;
-  // NetEaseUnknown3 是网易额外的玩家列表数据。
+  repeated .mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry NetEaseNameTagInfos = 3;
+  // NetEaseSecondaryNameTagInfos 是网易额外的玩家列表备用名称标签数据。
   //
-  // NetEaseUnknown3 is extra NetEase player list data.
+  // NetEaseSecondaryNameTagInfos is extra NetEase player list secondary name tag data.
+  //
+  // Added: NetEase.
+  // Go type: []protocol.NetEaseUnknownPlayerListEntry
+  repeated .mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry NetEaseSecondaryNameTagInfos = 4;
+  // NetEaseExtraIDs 是网易额外的玩家列表 ID 字符串。
+  //
+  // NetEaseExtraIDs is extra NetEase player list ID string data.
   //
   // Added: NetEase.
   // Go type: []string
-  repeated string NetEaseUnknown3 = 5;
+  repeated string NetEaseExtraIDs = 5;
   // NetEaseGrowthLevels 是网易额外的玩家列表成长等级数据。
   //
   // NetEaseGrowthLevels is extra NetEase player list growth level data.
@@ -72,12 +72,12 @@ message PlayerList {
   // Added: NetEase.
   // Go type: []uint32
   repeated uint32 NetEaseGrowthLevels = 6;
-  // NetEaseUnknown4 是网易额外的玩家列表数据。
+  // NetEaseGrowthLevelVisible 是网易额外的成长等级可见性数据。
   //
-  // NetEaseUnknown4 is extra NetEase player list data.
+  // NetEaseGrowthLevelVisible is extra NetEase growth level visibility data.
   //
   // Added: NetEase.
   // Go type: []bool
-  repeated bool NetEaseUnknown4 = 7;
+  repeated bool NetEaseGrowthLevelVisible = 7;
 }
 

@@ -53,6 +53,12 @@ message ClosedEvent {
   string Reason = 1;
 }
 
+// LogEntry 是服务端写出的结构化日志数据。
+message LogEntry {
+  // Data 是 slog JSONHandler 写出的单行 JSON。
+  bytes Data = 1;
+}
+
 // FrameService 管理 HonLaderCore 与 Minecraft 服务端之间的受管连接。
 service FrameService {
   // StartConnection 使用登录参数启动连接。
@@ -65,4 +71,6 @@ service FrameService {
   rpc Ping(google.protobuf.Empty) returns (PingResponse);
   // WatchClosed 监听连接关闭事件。
   rpc WatchClosed(google.protobuf.Empty) returns (stream ClosedEvent);
+  // WatchLog 监听服务端连接日志。
+  rpc WatchLog(google.protobuf.Empty) returns (stream LogEntry);
 }

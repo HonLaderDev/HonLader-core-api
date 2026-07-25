@@ -25,6 +25,7 @@ const (
 	FrameService_GetConnectionState_FullMethodName = "/honlader.frame.FrameService/GetConnectionState"
 	FrameService_Ping_FullMethodName               = "/honlader.frame.FrameService/Ping"
 	FrameService_WatchClosed_FullMethodName        = "/honlader.frame.FrameService/WatchClosed"
+	FrameService_WatchLog_FullMethodName           = "/honlader.frame.FrameService/WatchLog"
 )
 
 // FrameServiceClient is the client API for FrameService service.
@@ -43,6 +44,8 @@ type FrameServiceClient interface {
 	Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PingResponse, error)
 	// WatchClosed 监听连接关闭事件。
 	WatchClosed(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (grpc.ServerStreamingClient[ClosedEvent], error)
+	// WatchLog 监听服务端连接日志。
+	WatchLog(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (grpc.ServerStreamingClient[LogEntry], error)
 }
 
 type frameServiceClient struct {
@@ -112,6 +115,25 @@ func (c *frameServiceClient) WatchClosed(ctx context.Context, in *emptypb.Empty,
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type FrameService_WatchClosedClient = grpc.ServerStreamingClient[ClosedEvent]
 
+func (c *frameServiceClient) WatchLog(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (grpc.ServerStreamingClient[LogEntry], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &FrameService_ServiceDesc.Streams[1], FrameService_WatchLog_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[emptypb.Empty, LogEntry]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type FrameService_WatchLogClient = grpc.ServerStreamingClient[LogEntry]
+
 // FrameServiceServer is the server API for FrameService service.
 // All implementations must embed UnimplementedFrameServiceServer
 // for forward compatibility.
@@ -128,6 +150,8 @@ type FrameServiceServer interface {
 	Ping(context.Context, *emptypb.Empty) (*PingResponse, error)
 	// WatchClosed 监听连接关闭事件。
 	WatchClosed(*emptypb.Empty, grpc.ServerStreamingServer[ClosedEvent]) error
+	// WatchLog 监听服务端连接日志。
+	WatchLog(*emptypb.Empty, grpc.ServerStreamingServer[LogEntry]) error
 	mustEmbedUnimplementedFrameServiceServer()
 }
 
@@ -152,6 +176,9 @@ func (UnimplementedFrameServiceServer) Ping(context.Context, *emptypb.Empty) (*P
 }
 func (UnimplementedFrameServiceServer) WatchClosed(*emptypb.Empty, grpc.ServerStreamingServer[ClosedEvent]) error {
 	return status.Errorf(codes.Unimplemented, "method WatchClosed not implemented")
+}
+func (UnimplementedFrameServiceServer) WatchLog(*emptypb.Empty, grpc.ServerStreamingServer[LogEntry]) error {
+	return status.Errorf(codes.Unimplemented, "method WatchLog not implemented")
 }
 func (UnimplementedFrameServiceServer) mustEmbedUnimplementedFrameServiceServer() {}
 func (UnimplementedFrameServiceServer) testEmbeddedByValue()                      {}
@@ -257,6 +284,17 @@ func _FrameService_WatchClosed_Handler(srv interface{}, stream grpc.ServerStream
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type FrameService_WatchClosedServer = grpc.ServerStreamingServer[ClosedEvent]
 
+func _FrameService_WatchLog_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(emptypb.Empty)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(FrameServiceServer).WatchLog(m, &grpc.GenericServerStream[emptypb.Empty, LogEntry]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type FrameService_WatchLogServer = grpc.ServerStreamingServer[LogEntry]
+
 // FrameService_ServiceDesc is the grpc.ServiceDesc for FrameService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -285,6 +323,11 @@ var FrameService_ServiceDesc = grpc.ServiceDesc{
 		{
 			StreamName:    "WatchClosed",
 			Handler:       _FrameService_WatchClosed_Handler,
+			ServerStreams: true,
+		},
+		{
+			StreamName:    "WatchLog",
+			Handler:       _FrameService_WatchLog_Handler,
 			ServerStreams: true,
 		},
 	},

@@ -6,33 +6,53 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 import "block_pos.proto";
 import "mgl32.proto";
 
-enum NetEaseRecordUnknownFlagEnum {
-  NETEASERECORDUNKNOWNFLAGENUM_UNSPECIFIED = 0;
-  NetEaseRecordUnknownFlag1 = 1;
-  NetEaseRecordUnknownFlag2 = 2;
+enum NeteaseRecordFlagEnum {
+  NETEASERECORDFLAGENUM_UNSPECIFIED = 0;
+  NeteaseRecordFlagScrollViewData = 1;
+  NeteaseRecordFlagBaseData = 2;
+  NeteaseRecordFlagUnused4 = 4;
+  NeteaseRecordFlagPropertyBagData = 8;
 }
 
-// NetEaseRecordUnknownEntry1 是网易回放输入数据的一部分。
+// NeteaseRecordUIScrollViewData 是网易回放输入中的 UI 滚动视图数据。
 //
-// NetEaseRecordUnknownEntry1 is part of NetEase replay input data.
+// NeteaseRecordUIScrollViewData holds one keyed replay UI scroll-view value.
 //
 // Added: NetEase.
-message NetEaseRecordUnknownEntry1 {
-  uint32 Unknown1 = 1;
+message NeteaseRecordUIScrollViewData {
+  // Key 是该回放 UI 滚动视图数据的键。
+  //
+  // Key is the key of this replay UI scroll-view value.
+  uint32 Key = 1;
+  // Offset 是 UI 滚动视图偏移。
+  //
+  // Offset is the UI scroll-view offset.
   // Go type: float32
-  float Unknown2 = 2;
-  uint32 Unknown3 = 3;
+  float Offset = 2;
+  // Selected 是 UI 滚动视图选中项。
+  //
+  // Selected is the selected UI scroll-view value.
+  uint32 Selected = 3;
 }
 
-// NetEaseRecordUnknownEntry2 是网易回放输入数据的一部分。
+// NeteaseRecordPropertyBagData 是网易回放输入中的属性包数据。
 //
-// NetEaseRecordUnknownEntry2 is part of NetEase replay input data.
+// NeteaseRecordPropertyBagData holds one keyed replay property-bag value.
 //
 // Added: NetEase.
-message NetEaseRecordUnknownEntry2 {
-  uint32 Unknown1 = 1;
-  uint32 Unknown2 = 2;
-  uint32 Unknown3 = 3;
+message NeteaseRecordPropertyBagData {
+  // Key 是该回放属性包数据的键。
+  //
+  // Key is the key of this replay property-bag value.
+  uint32 Key = 1;
+  // TradeTiers 是属性包中的交易层级值。
+  //
+  // TradeTiers is the trade tiers value in the property bag.
+  uint32 TradeTiers = 2;
+  // Trades 是属性包中的交易值。
+  //
+  // Trades is the trades value in the property bag.
+  uint32 Trades = 3;
 }
 
 // NetEaseClientInputRecordData 是网易回放输入数据。
@@ -41,30 +61,81 @@ message NetEaseRecordUnknownEntry2 {
 //
 // Added: NetEase.
 message NetEaseClientInputRecordData {
-  uint32 Unknown1 = 1;
-  uint32 Unknown2 = 2;
+  // Flags 是指示后续回放输入数据块是否存在的位标志。
+  //
+  // Flags is a bitset indicating which replay input data blocks are present.
+  uint32 Flags = 1;
+  // RecordType 是基础回放输入数据中的记录类型。
+  //
+  // RecordType is the record type in the base replay input data.
+  uint32 RecordType = 2;
+  // Value1 是基础回放输入数据中的第一个浮点值。
+  //
+  // Value1 is the first float value in the base replay input data.
   // Go type: float32
-  float Unknown3 = 3;
+  float Value1 = 3;
+  // Value2 是基础回放输入数据中的第二个浮点值。
+  //
+  // Value2 is the second float value in the base replay input data.
   // Go type: float32
-  float Unknown4 = 4;
-  uint32 Unknown5 = 5;
-  // Go type: []NetEaseRecordUnknownEntry1
-  repeated NetEaseRecordUnknownEntry1 Unknown6 = 6;
-  // Go type: []NetEaseRecordUnknownEntry2
-  repeated NetEaseRecordUnknownEntry2 Unknown7 = 7;
+  float Value2 = 4;
+  // Value3 是基础回放输入数据中的附加整数值。
+  //
+  // Value3 is the additional integer value in the base replay input data.
+  uint32 Value3 = 5;
+  // ScrollViewData 是回放 UI 滚动视图数据列表。
+  //
+  // ScrollViewData is the replay UI scroll-view data list.
+  // Go type: []NeteaseRecordUIScrollViewData
+  repeated NeteaseRecordUIScrollViewData ScrollViewData = 6;
+  // PropertyBagData 是回放属性包数据列表。
+  //
+  // PropertyBagData is the replay property-bag data list.
+  // Go type: []NeteaseRecordPropertyBagData
+  repeated NeteaseRecordPropertyBagData PropertyBagData = 7;
 }
 
-// ClientAdditionalReplayUnknownData 是网易回放保存数据的一部分。
+// NeteaseClientInputRecordEntry 是一段命名的客户端输入回放数据。
 //
-// ClientAdditionalReplayUnknownData is part of NetEase replay save data.
+// NeteaseClientInputRecordEntry holds one named client input record data block.
+message NeteaseClientInputRecordEntry {
+  // Key 是该输入回放数据块的键。
+  //
+  // Key is the key of this input record data block.
+  uint32 Key = 1;
+  // Name 是该输入回放数据块的名称。
+  //
+  // Name is the name of this input record data block.
+  string Name = 2;
+  // Data 是该输入回放数据块的内容。
+  //
+  // Data is the content of this input record data block.
+  NetEaseClientInputRecordData Data = 3;
+}
+
+// ClientAdditionalReplayData 是网易回放保存数据的一部分。
+//
+// ClientAdditionalReplayData is part of NetEase replay save data.
 //
 // Added: NetEase.
-message ClientAdditionalReplayUnknownData {
-  bool Unknown1 = 1;
+message ClientAdditionalReplayData {
+  // Enabled 表示该附加回放数据是否启用。
+  //
+  // Enabled specifies if this additional replay data is enabled.
+  bool Enabled = 1;
+  // DataType 是该附加回放数据的类型。
+  //
+  // DataType is the type of this additional replay data.
   // Go type: byte
-  uint32 Unknown2 = 2;
-  string Unknown3 = 3;
-  string Unknown4 = 4;
+  uint32 DataType = 2;
+  // Name 是该附加回放数据的名称。
+  //
+  // Name is the name of this additional replay data.
+  string Name = 3;
+  // ScriptData 是名称为 scriptData 时携带的脚本数据。
+  //
+  // ScriptData is the script payload carried when Name is scriptData.
+  string ScriptData = 4;
 }
 
 // NetEasePlayerData 是网易皮肤数据包使用的玩家元数据。
@@ -73,9 +144,18 @@ message ClientAdditionalReplayUnknownData {
 //
 // Added: NetEase.
 message NetEasePlayerData {
+  // Unknown1 是网易玩家数据中的额外标志，语义仍未知。
+  //
+  // Unknown1 is an extra flag in NetEase player data with unknown semantics.
   bool Unknown1 = 1;
+  // UUID 是该网易玩家数据关联的玩家 UUID。
+  //
+  // UUID is the player UUID associated with this NetEase player data.
   // Go type: uuid.UUID
   string UUID = 2;
+  // Unknown2 是网易玩家数据中的额外字符串，语义仍未知。
+  //
+  // Unknown2 is an extra string in NetEase player data with unknown semantics.
   string Unknown2 = 3;
 }
 
@@ -85,12 +165,33 @@ message NetEasePlayerData {
 //
 // Added: NetEase.
 message NetEaseUnknownPlayerListEntry {
+  // HasValue 表示该可选网易玩家列表条目是否存在。
+  //
+  // HasValue specifies if this optional NetEase player list entry is present.
   bool HasValue = 1;
+  // Unknown1 是网易玩家列表条目中的额外标志，语义仍未知。
+  //
+  // Unknown1 is an extra flag in the NetEase player list entry with unknown semantics.
   bool Unknown1 = 2;
+  // Unknown2 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown2 is an extra string in the NetEase player list entry with unknown semantics.
   string Unknown2 = 3;
+  // Unknown3 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown3 is an extra string in the NetEase player list entry with unknown semantics.
   string Unknown3 = 4;
+  // Unknown4 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown4 is an extra string in the NetEase player list entry with unknown semantics.
   string Unknown4 = 5;
+  // Unknown5 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown5 is an extra string in the NetEase player list entry with unknown semantics.
   string Unknown5 = 6;
+  // Unknown6 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown6 is an extra string in the NetEase player list entry with unknown semantics.
   string Unknown6 = 7;
 }
 
@@ -100,11 +201,26 @@ message NetEaseUnknownPlayerListEntry {
 //
 // Added: NetEase.
 message NetEaseBiomeData {
+  // Flag 是网易生物群系数据中的额外标志。
+  //
+  // Flag is an extra flag in NetEase biome data.
   // Go type: uint8
   uint32 Flag = 1;
+  // Unknown1 是网易生物群系数据中的额外整数，语义仍未知。
+  //
+  // Unknown1 is an extra integer in NetEase biome data with unknown semantics.
   int32 Unknown1 = 2;
+  // Unknown2 是网易生物群系数据中的额外字符串，语义仍未知。
+  //
+  // Unknown2 is an extra string in NetEase biome data with unknown semantics.
   string Unknown2 = 3;
+  // Pos1 是网易生物群系数据中的第一个方块位置。
+  //
+  // Pos1 is the first block position in NetEase biome data.
   .mousetunnel.minecraft.protocol.block_pos.BlockPos Pos1 = 4;
+  // Pos2 是网易生物群系数据中的第二个方块位置，仅在 Flag 为 1 时写入。
+  //
+  // Pos2 is the second block position in NetEase biome data, written only when Flag is 1.
   .mousetunnel.minecraft.protocol.block_pos.BlockPos Pos2 = 5;
 }
 
@@ -114,10 +230,22 @@ message NetEaseBiomeData {
 //
 // Added: NetEase.
 message MobEffectV2UnknownEntry {
+  // Unknown1 是网易模组效果条目中的额外整数，语义仍未知。
+  //
+  // Unknown1 is an extra integer in the NetEase mod effect entry with unknown semantics.
   int32 Unknown1 = 1;
+  // Position 是网易模组效果条目的位置。
+  //
+  // Position is the position of the NetEase mod effect entry.
   // Go type: mgl32.Vec3
   .mousetunnel.minecraft.protocol.mgl32.Vec3 Position = 2;
+  // Unknown2 是网易模组效果条目中的额外字符串，语义仍未知。
+  //
+  // Unknown2 is an extra string in the NetEase mod effect entry with unknown semantics.
   string Unknown2 = 3;
+  // Unknown3 是网易模组效果条目中的额外字符串，语义仍未知。
+  //
+  // Unknown3 is an extra string in the NetEase mod effect entry with unknown semantics.
   string Unknown3 = 4;
 }
 
@@ -127,37 +255,76 @@ message MobEffectV2UnknownEntry {
 //
 // Added: NetEase.
 message EntityPhysxShapes {
+  // Unknown1 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown1 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown1 = 1;
+  // Unknown2 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown2 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown2 = 2;
+  // Unknown3 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown3 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown3 = 3;
+  // Unknown4 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown4 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown4 = 4;
+  // Unknown5 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown5 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown5 = 5;
+  // Unknown6 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown6 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown6 = 6;
+  // Unknown7 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown7 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown7 = 7;
+  // Unknown8 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown8 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown8 = 8;
+  // Unknown9 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown9 is an extra float in NetEase entity physics shape data with unknown semantics.
   // Go type: float32
   float Unknown9 = 9;
+  // Unknown10 是网易实体物理形状数据中的额外整数，语义仍未知。
+  //
+  // Unknown10 is an extra integer in NetEase entity physics shape data with unknown semantics.
   uint32 Unknown10 = 10;
+  // UserData 是网易实体物理形状数据中的用户数据。
+  //
+  // UserData is the user data in NetEase entity physics shape data.
   // Go type: []byte
   bytes UserData = 11;
 }
 
-// NetEaseStartGameData 是网易使用的额外 StartGame 数据。
+// NeteaseShearsDestroySpeedEntry 是网易 StartGame 扩展中的剪刀破坏速度条目。
 //
-// NetEaseStartGameData is extra StartGame data used by NetEase.
+// NeteaseShearsDestroySpeedEntry is a shears destroy speed entry used by the NetEase StartGame extension.
 //
 // Added: NetEase.
-message NetEaseStartGameData {
-  uint64 Unknown1 = 1;
+message NeteaseShearsDestroySpeedEntry {
+  // BlockRuntimeID 是方块运行时 ID。
+  //
+  // BlockRuntimeID is the block runtime ID.
+  uint64 BlockRuntimeID = 1;
+  // DestroySpeed 是剪刀破坏该方块的速度。
+  //
+  // DestroySpeed is the shears destroy speed for the block.
   // Go type: float32
-  float Unknown2 = 2;
+  float DestroySpeed = 2;
 }
 

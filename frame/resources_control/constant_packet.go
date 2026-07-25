@@ -29,4 +29,8 @@ type ConstantPacket interface {
 	ItemCanGetByCommand(ctx context.Context, name string) (canGet bool, err error)
 	// TrimRecipeNetworkID 返回纹饰配方网络 ID。
 	TrimRecipeNetworkID(ctx context.Context) (networkID uint32, err error)
+	// ShieldDecorationRecipeNetworkID 返回盾牌旗帜装饰配方网络 ID。
+	ShieldDecorationRecipeNetworkID(ctx context.Context) (networkID uint32, err error)
+	// DecoratedPotRecipeNetworkID 返回纹饰陶罐配方网络 ID。
+	DecoratedPotRecipeNetworkID(ctx context.Context) (networkID uint32, err error)
 }

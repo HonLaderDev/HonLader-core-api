@@ -13,15 +13,32 @@ import "packet_options.proto";
 // Added: NetEase.
 message ClientInputRecord {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDClientInputRecord;
-  string Unknown1 = 1;
-  bool Unknown2 = 2;
+  // RecordName 是回放输入记录名称。
+  //
+  // RecordName is the replay input record name.
+  string RecordName = 1;
+  // Enabled 表示该回放输入记录是否启用。
+  //
+  // Enabled specifies if this replay input record is enabled.
+  bool Enabled = 2;
+  // Value1 是回放输入记录的第一个浮点值。
+  //
+  // Value1 is the first float value of the replay input record.
   // Go type: float32
-  float Unknown3 = 3;
+  float Value1 = 3;
+  // Value2 是回放输入记录的第二个浮点值。
+  //
+  // Value2 is the second float value of the replay input record.
   // Go type: float32
-  float Unknown4 = 4;
-  uint32 Unknown5 = 5;
-  uint32 Unknown6 = 6;
-  string Unknown7 = 7;
-  .mousetunnel.minecraft.protocol.netease.NetEaseClientInputRecordData Unknown8 = 8;
+  float Value2 = 4;
+  // StartTick 是回放输入记录的起始刻。
+  //
+  // StartTick is the start tick of the replay input record.
+  uint32 StartTick = 5;
+  // Entries 是回放输入记录的数据块列表。
+  //
+  // Entries is the list of replay input record data blocks.
+  // Go type: []protocol.NeteaseClientInputRecordEntry
+  repeated .mousetunnel.minecraft.protocol.netease.NeteaseClientInputRecordEntry Entries = 6;
 }
 

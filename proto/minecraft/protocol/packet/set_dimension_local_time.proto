@@ -12,7 +12,17 @@ import "packet_options.proto";
 // Added: NetEase.
 message SetDimensionLocalTime {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDSetDimensionLocalTime;
-  // Go type: []byte
-  bytes Unknown3 = 1;
+  // HasTime 表示数据包是否包含本地时间更新。网易也可能发送空载荷。
+  //
+  // HasTime specifies if the packet contains a local time update. NetEase may also send this packet with an empty payload.
+  bool HasTime = 1;
+  // Time 是要应用的维度本地时间。
+  //
+  // Time is the local dimension time to apply.
+  int32 Time = 2;
+  // DoDaylightCycle 表示本地维度日夜循环是否应运行。
+  //
+  // DoDaylightCycle specifies if the local dimension daylight cycle should run.
+  bool DoDaylightCycle = 3;
 }
 

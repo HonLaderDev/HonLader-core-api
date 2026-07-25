@@ -13,8 +13,14 @@ import "packet_options.proto";
 // Added: NetEase.
 message ClientAdditionalReplaySaveData {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDClientAdditionalReplaySaveData;
-  // Go type: []protocol.ClientAdditionalReplayUnknownData
-  repeated .mousetunnel.minecraft.protocol.netease.ClientAdditionalReplayUnknownData Unknown1 = 1;
-  bool Unknown2 = 2;
+  // Entries 是固定长度为 8 的附加回放保存数据列表。
+  //
+  // Entries is the fixed-length list of 8 additional replay save data entries.
+  // Go type: []protocol.ClientAdditionalReplayData
+  repeated .mousetunnel.minecraft.protocol.netease.ClientAdditionalReplayData Entries = 1;
+  // Enabled 表示附加回放保存数据是否启用。
+  //
+  // Enabled specifies if additional replay save data is enabled.
+  bool Enabled = 2;
 }
 

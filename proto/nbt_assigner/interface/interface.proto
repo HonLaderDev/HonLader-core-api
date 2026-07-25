@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner.interface;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner/interface;nbt_assigner_interface_pb";
+
+import "block_pos.proto";
+
+// MakeNBTItemRequest 是根据多个已解析 NBT 物品创建制作方法的请求。
+message MakeNBTItemRequest {
+  // Items 是已解析的 NBT 物品数据。
+  repeated bytes Items = 1;
+}
+
+// MakeNBTItemResponse 是制作复杂 NBT 物品后的槽位映射。
+message MakeNBTItemResponse {
+  // ResultSlot 指示物品的 NBT Hash Number 到物品生成后所在槽位的映射。
+  map<uint64, uint32> ResultSlot = 1;
+}
+
+// PlaceNBTBlockRequest 是在操作台中心制作 NBT 方块的请求。
+message PlaceNBTBlockRequest {
+  // Block 是已解析的 NBT 方块数据。
+  bytes Block = 1;
+}
+
+// PlaceNBTBlockResponse 是制作 NBT 方块后的结果。
+message PlaceNBTBlockResponse {
+  // CanFast 指示目标方块是否可以直接通过 setblock 放置。
+  bool CanFast = 1;
+  // UniqueID 指示目标方块所在结构的唯一标识。
+  string UniqueID = 2;
+  // Offset 指示其相邻的可能的方块。
+  mousetunnel.minecraft.protocol.block_pos.BlockPos Offset = 3;
+}
+
+// SupportedRequest 是检查目标数据是否受支持的请求。
+message SupportedRequest {
+  bytes Data = 1;
+}
+
+// SupportedResponse 是支持性检查响应。
+message SupportedResponse {
+  bool Supported = 1;
+}
+
+// AssignerInterfaceService 对应 nbt_assigner/interface 包中的函数入口。
+service AssignerInterfaceService {
+  // NBTItemIsSupported 检查 item 是否是受支持的复杂物品。
+  rpc NBTItemIsSupported(SupportedRequest) returns (SupportedResponse);
+  // MakeNBTItemMethod 根据传入的多个物品制作复杂 NBT 物品。
+  rpc MakeNBTItemMethod(MakeNBTItemRequest) returns (MakeNBTItemResponse);
+  // NBTBlockIsSupported 检查 block 是否是受支持的 NBT 方块。
+  rpc NBTBlockIsSupported(SupportedRequest) returns (SupportedResponse);
+  // PlaceNBTBlock 根据传入的 NBT 方块，在操作台的中心方块处制作一个 NBT 方块。
+  rpc PlaceNBTBlock(PlaceNBTBlockRequest) returns (PlaceNBTBlockResponse);
+}

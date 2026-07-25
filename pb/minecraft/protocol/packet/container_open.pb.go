@@ -67,30 +67,30 @@ type ContainerOpen struct {
 	//
 	// Added: v1.11.1
 	ContainerEntityUniqueID int64 `protobuf:"varint,4,opt,name=ContainerEntityUniqueID,proto3" json:"ContainerEntityUniqueID,omitempty"`
-	// NetEaseUnknown1 是网易额外的容器打开字段。
+	// HasCustomWindowName 指定是否存在网易自定义窗口名。
 	//
-	// NetEaseUnknown1 is an extra NetEase container open field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown1 bool `protobuf:"varint,5,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是网易额外的容器打开字段。
-	//
-	// NetEaseUnknown2 is an extra NetEase container open field.
+	// HasCustomWindowName specifies if a NetEase custom window name is present.
 	//
 	// Added: NetEase.
-	NetEaseUnknown2 string `protobuf:"bytes,6,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	// NetEaseUnknown3 是网易额外的容器打开字段。
+	HasCustomWindowName bool `protobuf:"varint,5,opt,name=HasCustomWindowName,proto3" json:"HasCustomWindowName,omitempty"`
+	// WindowName 是网易客户端从窗口名初始化的字符串。
 	//
-	// NetEaseUnknown3 is an extra NetEase container open field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown3 string `protobuf:"bytes,7,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
-	// NetEaseUnknown4 是网易额外的容器打开字段。
-	//
-	// NetEaseUnknown4 is an extra NetEase container open field.
+	// WindowName is the string initialised from the window name by the NetEase client.
 	//
 	// Added: NetEase.
-	NetEaseUnknown4 bool `protobuf:"varint,8,opt,name=NetEaseUnknown4,proto3" json:"NetEaseUnknown4,omitempty"`
+	WindowName string `protobuf:"bytes,6,opt,name=WindowName,proto3" json:"WindowName,omitempty"`
+	// FilteredWindowName 是网易客户端从窗口名初始化的过滤后字符串。
+	//
+	// FilteredWindowName is the filtered string initialised from the window name by the NetEase client.
+	//
+	// Added: NetEase.
+	FilteredWindowName string `protobuf:"bytes,7,opt,name=FilteredWindowName,proto3" json:"FilteredWindowName,omitempty"`
+	// ServerInitiated 是网易额外的容器打开标志。
+	//
+	// ServerInitiated is an extra NetEase container open flag.
+	//
+	// Added: NetEase.
+	ServerInitiated bool `protobuf:"varint,8,opt,name=ServerInitiated,proto3" json:"ServerInitiated,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -153,30 +153,30 @@ func (x *ContainerOpen) GetContainerEntityUniqueID() int64 {
 	return 0
 }
 
-func (x *ContainerOpen) GetNetEaseUnknown1() bool {
+func (x *ContainerOpen) GetHasCustomWindowName() bool {
 	if x != nil {
-		return x.NetEaseUnknown1
+		return x.HasCustomWindowName
 	}
 	return false
 }
 
-func (x *ContainerOpen) GetNetEaseUnknown2() string {
+func (x *ContainerOpen) GetWindowName() string {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.WindowName
 	}
 	return ""
 }
 
-func (x *ContainerOpen) GetNetEaseUnknown3() string {
+func (x *ContainerOpen) GetFilteredWindowName() string {
 	if x != nil {
-		return x.NetEaseUnknown3
+		return x.FilteredWindowName
 	}
 	return ""
 }
 
-func (x *ContainerOpen) GetNetEaseUnknown4() bool {
+func (x *ContainerOpen) GetServerInitiated() bool {
 	if x != nil {
-		return x.NetEaseUnknown4
+		return x.ServerInitiated
 	}
 	return false
 }
@@ -185,16 +185,18 @@ var File_packet_container_open_proto protoreflect.FileDescriptor
 
 const file_packet_container_open_proto_rawDesc = "" +
 	"\n" +
-	"\x1bpacket/container_open.proto\x124mousetunnel.minecraft.protocol.packet.container_open\x1a\x0fblock_pos.proto\x1a\x14packet_options.proto\"\x9b\x03\n" +
+	"\x1bpacket/container_open.proto\x124mousetunnel.minecraft.protocol.packet.container_open\x1a\x0fblock_pos.proto\x1a\x14packet_options.proto\"\x9f\x03\n" +
 	"\rContainerOpen\x12\x1a\n" +
 	"\bWindowID\x18\x01 \x01(\rR\bWindowID\x12$\n" +
 	"\rContainerType\x18\x02 \x01(\rR\rContainerType\x12`\n" +
 	"\x11ContainerPosition\x18\x03 \x01(\v22.mousetunnel.minecraft.protocol.block_pos.BlockPosR\x11ContainerPosition\x128\n" +
-	"\x17ContainerEntityUniqueID\x18\x04 \x01(\x03R\x17ContainerEntityUniqueID\x12(\n" +
-	"\x0fNetEaseUnknown1\x18\x05 \x01(\bR\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\x06 \x01(\tR\x0fNetEaseUnknown2\x12(\n" +
-	"\x0fNetEaseUnknown3\x18\a \x01(\tR\x0fNetEaseUnknown3\x12(\n" +
-	"\x0fNetEaseUnknown4\x18\b \x01(\bR\x0fNetEaseUnknown4:\x04\xc0\xc8\x05.BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x17ContainerEntityUniqueID\x18\x04 \x01(\x03R\x17ContainerEntityUniqueID\x120\n" +
+	"\x13HasCustomWindowName\x18\x05 \x01(\bR\x13HasCustomWindowName\x12\x1e\n" +
+	"\n" +
+	"WindowName\x18\x06 \x01(\tR\n" +
+	"WindowName\x12.\n" +
+	"\x12FilteredWindowName\x18\a \x01(\tR\x12FilteredWindowName\x12(\n" +
+	"\x0fServerInitiated\x18\b \x01(\bR\x0fServerInitiated:\x04\xc0\xc8\x05.BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_container_open_proto_rawDescOnce sync.Once

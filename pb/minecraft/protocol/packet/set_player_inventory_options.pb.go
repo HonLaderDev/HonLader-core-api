@@ -227,14 +227,14 @@ type SetPlayerInventoryOptions struct {
 	//
 	// Added: v1.20.50
 	CraftingLayout int32 `protobuf:"varint,5,opt,name=CraftingLayout,proto3" json:"CraftingLayout,omitempty"`
-	// NetEaseUnknown 是网易额外添加的物品栏选项字段。
+	// NetEaseOption 是网易额外添加的物品栏选项字段。
 	//
-	// NetEaseUnknown is an extra NetEase inventory options field.
+	// NetEaseOption is an extra NetEase inventory options field.
 	//
 	// Added: NetEase.
-	NetEaseUnknown int32 `protobuf:"varint,6,opt,name=NetEaseUnknown,proto3" json:"NetEaseUnknown,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	NetEaseOption int32 `protobuf:"varint,6,opt,name=NetEaseOption,proto3" json:"NetEaseOption,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SetPlayerInventoryOptions) Reset() {
@@ -302,9 +302,9 @@ func (x *SetPlayerInventoryOptions) GetCraftingLayout() int32 {
 	return 0
 }
 
-func (x *SetPlayerInventoryOptions) GetNetEaseUnknown() int32 {
+func (x *SetPlayerInventoryOptions) GetNetEaseOption() int32 {
 	if x != nil {
-		return x.NetEaseUnknown
+		return x.NetEaseOption
 	}
 	return 0
 }
@@ -313,14 +313,14 @@ var File_packet_set_player_inventory_options_proto protoreflect.FileDescriptor
 
 const file_packet_set_player_inventory_options_proto_rawDesc = "" +
 	"\n" +
-	")packet/set_player_inventory_options.proto\x12Bmousetunnel.minecraft.protocol.packet.set_player_inventory_options\x1a\x14packet_options.proto\"\x94\x02\n" +
+	")packet/set_player_inventory_options.proto\x12Bmousetunnel.minecraft.protocol.packet.set_player_inventory_options\x1a\x14packet_options.proto\"\x92\x02\n" +
 	"\x19SetPlayerInventoryOptions\x12*\n" +
 	"\x10LeftInventoryTab\x18\x01 \x01(\x05R\x10LeftInventoryTab\x12,\n" +
 	"\x11RightInventoryTab\x18\x02 \x01(\x05R\x11RightInventoryTab\x12\x1c\n" +
 	"\tFiltering\x18\x03 \x01(\bR\tFiltering\x12(\n" +
 	"\x0fInventoryLayout\x18\x04 \x01(\x05R\x0fInventoryLayout\x12&\n" +
-	"\x0eCraftingLayout\x18\x05 \x01(\x05R\x0eCraftingLayout\x12&\n" +
-	"\x0eNetEaseUnknown\x18\x06 \x01(\x05R\x0eNetEaseUnknown:\x05\xc0\xc8\x05\xb3\x02*\x8f\x01\n" +
+	"\x0eCraftingLayout\x18\x05 \x01(\x05R\x0eCraftingLayout\x12$\n" +
+	"\rNetEaseOption\x18\x06 \x01(\x05R\rNetEaseOption:\x05\xc0\xc8\x05\xb3\x02*\x8f\x01\n" +
 	"\x13InventoryLayoutEnum\x12\x17\n" +
 	"\x13InventoryLayoutNone\x10\x00\x12 \n" +
 	"\x1cInventoryLayoutInventoryOnly\x10\x01\x12\x1a\n" +

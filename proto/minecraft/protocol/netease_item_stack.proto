@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.netease_item_stack;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
+
+// NetEaseNetworkItemStackDescriptor 是网易 AddPlayer 扩展中使用的紧凑物品栈描述符。
+//
+// NetEaseNetworkItemStackDescriptor is the compact item stack descriptor used by NetEase's AddPlayer extension.
+message NetEaseNetworkItemStackDescriptor {
+  bool Valid = 1;
+  int32 ItemID = 2;
+  // Go type: uint16
+  uint32 StackSize = 3;
+  int32 AuxValue = 4;
+  bool IncludeNetID = 5;
+  int32 NetID = 6;
+  int32 BlockRuntimeID = 7;
+  string UserDataBuffer = 8;
+}
+

@@ -27,9 +27,15 @@ const (
 //
 // Added: NetEase.
 type ChangeModel struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1      int64                  `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2      string                 `protobuf:"bytes,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ActorUniqueID 是要变更模型的实体唯一 ID。
+	//
+	// ActorUniqueID is the unique ID of the actor whose model should be changed.
+	ActorUniqueID int64 `protobuf:"varint,1,opt,name=ActorUniqueID,proto3" json:"ActorUniqueID,omitempty"`
+	// ModelName 是要应用的模型名称。
+	//
+	// ModelName is the model name to apply.
+	ModelName     string `protobuf:"bytes,2,opt,name=ModelName,proto3" json:"ModelName,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -64,16 +70,16 @@ func (*ChangeModel) Descriptor() ([]byte, []int) {
 	return file_packet_change_model_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ChangeModel) GetUnknown1() int64 {
+func (x *ChangeModel) GetActorUniqueID() int64 {
 	if x != nil {
-		return x.Unknown1
+		return x.ActorUniqueID
 	}
 	return 0
 }
 
-func (x *ChangeModel) GetUnknown2() string {
+func (x *ChangeModel) GetModelName() string {
 	if x != nil {
-		return x.Unknown2
+		return x.ModelName
 	}
 	return ""
 }
@@ -82,10 +88,10 @@ var File_packet_change_model_proto protoreflect.FileDescriptor
 
 const file_packet_change_model_proto_rawDesc = "" +
 	"\n" +
-	"\x19packet/change_model.proto\x122mousetunnel.minecraft.protocol.packet.change_model\x1a\x14packet_options.proto\"L\n" +
-	"\vChangeModel\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\x03R\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\tR\bUnknown2:\x05\xc0\xc8\x05\xc9\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x19packet/change_model.proto\x122mousetunnel.minecraft.protocol.packet.change_model\x1a\x14packet_options.proto\"X\n" +
+	"\vChangeModel\x12$\n" +
+	"\rActorUniqueID\x18\x01 \x01(\x03R\rActorUniqueID\x12\x1c\n" +
+	"\tModelName\x18\x02 \x01(\tR\tModelName:\x05\xc0\xc8\x05\xc9\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_change_model_proto_rawDescOnce sync.Once

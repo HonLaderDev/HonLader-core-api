@@ -399,6 +399,52 @@ func (x *ClosedEvent) GetReason() string {
 	return ""
 }
 
+// LogEntry 是服务端写出的结构化日志数据。
+type LogEntry struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Data 是 slog JSONHandler 写出的单行 JSON。
+	Data          []byte `protobuf:"bytes,1,opt,name=Data,proto3" json:"Data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LogEntry) Reset() {
+	*x = LogEntry{}
+	mi := &file_frame_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LogEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LogEntry) ProtoMessage() {}
+
+func (x *LogEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_frame_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LogEntry.ProtoReflect.Descriptor instead.
+func (*LogEntry) Descriptor() ([]byte, []int) {
+	return file_frame_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *LogEntry) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 var File_frame_proto protoreflect.FileDescriptor
 
 const file_frame_proto_rawDesc = "" +
@@ -424,13 +470,16 @@ const file_frame_proto_rawDesc = "" +
 	"\fPingResponse\x12\x18\n" +
 	"\aSuccess\x18\x01 \x01(\bR\aSuccess\"%\n" +
 	"\vClosedEvent\x12\x16\n" +
-	"\x06Reason\x18\x01 \x01(\tR\x06Reason2\xb9\x03\n" +
+	"\x06Reason\x18\x01 \x01(\tR\x06Reason\"\x1e\n" +
+	"\bLogEntry\x12\x12\n" +
+	"\x04Data\x18\x01 \x01(\fR\x04Data2\xf9\x03\n" +
 	"\fFrameService\x12b\n" +
 	"\x0fStartConnection\x12&.honlader.frame.StartConnectionRequest\x1a'.honlader.frame.StartConnectionResponse\x12_\n" +
 	"\x0eStopConnection\x12%.honlader.frame.StopConnectionRequest\x1a&.honlader.frame.StopConnectionResponse\x12`\n" +
 	"\x12GetConnectionState\x12).honlader.frame.GetConnectionStateRequest\x1a\x1f.honlader.frame.ConnectionState\x12<\n" +
 	"\x04Ping\x12\x16.google.protobuf.Empty\x1a\x1c.honlader.frame.PingResponse\x12D\n" +
-	"\vWatchClosed\x12\x16.google.protobuf.Empty\x1a\x1b.honlader.frame.ClosedEvent0\x01B4Z2github.com/HonLaderDev/HonLader-core-api/pb;api_pbb\x06proto3"
+	"\vWatchClosed\x12\x16.google.protobuf.Empty\x1a\x1b.honlader.frame.ClosedEvent0\x01\x12>\n" +
+	"\bWatchLog\x12\x16.google.protobuf.Empty\x1a\x18.honlader.frame.LogEntry0\x01B4Z2github.com/HonLaderDev/HonLader-core-api/pb;api_pbb\x06proto3"
 
 var (
 	file_frame_proto_rawDescOnce sync.Once
@@ -444,7 +493,7 @@ func file_frame_proto_rawDescGZIP() []byte {
 	return file_frame_proto_rawDescData
 }
 
-var file_frame_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_frame_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_frame_proto_goTypes = []any{
 	(*StartConnectionRequest)(nil),    // 0: honlader.frame.StartConnectionRequest
 	(*StartConnectionResponse)(nil),   // 1: honlader.frame.StartConnectionResponse
@@ -454,21 +503,24 @@ var file_frame_proto_goTypes = []any{
 	(*ConnectionState)(nil),           // 5: honlader.frame.ConnectionState
 	(*PingResponse)(nil),              // 6: honlader.frame.PingResponse
 	(*ClosedEvent)(nil),               // 7: honlader.frame.ClosedEvent
-	(*emptypb.Empty)(nil),             // 8: google.protobuf.Empty
+	(*LogEntry)(nil),                  // 8: honlader.frame.LogEntry
+	(*emptypb.Empty)(nil),             // 9: google.protobuf.Empty
 }
 var file_frame_proto_depIdxs = []int32{
 	0, // 0: honlader.frame.FrameService.StartConnection:input_type -> honlader.frame.StartConnectionRequest
 	2, // 1: honlader.frame.FrameService.StopConnection:input_type -> honlader.frame.StopConnectionRequest
 	4, // 2: honlader.frame.FrameService.GetConnectionState:input_type -> honlader.frame.GetConnectionStateRequest
-	8, // 3: honlader.frame.FrameService.Ping:input_type -> google.protobuf.Empty
-	8, // 4: honlader.frame.FrameService.WatchClosed:input_type -> google.protobuf.Empty
-	1, // 5: honlader.frame.FrameService.StartConnection:output_type -> honlader.frame.StartConnectionResponse
-	3, // 6: honlader.frame.FrameService.StopConnection:output_type -> honlader.frame.StopConnectionResponse
-	5, // 7: honlader.frame.FrameService.GetConnectionState:output_type -> honlader.frame.ConnectionState
-	6, // 8: honlader.frame.FrameService.Ping:output_type -> honlader.frame.PingResponse
-	7, // 9: honlader.frame.FrameService.WatchClosed:output_type -> honlader.frame.ClosedEvent
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
+	9, // 3: honlader.frame.FrameService.Ping:input_type -> google.protobuf.Empty
+	9, // 4: honlader.frame.FrameService.WatchClosed:input_type -> google.protobuf.Empty
+	9, // 5: honlader.frame.FrameService.WatchLog:input_type -> google.protobuf.Empty
+	1, // 6: honlader.frame.FrameService.StartConnection:output_type -> honlader.frame.StartConnectionResponse
+	3, // 7: honlader.frame.FrameService.StopConnection:output_type -> honlader.frame.StopConnectionResponse
+	5, // 8: honlader.frame.FrameService.GetConnectionState:output_type -> honlader.frame.ConnectionState
+	6, // 9: honlader.frame.FrameService.Ping:output_type -> honlader.frame.PingResponse
+	7, // 10: honlader.frame.FrameService.WatchClosed:output_type -> honlader.frame.ClosedEvent
+	8, // 11: honlader.frame.FrameService.WatchLog:output_type -> honlader.frame.LogEntry
+	6, // [6:12] is the sub-list for method output_type
+	0, // [0:6] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -485,7 +537,7 @@ func file_frame_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_frame_proto_rawDesc), len(file_frame_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

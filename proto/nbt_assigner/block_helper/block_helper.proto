@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner.block_helper;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner/block_helper;block_helper_pb";
+
+import "google/protobuf/struct.proto";
+
+// BlockHelper 是工作台上的帮助类方块，
+// 但也可以表述操控台中心的方块或中心方
+// 块及帮助类方块的相邻方块。
+message BlockHelper {
+  oneof Helper {
+    Air Air = 1;
+    AnvilBlockHelper AnvilBlockHelper = 2;
+    ComplexBlock ComplexBlock = 3;
+    ContainerBlockHelper ContainerBlockHelper = 4;
+    LoomBlockHelper LoomBlockHelper = 5;
+    NearBlock NearBlock = 6;
+  }
+}
+
+// Air 描述了一个空气方块。
+message Air {}
+
+// AnvilBlockHelper 描述了一个铁砧。
+message AnvilBlockHelper {
+  // States 是铁砧的方块状态。
+  map<string, google.protobuf.Value> States = 1;
+}
+
+// ComplexBlock 描述一种复杂的方块，它除了具有名称和方块状态以外，
+// 它还具有很多其他的数据。为了方便，此处不会记录额外的数据。
+message ComplexBlock {
+  // KnownStates 指示是否已经知晓这个方块的方块状态。
+  bool KnownStates = 1;
+  // Name 获取该方块的名称。
+  string Name = 2;
+  // States 获取该方块的方块状态。
+  map<string, google.protobuf.Value> States = 3;
+}
+
+// ContainerBlockOpenInfo 描述了要打开一个容器所必须知道的最少的信息。
+message ContainerBlockOpenInfo {
+  // Name 是这个容器的名称。
+  string Name = 1;
+  // States 是这个容器的方块状态。
+  map<string, google.protobuf.Value> States = 2;
+  // ConsiderOpenDirection 指示打开目标容器是否需要考虑其打开方向上的障碍物方块。
+  bool ConsiderOpenDirection = 3;
+  // ShulkerFacing 指示潜影盒的朝向。
+  uint32 ShulkerFacing = 4;
+}
+
+// ContainerBlockHelper 描述了一个容器，并记载了它应当如何被打开。
+message ContainerBlockHelper {
+  // OpenInfo 提供的信息足以使该容器能被打开。
+  ContainerBlockOpenInfo OpenInfo = 1;
+}
+
+// LoomBlockHelper 描述了一个织布机。
+message LoomBlockHelper {}
+
+// NearBlock 描述了各种 Helper 方块的相邻方块。
+message NearBlock {
+  // Name 是相邻方块名称。
+  string Name = 1;
+}

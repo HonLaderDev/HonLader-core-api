@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package honlader.nbt_assigner.nbt_item;
+
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/nbt_assigner/nbt_item;nbt_item_pb";
+
+// Constants 保存 nbt_item 包的制作上限常量。
+message Constants {
+  // BannerMaxSlotCanUse 指示单次旗帜制作轮次中，可以使用的最多的物品栏数量。
+  uint32 BannerMaxSlotCanUse = 1;
+  // BannerMaxBannerToMake 是在仅制作旗帜时，单次能制作的最多的旗帜数量。
+  uint32 BannerMaxBannerToMake = 2;
+  // ShieldMaxBannerToMake 是在制作带图案的盾牌时，单次能制作的最多的旗帜数量。
+  uint32 ShieldMaxBannerToMake = 3;
+}
+
+// NBTItemKind 是当前 nbt_item 包支持的复杂 NBT 物品实现类型。
+enum NBTItemKind {
+  NBTITEMKIND_UNSPECIFIED = 0;
+  Book = 1;
+  Banner = 2;
+  Shield = 3;
+}
+
+// NBTItem 是所有复杂 NBT 物品在制作时的统称。
+message NBTItem {
+  // Kind 是具体的复杂 NBT 物品实现类型。
+  NBTItemKind Kind = 1;
+  // Data 是对应 nbt_parser_item 的已解析物品数据。
+  bytes Data = 2;
+}
+
+// AppendRequest 是将同类的已解析 NBT 物品加入当前队列的请求。
+message AppendRequest {
+  NBTItem Target = 1;
+  repeated NBTItem Items = 2;
+}
+
+// AppendResponse 是追加物品后的队列。
+message AppendResponse {
+  NBTItem Target = 1;
+}
+
+// MakeRequest 是制作多个具有不同 NBT Hash Number 的物品的请求。
+message MakeRequest {
+  repeated NBTItem Items = 1;
+}
+
+// MakeResponse 是复杂 NBT 物品制作后的槽位映射。
+message MakeResponse {
+  // ResultSlot 指示物品的 NBT Hash Number 到物品生成后所在槽位的映射。
+  map<uint64, uint32> ResultSlot = 1;
+}
+
+// NBTItemService 对应 nbt_assigner/nbt_item 包中的制作入口。
+service NBTItemService {
+  // Append 将同类的已解析 NBT 物品加入到当前队列。
+  rpc Append(AppendRequest) returns (AppendResponse);
+  // Make 试图制作多个具有不同 NBT Hash Number 的物品。
+  rpc Make(MakeRequest) returns (MakeResponse);
+}

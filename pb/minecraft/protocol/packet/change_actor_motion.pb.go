@@ -27,10 +27,16 @@ const (
 //
 // Added: NetEase.
 type ChangeActorMotion struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 int64                  `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ActorUniqueID 是要变更运动状态的实体唯一 ID。
+	//
+	// ActorUniqueID is the unique ID of the actor whose motion state should be changed.
+	ActorUniqueID int64 `protobuf:"varint,1,opt,name=ActorUniqueID,proto3" json:"ActorUniqueID,omitempty"`
+	// MotionType 是要应用的运动类型。
+	//
+	// MotionType is the motion type to apply.
 	// Go type: uint8
-	Unknown2      uint32 `protobuf:"varint,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	MotionType    uint32 `protobuf:"varint,2,opt,name=MotionType,proto3" json:"MotionType,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,16 +71,16 @@ func (*ChangeActorMotion) Descriptor() ([]byte, []int) {
 	return file_packet_change_actor_motion_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ChangeActorMotion) GetUnknown1() int64 {
+func (x *ChangeActorMotion) GetActorUniqueID() int64 {
 	if x != nil {
-		return x.Unknown1
+		return x.ActorUniqueID
 	}
 	return 0
 }
 
-func (x *ChangeActorMotion) GetUnknown2() uint32 {
+func (x *ChangeActorMotion) GetMotionType() uint32 {
 	if x != nil {
-		return x.Unknown2
+		return x.MotionType
 	}
 	return 0
 }
@@ -83,10 +89,12 @@ var File_packet_change_actor_motion_proto protoreflect.FileDescriptor
 
 const file_packet_change_actor_motion_proto_rawDesc = "" +
 	"\n" +
-	" packet/change_actor_motion.proto\x129mousetunnel.minecraft.protocol.packet.change_actor_motion\x1a\x14packet_options.proto\"R\n" +
-	"\x11ChangeActorMotion\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\x03R\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\rR\bUnknown2:\x05\xc0\xc8\x05\xe8\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	" packet/change_actor_motion.proto\x129mousetunnel.minecraft.protocol.packet.change_actor_motion\x1a\x14packet_options.proto\"`\n" +
+	"\x11ChangeActorMotion\x12$\n" +
+	"\rActorUniqueID\x18\x01 \x01(\x03R\rActorUniqueID\x12\x1e\n" +
+	"\n" +
+	"MotionType\x18\x02 \x01(\rR\n" +
+	"MotionType:\x05\xc0\xc8\x05\xe8\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_change_actor_motion_proto_rawDescOnce sync.Once

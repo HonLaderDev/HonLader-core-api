@@ -34,6 +34,8 @@ type WindowID uint32
 // DynamicContainerID 是机器人已打开或持有的动态库存的容器 ID。
 type DynamicContainerID uint32
 
+const windowIDDynamicValue WindowID = 125
+
 // WindowName 唯一标识一个普通窗口或动态容器窗口。
 type WindowName struct {
 	// WindowID 是窗口 ID。
@@ -61,7 +63,7 @@ const (
 	// WindowIDUI 是 UI 窗口 ID。
 	WindowIDUI WindowID = WindowID(protocol_pb.WindowIDEnum_WindowIDUI)
 	// WindowIDDynamic 是动态容器窗口 ID。
-	WindowIDDynamic WindowID = WindowID(protocol_pb.WindowIDEnum_WindowIDDynamic)
+	WindowIDDynamic WindowID = windowIDDynamicValue
 )
 
 var (

@@ -28,8 +28,15 @@ const (
 // Added: NetEase.
 type Combine struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Action 是网易合并数据包动作。
+	//
+	// Action is the action of the NetEase combine packet.
 	// Go type: uint8
-	Unknown1      uint32 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	Action uint32 `protobuf:"varint,1,opt,name=Action,proto3" json:"Action,omitempty"`
+	// Payload 是网易合并数据包载荷。
+	//
+	// Payload is the payload of the NetEase combine packet.
+	Payload       string `protobuf:"bytes,2,opt,name=Payload,proto3" json:"Payload,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -64,20 +71,28 @@ func (*Combine) Descriptor() ([]byte, []int) {
 	return file_packet_combine_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *Combine) GetUnknown1() uint32 {
+func (x *Combine) GetAction() uint32 {
 	if x != nil {
-		return x.Unknown1
+		return x.Action
 	}
 	return 0
+}
+
+func (x *Combine) GetPayload() string {
+	if x != nil {
+		return x.Payload
+	}
+	return ""
 }
 
 var File_packet_combine_proto protoreflect.FileDescriptor
 
 const file_packet_combine_proto_rawDesc = "" +
 	"\n" +
-	"\x14packet/combine.proto\x12-mousetunnel.minecraft.protocol.packet.combine\x1a\x14packet_options.proto\",\n" +
-	"\aCombine\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\rR\bUnknown1:\x05\xc0\xc8\x05\xe0\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x14packet/combine.proto\x12-mousetunnel.minecraft.protocol.packet.combine\x1a\x14packet_options.proto\"B\n" +
+	"\aCombine\x12\x16\n" +
+	"\x06Action\x18\x01 \x01(\rR\x06Action\x12\x18\n" +
+	"\aPayload\x18\x02 \x01(\tR\aPayload:\x05\xc0\xc8\x05\xe0\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_combine_proto_rawDescOnce sync.Once

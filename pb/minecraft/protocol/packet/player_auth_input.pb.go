@@ -589,51 +589,44 @@ type PlayerAuthInput struct {
 	// Added: v1.21.50
 	// Go type: mgl32.Vec2
 	RawMoveVector *mgl32.Vec2 `protobuf:"bytes,21,opt,name=RawMoveVector,proto3" json:"RawMoveVector,omitempty"`
+	// PlayerRotationToCamera 是网易额外的玩家相对相机旋转。
+	//
+	// PlayerRotationToCamera is the extra NetEase player rotation relative to the camera.
+	//
+	// Added: NetEase.
+	// Go type: mgl32.Vec2
+	PlayerRotationToCamera *mgl32.Vec2 `protobuf:"bytes,22,opt,name=PlayerRotationToCamera,proto3" json:"PlayerRotationToCamera,omitempty"`
+	// CameraDeparted 是网易额外的相机分离标志。
+	//
+	// CameraDeparted is the extra NetEase camera departed flag.
+	//
+	// Added: NetEase.
+	CameraDeparted bool `protobuf:"varint,23,opt,name=CameraDeparted,proto3" json:"CameraDeparted,omitempty"`
+	// ReadyPosDeltaDirty 是网易额外的准备位置增量脏标志。
+	//
+	// ReadyPosDeltaDirty is the extra NetEase ready position delta dirty flag.
+	//
+	// Added: NetEase.
+	ReadyPosDeltaDirty bool `protobuf:"varint,24,opt,name=ReadyPosDeltaDirty,proto3" json:"ReadyPosDeltaDirty,omitempty"`
+	// ThirdPersonPerspective 是网易额外的第三人称视角标志。
+	//
+	// ThirdPersonPerspective is the extra NetEase third-person perspective flag.
+	//
+	// Added: NetEase.
+	ThirdPersonPerspective bool `protobuf:"varint,25,opt,name=ThirdPersonPerspective,proto3" json:"ThirdPersonPerspective,omitempty"`
 	// NetEaseUnknown1 是网易额外的玩家认证输入字段。
 	//
 	// NetEaseUnknown1 is an extra NetEase player auth input field.
 	//
 	// Added: NetEase.
-	// Go type: float32
-	NetEaseUnknown1 float32 `protobuf:"fixed32,22,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是网易额外的玩家认证输入字段。
+	NetEaseUnknown1 bool `protobuf:"varint,26,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
+	// NetEaseUnknown2 是网易额外的玩家认证输入字段，按 ByteFloat 编码。
 	//
-	// NetEaseUnknown2 is an extra NetEase player auth input field.
-	//
-	// Added: NetEase.
-	// Go type: float32
-	NetEaseUnknown2 float32 `protobuf:"fixed32,23,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	// NetEaseUnknown3 是网易额外的玩家认证输入字段。
-	//
-	// NetEaseUnknown3 is an extra NetEase player auth input field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown3 bool `protobuf:"varint,24,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
-	// NetEaseUnknown4 是网易额外的玩家认证输入字段。
-	//
-	// NetEaseUnknown4 is an extra NetEase player auth input field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown4 bool `protobuf:"varint,25,opt,name=NetEaseUnknown4,proto3" json:"NetEaseUnknown4,omitempty"`
-	// NetEaseUnknown5 是网易额外的玩家认证输入字段。
-	//
-	// NetEaseUnknown5 is an extra NetEase player auth input field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown5 bool `protobuf:"varint,26,opt,name=NetEaseUnknown5,proto3" json:"NetEaseUnknown5,omitempty"`
-	// NetEaseUnknown6 是网易额外的玩家认证输入字段。
-	//
-	// NetEaseUnknown6 is an extra NetEase player auth input field.
-	//
-	// Added: NetEase.
-	NetEaseUnknown6 bool `protobuf:"varint,27,opt,name=NetEaseUnknown6,proto3" json:"NetEaseUnknown6,omitempty"`
-	// NetEaseUnknown7 是网易额外的玩家认证输入字段，按 ByteFloat 编码。
-	//
-	// NetEaseUnknown7 is an extra NetEase player auth input field encoded as ByteFloat.
+	// NetEaseUnknown2 is an extra NetEase player auth input field encoded as ByteFloat.
 	//
 	// Added: NetEase.
 	// Go type: float32
-	NetEaseUnknown7 float32 `protobuf:"fixed32,28,opt,name=NetEaseUnknown7,proto3" json:"NetEaseUnknown7,omitempty"`
+	NetEaseUnknown2 float32 `protobuf:"fixed32,27,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -815,11 +808,39 @@ func (x *PlayerAuthInput) GetRawMoveVector() *mgl32.Vec2 {
 	return nil
 }
 
-func (x *PlayerAuthInput) GetNetEaseUnknown1() float32 {
+func (x *PlayerAuthInput) GetPlayerRotationToCamera() *mgl32.Vec2 {
+	if x != nil {
+		return x.PlayerRotationToCamera
+	}
+	return nil
+}
+
+func (x *PlayerAuthInput) GetCameraDeparted() bool {
+	if x != nil {
+		return x.CameraDeparted
+	}
+	return false
+}
+
+func (x *PlayerAuthInput) GetReadyPosDeltaDirty() bool {
+	if x != nil {
+		return x.ReadyPosDeltaDirty
+	}
+	return false
+}
+
+func (x *PlayerAuthInput) GetThirdPersonPerspective() bool {
+	if x != nil {
+		return x.ThirdPersonPerspective
+	}
+	return false
+}
+
+func (x *PlayerAuthInput) GetNetEaseUnknown1() bool {
 	if x != nil {
 		return x.NetEaseUnknown1
 	}
-	return 0
+	return false
 }
 
 func (x *PlayerAuthInput) GetNetEaseUnknown2() float32 {
@@ -829,46 +850,11 @@ func (x *PlayerAuthInput) GetNetEaseUnknown2() float32 {
 	return 0
 }
 
-func (x *PlayerAuthInput) GetNetEaseUnknown3() bool {
-	if x != nil {
-		return x.NetEaseUnknown3
-	}
-	return false
-}
-
-func (x *PlayerAuthInput) GetNetEaseUnknown4() bool {
-	if x != nil {
-		return x.NetEaseUnknown4
-	}
-	return false
-}
-
-func (x *PlayerAuthInput) GetNetEaseUnknown5() bool {
-	if x != nil {
-		return x.NetEaseUnknown5
-	}
-	return false
-}
-
-func (x *PlayerAuthInput) GetNetEaseUnknown6() bool {
-	if x != nil {
-		return x.NetEaseUnknown6
-	}
-	return false
-}
-
-func (x *PlayerAuthInput) GetNetEaseUnknown7() float32 {
-	if x != nil {
-		return x.NetEaseUnknown7
-	}
-	return 0
-}
-
 var File_packet_player_auth_input_proto protoreflect.FileDescriptor
 
 const file_packet_player_auth_input_proto_rawDesc = "" +
 	"\n" +
-	"\x1epacket/player_auth_input.proto\x127mousetunnel.minecraft.protocol.packet.player_auth_input\x1a\fbitset.proto\x1a\x0finventory.proto\x1a\x10item_stack.proto\x1a\vmgl32.proto\x1a\x14packet_options.proto\x1a\fplayer.proto\"\xb6\f\n" +
+	"\x1epacket/player_auth_input.proto\x127mousetunnel.minecraft.protocol.packet.player_auth_input\x1a\fbitset.proto\x1a\x0finventory.proto\x1a\x10item_stack.proto\x1a\vmgl32.proto\x1a\x14packet_options.proto\x1a\fplayer.proto\"\xd8\f\n" +
 	"\x0fPlayerAuthInput\x12\x14\n" +
 	"\x05Pitch\x18\x01 \x01(\x02R\x05Pitch\x12\x10\n" +
 	"\x03Yaw\x18\x02 \x01(\x02R\x03Yaw\x12F\n" +
@@ -893,14 +879,13 @@ const file_packet_player_auth_input_proto_rawDesc = "" +
 	"\x16ClientPredictedVehicle\x18\x12 \x01(\x03R\x16ClientPredictedVehicle\x12Z\n" +
 	"\x12AnalogueMoveVector\x18\x13 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec2R\x12AnalogueMoveVector\x12X\n" +
 	"\x11CameraOrientation\x18\x14 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\x11CameraOrientation\x12P\n" +
-	"\rRawMoveVector\x18\x15 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec2R\rRawMoveVector\x12(\n" +
-	"\x0fNetEaseUnknown1\x18\x16 \x01(\x02R\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\x17 \x01(\x02R\x0fNetEaseUnknown2\x12(\n" +
-	"\x0fNetEaseUnknown3\x18\x18 \x01(\bR\x0fNetEaseUnknown3\x12(\n" +
-	"\x0fNetEaseUnknown4\x18\x19 \x01(\bR\x0fNetEaseUnknown4\x12(\n" +
-	"\x0fNetEaseUnknown5\x18\x1a \x01(\bR\x0fNetEaseUnknown5\x12(\n" +
-	"\x0fNetEaseUnknown6\x18\x1b \x01(\bR\x0fNetEaseUnknown6\x12(\n" +
-	"\x0fNetEaseUnknown7\x18\x1c \x01(\x02R\x0fNetEaseUnknown7:\x05\xc0\xc8\x05\x90\x01*\x94\x0e\n" +
+	"\rRawMoveVector\x18\x15 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec2R\rRawMoveVector\x12b\n" +
+	"\x16PlayerRotationToCamera\x18\x16 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec2R\x16PlayerRotationToCamera\x12&\n" +
+	"\x0eCameraDeparted\x18\x17 \x01(\bR\x0eCameraDeparted\x12.\n" +
+	"\x12ReadyPosDeltaDirty\x18\x18 \x01(\bR\x12ReadyPosDeltaDirty\x126\n" +
+	"\x16ThirdPersonPerspective\x18\x19 \x01(\bR\x16ThirdPersonPerspective\x12(\n" +
+	"\x0fNetEaseUnknown1\x18\x1a \x01(\bR\x0fNetEaseUnknown1\x12(\n" +
+	"\x0fNetEaseUnknown2\x18\x1b \x01(\x02R\x0fNetEaseUnknown2:\x05\xc0\xc8\x05\x90\x01*\x94\x0e\n" +
 	"\rInputFlagEnum\x12\x13\n" +
 	"\x0fInputFlagAscend\x10\x00\x12\x14\n" +
 	"\x10InputFlagDescend\x10\x01\x12\x16\n" +
@@ -1026,11 +1011,12 @@ var file_packet_player_auth_input_proto_depIdxs = []int32{
 	6,  // 8: mousetunnel.minecraft.protocol.packet.player_auth_input.PlayerAuthInput.AnalogueMoveVector:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec2
 	5,  // 9: mousetunnel.minecraft.protocol.packet.player_auth_input.PlayerAuthInput.CameraOrientation:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
 	6,  // 10: mousetunnel.minecraft.protocol.packet.player_auth_input.PlayerAuthInput.RawMoveVector:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec2
-	11, // [11:11] is the sub-list for method output_type
-	11, // [11:11] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	6,  // 11: mousetunnel.minecraft.protocol.packet.player_auth_input.PlayerAuthInput.PlayerRotationToCamera:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec2
+	12, // [12:12] is the sub-list for method output_type
+	12, // [12:12] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_packet_player_auth_input_proto_init() }

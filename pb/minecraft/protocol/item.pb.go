@@ -615,6 +615,69 @@ func (x *MaterialReducer) GetOutputs() []*MaterialReducerOutput {
 	return nil
 }
 
+// DurabilityDataEntry 保存网易配方耐久范围。
+//
+// DurabilityDataEntry holds NetEase recipe durability bounds.
+type DurabilityDataEntry struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MinDurability int32                  `protobuf:"varint,1,opt,name=MinDurability,proto3" json:"MinDurability,omitempty"`
+	MaxDurability int32                  `protobuf:"varint,2,opt,name=MaxDurability,proto3" json:"MaxDurability,omitempty"`
+	RecipeID      string                 `protobuf:"bytes,3,opt,name=RecipeID,proto3" json:"RecipeID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DurabilityDataEntry) Reset() {
+	*x = DurabilityDataEntry{}
+	mi := &file_item_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DurabilityDataEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DurabilityDataEntry) ProtoMessage() {}
+
+func (x *DurabilityDataEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_item_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DurabilityDataEntry.ProtoReflect.Descriptor instead.
+func (*DurabilityDataEntry) Descriptor() ([]byte, []int) {
+	return file_item_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *DurabilityDataEntry) GetMinDurability() int32 {
+	if x != nil {
+		return x.MinDurability
+	}
+	return 0
+}
+
+func (x *DurabilityDataEntry) GetMaxDurability() int32 {
+	if x != nil {
+		return x.MaxDurability
+	}
+	return 0
+}
+
+func (x *DurabilityDataEntry) GetRecipeID() string {
+	if x != nil {
+		return x.RecipeID
+	}
+	return ""
+}
+
 var File_item_proto protoreflect.FileDescriptor
 
 const file_item_proto_rawDesc = "" +
@@ -653,7 +716,11 @@ const file_item_proto_rawDesc = "" +
 	"\x05Count\x18\x02 \x01(\x05R\x05Count\"\xb4\x01\n" +
 	"\x0fMaterialReducer\x12K\n" +
 	"\tInputItem\x18\x01 \x01(\v2-.mousetunnel.minecraft.protocol.item.ItemTypeR\tInputItem\x12T\n" +
-	"\aOutputs\x18\x02 \x03(\v2:.mousetunnel.minecraft.protocol.item.MaterialReducerOutputR\aOutputs*l\n" +
+	"\aOutputs\x18\x02 \x03(\v2:.mousetunnel.minecraft.protocol.item.MaterialReducerOutputR\aOutputs\"}\n" +
+	"\x13DurabilityDataEntry\x12$\n" +
+	"\rMinDurability\x18\x01 \x01(\x05R\rMinDurability\x12$\n" +
+	"\rMaxDurability\x18\x02 \x01(\x05R\rMaxDurability\x12\x1a\n" +
+	"\bRecipeID\x18\x03 \x01(\tR\bRecipeID*l\n" +
 	"\x14ItemEntryVersionEnum\x12\x1a\n" +
 	"\x16ItemEntryVersionLegacy\x10\x00\x12\x1e\n" +
 	"\x1aItemEntryVersionDataDriven\x10\x01\x12\x18\n" +
@@ -672,7 +739,7 @@ func file_item_proto_rawDescGZIP() []byte {
 }
 
 var file_item_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_item_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_item_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_item_proto_goTypes = []any{
 	(ItemEntryVersionEnum)(0),     // 0: mousetunnel.minecraft.protocol.item.ItemEntryVersionEnum
 	(*ItemInstance)(nil),          // 1: mousetunnel.minecraft.protocol.item.ItemInstance
@@ -681,24 +748,25 @@ var file_item_proto_goTypes = []any{
 	(*ItemEntry)(nil),             // 4: mousetunnel.minecraft.protocol.item.ItemEntry
 	(*MaterialReducerOutput)(nil), // 5: mousetunnel.minecraft.protocol.item.MaterialReducerOutput
 	(*MaterialReducer)(nil),       // 6: mousetunnel.minecraft.protocol.item.MaterialReducer
-	nil,                           // 7: mousetunnel.minecraft.protocol.item.ItemStack.NBTDataEntry
-	nil,                           // 8: mousetunnel.minecraft.protocol.item.ItemEntry.DataEntry
-	(*structpb.Value)(nil),        // 9: google.protobuf.Value
+	(*DurabilityDataEntry)(nil),   // 7: mousetunnel.minecraft.protocol.item.DurabilityDataEntry
+	nil,                           // 8: mousetunnel.minecraft.protocol.item.ItemStack.NBTDataEntry
+	nil,                           // 9: mousetunnel.minecraft.protocol.item.ItemEntry.DataEntry
+	(*structpb.Value)(nil),        // 10: google.protobuf.Value
 }
 var file_item_proto_depIdxs = []int32{
-	2, // 0: mousetunnel.minecraft.protocol.item.ItemInstance.Stack:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
-	3, // 1: mousetunnel.minecraft.protocol.item.ItemStack.ItemType:type_name -> mousetunnel.minecraft.protocol.item.ItemType
-	7, // 2: mousetunnel.minecraft.protocol.item.ItemStack.NBTData:type_name -> mousetunnel.minecraft.protocol.item.ItemStack.NBTDataEntry
-	8, // 3: mousetunnel.minecraft.protocol.item.ItemEntry.Data:type_name -> mousetunnel.minecraft.protocol.item.ItemEntry.DataEntry
-	3, // 4: mousetunnel.minecraft.protocol.item.MaterialReducer.InputItem:type_name -> mousetunnel.minecraft.protocol.item.ItemType
-	5, // 5: mousetunnel.minecraft.protocol.item.MaterialReducer.Outputs:type_name -> mousetunnel.minecraft.protocol.item.MaterialReducerOutput
-	9, // 6: mousetunnel.minecraft.protocol.item.ItemStack.NBTDataEntry.value:type_name -> google.protobuf.Value
-	9, // 7: mousetunnel.minecraft.protocol.item.ItemEntry.DataEntry.value:type_name -> google.protobuf.Value
-	8, // [8:8] is the sub-list for method output_type
-	8, // [8:8] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	2,  // 0: mousetunnel.minecraft.protocol.item.ItemInstance.Stack:type_name -> mousetunnel.minecraft.protocol.item.ItemStack
+	3,  // 1: mousetunnel.minecraft.protocol.item.ItemStack.ItemType:type_name -> mousetunnel.minecraft.protocol.item.ItemType
+	8,  // 2: mousetunnel.minecraft.protocol.item.ItemStack.NBTData:type_name -> mousetunnel.minecraft.protocol.item.ItemStack.NBTDataEntry
+	9,  // 3: mousetunnel.minecraft.protocol.item.ItemEntry.Data:type_name -> mousetunnel.minecraft.protocol.item.ItemEntry.DataEntry
+	3,  // 4: mousetunnel.minecraft.protocol.item.MaterialReducer.InputItem:type_name -> mousetunnel.minecraft.protocol.item.ItemType
+	5,  // 5: mousetunnel.minecraft.protocol.item.MaterialReducer.Outputs:type_name -> mousetunnel.minecraft.protocol.item.MaterialReducerOutput
+	10, // 6: mousetunnel.minecraft.protocol.item.ItemStack.NBTDataEntry.value:type_name -> google.protobuf.Value
+	10, // 7: mousetunnel.minecraft.protocol.item.ItemEntry.DataEntry.value:type_name -> google.protobuf.Value
+	8,  // [8:8] is the sub-list for method output_type
+	8,  // [8:8] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_item_proto_init() }
@@ -712,7 +780,7 @@ func file_item_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_item_proto_rawDesc), len(file_item_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -28,13 +28,25 @@ const (
 // Added: NetEase.
 type RequestReplayRecordStatus struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Operation 是请求的回放记录操作。
+	//
+	// Operation is the requested replay record operation.
 	// Go type: uint8
-	Unknown1 uint32 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	Operation uint32 `protobuf:"varint,1,opt,name=Operation,proto3" json:"Operation,omitempty"`
+	// Status 是回放记录状态。
+	//
+	// Status is the replay record status.
 	// Go type: uint8
-	Unknown2 uint32 `protobuf:"varint,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	Status uint32 `protobuf:"varint,2,opt,name=Status,proto3" json:"Status,omitempty"`
+	// Progress 是回放记录进度。
+	//
+	// Progress is the replay record progress.
 	// Go type: float32
-	Unknown3      float32 `protobuf:"fixed32,3,opt,name=Unknown3,proto3" json:"Unknown3,omitempty"`
-	Unknown4      string  `protobuf:"bytes,4,opt,name=Unknown4,proto3" json:"Unknown4,omitempty"`
+	Progress float32 `protobuf:"fixed32,3,opt,name=Progress,proto3" json:"Progress,omitempty"`
+	// RecordName 是回放记录名称。
+	//
+	// RecordName is the replay record name.
+	RecordName    string `protobuf:"bytes,4,opt,name=RecordName,proto3" json:"RecordName,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -69,30 +81,30 @@ func (*RequestReplayRecordStatus) Descriptor() ([]byte, []int) {
 	return file_packet_request_replay_record_status_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *RequestReplayRecordStatus) GetUnknown1() uint32 {
+func (x *RequestReplayRecordStatus) GetOperation() uint32 {
 	if x != nil {
-		return x.Unknown1
+		return x.Operation
 	}
 	return 0
 }
 
-func (x *RequestReplayRecordStatus) GetUnknown2() uint32 {
+func (x *RequestReplayRecordStatus) GetStatus() uint32 {
 	if x != nil {
-		return x.Unknown2
+		return x.Status
 	}
 	return 0
 }
 
-func (x *RequestReplayRecordStatus) GetUnknown3() float32 {
+func (x *RequestReplayRecordStatus) GetProgress() float32 {
 	if x != nil {
-		return x.Unknown3
+		return x.Progress
 	}
 	return 0
 }
 
-func (x *RequestReplayRecordStatus) GetUnknown4() string {
+func (x *RequestReplayRecordStatus) GetRecordName() string {
 	if x != nil {
-		return x.Unknown4
+		return x.RecordName
 	}
 	return ""
 }
@@ -101,12 +113,14 @@ var File_packet_request_replay_record_status_proto protoreflect.FileDescriptor
 
 const file_packet_request_replay_record_status_proto_rawDesc = "" +
 	"\n" +
-	")packet/request_replay_record_status.proto\x12Bmousetunnel.minecraft.protocol.packet.request_replay_record_status\x1a\x14packet_options.proto\"\x92\x01\n" +
-	"\x19RequestReplayRecordStatus\x12\x1a\n" +
-	"\bUnknown1\x18\x01 \x01(\rR\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\rR\bUnknown2\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x01(\x02R\bUnknown3\x12\x1a\n" +
-	"\bUnknown4\x18\x04 \x01(\tR\bUnknown4:\x05\xc0\xc8\x05\xd3\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	")packet/request_replay_record_status.proto\x12Bmousetunnel.minecraft.protocol.packet.request_replay_record_status\x1a\x14packet_options.proto\"\x94\x01\n" +
+	"\x19RequestReplayRecordStatus\x12\x1c\n" +
+	"\tOperation\x18\x01 \x01(\rR\tOperation\x12\x16\n" +
+	"\x06Status\x18\x02 \x01(\rR\x06Status\x12\x1a\n" +
+	"\bProgress\x18\x03 \x01(\x02R\bProgress\x12\x1e\n" +
+	"\n" +
+	"RecordName\x18\x04 \x01(\tR\n" +
+	"RecordName:\x05\xc0\xc8\x05\xd3\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_request_replay_record_status_proto_rawDescOnce sync.Once

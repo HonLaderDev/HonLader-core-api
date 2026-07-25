@@ -12,8 +12,14 @@ import "packet_options.proto";
 // Added: NetEase.
 message ChangeActorMotion {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeActorMotion;
-  int64 Unknown1 = 1;
+  // ActorUniqueID 是要变更运动状态的实体唯一 ID。
+  //
+  // ActorUniqueID is the unique ID of the actor whose motion state should be changed.
+  int64 ActorUniqueID = 1;
+  // MotionType 是要应用的运动类型。
+  //
+  // MotionType is the motion type to apply.
   // Go type: uint8
-  uint32 Unknown2 = 2;
+  uint32 MotionType = 2;
 }
 
