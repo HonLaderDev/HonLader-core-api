@@ -291,6 +291,10 @@ message EnvironmentAttributeData {
   //
   // Added: v1.26.10
   int32 EaseType = 7;
+  // LocalTransitionTicks is the number of ticks elapsed in the local transition.
+  uint32 LocalTransitionTicks = 8;
+  // NoiseTransition indicates whether the transition uses noise.
+  bool NoiseTransition = 9;
 }
 
 // AttributeLayerSettings 表示属性图层的设置。
@@ -346,24 +350,29 @@ message AttributeLayerData {
   //
   // Added: v1.26.10
   string Name = 1;
+  // NoiseName 是该图层使用噪声的可选名称。
+  //
+  // NoiseName is the optional name of the noise used by the layer.
+  // Go type: Optional[string]
+  .mousetunnel.minecraft.protocol.Optional NoiseName = 2;
   // DimensionID 是该图层适用的维度 ID。
   //
   // DimensionID is the dimension the layer applies to.
   //
   // Added: v1.26.10
-  int32 DimensionID = 2;
+  int32 DimensionID = 3;
   // Settings 是该图层的设置。
   //
   // Settings is the layer's settings.
   //
   // Added: v1.26.10
-  AttributeLayerSettings Settings = 3;
+  AttributeLayerSettings Settings = 4;
   // EnvironmentAttributes 是该图层包含的环境属性列表。
   //
   // EnvironmentAttributes is the list of environment attributes in this layer.
   //
   // Added: v1.26.10
   // Go type: []EnvironmentAttributeData
-  repeated EnvironmentAttributeData EnvironmentAttributes = 4;
+  repeated EnvironmentAttributeData EnvironmentAttributes = 5;
 }
 

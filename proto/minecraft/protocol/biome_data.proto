@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.biome_data;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
+
+import "block_pos.proto";
+
+// BiomeData 是网易生物群系数据包使用的生物群系元数据。
+//
+// BiomeData is biome metadata used by Netease biome packets.
+//
+// Added: Netease.
+message BiomeData {
+  // Flag 是网易生物群系数据中的额外标志。
+  //
+  // Flag is an extra flag in Netease biome data.
+  // Go type: uint8
+  uint32 Flag = 1;
+  // Unknown1 是网易生物群系数据中的额外整数，语义仍未知。
+  //
+  // Unknown1 is an extra integer in Netease biome data with unknown semantics.
+  int32 Unknown1 = 2;
+  // Unknown2 是网易生物群系数据中的额外字符串，语义仍未知。
+  //
+  // Unknown2 is an extra string in Netease biome data with unknown semantics.
+  string Unknown2 = 3;
+  // Position1 是网易生物群系数据中的第一个方块位置。
+  //
+  // Position1 is the first block position in Netease biome data.
+  .mousetunnel.minecraft.protocol.block_pos.BlockPos Position1 = 4;
+  // Position2 是网易生物群系数据中的第二个方块位置，仅在 Flag 为 1 时写入。
+  //
+  // Position2 is the second block position in Netease biome data, written only when Flag is 1.
+  .mousetunnel.minecraft.protocol.block_pos.BlockPos Position2 = 5;
+}
+

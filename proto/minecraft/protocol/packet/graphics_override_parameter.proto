@@ -12,6 +12,11 @@ message GraphicsOverrideParameterOptionalFloat {
   float Value = 2;
 }
 
+message GraphicsOverrideParameterOptionalString {
+  bool Present = 1;
+  string Value = 2;
+}
+
 message GraphicsOverrideParameterOptionalVec3 {
   bool Present = 1;
   .mousetunnel.minecraft.protocol.mgl32.Vec3 Value = 2;
@@ -53,18 +58,23 @@ message GraphicsOverrideParameter {
   //
   // Added: v1.21.120
   string BiomeIdentifier = 4;
+  // PlayerIdentifier 是覆盖参数适用玩家的可选标识符。
+  //
+  // PlayerIdentifier is the optional identifier of the player for which the override parameter applies.
+  // Go type: protocol.Optional[string]
+  GraphicsOverrideParameterOptionalString PlayerIdentifier = 5;
   // ParameterType 是正在被覆盖的参数类型。
   //
   // ParameterType is the type of parameter being overridden.
   //
   // Added: v1.21.120
   // Go type: uint8
-  uint32 ParameterType = 5;
+  uint32 ParameterType = 6;
   // Reset 表示是否重置这些参数。
   //
   // Reset indicates whether to reset the parameters.
   //
   // Added: v1.21.120
-  bool Reset = 6;
+  bool Reset = 7;
 }
 

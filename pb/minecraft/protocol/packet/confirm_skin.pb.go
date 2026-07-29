@@ -24,17 +24,32 @@ const (
 
 // ConfirmSkin 是网易皮肤确认数据包。
 //
-// ConfirmSkin is a NetEase skin confirmation packet.
+// ConfirmSkin is a Netease skin confirmation packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ConfirmSkin struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Go type: []protocol.NetEasePlayerData
-	PlayerData []*protocol.NetEasePlayerData `protobuf:"bytes,1,rep,name=PlayerData,proto3" json:"PlayerData,omitempty"`
+	// PlayerData 是要确认皮肤的网易玩家数据列表。
+	//
+	// PlayerData is the Netease player data list whose skins should be confirmed.
+	//
+	// Added: Netease.
+	// Go type: []protocol.PlayerData
+	PlayerData []*protocol.PlayerData `protobuf:"bytes,1,rep,name=PlayerData,proto3" json:"PlayerData,omitempty"`
+	// PlayerUIDs 是与 PlayerData 一一对应的玩家 UID 列表。
+	//
+	// PlayerUIDs is the player UID list aligned with PlayerData.
+	//
+	// Added: Netease.
 	// Go type: []string
-	Uids []string `protobuf:"bytes,2,rep,name=Uids,proto3" json:"Uids,omitempty"`
+	PlayerUIDs []string `protobuf:"bytes,2,rep,name=PlayerUIDs,proto3" json:"PlayerUIDs,omitempty"`
+	// Unknown 是与 PlayerData 一一对应的未知字符串列表。
+	//
+	// Unknown is an unknown string list aligned with PlayerData.
+	//
+	// Added: Netease.
 	// Go type: []string
-	Unknown3      []string `protobuf:"bytes,3,rep,name=Unknown3,proto3" json:"Unknown3,omitempty"`
+	Unknown       []string `protobuf:"bytes,3,rep,name=Unknown,proto3" json:"Unknown,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -69,23 +84,23 @@ func (*ConfirmSkin) Descriptor() ([]byte, []int) {
 	return file_packet_confirm_skin_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ConfirmSkin) GetPlayerData() []*protocol.NetEasePlayerData {
+func (x *ConfirmSkin) GetPlayerData() []*protocol.PlayerData {
 	if x != nil {
 		return x.PlayerData
 	}
 	return nil
 }
 
-func (x *ConfirmSkin) GetUids() []string {
+func (x *ConfirmSkin) GetPlayerUIDs() []string {
 	if x != nil {
-		return x.Uids
+		return x.PlayerUIDs
 	}
 	return nil
 }
 
-func (x *ConfirmSkin) GetUnknown3() []string {
+func (x *ConfirmSkin) GetUnknown() []string {
 	if x != nil {
-		return x.Unknown3
+		return x.Unknown
 	}
 	return nil
 }
@@ -94,13 +109,15 @@ var File_packet_confirm_skin_proto protoreflect.FileDescriptor
 
 const file_packet_confirm_skin_proto_rawDesc = "" +
 	"\n" +
-	"\x19packet/confirm_skin.proto\x122mousetunnel.minecraft.protocol.packet.confirm_skin\x1a\rnetease.proto\x1a\x14packet_options.proto\"\x9f\x01\n" +
-	"\vConfirmSkin\x12Y\n" +
+	"\x19packet/confirm_skin.proto\x122mousetunnel.minecraft.protocol.packet.confirm_skin\x1a\x14packet_options.proto\x1a\fplayer.proto\"\xa1\x01\n" +
+	"\vConfirmSkin\x12Q\n" +
 	"\n" +
-	"PlayerData\x18\x01 \x03(\v29.mousetunnel.minecraft.protocol.netease.NetEasePlayerDataR\n" +
-	"PlayerData\x12\x12\n" +
-	"\x04Uids\x18\x02 \x03(\tR\x04Uids\x12\x1a\n" +
-	"\bUnknown3\x18\x03 \x03(\tR\bUnknown3:\x05\xc0\xc8\x05\xe4\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"PlayerData\x18\x01 \x03(\v21.mousetunnel.minecraft.protocol.player.PlayerDataR\n" +
+	"PlayerData\x12\x1e\n" +
+	"\n" +
+	"PlayerUIDs\x18\x02 \x03(\tR\n" +
+	"PlayerUIDs\x12\x18\n" +
+	"\aUnknown\x18\x03 \x03(\tR\aUnknown:\x05\xc0\xc8\x05\xe4\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_confirm_skin_proto_rawDescOnce sync.Once
@@ -116,11 +133,11 @@ func file_packet_confirm_skin_proto_rawDescGZIP() []byte {
 
 var file_packet_confirm_skin_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_confirm_skin_proto_goTypes = []any{
-	(*ConfirmSkin)(nil),                // 0: mousetunnel.minecraft.protocol.packet.confirm_skin.ConfirmSkin
-	(*protocol.NetEasePlayerData)(nil), // 1: mousetunnel.minecraft.protocol.netease.NetEasePlayerData
+	(*ConfirmSkin)(nil),         // 0: mousetunnel.minecraft.protocol.packet.confirm_skin.ConfirmSkin
+	(*protocol.PlayerData)(nil), // 1: mousetunnel.minecraft.protocol.player.PlayerData
 }
 var file_packet_confirm_skin_proto_depIdxs = []int32{
-	1, // 0: mousetunnel.minecraft.protocol.packet.confirm_skin.ConfirmSkin.PlayerData:type_name -> mousetunnel.minecraft.protocol.netease.NetEasePlayerData
+	1, // 0: mousetunnel.minecraft.protocol.packet.confirm_skin.ConfirmSkin.PlayerData:type_name -> mousetunnel.minecraft.protocol.player.PlayerData
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

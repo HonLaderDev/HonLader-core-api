@@ -68,7 +68,7 @@ var File_packet_decoder_proto protoreflect.FileDescriptor
 
 const file_packet_decoder_proto_rawDesc = "" +
 	"\n" +
-	"\x14packet/decoder.proto\x12-mousetunnel.minecraft.protocol.packet.decoder\x1a\x18packet/compression.proto\"\t\n" +
+	"\x14packet/decoder.proto\x12-mousetunnel.minecraft.protocol.packet.decoder\x1a\x18packet/compression.proto\x1a\x16packet/transport.proto\"\t\n" +
 	"\aDecoderBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
@@ -101,6 +101,7 @@ func file_packet_decoder_proto_init() {
 		return
 	}
 	file_packet_compression_proto_init()
+	file_packet_transport_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

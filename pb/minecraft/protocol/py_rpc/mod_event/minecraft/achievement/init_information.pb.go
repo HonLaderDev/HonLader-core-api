@@ -111,7 +111,7 @@ func (x *InitInformationMapStringString) GetValue() map[string]string {
 
 // InitInformation 同步网易成就树和玩家成就进度信息。
 //
-// InitInformation synchronises the NetEase achievement tree and player progress.
+// InitInformation synchronises the Netease achievement tree and player progress.
 type InitInformation struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Basic *Basic                 `protobuf:"bytes,1,opt,name=Basic,proto3" json:"Basic,omitempty"`

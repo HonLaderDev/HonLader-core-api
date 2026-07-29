@@ -3,9 +3,9 @@ syntax = "proto3";
 package mousetunnel.minecraft.protocol.packet.player_list;
 option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
-import "netease.proto";
 import "packet_options.proto";
 import "player.proto";
+import "tag.proto";
 
 enum PlayerListActionEnum {
   PlayerListActionAdd = 0;
@@ -44,40 +44,40 @@ message PlayerList {
   // Changed: v1.14.60, add entries have their trusted skin booleans appended after the entry list.
   // Go type: []protocol.PlayerListEntry
   repeated .mousetunnel.minecraft.protocol.player.PlayerListEntry Entries = 2;
-  // NetEaseNameTagInfos 是网易额外的玩家列表名称标签数据。
+  // NameTagInfos 是网易额外的玩家列表名称标签数据。
   //
-  // NetEaseNameTagInfos is extra NetEase player list name tag data.
+  // NameTagInfos is extra Netease player list name tag data.
   //
-  // Added: NetEase.
-  // Go type: []protocol.NetEaseUnknownPlayerListEntry
-  repeated .mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry NetEaseNameTagInfos = 3;
-  // NetEaseSecondaryNameTagInfos 是网易额外的玩家列表备用名称标签数据。
+  // Added: Netease.
+  // Go type: []protocol.NameTagInfo
+  repeated .mousetunnel.minecraft.protocol.tag.NameTagInfo NameTagInfos = 3;
+  // SecondaryNameTagInfos 是网易额外的玩家列表备用名称标签数据。
   //
-  // NetEaseSecondaryNameTagInfos is extra NetEase player list secondary name tag data.
+  // SecondaryNameTagInfos is extra Netease player list secondary name tag data.
   //
-  // Added: NetEase.
-  // Go type: []protocol.NetEaseUnknownPlayerListEntry
-  repeated .mousetunnel.minecraft.protocol.netease.NetEaseUnknownPlayerListEntry NetEaseSecondaryNameTagInfos = 4;
-  // NetEaseExtraIDs 是网易额外的玩家列表 ID 字符串。
+  // Added: Netease.
+  // Go type: []protocol.NameTagInfo
+  repeated .mousetunnel.minecraft.protocol.tag.NameTagInfo SecondaryNameTagInfos = 4;
+  // PlayerUIDs 是网易额外的玩家 UID 字符串。
   //
-  // NetEaseExtraIDs is extra NetEase player list ID string data.
+  // PlayerUIDs is extra Netease player UID string data.
   //
-  // Added: NetEase.
+  // Added: Netease.
   // Go type: []string
-  repeated string NetEaseExtraIDs = 5;
-  // NetEaseGrowthLevels 是网易额外的玩家列表成长等级数据。
+  repeated string PlayerUIDs = 5;
+  // GrowthLevels 是网易额外的玩家列表成长等级数据。
   //
-  // NetEaseGrowthLevels is extra NetEase player list growth level data.
+  // GrowthLevels is extra Netease player list growth level data.
   //
-  // Added: NetEase.
+  // Added: Netease.
   // Go type: []uint32
-  repeated uint32 NetEaseGrowthLevels = 6;
-  // NetEaseGrowthLevelVisible 是网易额外的成长等级可见性数据。
+  repeated uint32 GrowthLevels = 6;
+  // GrowthLevelVisible 是网易额外的成长等级可见性数据。
   //
-  // NetEaseGrowthLevelVisible is extra NetEase growth level visibility data.
+  // GrowthLevelVisible is extra Netease growth level visibility data.
   //
-  // Added: NetEase.
+  // Added: Netease.
   // Go type: []bool
-  repeated bool NetEaseGrowthLevelVisible = 7;
+  repeated bool GrowthLevelVisible = 7;
 }
 

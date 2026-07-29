@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.effect;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
+
+import "mgl32.proto";
+
+// MobEffectEntry 是网易模组效果条目。
+//
+// MobEffectEntry is a Netease mod effect entry.
+//
+// Added: Netease.
+message MobEffectEntry {
+  // Unknown1 是网易模组效果条目中的额外整数，语义仍未知。
+  //
+  // Unknown1 is an extra integer in the Netease mod effect entry with unknown semantics.
+  int32 Unknown1 = 1;
+  // Position 是网易模组效果条目的位置。
+  //
+  // Position is the position of the Netease mod effect entry.
+  // Go type: mgl32.Vec3
+  .mousetunnel.minecraft.protocol.mgl32.Vec3 Position = 2;
+  // Unknown2 是网易模组效果条目中的额外字符串，语义仍未知。
+  //
+  // Unknown2 is an extra string in the Netease mod effect entry with unknown semantics.
+  string Unknown2 = 3;
+  // Unknown3 是网易模组效果条目中的额外字符串，语义仍未知。
+  //
+  // Unknown3 is an extra string in the Netease mod effect entry with unknown semantics.
+  string Unknown3 = 4;
+}
+

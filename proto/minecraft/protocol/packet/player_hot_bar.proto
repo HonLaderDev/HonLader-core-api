@@ -30,11 +30,18 @@ message PlayerHotBar {
   // Added: v1.11.1
   // Go type: byte
   uint32 WindowID = 2;
+  // LegacyUnknown 是 v1.2.10 中 WindowID 后额外编码的未知字段。
+  //
+  // LegacyUnknown is an unknown field encoded after WindowID in v1.2.10.
+  //
+  // Added: v1.2.10
+  // Removed: v1.2.13
+  uint32 LegacyUnknown = 3;
   // SelectHotBarSlot 指定客户端是否应实际切换到已选快捷栏槽位。
   //
   // SelectHotBarSlot specifies if the client should actually switch to the selected hotbar slot.
   //
   // Added: v1.11.1
-  bool SelectHotBarSlot = 3;
+  bool SelectHotBarSlot = 4;
 }
 

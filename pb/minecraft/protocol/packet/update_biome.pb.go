@@ -24,14 +24,24 @@ const (
 
 // UpdateBiome 是网易生物群系更新数据包。
 //
-// UpdateBiome is a NetEase biome update packet.
+// UpdateBiome is a Netease biome update packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type UpdateBiome struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	Pos   *protocol.BlockPos     `protobuf:"bytes,1,opt,name=Pos,proto3" json:"Pos,omitempty"`
-	// Go type: []protocol.NetEaseBiomeData
-	BiomeData     []*protocol.NetEaseBiomeData `protobuf:"bytes,2,rep,name=BiomeData,proto3" json:"BiomeData,omitempty"`
+	// Position 是要更新生物群系数据的方块位置。
+	//
+	// Position is the block position whose biome data should be updated.
+	//
+	// Added: Netease.
+	Position *protocol.BlockPos `protobuf:"bytes,1,opt,name=Position,proto3" json:"Position,omitempty"`
+	// BiomeData 是要应用到 Position 的网易生物群系数据列表。
+	//
+	// BiomeData is the list of Netease biome data to apply at Position.
+	//
+	// Added: Netease.
+	// Go type: []protocol.BiomeData
+	BiomeData     []*protocol.BiomeData `protobuf:"bytes,2,rep,name=BiomeData,proto3" json:"BiomeData,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -66,14 +76,14 @@ func (*UpdateBiome) Descriptor() ([]byte, []int) {
 	return file_packet_update_biome_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *UpdateBiome) GetPos() *protocol.BlockPos {
+func (x *UpdateBiome) GetPosition() *protocol.BlockPos {
 	if x != nil {
-		return x.Pos
+		return x.Position
 	}
 	return nil
 }
 
-func (x *UpdateBiome) GetBiomeData() []*protocol.NetEaseBiomeData {
+func (x *UpdateBiome) GetBiomeData() []*protocol.BiomeData {
 	if x != nil {
 		return x.BiomeData
 	}
@@ -84,10 +94,10 @@ var File_packet_update_biome_proto protoreflect.FileDescriptor
 
 const file_packet_update_biome_proto_rawDesc = "" +
 	"\n" +
-	"\x19packet/update_biome.proto\x122mousetunnel.minecraft.protocol.packet.update_biome\x1a\x0fblock_pos.proto\x1a\rnetease.proto\x1a\x14packet_options.proto\"\xb2\x01\n" +
-	"\vUpdateBiome\x12D\n" +
-	"\x03Pos\x18\x01 \x01(\v22.mousetunnel.minecraft.protocol.block_pos.BlockPosR\x03Pos\x12V\n" +
-	"\tBiomeData\x18\x02 \x03(\v28.mousetunnel.minecraft.protocol.netease.NetEaseBiomeDataR\tBiomeData:\x05\xc0\xc8\x05\xeb\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x19packet/update_biome.proto\x122mousetunnel.minecraft.protocol.packet.update_biome\x1a\x10biome_data.proto\x1a\x0fblock_pos.proto\x1a\x14packet_options.proto\"\xb8\x01\n" +
+	"\vUpdateBiome\x12N\n" +
+	"\bPosition\x18\x01 \x01(\v22.mousetunnel.minecraft.protocol.block_pos.BlockPosR\bPosition\x12R\n" +
+	"\tBiomeData\x18\x02 \x03(\v24.mousetunnel.minecraft.protocol.biome_data.BiomeDataR\tBiomeData:\x05\xc0\xc8\x05\xeb\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_update_biome_proto_rawDescOnce sync.Once
@@ -103,13 +113,13 @@ func file_packet_update_biome_proto_rawDescGZIP() []byte {
 
 var file_packet_update_biome_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_update_biome_proto_goTypes = []any{
-	(*UpdateBiome)(nil),               // 0: mousetunnel.minecraft.protocol.packet.update_biome.UpdateBiome
-	(*protocol.BlockPos)(nil),         // 1: mousetunnel.minecraft.protocol.block_pos.BlockPos
-	(*protocol.NetEaseBiomeData)(nil), // 2: mousetunnel.minecraft.protocol.netease.NetEaseBiomeData
+	(*UpdateBiome)(nil),        // 0: mousetunnel.minecraft.protocol.packet.update_biome.UpdateBiome
+	(*protocol.BlockPos)(nil),  // 1: mousetunnel.minecraft.protocol.block_pos.BlockPos
+	(*protocol.BiomeData)(nil), // 2: mousetunnel.minecraft.protocol.biome_data.BiomeData
 }
 var file_packet_update_biome_proto_depIdxs = []int32{
-	1, // 0: mousetunnel.minecraft.protocol.packet.update_biome.UpdateBiome.Pos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	2, // 1: mousetunnel.minecraft.protocol.packet.update_biome.UpdateBiome.BiomeData:type_name -> mousetunnel.minecraft.protocol.netease.NetEaseBiomeData
+	1, // 0: mousetunnel.minecraft.protocol.packet.update_biome.UpdateBiome.Position:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	2, // 1: mousetunnel.minecraft.protocol.packet.update_biome.UpdateBiome.BiomeData:type_name -> mousetunnel.minecraft.protocol.biome_data.BiomeData
 	2, // [2:2] is the sub-list for method output_type
 	2, // [2:2] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name

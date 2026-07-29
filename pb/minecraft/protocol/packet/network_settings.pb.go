@@ -26,7 +26,7 @@ type CompressionAlgorithmEnum int32
 const (
 	CompressionAlgorithmEnum_CompressionAlgorithmFlate   CompressionAlgorithmEnum = 0
 	CompressionAlgorithmEnum_CompressionAlgorithmSnappy  CompressionAlgorithmEnum = 1
-	CompressionAlgorithmEnum_CompressionAlgorithmNetEase CompressionAlgorithmEnum = 2
+	CompressionAlgorithmEnum_CompressionAlgorithmNetease CompressionAlgorithmEnum = 2
 	CompressionAlgorithmEnum_CompressionAlgorithmNone    CompressionAlgorithmEnum = 65535
 )
 
@@ -35,13 +35,13 @@ var (
 	CompressionAlgorithmEnum_name = map[int32]string{
 		0:     "CompressionAlgorithmFlate",
 		1:     "CompressionAlgorithmSnappy",
-		2:     "CompressionAlgorithmNetEase",
+		2:     "CompressionAlgorithmNetease",
 		65535: "CompressionAlgorithmNone",
 	}
 	CompressionAlgorithmEnum_value = map[string]int32{
 		"CompressionAlgorithmFlate":   0,
 		"CompressionAlgorithmSnappy":  1,
-		"CompressionAlgorithmNetEase": 2,
+		"CompressionAlgorithmNetease": 2,
 		"CompressionAlgorithmNone":    65535,
 	}
 )
@@ -207,7 +207,7 @@ const file_packet_network_settings_proto_rawDesc = "" +
 	"\x18CompressionAlgorithmEnum\x12\x1d\n" +
 	"\x19CompressionAlgorithmFlate\x10\x00\x12\x1e\n" +
 	"\x1aCompressionAlgorithmSnappy\x10\x01\x12\x1f\n" +
-	"\x1bCompressionAlgorithmNetEase\x10\x02\x12\x1e\n" +
+	"\x1bCompressionAlgorithmNetease\x10\x02\x12\x1e\n" +
 	"\x18CompressionAlgorithmNone\x10\xff\xff\x03BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (

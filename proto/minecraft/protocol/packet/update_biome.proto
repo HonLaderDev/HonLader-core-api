@@ -3,19 +3,29 @@ syntax = "proto3";
 package mousetunnel.minecraft.protocol.packet.update_biome;
 option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
+import "biome_data.proto";
 import "block_pos.proto";
-import "netease.proto";
 import "packet_options.proto";
 
 // UpdateBiome 是网易生物群系更新数据包。
 //
-// UpdateBiome is a NetEase biome update packet.
+// UpdateBiome is a Netease biome update packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message UpdateBiome {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDUpdateBiome;
-  .mousetunnel.minecraft.protocol.block_pos.BlockPos Pos = 1;
-  // Go type: []protocol.NetEaseBiomeData
-  repeated .mousetunnel.minecraft.protocol.netease.NetEaseBiomeData BiomeData = 2;
+  // Position 是要更新生物群系数据的方块位置。
+  //
+  // Position is the block position whose biome data should be updated.
+  //
+  // Added: Netease.
+  .mousetunnel.minecraft.protocol.block_pos.BlockPos Position = 1;
+  // BiomeData 是要应用到 Position 的网易生物群系数据列表。
+  //
+  // BiomeData is the list of Netease biome data to apply at Position.
+  //
+  // Added: Netease.
+  // Go type: []protocol.BiomeData
+  repeated .mousetunnel.minecraft.protocol.biome_data.BiomeData BiomeData = 2;
 }
 

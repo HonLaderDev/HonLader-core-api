@@ -23,12 +23,12 @@ const (
 
 // SyncUsingMod 同步客户端当前启用的网易 mod。
 //
-// SyncUsingMod syncs the NetEase mods currently used by the client.
+// SyncUsingMod syncs the Netease mods currently used by the client.
 type SyncUsingMod struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ModUUIDs 是客户端启用的网易 mod UUID 列表。
 	//
-	// ModUUIDs is the list of enabled NetEase mod UUIDs.
+	// ModUUIDs is the list of enabled Netease mod UUIDs.
 	// Go type: []string
 	ModUUIDs []string `protobuf:"bytes,1,rep,name=ModUUIDs,proto3" json:"ModUUIDs,omitempty"`
 	// SkinID 是登录数据中的客户端皮肤 UUID。

@@ -9,6 +9,7 @@ package packet
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	structpb "google.golang.org/protobuf/types/known/structpb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -23,9 +24,9 @@ const (
 
 // Transport 是网易传输载荷数据包。
 //
-// Transport is a NetEase transport payload packet.
+// Transport is a Netease transport payload packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type Transport struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	Unknown1 int32                  `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
@@ -79,14 +80,229 @@ func (x *Transport) GetUnknown2() []byte {
 	return nil
 }
 
+// BatchHeaderer 可由需要自定义批次前缀的传输实现。
+//
+// BatchHeaderer may be implemented by transports that need a custom batch prefix.
+//
+// The default Minecraft packet transport uses the standard batch header. Transports
+// such as NetherNet can return nil when packets are already framed by the transport.
+type BatchHeaderer struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Go type: interface{ BatchHeader() []byte }
+	Value         *structpb.Value `protobuf:"bytes,1,opt,name=Value,proto3" json:"Value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchHeaderer) Reset() {
+	*x = BatchHeaderer{}
+	mi := &file_packet_transport_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchHeaderer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchHeaderer) ProtoMessage() {}
+
+func (x *BatchHeaderer) ProtoReflect() protoreflect.Message {
+	mi := &file_packet_transport_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchHeaderer.ProtoReflect.Descriptor instead.
+func (*BatchHeaderer) Descriptor() ([]byte, []int) {
+	return file_packet_transport_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *BatchHeaderer) GetValue() *structpb.Value {
+	if x != nil {
+		return x.Value
+	}
+	return nil
+}
+
+// EncryptionDisabler 可由必须禁用 Minecraft 数据包加密的传输实现。
+//
+// EncryptionDisabler may be implemented by transports that must not use
+// Minecraft packet encryption.
+//
+// This is intended for transports that already provide their own encryption.
+type EncryptionDisabler struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Go type: interface{ DisableEncryption() bool }
+	Value         *structpb.Value `protobuf:"bytes,1,opt,name=Value,proto3" json:"Value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EncryptionDisabler) Reset() {
+	*x = EncryptionDisabler{}
+	mi := &file_packet_transport_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EncryptionDisabler) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EncryptionDisabler) ProtoMessage() {}
+
+func (x *EncryptionDisabler) ProtoReflect() protoreflect.Message {
+	mi := &file_packet_transport_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EncryptionDisabler.ProtoReflect.Descriptor instead.
+func (*EncryptionDisabler) Descriptor() ([]byte, []int) {
+	return file_packet_transport_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *EncryptionDisabler) GetValue() *structpb.Value {
+	if x != nil {
+		return x.Value
+	}
+	return nil
+}
+
+// PacketReader 可由能直接读取完整数据包负载的传输实现。
+//
+// PacketReader may be implemented by transports that can read complete packet
+// payloads directly.
+type PacketReader struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Go type: interface{ ReadPacket() ([]byte, error) }
+	Value         *structpb.Value `protobuf:"bytes,1,opt,name=Value,proto3" json:"Value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PacketReader) Reset() {
+	*x = PacketReader{}
+	mi := &file_packet_transport_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PacketReader) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PacketReader) ProtoMessage() {}
+
+func (x *PacketReader) ProtoReflect() protoreflect.Message {
+	mi := &file_packet_transport_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PacketReader.ProtoReflect.Descriptor instead.
+func (*PacketReader) Descriptor() ([]byte, []int) {
+	return file_packet_transport_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PacketReader) GetValue() *structpb.Value {
+	if x != nil {
+		return x.Value
+	}
+	return nil
+}
+
+// TransportCapabilities 是可选数据包传输方法的完整集合。
+//
+// TransportCapabilities is the full set of optional packet transport methods.
+//
+// Normal transports do not need to implement this interface. If code wraps a
+// connection that has any of these methods, the wrapper must expose the same
+// methods too so Encoder and Decoder keep using the transport-specific behavior.
+type TransportCapabilities struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	//	Go type: interface {
+	//		BatchHeaderer
+	//		EncryptionDisabler
+	//		PacketReader
+	//	}
+	Value         *structpb.Value `protobuf:"bytes,1,opt,name=Value,proto3" json:"Value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TransportCapabilities) Reset() {
+	*x = TransportCapabilities{}
+	mi := &file_packet_transport_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TransportCapabilities) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TransportCapabilities) ProtoMessage() {}
+
+func (x *TransportCapabilities) ProtoReflect() protoreflect.Message {
+	mi := &file_packet_transport_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TransportCapabilities.ProtoReflect.Descriptor instead.
+func (*TransportCapabilities) Descriptor() ([]byte, []int) {
+	return file_packet_transport_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *TransportCapabilities) GetValue() *structpb.Value {
+	if x != nil {
+		return x.Value
+	}
+	return nil
+}
+
 var File_packet_transport_proto protoreflect.FileDescriptor
 
 const file_packet_transport_proto_rawDesc = "" +
 	"\n" +
-	"\x16packet/transport.proto\x12/mousetunnel.minecraft.protocol.packet.transport\x1a\x14packet_options.proto\"J\n" +
+	"\x16packet/transport.proto\x12/mousetunnel.minecraft.protocol.packet.transport\x1a\x1cgoogle/protobuf/struct.proto\x1a\x14packet_options.proto\"J\n" +
 	"\tTransport\x12\x1a\n" +
 	"\bUnknown1\x18\x01 \x01(\x05R\bUnknown1\x12\x1a\n" +
-	"\bUnknown2\x18\x02 \x01(\fR\bUnknown2:\x05\xc0\xc8\x05\xe2\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\bUnknown2\x18\x02 \x01(\fR\bUnknown2:\x05\xc0\xc8\x05\xe2\x01\"=\n" +
+	"\rBatchHeaderer\x12,\n" +
+	"\x05Value\x18\x01 \x01(\v2\x16.google.protobuf.ValueR\x05Value\"B\n" +
+	"\x12EncryptionDisabler\x12,\n" +
+	"\x05Value\x18\x01 \x01(\v2\x16.google.protobuf.ValueR\x05Value\"<\n" +
+	"\fPacketReader\x12,\n" +
+	"\x05Value\x18\x01 \x01(\v2\x16.google.protobuf.ValueR\x05Value\"E\n" +
+	"\x15TransportCapabilities\x12,\n" +
+	"\x05Value\x18\x01 \x01(\v2\x16.google.protobuf.ValueR\x05ValueBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_transport_proto_rawDescOnce sync.Once
@@ -100,16 +316,25 @@ func file_packet_transport_proto_rawDescGZIP() []byte {
 	return file_packet_transport_proto_rawDescData
 }
 
-var file_packet_transport_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_packet_transport_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_packet_transport_proto_goTypes = []any{
-	(*Transport)(nil), // 0: mousetunnel.minecraft.protocol.packet.transport.Transport
+	(*Transport)(nil),             // 0: mousetunnel.minecraft.protocol.packet.transport.Transport
+	(*BatchHeaderer)(nil),         // 1: mousetunnel.minecraft.protocol.packet.transport.BatchHeaderer
+	(*EncryptionDisabler)(nil),    // 2: mousetunnel.minecraft.protocol.packet.transport.EncryptionDisabler
+	(*PacketReader)(nil),          // 3: mousetunnel.minecraft.protocol.packet.transport.PacketReader
+	(*TransportCapabilities)(nil), // 4: mousetunnel.minecraft.protocol.packet.transport.TransportCapabilities
+	(*structpb.Value)(nil),        // 5: google.protobuf.Value
 }
 var file_packet_transport_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	5, // 0: mousetunnel.minecraft.protocol.packet.transport.BatchHeaderer.Value:type_name -> google.protobuf.Value
+	5, // 1: mousetunnel.minecraft.protocol.packet.transport.EncryptionDisabler.Value:type_name -> google.protobuf.Value
+	5, // 2: mousetunnel.minecraft.protocol.packet.transport.PacketReader.Value:type_name -> google.protobuf.Value
+	5, // 3: mousetunnel.minecraft.protocol.packet.transport.TransportCapabilities.Value:type_name -> google.protobuf.Value
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_packet_transport_proto_init() }
@@ -124,7 +349,7 @@ func file_packet_transport_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_packet_transport_proto_rawDesc), len(file_packet_transport_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

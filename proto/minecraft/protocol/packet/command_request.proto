@@ -49,9 +49,9 @@ message CommandRequest {
   string Version = 4;
   // UnLimited 是网易额外的命令请求标志。
   //
-  // UnLimited is an extra NetEase command request flag.
+  // UnLimited is an extra Netease command request flag.
   //
-  // Added: NetEase.
+  // Added: Netease.
   bool UnLimited = 5;
 }
 

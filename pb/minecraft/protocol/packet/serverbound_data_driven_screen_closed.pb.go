@@ -33,7 +33,7 @@ type ServerBoundDataDrivenScreenClosed struct {
 	// FormID is the unique instance ID of the form that was closed.
 	//
 	// Added: v1.26.10
-	FormID int32 `protobuf:"varint,1,opt,name=FormID,proto3" json:"FormID,omitempty"`
+	FormID uint32 `protobuf:"varint,1,opt,name=FormID,proto3" json:"FormID,omitempty"`
 	// CloseReason 是界面关闭原因，它是 DataDrivenScreenCloseReason 常量之一。
 	//
 	// CloseReason is the reason the screen was closed. It is one of the DataDrivenScreenCloseReason constants.
@@ -74,7 +74,7 @@ func (*ServerBoundDataDrivenScreenClosed) Descriptor() ([]byte, []int) {
 	return file_packet_serverbound_data_driven_screen_closed_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ServerBoundDataDrivenScreenClosed) GetFormID() int32 {
+func (x *ServerBoundDataDrivenScreenClosed) GetFormID() uint32 {
 	if x != nil {
 		return x.FormID
 	}
@@ -94,7 +94,7 @@ const file_packet_serverbound_data_driven_screen_closed_proto_rawDesc = "" +
 	"\n" +
 	"2packet/serverbound_data_driven_screen_closed.proto\x12Kmousetunnel.minecraft.protocol.packet.serverbound_data_driven_screen_closed\x1a\x14packet_options.proto\"d\n" +
 	"!ServerBoundDataDrivenScreenClosed\x12\x16\n" +
-	"\x06FormID\x18\x01 \x01(\x05R\x06FormID\x12 \n" +
+	"\x06FormID\x18\x01 \x01(\rR\x06FormID\x12 \n" +
 	"\vCloseReason\x18\x02 \x01(\tR\vCloseReason:\x05\xc0\xc8\x05\xd7\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (

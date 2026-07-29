@@ -108,42 +108,42 @@ message PotionRecipe {
   int32 OutputPotionMetadata = 6;
 }
 
-// NetEaseRecipeModData 表示一个网易额外配方材料 mod 数据值。
+// RecipeModData 表示一个网易额外配方材料 mod 数据值。
 //
-// NetEaseRecipeModData represents one NetEase extra recipe ingredient mod data value.
-message NetEaseRecipeModData {
+// RecipeModData represents one Netease extra recipe ingredient mod data value.
+message RecipeModData {
   uint32 IngredientIndex = 1;
-  int32 NetEaseUnknown1 = 2;
-  int32 NetEaseUnknown2 = 3;
-  int32 NetEaseUnknown3 = 4;
+  int32 NeteaseUnknown1 = 2;
+  int32 NeteaseUnknown2 = 3;
+  int32 NeteaseUnknown3 = 4;
   string ModDataName = 5;
 }
 
-// NetEaseRecipeModDataEntry 表示 CraftingData 中单个配方的网易额外材料 mod 数据。
+// RecipeModDataEntry 表示 CraftingData 中单个配方的网易额外材料 mod 数据。
 //
-// NetEaseRecipeModDataEntry represents NetEase's extra recipe ingredient mod data for one recipe in CraftingData.
-message NetEaseRecipeModDataEntry {
+// RecipeModDataEntry represents Netease's extra recipe ingredient mod data for one recipe in CraftingData.
+message RecipeModDataEntry {
   uint32 RecipeIndex = 1;
-  // Go type: []NetEaseRecipeModData
-  repeated NetEaseRecipeModData Entries = 2;
+  // Go type: []RecipeModData
+  repeated RecipeModData Entries = 2;
 }
 
-// NetEaseRecipeAuxData 表示一个网易额外配方 aux 数据值。
+// RecipeAuxData 表示一个网易额外配方 aux 数据值。
 //
-// NetEaseRecipeAuxData represents one NetEase extra recipe aux data value.
-message NetEaseRecipeAuxData {
+// RecipeAuxData represents one Netease extra recipe aux data value.
+message RecipeAuxData {
   uint32 IngredientIndex = 1;
-  int32 NetEaseUnknown1 = 2;
-  int32 NetEaseUnknown2 = 3;
+  int32 NeteaseUnknown1 = 2;
+  int32 NeteaseUnknown2 = 3;
 }
 
-// NetEaseRecipeAuxDataEntry 表示 CraftingData 中单个配方的网易额外 aux 数据。
+// RecipeAuxDataEntry 表示 CraftingData 中单个配方的网易额外 aux 数据。
 //
-// NetEaseRecipeAuxDataEntry represents NetEase's extra recipe aux data for one recipe in CraftingData.
-message NetEaseRecipeAuxDataEntry {
+// RecipeAuxDataEntry represents Netease's extra recipe aux data for one recipe in CraftingData.
+message RecipeAuxDataEntry {
   uint32 RecipeIndex = 1;
-  // Go type: []NetEaseRecipeAuxData
-  repeated NetEaseRecipeAuxData Entries = 2;
+  // Go type: []RecipeAuxData
+  repeated RecipeAuxData Entries = 2;
 }
 
 // RecipeUnlockRequirement 表示解锁配方必须满足的条件。

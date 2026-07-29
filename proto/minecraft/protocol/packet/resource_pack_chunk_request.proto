@@ -26,6 +26,6 @@ message ResourcePackChunkRequest {
   // incremented for each resource pack data chunk requested.
   //
   // Added: v1.11.1
-  uint32 ChunkIndex = 2;
+  int32 ChunkIndex = 2;
 }
 

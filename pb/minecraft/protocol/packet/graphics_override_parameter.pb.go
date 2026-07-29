@@ -75,6 +75,58 @@ func (x *GraphicsOverrideParameterOptionalFloat) GetValue() float32 {
 	return 0
 }
 
+type GraphicsOverrideParameterOptionalString struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Present       bool                   `protobuf:"varint,1,opt,name=Present,proto3" json:"Present,omitempty"`
+	Value         string                 `protobuf:"bytes,2,opt,name=Value,proto3" json:"Value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GraphicsOverrideParameterOptionalString) Reset() {
+	*x = GraphicsOverrideParameterOptionalString{}
+	mi := &file_packet_graphics_override_parameter_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GraphicsOverrideParameterOptionalString) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GraphicsOverrideParameterOptionalString) ProtoMessage() {}
+
+func (x *GraphicsOverrideParameterOptionalString) ProtoReflect() protoreflect.Message {
+	mi := &file_packet_graphics_override_parameter_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GraphicsOverrideParameterOptionalString.ProtoReflect.Descriptor instead.
+func (*GraphicsOverrideParameterOptionalString) Descriptor() ([]byte, []int) {
+	return file_packet_graphics_override_parameter_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *GraphicsOverrideParameterOptionalString) GetPresent() bool {
+	if x != nil {
+		return x.Present
+	}
+	return false
+}
+
+func (x *GraphicsOverrideParameterOptionalString) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
 type GraphicsOverrideParameterOptionalVec3 struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Present       bool                   `protobuf:"varint,1,opt,name=Present,proto3" json:"Present,omitempty"`
@@ -85,7 +137,7 @@ type GraphicsOverrideParameterOptionalVec3 struct {
 
 func (x *GraphicsOverrideParameterOptionalVec3) Reset() {
 	*x = GraphicsOverrideParameterOptionalVec3{}
-	mi := &file_packet_graphics_override_parameter_proto_msgTypes[1]
+	mi := &file_packet_graphics_override_parameter_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -97,7 +149,7 @@ func (x *GraphicsOverrideParameterOptionalVec3) String() string {
 func (*GraphicsOverrideParameterOptionalVec3) ProtoMessage() {}
 
 func (x *GraphicsOverrideParameterOptionalVec3) ProtoReflect() protoreflect.Message {
-	mi := &file_packet_graphics_override_parameter_proto_msgTypes[1]
+	mi := &file_packet_graphics_override_parameter_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -110,7 +162,7 @@ func (x *GraphicsOverrideParameterOptionalVec3) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GraphicsOverrideParameterOptionalVec3.ProtoReflect.Descriptor instead.
 func (*GraphicsOverrideParameterOptionalVec3) Descriptor() ([]byte, []int) {
-	return file_packet_graphics_override_parameter_proto_rawDescGZIP(), []int{1}
+	return file_packet_graphics_override_parameter_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *GraphicsOverrideParameterOptionalVec3) GetPresent() bool {
@@ -163,26 +215,31 @@ type GraphicsOverrideParameter struct {
 	//
 	// Added: v1.21.120
 	BiomeIdentifier string `protobuf:"bytes,4,opt,name=BiomeIdentifier,proto3" json:"BiomeIdentifier,omitempty"`
+	// PlayerIdentifier 是覆盖参数适用玩家的可选标识符。
+	//
+	// PlayerIdentifier is the optional identifier of the player for which the override parameter applies.
+	// Go type: protocol.Optional[string]
+	PlayerIdentifier *GraphicsOverrideParameterOptionalString `protobuf:"bytes,5,opt,name=PlayerIdentifier,proto3" json:"PlayerIdentifier,omitempty"`
 	// ParameterType 是正在被覆盖的参数类型。
 	//
 	// ParameterType is the type of parameter being overridden.
 	//
 	// Added: v1.21.120
 	// Go type: uint8
-	ParameterType uint32 `protobuf:"varint,5,opt,name=ParameterType,proto3" json:"ParameterType,omitempty"`
+	ParameterType uint32 `protobuf:"varint,6,opt,name=ParameterType,proto3" json:"ParameterType,omitempty"`
 	// Reset 表示是否重置这些参数。
 	//
 	// Reset indicates whether to reset the parameters.
 	//
 	// Added: v1.21.120
-	Reset_        bool `protobuf:"varint,6,opt,name=Reset,proto3" json:"Reset,omitempty"`
+	Reset_        bool `protobuf:"varint,7,opt,name=Reset,proto3" json:"Reset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GraphicsOverrideParameter) Reset() {
 	*x = GraphicsOverrideParameter{}
-	mi := &file_packet_graphics_override_parameter_proto_msgTypes[2]
+	mi := &file_packet_graphics_override_parameter_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -194,7 +251,7 @@ func (x *GraphicsOverrideParameter) String() string {
 func (*GraphicsOverrideParameter) ProtoMessage() {}
 
 func (x *GraphicsOverrideParameter) ProtoReflect() protoreflect.Message {
-	mi := &file_packet_graphics_override_parameter_proto_msgTypes[2]
+	mi := &file_packet_graphics_override_parameter_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -207,7 +264,7 @@ func (x *GraphicsOverrideParameter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GraphicsOverrideParameter.ProtoReflect.Descriptor instead.
 func (*GraphicsOverrideParameter) Descriptor() ([]byte, []int) {
-	return file_packet_graphics_override_parameter_proto_rawDescGZIP(), []int{2}
+	return file_packet_graphics_override_parameter_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GraphicsOverrideParameter) GetValues() []*protocol.ParameterKeyframeValue {
@@ -238,6 +295,13 @@ func (x *GraphicsOverrideParameter) GetBiomeIdentifier() string {
 	return ""
 }
 
+func (x *GraphicsOverrideParameter) GetPlayerIdentifier() *GraphicsOverrideParameterOptionalString {
+	if x != nil {
+		return x.PlayerIdentifier
+	}
+	return nil
+}
+
 func (x *GraphicsOverrideParameter) GetParameterType() uint32 {
 	if x != nil {
 		return x.ParameterType
@@ -259,19 +323,23 @@ const file_packet_graphics_override_parameter_proto_rawDesc = "" +
 	"(packet/graphics_override_parameter.proto\x12Amousetunnel.minecraft.protocol.packet.graphics_override_parameter\x1a\x0egraphics.proto\x1a\vmgl32.proto\x1a\x14packet_options.proto\"X\n" +
 	"&GraphicsOverrideParameterOptionalFloat\x12\x18\n" +
 	"\aPresent\x18\x01 \x01(\bR\aPresent\x12\x14\n" +
-	"\x05Value\x18\x02 \x01(\x02R\x05Value\"\x83\x01\n" +
+	"\x05Value\x18\x02 \x01(\x02R\x05Value\"Y\n" +
+	"'GraphicsOverrideParameterOptionalString\x12\x18\n" +
+	"\aPresent\x18\x01 \x01(\bR\aPresent\x12\x14\n" +
+	"\x05Value\x18\x02 \x01(\tR\x05Value\"\x83\x01\n" +
 	"%GraphicsOverrideParameterOptionalVec3\x12\x18\n" +
 	"\aPresent\x18\x01 \x01(\bR\aPresent\x12@\n" +
-	"\x05Value\x18\x02 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\x05Value\"\xf6\x03\n" +
+	"\x05Value\x18\x02 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\x05Value\"\x8f\x05\n" +
 	"\x19GraphicsOverrideParameter\x12W\n" +
 	"\x06Values\x18\x01 \x03(\v2?.mousetunnel.minecraft.protocol.graphics.ParameterKeyframeValueR\x06Values\x12\x89\x01\n" +
 	"\n" +
 	"FloatValue\x18\x02 \x01(\v2i.mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalFloatR\n" +
 	"FloatValue\x12\x86\x01\n" +
 	"\tVec3Value\x18\x03 \x01(\v2h.mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalVec3R\tVec3Value\x12(\n" +
-	"\x0fBiomeIdentifier\x18\x04 \x01(\tR\x0fBiomeIdentifier\x12$\n" +
-	"\rParameterType\x18\x05 \x01(\rR\rParameterType\x12\x14\n" +
-	"\x05Reset\x18\x06 \x01(\bR\x05Reset:\x05\xc0\xc8\x05\xcb\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x0fBiomeIdentifier\x18\x04 \x01(\tR\x0fBiomeIdentifier\x12\x96\x01\n" +
+	"\x10PlayerIdentifier\x18\x05 \x01(\v2j.mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalStringR\x10PlayerIdentifier\x12$\n" +
+	"\rParameterType\x18\x06 \x01(\rR\rParameterType\x12\x14\n" +
+	"\x05Reset\x18\a \x01(\bR\x05Reset:\x05\xc0\xc8\x05\xcb\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_graphics_override_parameter_proto_rawDescOnce sync.Once
@@ -285,24 +353,26 @@ func file_packet_graphics_override_parameter_proto_rawDescGZIP() []byte {
 	return file_packet_graphics_override_parameter_proto_rawDescData
 }
 
-var file_packet_graphics_override_parameter_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_packet_graphics_override_parameter_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_packet_graphics_override_parameter_proto_goTypes = []any{
-	(*GraphicsOverrideParameterOptionalFloat)(nil), // 0: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalFloat
-	(*GraphicsOverrideParameterOptionalVec3)(nil),  // 1: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalVec3
-	(*GraphicsOverrideParameter)(nil),              // 2: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameter
-	(*mgl32.Vec3)(nil),                             // 3: mousetunnel.minecraft.protocol.mgl32.Vec3
-	(*protocol.ParameterKeyframeValue)(nil),        // 4: mousetunnel.minecraft.protocol.graphics.ParameterKeyframeValue
+	(*GraphicsOverrideParameterOptionalFloat)(nil),  // 0: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalFloat
+	(*GraphicsOverrideParameterOptionalString)(nil), // 1: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalString
+	(*GraphicsOverrideParameterOptionalVec3)(nil),   // 2: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalVec3
+	(*GraphicsOverrideParameter)(nil),               // 3: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameter
+	(*mgl32.Vec3)(nil),                              // 4: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(*protocol.ParameterKeyframeValue)(nil),         // 5: mousetunnel.minecraft.protocol.graphics.ParameterKeyframeValue
 }
 var file_packet_graphics_override_parameter_proto_depIdxs = []int32{
-	3, // 0: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalVec3.Value:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	4, // 1: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameter.Values:type_name -> mousetunnel.minecraft.protocol.graphics.ParameterKeyframeValue
+	4, // 0: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalVec3.Value:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	5, // 1: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameter.Values:type_name -> mousetunnel.minecraft.protocol.graphics.ParameterKeyframeValue
 	0, // 2: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameter.FloatValue:type_name -> mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalFloat
-	1, // 3: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameter.Vec3Value:type_name -> mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalVec3
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	2, // 3: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameter.Vec3Value:type_name -> mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalVec3
+	1, // 4: mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameter.PlayerIdentifier:type_name -> mousetunnel.minecraft.protocol.packet.graphics_override_parameter.GraphicsOverrideParameterOptionalString
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_packet_graphics_override_parameter_proto_init() }
@@ -317,7 +387,7 @@ func file_packet_graphics_override_parameter_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_packet_graphics_override_parameter_proto_rawDesc), len(file_packet_graphics_override_parameter_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

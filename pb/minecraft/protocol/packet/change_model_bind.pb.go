@@ -23,9 +23,9 @@ const (
 
 // ChangeModelBind 是网易模型绑定数据包。
 //
-// ChangeModelBind is a NetEase model bind packet.
+// ChangeModelBind is a Netease model bind packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ChangeModelBind struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ActorUniqueID 是要绑定模型的实体唯一 ID。

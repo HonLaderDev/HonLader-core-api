@@ -8,7 +8,7 @@ import "packet_options.proto";
 enum CompressionAlgorithmEnum {
   CompressionAlgorithmFlate = 0;
   CompressionAlgorithmSnappy = 1;
-  CompressionAlgorithmNetEase = 2;
+  CompressionAlgorithmNetease = 2;
   CompressionAlgorithmNone = 65535;
 }
 

@@ -24,7 +24,7 @@ const (
 // ArenaGamePlayerFinishLoad 在玩家完成竞技场游戏资源加载后发送，用于网易服务器初始化流程。
 // 反编译客户端调用点无参数。
 //
-// ArenaGamePlayerFinishLoad is sent during NetEase server initialisation after
+// ArenaGamePlayerFinishLoad is sent during Netease server initialisation after
 // the player finishes loading arena game resources. Decompiled client call
 // sites pass no arguments.
 type ArenaGamePlayerFinishLoad struct {

@@ -39,6 +39,13 @@ message InventoryContent {
   // Added: v1.21.30
   // Changed: v1.21.40, replaced the DynamicWindowID field layout introduced in v1.21.20.
   .mousetunnel.minecraft.protocol.container.FullContainerName Container = 3;
+  // DynamicContainerSize 是动态容器的大小。
+  //
+  // DynamicContainerSize is the size of the container, if the container is dynamic.
+  //
+  // Added: v1.21.30
+  // Removed: v1.21.40
+  uint32 DynamicContainerSize = 4;
   // StorageItem 是作为该物品栏存储容器的物品。如果物品栏不是动态容器，
   // 该字段应保持为空。设置时，客户端只使用物品类型，不使用其他堆叠信息。
   //
@@ -48,6 +55,6 @@ message InventoryContent {
   //
   // Added: v1.21.40
   // Changed: v1.21.40, replaced the DynamicContainerSize field introduced in v1.21.30.
-  .mousetunnel.minecraft.protocol.item.ItemInstance StorageItem = 4;
+  .mousetunnel.minecraft.protocol.item.ItemInstance StorageItem = 5;
 }
 

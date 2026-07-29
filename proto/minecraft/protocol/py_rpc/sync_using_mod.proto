@@ -5,11 +5,11 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 
 // SyncUsingMod 同步客户端当前启用的网易 mod。
 //
-// SyncUsingMod syncs the NetEase mods currently used by the client.
+// SyncUsingMod syncs the Netease mods currently used by the client.
 message SyncUsingMod {
   // ModUUIDs 是客户端启用的网易 mod UUID 列表。
   //
-  // ModUUIDs is the list of enabled NetEase mod UUIDs.
+  // ModUUIDs is the list of enabled Netease mod UUIDs.
   // Go type: []string
   repeated string ModUUIDs = 1;
   // SkinID 是登录数据中的客户端皮肤 UUID。

@@ -6,6 +6,11 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 import "block_pos.proto";
 import "packet_options.proto";
 
+message ContainerOpenOptionalString {
+  bool Present = 1;
+  string Value = 2;
+}
+
 // ContainerOpen 由服务器发送，用于在客户端侧打开一个容器。该容器必须真实存在于世界中，
 // 数据包才会生效。与 Java 版不同，基岩版要求箱子等容器必须存在且在范围内才能打开其物品栏。
 //
@@ -51,29 +56,24 @@ message ContainerOpen {
   //
   // Added: v1.11.1
   int64 ContainerEntityUniqueID = 4;
-  // HasCustomWindowName 指定是否存在网易自定义窗口名。
+  // WindowName 是可选的网易客户端从窗口名初始化的字符串。
   //
-  // HasCustomWindowName specifies if a NetEase custom window name is present.
+  // WindowName is the optional string initialised from the window name by the Netease client.
   //
-  // Added: NetEase.
-  bool HasCustomWindowName = 5;
-  // WindowName 是网易客户端从窗口名初始化的字符串。
-  //
-  // WindowName is the string initialised from the window name by the NetEase client.
-  //
-  // Added: NetEase.
-  string WindowName = 6;
+  // Added: Netease.
+  // Go type: protocol.Optional[string]
+  ContainerOpenOptionalString WindowName = 5;
   // FilteredWindowName 是网易客户端从窗口名初始化的过滤后字符串。
   //
-  // FilteredWindowName is the filtered string initialised from the window name by the NetEase client.
+  // FilteredWindowName is the filtered string initialised from the window name by the Netease client.
   //
-  // Added: NetEase.
-  string FilteredWindowName = 7;
+  // Added: Netease.
+  string FilteredWindowName = 6;
   // ServerInitiated 是网易额外的容器打开标志。
   //
-  // ServerInitiated is an extra NetEase container open flag.
+  // ServerInitiated is an extra Netease container open flag.
   //
-  // Added: NetEase.
-  bool ServerInitiated = 8;
+  // Added: Netease.
+  bool ServerInitiated = 7;
 }
 

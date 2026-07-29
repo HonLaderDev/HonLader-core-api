@@ -24,7 +24,7 @@ const (
 // ClientLoadAddonsFinishedFromGac 在网易 GAC 客户端完成客户端附加包加载后发送。
 // 反编译客户端调用点无参数。
 //
-// ClientLoadAddonsFinishedFromGac is sent after the NetEase GAC client has
+// ClientLoadAddonsFinishedFromGac is sent after the Netease GAC client has
 // finished loading client add-ons. Decompiled client call sites pass no
 // arguments.
 type ClientLoadAddonsFinishedFromGac struct {

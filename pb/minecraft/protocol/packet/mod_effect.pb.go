@@ -24,13 +24,18 @@ const (
 
 // ModEffect 是网易模组效果数据包。
 //
-// ModEffect is a NetEase mod effect packet.
+// ModEffect is a Netease mod effect packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ModEffect struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Go type: []protocol.MobEffectV2UnknownEntry
-	Items         []*protocol.MobEffectV2UnknownEntry `protobuf:"bytes,1,rep,name=Items,proto3" json:"Items,omitempty"`
+	// Items 是网易模组效果条目列表。
+	//
+	// Items is the list of Netease mod effect entries.
+	//
+	// Added: Netease.
+	// Go type: []protocol.MobEffectEntry
+	Items         []*protocol.MobEffectEntry `protobuf:"bytes,1,rep,name=Items,proto3" json:"Items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -65,7 +70,7 @@ func (*ModEffect) Descriptor() ([]byte, []int) {
 	return file_packet_mod_effect_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ModEffect) GetItems() []*protocol.MobEffectV2UnknownEntry {
+func (x *ModEffect) GetItems() []*protocol.MobEffectEntry {
 	if x != nil {
 		return x.Items
 	}
@@ -76,9 +81,9 @@ var File_packet_mod_effect_proto protoreflect.FileDescriptor
 
 const file_packet_mod_effect_proto_rawDesc = "" +
 	"\n" +
-	"\x17packet/mod_effect.proto\x120mousetunnel.minecraft.protocol.packet.mod_effect\x1a\rnetease.proto\x1a\x14packet_options.proto\"i\n" +
-	"\tModEffect\x12U\n" +
-	"\x05Items\x18\x01 \x03(\v2?.mousetunnel.minecraft.protocol.netease.MobEffectV2UnknownEntryR\x05Items:\x05\xc0\xc8\x05\xe6\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x17packet/mod_effect.proto\x120mousetunnel.minecraft.protocol.packet.mod_effect\x1a\feffect.proto\x1a\x14packet_options.proto\"_\n" +
+	"\tModEffect\x12K\n" +
+	"\x05Items\x18\x01 \x03(\v25.mousetunnel.minecraft.protocol.effect.MobEffectEntryR\x05Items:\x05\xc0\xc8\x05\xe6\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_mod_effect_proto_rawDescOnce sync.Once
@@ -94,11 +99,11 @@ func file_packet_mod_effect_proto_rawDescGZIP() []byte {
 
 var file_packet_mod_effect_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_mod_effect_proto_goTypes = []any{
-	(*ModEffect)(nil),                        // 0: mousetunnel.minecraft.protocol.packet.mod_effect.ModEffect
-	(*protocol.MobEffectV2UnknownEntry)(nil), // 1: mousetunnel.minecraft.protocol.netease.MobEffectV2UnknownEntry
+	(*ModEffect)(nil),               // 0: mousetunnel.minecraft.protocol.packet.mod_effect.ModEffect
+	(*protocol.MobEffectEntry)(nil), // 1: mousetunnel.minecraft.protocol.effect.MobEffectEntry
 }
 var file_packet_mod_effect_proto_depIdxs = []int32{
-	1, // 0: mousetunnel.minecraft.protocol.packet.mod_effect.ModEffect.Items:type_name -> mousetunnel.minecraft.protocol.netease.MobEffectV2UnknownEntry
+	1, // 0: mousetunnel.minecraft.protocol.packet.mod_effect.ModEffect.Items:type_name -> mousetunnel.minecraft.protocol.effect.MobEffectEntry
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

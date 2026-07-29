@@ -591,42 +591,42 @@ type PlayerAuthInput struct {
 	RawMoveVector *mgl32.Vec2 `protobuf:"bytes,21,opt,name=RawMoveVector,proto3" json:"RawMoveVector,omitempty"`
 	// PlayerRotationToCamera 是网易额外的玩家相对相机旋转。
 	//
-	// PlayerRotationToCamera is the extra NetEase player rotation relative to the camera.
+	// PlayerRotationToCamera is the extra Netease player rotation relative to the camera.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: mgl32.Vec2
 	PlayerRotationToCamera *mgl32.Vec2 `protobuf:"bytes,22,opt,name=PlayerRotationToCamera,proto3" json:"PlayerRotationToCamera,omitempty"`
 	// CameraDeparted 是网易额外的相机分离标志。
 	//
-	// CameraDeparted is the extra NetEase camera departed flag.
+	// CameraDeparted is the extra Netease camera departed flag.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	CameraDeparted bool `protobuf:"varint,23,opt,name=CameraDeparted,proto3" json:"CameraDeparted,omitempty"`
 	// ReadyPosDeltaDirty 是网易额外的准备位置增量脏标志。
 	//
-	// ReadyPosDeltaDirty is the extra NetEase ready position delta dirty flag.
+	// ReadyPosDeltaDirty is the extra Netease ready position delta dirty flag.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	ReadyPosDeltaDirty bool `protobuf:"varint,24,opt,name=ReadyPosDeltaDirty,proto3" json:"ReadyPosDeltaDirty,omitempty"`
 	// ThirdPersonPerspective 是网易额外的第三人称视角标志。
 	//
-	// ThirdPersonPerspective is the extra NetEase third-person perspective flag.
+	// ThirdPersonPerspective is the extra Netease third-person perspective flag.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	ThirdPersonPerspective bool `protobuf:"varint,25,opt,name=ThirdPersonPerspective,proto3" json:"ThirdPersonPerspective,omitempty"`
-	// NetEaseUnknown1 是网易额外的玩家认证输入字段。
+	// NeteaseUnknown1 是网易额外的玩家认证输入字段。
 	//
-	// NetEaseUnknown1 is an extra NetEase player auth input field.
+	// NeteaseUnknown1 is an extra Netease player auth input field.
 	//
-	// Added: NetEase.
-	NetEaseUnknown1 bool `protobuf:"varint,26,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是网易额外的玩家认证输入字段，按 ByteFloat 编码。
+	// Added: Netease.
+	NeteaseUnknown1 bool `protobuf:"varint,26,opt,name=NeteaseUnknown1,proto3" json:"NeteaseUnknown1,omitempty"`
+	// NeteaseUnknown2 是网易额外的玩家认证输入字段，按 ByteFloat 编码。
 	//
-	// NetEaseUnknown2 is an extra NetEase player auth input field encoded as ByteFloat.
+	// NeteaseUnknown2 is an extra Netease player auth input field encoded as ByteFloat.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: float32
-	NetEaseUnknown2 float32 `protobuf:"fixed32,27,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
+	NeteaseUnknown2 float32 `protobuf:"fixed32,27,opt,name=NeteaseUnknown2,proto3" json:"NeteaseUnknown2,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -836,16 +836,16 @@ func (x *PlayerAuthInput) GetThirdPersonPerspective() bool {
 	return false
 }
 
-func (x *PlayerAuthInput) GetNetEaseUnknown1() bool {
+func (x *PlayerAuthInput) GetNeteaseUnknown1() bool {
 	if x != nil {
-		return x.NetEaseUnknown1
+		return x.NeteaseUnknown1
 	}
 	return false
 }
 
-func (x *PlayerAuthInput) GetNetEaseUnknown2() float32 {
+func (x *PlayerAuthInput) GetNeteaseUnknown2() float32 {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.NeteaseUnknown2
 	}
 	return 0
 }
@@ -884,8 +884,8 @@ const file_packet_player_auth_input_proto_rawDesc = "" +
 	"\x0eCameraDeparted\x18\x17 \x01(\bR\x0eCameraDeparted\x12.\n" +
 	"\x12ReadyPosDeltaDirty\x18\x18 \x01(\bR\x12ReadyPosDeltaDirty\x126\n" +
 	"\x16ThirdPersonPerspective\x18\x19 \x01(\bR\x16ThirdPersonPerspective\x12(\n" +
-	"\x0fNetEaseUnknown1\x18\x1a \x01(\bR\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\x1b \x01(\x02R\x0fNetEaseUnknown2:\x05\xc0\xc8\x05\x90\x01*\x94\x0e\n" +
+	"\x0fNeteaseUnknown1\x18\x1a \x01(\bR\x0fNeteaseUnknown1\x12(\n" +
+	"\x0fNeteaseUnknown2\x18\x1b \x01(\x02R\x0fNeteaseUnknown2:\x05\xc0\xc8\x05\x90\x01*\x94\x0e\n" +
 	"\rInputFlagEnum\x12\x13\n" +
 	"\x0fInputFlagAscend\x10\x00\x12\x14\n" +
 	"\x10InputFlagDescend\x10\x01\x12\x16\n" +

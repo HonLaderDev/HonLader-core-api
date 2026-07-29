@@ -70,23 +70,23 @@ message MoveActorDelta {
   .mousetunnel.minecraft.protocol.mgl32.Vec3 Rotation = 4;
   // FloatDeltaPosition 是网易额外的移动增量数据，按 ByteFloat 编码。
   //
-  // FloatDeltaPosition is extra NetEase movement delta data encoded as ByteFloat.
+  // FloatDeltaPosition is extra Netease movement delta data encoded as ByteFloat.
   //
-  // Added: NetEase.
+  // Added: Netease.
   // Go type: mgl32.Vec3
   .mousetunnel.minecraft.protocol.mgl32.Vec3 FloatDeltaPosition = 5;
   // UintDeltaPosition 是网易额外的移动增量数据。
   //
-  // UintDeltaPosition is extra NetEase movement delta data.
+  // UintDeltaPosition is extra Netease movement delta data.
   //
-  // Added: NetEase.
+  // Added: Netease.
   // Go type: [3]uint16
   repeated uint32 UintDeltaPosition = 6;
   // Quat 是网易额外的移动旋转数据。
   //
-  // Quat is extra NetEase movement rotation data.
+  // Quat is extra Netease movement rotation data.
   //
-  // Added: NetEase.
+  // Added: Netease.
   uint32 Quat = 7;
 }
 

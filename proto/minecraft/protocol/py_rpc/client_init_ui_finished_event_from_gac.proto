@@ -8,7 +8,7 @@ import "py_rpc/empty_payload.proto";
 // ClientInitUIFinishedEventFromGac 在网易 GAC 客户端 UI 初始化完成后发送。
 // 反编译客户端调用点无参数。
 //
-// ClientInitUIFinishedEventFromGac is sent after the NetEase GAC client UI has
+// ClientInitUIFinishedEventFromGac is sent after the Netease GAC client UI has
 // finished initialising. Decompiled client call sites pass no arguments.
 message ClientInitUIFinishedEventFromGac {
   .mousetunnel.minecraft.protocol.py_rpc.empty_payload.EmptyPayload EmptyPayload = 1;

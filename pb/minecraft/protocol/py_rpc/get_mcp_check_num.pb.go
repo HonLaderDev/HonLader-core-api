@@ -23,7 +23,7 @@ const (
 
 // GetMCPCheckNum 是网易登录流程中的 MCP check-number 挑战请求。
 //
-// GetMCPCheckNum is one of the NetEase login challenges.
+// GetMCPCheckNum is one of the Netease login challenges.
 type GetMCPCheckNum struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// MCPHex 是服务器发送的动态 MCP 字节码十六进制字符串。

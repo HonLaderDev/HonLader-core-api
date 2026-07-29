@@ -23,13 +23,23 @@ const (
 
 // ClientLocalReplayOperations 是网易本地回放操作数据包。
 //
-// ClientLocalReplayOperations is a NetEase local replay operations packet.
+// ClientLocalReplayOperations is a Netease local replay operations packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ClientLocalReplayOperations struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1      uint32                 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
-	Unknown2      string                 `protobuf:"bytes,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unknown1 是网易本地回放操作的未知 varuint32 值。
+	//
+	// Unknown1 is an unknown varuint32 value for Netease local replay operations.
+	//
+	// Added: Netease.
+	Unknown1 uint32 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	// Unknown2 是网易本地回放操作的未知字符串载荷。
+	//
+	// Unknown2 is an unknown string payload for Netease local replay operations.
+	//
+	// Added: Netease.
+	Unknown2      string `protobuf:"bytes,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

@@ -15,7 +15,7 @@ message InitInformationMapStringString {
 
 // InitInformation 同步网易成就树和玩家成就进度信息。
 //
-// InitInformation synchronises the NetEase achievement tree and player progress.
+// InitInformation synchronises the Netease achievement tree and player progress.
 message InitInformation {
   .mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.achievement.basic.Basic Basic = 1;
   // AllNodeInformation 保存全部成就节点信息。

@@ -13,9 +13,9 @@ message PlayerExitRoom {
   .mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.basic.Basic Basic = 1;
   // UID 保存离开房间的网易 UID 列表。
   //
-  // UID stores the list of NetEase UIDs that left the room.
-  // Go type: []NetEaseUserUID
-  repeated .mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUID UID = 2;
+  // UID stores the list of Netease UIDs that left the room.
+  // Go type: []NeteaseUserUID
+  repeated .mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUID UID = 2;
   // ExitPlayerID 是退出房间的玩家运行时 ID。
   //
   // ExitPlayerID is the runtime ID of the player that left the room.

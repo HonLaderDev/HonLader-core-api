@@ -125,7 +125,9 @@ const (
 	DataStorePropertyTypeEnum_DataStorePropertyTypeNone   DataStorePropertyTypeEnum = 0
 	DataStorePropertyTypeEnum_DataStorePropertyTypeBool   DataStorePropertyTypeEnum = 1
 	DataStorePropertyTypeEnum_DataStorePropertyTypeInt64  DataStorePropertyTypeEnum = 2
+	DataStorePropertyTypeEnum_DataStorePropertyTypeDouble DataStorePropertyTypeEnum = 3
 	DataStorePropertyTypeEnum_DataStorePropertyTypeString DataStorePropertyTypeEnum = 4
+	DataStorePropertyTypeEnum_DataStorePropertyTypeList   DataStorePropertyTypeEnum = 5
 	DataStorePropertyTypeEnum_DataStorePropertyTypeMap    DataStorePropertyTypeEnum = 6
 )
 
@@ -135,14 +137,18 @@ var (
 		0: "DataStorePropertyTypeNone",
 		1: "DataStorePropertyTypeBool",
 		2: "DataStorePropertyTypeInt64",
+		3: "DataStorePropertyTypeDouble",
 		4: "DataStorePropertyTypeString",
+		5: "DataStorePropertyTypeList",
 		6: "DataStorePropertyTypeMap",
 	}
 	DataStorePropertyTypeEnum_value = map[string]int32{
 		"DataStorePropertyTypeNone":   0,
 		"DataStorePropertyTypeBool":   1,
 		"DataStorePropertyTypeInt64":  2,
+		"DataStorePropertyTypeDouble": 3,
 		"DataStorePropertyTypeString": 4,
+		"DataStorePropertyTypeList":   5,
 		"DataStorePropertyTypeMap":    6,
 	}
 )
@@ -451,19 +457,29 @@ type DataStorePropertyValue struct {
 	//
 	// Added: v1.26.10
 	Int64Value int64 `protobuf:"varint,3,opt,name=Int64Value,proto3" json:"Int64Value,omitempty"`
+	// DoubleValue 是 Type 为 DataStorePropertyTypeDouble 时的值。
+	//
+	// DoubleValue is the value if Type is DataStorePropertyTypeDouble.
+	// Go type: float64
+	DoubleValue float64 `protobuf:"fixed64,4,opt,name=DoubleValue,proto3" json:"DoubleValue,omitempty"`
 	// StringValue 是 Type 为 DataStorePropertyTypeString 时的值。
 	//
 	// StringValue is the value if Type is DataStorePropertyTypeString.
 	//
 	// Added: v1.26.10
-	StringValue string `protobuf:"bytes,4,opt,name=StringValue,proto3" json:"StringValue,omitempty"`
+	StringValue string `protobuf:"bytes,5,opt,name=StringValue,proto3" json:"StringValue,omitempty"`
+	// ListValue 是 Type 为 DataStorePropertyTypeList 时的值。
+	//
+	// ListValue is the value if Type is DataStorePropertyTypeList.
+	// Go type: []DataStorePropertyValue
+	ListValue []*DataStorePropertyValue `protobuf:"bytes,6,rep,name=ListValue,proto3" json:"ListValue,omitempty"`
 	// MapValue 是 Type 为 DataStorePropertyTypeMap 时的值。
 	//
 	// MapValue is the value if Type is DataStorePropertyTypeMap.
 	//
 	// Added: v1.26.10
 	// Go type: []DataStoreMapEntry
-	MapValue      []*DataStoreMapEntry `protobuf:"bytes,5,rep,name=MapValue,proto3" json:"MapValue,omitempty"`
+	MapValue      []*DataStoreMapEntry `protobuf:"bytes,7,rep,name=MapValue,proto3" json:"MapValue,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -519,11 +535,25 @@ func (x *DataStorePropertyValue) GetInt64Value() int64 {
 	return 0
 }
 
+func (x *DataStorePropertyValue) GetDoubleValue() float64 {
+	if x != nil {
+		return x.DoubleValue
+	}
+	return 0
+}
+
 func (x *DataStorePropertyValue) GetStringValue() string {
 	if x != nil {
 		return x.StringValue
 	}
 	return ""
+}
+
+func (x *DataStorePropertyValue) GetListValue() []*DataStorePropertyValue {
+	if x != nil {
+		return x.ListValue
+	}
+	return nil
 }
 
 func (x *DataStorePropertyValue) GetMapValue() []*DataStoreMapEntry {
@@ -768,15 +798,17 @@ const file_data_store_proto_rawDesc = "" +
 	"\tBoolValue\x18\x06 \x01(\bR\tBoolValue\x12 \n" +
 	"\vStringValue\x18\a \x01(\tR\vStringValue\x120\n" +
 	"\x13PropertyUpdateCount\x18\b \x01(\rR\x13PropertyUpdateCount\x12(\n" +
-	"\x0fPathUpdateCount\x18\t \x01(\rR\x0fPathUpdateCount\"\xe6\x01\n" +
+	"\x0fPathUpdateCount\x18\t \x01(\rR\x0fPathUpdateCount\"\xe9\x02\n" +
 	"\x16DataStorePropertyValue\x12\x12\n" +
 	"\x04Type\x18\x01 \x01(\x05R\x04Type\x12\x1c\n" +
 	"\tBoolValue\x18\x02 \x01(\bR\tBoolValue\x12\x1e\n" +
 	"\n" +
 	"Int64Value\x18\x03 \x01(\x03R\n" +
 	"Int64Value\x12 \n" +
-	"\vStringValue\x18\x04 \x01(\tR\vStringValue\x12X\n" +
-	"\bMapValue\x18\x05 \x03(\v2<.mousetunnel.minecraft.protocol.data_store.DataStoreMapEntryR\bMapValue\"~\n" +
+	"\vDoubleValue\x18\x04 \x01(\x01R\vDoubleValue\x12 \n" +
+	"\vStringValue\x18\x05 \x01(\tR\vStringValue\x12_\n" +
+	"\tListValue\x18\x06 \x03(\v2A.mousetunnel.minecraft.protocol.data_store.DataStorePropertyValueR\tListValue\x12X\n" +
+	"\bMapValue\x18\a \x03(\v2<.mousetunnel.minecraft.protocol.data_store.DataStoreMapEntryR\bMapValue\"~\n" +
 	"\x11DataStoreMapEntry\x12\x10\n" +
 	"\x03Key\x18\x01 \x01(\tR\x03Key\x12W\n" +
 	"\x05Value\x18\x02 \x01(\v2A.mousetunnel.minecraft.protocol.data_store.DataStorePropertyValueR\x05Value\"\xd4\x01\n" +
@@ -794,12 +826,14 @@ const file_data_store_proto_rawDesc = "" +
 	"\x14DataStoreControlEnum\x12\x1a\n" +
 	"\x16DataStoreControlDouble\x10\x00\x12\x1b\n" +
 	"\x17DataStoreControlBoolean\x10\x01\x12\x1a\n" +
-	"\x16DataStoreControlString\x10\x02*\xb8\x01\n" +
+	"\x16DataStoreControlString\x10\x02*\xf8\x01\n" +
 	"\x19DataStorePropertyTypeEnum\x12\x1d\n" +
 	"\x19DataStorePropertyTypeNone\x10\x00\x12\x1d\n" +
 	"\x19DataStorePropertyTypeBool\x10\x01\x12\x1e\n" +
 	"\x1aDataStorePropertyTypeInt64\x10\x02\x12\x1f\n" +
-	"\x1bDataStorePropertyTypeString\x10\x04\x12\x1c\n" +
+	"\x1bDataStorePropertyTypeDouble\x10\x03\x12\x1f\n" +
+	"\x1bDataStorePropertyTypeString\x10\x04\x12\x1d\n" +
+	"\x19DataStorePropertyTypeList\x10\x05\x12\x1c\n" +
 	"\x18DataStorePropertyTypeMap\x10\x06BIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
 
 var (
@@ -831,14 +865,15 @@ var file_data_store_proto_depIdxs = []int32{
 	4, // 0: mousetunnel.minecraft.protocol.data_store.DataStoreChangeEntry.Update:type_name -> mousetunnel.minecraft.protocol.data_store.DataStoreUpdate
 	7, // 1: mousetunnel.minecraft.protocol.data_store.DataStoreChangeEntry.Change:type_name -> mousetunnel.minecraft.protocol.data_store.DataStoreChange
 	8, // 2: mousetunnel.minecraft.protocol.data_store.DataStoreChangeEntry.Removal:type_name -> mousetunnel.minecraft.protocol.data_store.DataStoreRemoval
-	6, // 3: mousetunnel.minecraft.protocol.data_store.DataStorePropertyValue.MapValue:type_name -> mousetunnel.minecraft.protocol.data_store.DataStoreMapEntry
-	5, // 4: mousetunnel.minecraft.protocol.data_store.DataStoreMapEntry.Value:type_name -> mousetunnel.minecraft.protocol.data_store.DataStorePropertyValue
-	5, // 5: mousetunnel.minecraft.protocol.data_store.DataStoreChange.NewValue:type_name -> mousetunnel.minecraft.protocol.data_store.DataStorePropertyValue
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	5, // 3: mousetunnel.minecraft.protocol.data_store.DataStorePropertyValue.ListValue:type_name -> mousetunnel.minecraft.protocol.data_store.DataStorePropertyValue
+	6, // 4: mousetunnel.minecraft.protocol.data_store.DataStorePropertyValue.MapValue:type_name -> mousetunnel.minecraft.protocol.data_store.DataStoreMapEntry
+	5, // 5: mousetunnel.minecraft.protocol.data_store.DataStoreMapEntry.Value:type_name -> mousetunnel.minecraft.protocol.data_store.DataStorePropertyValue
+	5, // 6: mousetunnel.minecraft.protocol.data_store.DataStoreChange.NewValue:type_name -> mousetunnel.minecraft.protocol.data_store.DataStorePropertyValue
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_data_store_proto_init() }

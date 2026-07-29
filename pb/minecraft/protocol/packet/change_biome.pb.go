@@ -23,9 +23,9 @@ const (
 
 // ChangeBiome 是网易生物群系变更数据包。
 //
-// ChangeBiome is a NetEase biome change packet.
+// ChangeBiome is a Netease biome change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ChangeBiome struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// BiomeName 是要应用的生物群系名称。
@@ -34,22 +34,22 @@ type ChangeBiome struct {
 	BiomeName string `protobuf:"bytes,1,opt,name=BiomeName,proto3" json:"BiomeName,omitempty"`
 	// Value1 是网易生物群系变更数据中的第一个浮点值。
 	//
-	// Value1 is the first float value in the NetEase biome change data.
+	// Value1 is the first float value in the Netease biome change data.
 	// Go type: float32
 	Value1 float32 `protobuf:"fixed32,2,opt,name=Value1,proto3" json:"Value1,omitempty"`
 	// Value2 是网易生物群系变更数据中的第二个浮点值。
 	//
-	// Value2 is the second float value in the NetEase biome change data.
+	// Value2 is the second float value in the Netease biome change data.
 	// Go type: float32
 	Value2 float32 `protobuf:"fixed32,3,opt,name=Value2,proto3" json:"Value2,omitempty"`
 	// Value3 是网易生物群系变更数据中的第三个浮点值。
 	//
-	// Value3 is the third float value in the NetEase biome change data.
+	// Value3 is the third float value in the Netease biome change data.
 	// Go type: float32
 	Value3 float32 `protobuf:"fixed32,4,opt,name=Value3,proto3" json:"Value3,omitempty"`
 	// Value4 是网易生物群系变更数据中的第四个浮点值。
 	//
-	// Value4 is the fourth float value in the NetEase biome change data.
+	// Value4 is the fourth float value in the Netease biome change data.
 	// Go type: float32
 	Value4 float32 `protobuf:"fixed32,5,opt,name=Value4,proto3" json:"Value4,omitempty"`
 	// Enabled 表示该生物群系变更是否启用。

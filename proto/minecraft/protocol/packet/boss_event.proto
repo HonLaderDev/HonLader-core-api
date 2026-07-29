@@ -18,13 +18,22 @@ enum BossEventEnum {
 }
 
 enum BossEventColourEnum {
-  BossEventColourGrey = 0;
+  BossEventColourPink = 0;
   BossEventColourBlue = 1;
   BossEventColourRed = 2;
   BossEventColourGreen = 3;
   BossEventColourYellow = 4;
   BossEventColourPurple = 5;
-  BossEventColourWhite = 6;
+  BossEventColourRebeccaPurple = 6;
+  BossEventColourWhite = 7;
+}
+
+enum BossEventOverlayEnum {
+  BossEventOverlayProgress = 0;
+  BossEventOverlayNotched6 = 1;
+  BossEventOverlayNotched10 = 2;
+  BossEventOverlayNotched12 = 3;
+  BossEventOverlayNotched20 = 4;
 }
 
 // BossEvent 由服务器发送，用于在世界中触发特定的“Boss 事件”。
@@ -58,6 +67,8 @@ message BossEvent {
   // above.
   //
   // Added: v1.11.1
+  // Changed: v1.26.30, encoded as uint8.
+  // Go type: uint8
   uint32 EventType = 2;
   // PlayerUniqueID 是注册到或从 Boss 战注销的玩家唯一 ID。
   // 当 EventType 为 BossEventRegisterPlayer 或 BossEventUnregisterPlayer 时设置。
@@ -67,6 +78,7 @@ message BossEvent {
   // BossEventRegisterPlayer or BossEventUnregisterPlayer.
   //
   // Added: v1.11.1
+  // Changed: v1.26.30, always written.
   int64 PlayerUniqueID = 3;
   // BossBarTitle 是显示在 Boss 血条上方的标题。如果 BossEntityUniqueID
   // 与客户端实体唯一 ID 匹配，可设置它来使用不同标题。
@@ -76,6 +88,7 @@ message BossEvent {
   // unique ID.
   //
   // Added: v1.11.1
+  // Changed: v1.26.30, always written.
   string BossBarTitle = 4;
   // FilteredBossBarTitle 是移除了所有不当用语后的 BossBarTitle 过滤版本。
   // 如果该字段非空，且客户端启用了“过滤不当用语”设置，客户端会优先使用它而不是 BossBarTitle。
@@ -85,6 +98,7 @@ message BossEvent {
   // field is not empty and they have the "Filter Profanity" setting enabled.
   //
   // Added: v1.21.60
+  // Changed: v1.26.30, always written.
   string FilteredBossBarTitle = 5;
   // HealthPercentage 是 Boss 血条中显示的生命百分比（0.0-1.0）。
   // 如果 BossEntityUniqueID 与客户端实体唯一 ID 匹配，可以将 HealthPercentage 设置为特定值。
@@ -94,6 +108,7 @@ message BossEvent {
   // BossEntityUniqueID matches the client's entity unique ID.
   //
   // Added: v1.11.1
+  // Changed: v1.26.30, always written.
   // Go type: float32
   float HealthPercentage = 6;
   // ScreenDarkening 目前看起来没有实际效果。
@@ -101,6 +116,7 @@ message BossEvent {
   // ScreenDarkening currently seems not to do anything.
   //
   // Added: v1.11.1
+  // Removed: v1.26.30
   // Go type: uint16
   uint32 ScreenDarkening = 7;
   // Colour 是玩家订阅时显示的 Boss 血条颜色。只有 EventType 为 BossEventShow、
@@ -113,6 +129,8 @@ message BossEvent {
   // of 1.18 and can be any of the BossEventColour constants listed above.
   //
   // Added: v1.11.1
+  // Changed: v1.26.30, always written and encoded as uint8.
+  // Go type: uint8
   uint32 Colour = 8;
   // Overlay 是玩家订阅时显示在 Boss 血条上方的覆盖层。目前该字段不起作用。
   // 只有 EventType 为 BossEventShow、BossEventAppearanceProperties 或 BossEventTexture 时才会设置。
@@ -123,6 +141,8 @@ message BossEvent {
   // or BossEventTexture.
   //
   // Added: v1.11.1
+  // Changed: v1.26.30, always written and encoded as uint8.
+  // Go type: uint8
   uint32 Overlay = 9;
 }
 

@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.shears;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
+
+// ShearsDestroySpeedEntry 是网易 StartGame 扩展中的剪刀破坏速度条目。
+//
+// ShearsDestroySpeedEntry is a shears destroy speed entry used by the Netease StartGame extension.
+//
+// Added: Netease.
+message ShearsDestroySpeedEntry {
+  // BlockRuntimeID 是方块运行时 ID。
+  //
+  // BlockRuntimeID is the block runtime ID.
+  uint64 BlockRuntimeID = 1;
+  // DestroySpeed 是剪刀破坏该方块的速度。
+  //
+  // DestroySpeed is the shears destroy speed for the block.
+  // Go type: float32
+  float DestroySpeed = 2;
+}
+

@@ -283,20 +283,31 @@ func (x *StoreEntryPointInfo) GetStoreName() string {
 // Added: v1.26.10
 type PresenceInfo struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// ExperienceName 是在线状态数据中显示的体验名称。
+	// ExperienceName 是体验的可选名称。
 	//
-	// ExperienceName is the experience name shown in presence data.
-	//
-	// Added: v1.26.10
-	ExperienceName string `protobuf:"bytes,1,opt,name=ExperienceName,proto3" json:"ExperienceName,omitempty"`
-	// WorldName 是在线状态数据中显示的世界名称。
-	//
-	// WorldName is the world name shown in presence data.
+	// ExperienceName is the optional name of the experience.
 	//
 	// Added: v1.26.10
-	WorldName     string `protobuf:"bytes,2,opt,name=WorldName,proto3" json:"WorldName,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Changed: v1.26.30, encoded as Optional[string].
+	// Go type: Optional[string]
+	ExperienceName *Optional `protobuf:"bytes,1,opt,name=ExperienceName,proto3" json:"ExperienceName,omitempty"`
+	// WorldName 是世界的可选名称。
+	//
+	// WorldName is the optional name of the world.
+	//
+	// Added: v1.26.10
+	// Changed: v1.26.30, encoded as Optional[string].
+	// Go type: Optional[string]
+	WorldName *Optional `protobuf:"bytes,2,opt,name=WorldName,proto3" json:"WorldName,omitempty"`
+	// RichPresenceID 是覆盖客户端驱动 rich presence 的 ID。
+	//
+	// RichPresenceID is the rich presence ID overriding the client-driven
+	// rich presence.
+	//
+	// Added: v1.26.30
+	RichPresenceID string `protobuf:"bytes,3,opt,name=RichPresenceID,proto3" json:"RichPresenceID,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *PresenceInfo) Reset() {
@@ -329,16 +340,23 @@ func (*PresenceInfo) Descriptor() ([]byte, []int) {
 	return file_server_join_information_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *PresenceInfo) GetExperienceName() string {
+func (x *PresenceInfo) GetExperienceName() *Optional {
 	if x != nil {
 		return x.ExperienceName
 	}
-	return ""
+	return nil
 }
 
-func (x *PresenceInfo) GetWorldName() string {
+func (x *PresenceInfo) GetWorldName() *Optional {
 	if x != nil {
 		return x.WorldName
+	}
+	return nil
+}
+
+func (x *PresenceInfo) GetRichPresenceID() string {
+	if x != nil {
+		return x.RichPresenceID
 	}
 	return ""
 }
@@ -446,10 +464,11 @@ const file_server_join_information_proto_rawDesc = "" +
 	"\bServerID\x18\v \x01(\tR\bServerID\"M\n" +
 	"\x13StoreEntryPointInfo\x12\x18\n" +
 	"\aStoreID\x18\x01 \x01(\tR\aStoreID\x12\x1c\n" +
-	"\tStoreName\x18\x02 \x01(\tR\tStoreName\"T\n" +
-	"\fPresenceInfo\x12&\n" +
-	"\x0eExperienceName\x18\x01 \x01(\tR\x0eExperienceName\x12\x1c\n" +
-	"\tWorldName\x18\x02 \x01(\tR\tWorldName\"\x99\x02\n" +
+	"\tStoreName\x18\x02 \x01(\tR\tStoreName\"\xd0\x01\n" +
+	"\fPresenceInfo\x12P\n" +
+	"\x0eExperienceName\x18\x01 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x0eExperienceName\x12F\n" +
+	"\tWorldName\x18\x02 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\tWorldName\x12&\n" +
+	"\x0eRichPresenceID\x18\x03 \x01(\tR\x0eRichPresenceID\"\x99\x02\n" +
 	"\x15ServerJoinInformation\x12V\n" +
 	"\x11GatheringJoinInfo\x18\x01 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x11GatheringJoinInfo\x12Z\n" +
 	"\x13StoreEntryPointInfo\x18\x02 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x13StoreEntryPointInfo\x12L\n" +
@@ -476,14 +495,16 @@ var file_server_join_information_proto_goTypes = []any{
 	(*Optional)(nil),              // 4: mousetunnel.minecraft.protocol.Optional
 }
 var file_server_join_information_proto_depIdxs = []int32{
-	4, // 0: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation.GatheringJoinInfo:type_name -> mousetunnel.minecraft.protocol.Optional
-	4, // 1: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation.StoreEntryPointInfo:type_name -> mousetunnel.minecraft.protocol.Optional
-	4, // 2: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation.PresenceInfo:type_name -> mousetunnel.minecraft.protocol.Optional
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	4, // 0: mousetunnel.minecraft.protocol.server_join_information.PresenceInfo.ExperienceName:type_name -> mousetunnel.minecraft.protocol.Optional
+	4, // 1: mousetunnel.minecraft.protocol.server_join_information.PresenceInfo.WorldName:type_name -> mousetunnel.minecraft.protocol.Optional
+	4, // 2: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation.GatheringJoinInfo:type_name -> mousetunnel.minecraft.protocol.Optional
+	4, // 3: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation.StoreEntryPointInfo:type_name -> mousetunnel.minecraft.protocol.Optional
+	4, // 4: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation.PresenceInfo:type_name -> mousetunnel.minecraft.protocol.Optional
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_server_join_information_proto_init() }

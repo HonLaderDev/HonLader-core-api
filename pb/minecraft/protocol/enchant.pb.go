@@ -166,13 +166,13 @@ type ItemEnchantments struct {
 	// Added: v1.16
 	// Go type: [3][]EnchantmentInstance
 	Enchantments []*EnchantmentInstance `protobuf:"bytes,2,rep,name=Enchantments,proto3" json:"Enchantments,omitempty"`
-	// NetEaseUnknown 是网易额外的附魔数据。
+	// NeteaseUnknown 是网易额外的附魔数据。
 	//
-	// NetEaseUnknown is extra NetEase enchantment data.
+	// NeteaseUnknown is extra Netease enchantment data.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: byte
-	NetEaseUnknown uint32 `protobuf:"varint,3,opt,name=NetEaseUnknown,proto3" json:"NetEaseUnknown,omitempty"`
+	NeteaseUnknown uint32 `protobuf:"varint,3,opt,name=NeteaseUnknown,proto3" json:"NeteaseUnknown,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -221,9 +221,9 @@ func (x *ItemEnchantments) GetEnchantments() []*EnchantmentInstance {
 	return nil
 }
 
-func (x *ItemEnchantments) GetNetEaseUnknown() uint32 {
+func (x *ItemEnchantments) GetNeteaseUnknown() uint32 {
 	if x != nil {
-		return x.NetEaseUnknown
+		return x.NeteaseUnknown
 	}
 	return 0
 }
@@ -252,9 +252,9 @@ type EnchantmentInstance struct {
 	Level uint32 `protobuf:"varint,2,opt,name=Level,proto3" json:"Level,omitempty"`
 	// ModEnchant 是网易额外的附魔数据。
 	//
-	// ModEnchant is extra NetEase enchantment data.
+	// ModEnchant is extra Netease enchantment data.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	ModEnchant    string `protobuf:"bytes,3,opt,name=ModEnchant,proto3" json:"ModEnchant,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -324,7 +324,7 @@ const file_enchant_proto_rawDesc = "" +
 	"\x10ItemEnchantments\x12\x12\n" +
 	"\x04Slot\x18\x01 \x01(\x05R\x04Slot\x12_\n" +
 	"\fEnchantments\x18\x02 \x03(\v2;.mousetunnel.minecraft.protocol.enchant.EnchantmentInstanceR\fEnchantments\x12&\n" +
-	"\x0eNetEaseUnknown\x18\x03 \x01(\rR\x0eNetEaseUnknown\"_\n" +
+	"\x0eNeteaseUnknown\x18\x03 \x01(\rR\x0eNeteaseUnknown\"_\n" +
 	"\x13EnchantmentInstance\x12\x12\n" +
 	"\x04Type\x18\x01 \x01(\rR\x04Type\x12\x14\n" +
 	"\x05Level\x18\x02 \x01(\rR\x05Level\x12\x1e\n" +

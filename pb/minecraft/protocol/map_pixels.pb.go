@@ -25,8 +25,8 @@ type MapPixelsTypeEnum int32
 
 const (
 	MapPixelsTypeEnum_MAPPIXELSTYPEENUM_UNSPECIFIED MapPixelsTypeEnum = 0
-	MapPixelsTypeEnum_MapPixelsTypeNetEaseUint8     MapPixelsTypeEnum = 1
-	MapPixelsTypeEnum_MapPixelsTypeNetEaseUint16    MapPixelsTypeEnum = 2
+	MapPixelsTypeEnum_MapPixelsTypeNeteaseUint8     MapPixelsTypeEnum = 1
+	MapPixelsTypeEnum_MapPixelsTypeNeteaseUint16    MapPixelsTypeEnum = 2
 	MapPixelsTypeEnum_MapPixelsTypeStandard         MapPixelsTypeEnum = 3
 )
 
@@ -34,14 +34,14 @@ const (
 var (
 	MapPixelsTypeEnum_name = map[int32]string{
 		0: "MAPPIXELSTYPEENUM_UNSPECIFIED",
-		1: "MapPixelsTypeNetEaseUint8",
-		2: "MapPixelsTypeNetEaseUint16",
+		1: "MapPixelsTypeNeteaseUint8",
+		2: "MapPixelsTypeNeteaseUint16",
 		3: "MapPixelsTypeStandard",
 	}
 	MapPixelsTypeEnum_value = map[string]int32{
 		"MAPPIXELSTYPEENUM_UNSPECIFIED": 0,
-		"MapPixelsTypeNetEaseUint8":     1,
-		"MapPixelsTypeNetEaseUint16":    2,
+		"MapPixelsTypeNeteaseUint8":     1,
+		"MapPixelsTypeNeteaseUint16":    2,
 		"MapPixelsTypeStandard":         3,
 	}
 )
@@ -75,9 +75,9 @@ func (MapPixelsTypeEnum) EnumDescriptor() ([]byte, []int) {
 
 // Uint8ColorMap 是网易 uint8 地图像素颜色映射。
 //
-// Uint8ColorMap is a NetEase uint8 map pixel colour mapping.
+// Uint8ColorMap is a Netease uint8 map pixel colour mapping.
 //
-// Added: NetEase.
+// Added: Netease.
 type Uint8ColorMap struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: color.RGBA
@@ -134,9 +134,9 @@ func (x *Uint8ColorMap) GetIndex() uint32 {
 
 // Uint8Pixels 是网易 uint8 索引地图像素数据。
 //
-// Uint8Pixels is NetEase uint8 indexed map pixel data.
+// Uint8Pixels is Netease uint8 indexed map pixel data.
 //
-// Added: NetEase.
+// Added: Netease.
 type Uint8Pixels struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: []uint8
@@ -193,9 +193,9 @@ func (x *Uint8Pixels) GetColorMap() []*Uint8ColorMap {
 
 // Uint16ColorMap 是网易 uint16 地图像素颜色映射。
 //
-// Uint16ColorMap is a NetEase uint16 map pixel colour mapping.
+// Uint16ColorMap is a Netease uint16 map pixel colour mapping.
 //
-// Added: NetEase.
+// Added: Netease.
 type Uint16ColorMap struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: color.RGBA
@@ -252,9 +252,9 @@ func (x *Uint16ColorMap) GetIndex() uint32 {
 
 // Uint16Pixels 是网易 uint16 索引地图像素数据。
 //
-// Uint16Pixels is NetEase uint16 indexed map pixel data.
+// Uint16Pixels is Netease uint16 indexed map pixel data.
 //
-// Added: NetEase.
+// Added: Netease.
 type Uint16Pixels struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: []uint16
@@ -313,7 +313,7 @@ func (x *Uint16Pixels) GetColorMap() []*Uint16ColorMap {
 //
 // StandardPixels is map pixel data using standard RGBA values.
 //
-// Added: NetEase.
+// Added: Netease.
 type StandardPixels struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: []color.RGBA
@@ -361,9 +361,9 @@ func (x *StandardPixels) GetPixels() [][]byte {
 
 // MapPixels 是网易使用的可选地图像素数据。
 //
-// MapPixels is optional map pixel data used by NetEase.
+// MapPixels is optional map pixel data used by Netease.
 //
-// Added: NetEase.
+// Added: Netease.
 type MapPixels struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	IsEmpty       bool                   `protobuf:"varint,1,opt,name=IsEmpty,proto3" json:"IsEmpty,omitempty"`
@@ -420,7 +420,7 @@ func (x *MapPixels) GetData() *MapPixelsData {
 //
 // MapPixelsData represents map pixel data.
 //
-// Added: NetEase.
+// Added: Netease.
 type MapPixelsData struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Type          int64                  `protobuf:"varint,1,opt,name=Type,proto3" json:"Type,omitempty"`
@@ -518,8 +518,8 @@ const file_map_pixels_proto_rawDesc = "" +
 	"\bStandard\x18\x04 \x01(\v29.mousetunnel.minecraft.protocol.map_pixels.StandardPixelsR\bStandard*\x90\x01\n" +
 	"\x11MapPixelsTypeEnum\x12!\n" +
 	"\x1dMAPPIXELSTYPEENUM_UNSPECIFIED\x10\x00\x12\x1d\n" +
-	"\x19MapPixelsTypeNetEaseUint8\x10\x01\x12\x1e\n" +
-	"\x1aMapPixelsTypeNetEaseUint16\x10\x02\x12\x19\n" +
+	"\x19MapPixelsTypeNeteaseUint8\x10\x01\x12\x1e\n" +
+	"\x1aMapPixelsTypeNeteaseUint16\x10\x02\x12\x19\n" +
 	"\x15MapPixelsTypeStandard\x10\x03BIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
 
 var (

@@ -17,9 +17,9 @@ message PlayerAddRoom {
   map<string, int64> DimID = 2;
   // UIDByRuntimeID 保存运行时 ID 到网易 UID 的映射。
   //
-  // UIDByRuntimeID stores the mapping from runtime ID to NetEase UID.
-  // Go type: map[RuntimeID]NetEaseUserUID
-  map<string, NetEaseUserUID> UIDByRuntimeID = 3;
+  // UIDByRuntimeID stores the mapping from runtime ID to Netease UID.
+  // Go type: map[RuntimeID]NeteaseUserUID
+  map<string, NeteaseUserUID> UIDByRuntimeID = 3;
   // PrefixInfo 保存运行时 ID 到前缀信息的映射。
   //
   // PrefixInfo stores the mapping from runtime ID to prefix information.
@@ -27,9 +27,9 @@ message PlayerAddRoom {
   map<string, PrefixInfo> PrefixInfo = 4;
   // UID 保存加入房间的网易 UID 列表。
   //
-  // UID stores the list of NetEase UIDs that joined the room.
-  // Go type: []NetEaseUserUID
-  repeated NetEaseUserUID UID = 5;
+  // UID stores the list of Netease UIDs that joined the room.
+  // Go type: []NeteaseUserUID
+  repeated NeteaseUserUID UID = 5;
 }
 
 // PrefixInfo 描述聊天扩展玩家前缀。
@@ -53,10 +53,10 @@ message RuntimeID {
   string Value = 1;
 }
 
-// NetEaseUserUID 描述网易我的世界账号 UID。
+// NeteaseUserUID 描述网易我的世界账号 UID。
 //
-// NetEaseUserUID describes a NetEase Minecraft account UID.
-message NetEaseUserUID {
+// NeteaseUserUID describes a Netease Minecraft account UID.
+message NeteaseUserUID {
   string Value = 1;
 }
 

@@ -212,7 +212,7 @@ message MaterialReducer {
 
 // DurabilityDataEntry 保存网易配方耐久范围。
 //
-// DurabilityDataEntry holds NetEase recipe durability bounds.
+// DurabilityDataEntry holds Netease recipe durability bounds.
 message DurabilityDataEntry {
   int32 MinDurability = 1;
   int32 MaxDurability = 2;

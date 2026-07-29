@@ -27,7 +27,7 @@ const (
 // 饰纹陶罐
 type DecoratedPot struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Should remove when NetEase support this block
+	// Should remove when Netease support this block
 	RandomizableBlockActor *general_actors.RandomizableBlockActor `protobuf:"bytes,1,opt,name=RandomizableBlockActor,proto3" json:"RandomizableBlockActor,omitempty"`
 	// TAG_List[TAG_Compound] (9[10]) = []
 	// Go type: []any

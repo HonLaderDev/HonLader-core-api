@@ -16,7 +16,7 @@ enum HeartBeatTypeEnum {
 
 // HeartBeat 是网易心跳 PyRpc 载荷。
 //
-// HeartBeat is a NetEase heartbeat PyRpc payload.
+// HeartBeat is a Netease heartbeat PyRpc payload.
 message HeartBeat {
   // Type 选择 Name 返回 C2SHeartBeat 还是 S2CHeartBeat。
   //
@@ -31,7 +31,7 @@ message HeartBeat {
 
 // HeartBeatContent 保存网易心跳数据。
 //
-// HeartBeatContent stores the NetEase heartbeat data.
+// HeartBeatContent stores the Netease heartbeat data.
 message HeartBeatContent {
   // Is64 是服务端请求的 64 位平台标记，客户端会回填实际检测结果。
   //
@@ -54,7 +54,7 @@ message HeartBeatContent {
   string Memcheck = 4;
   // T 是网易发送的心跳时间戳值。
   //
-  // T is the heartbeat timestamp value sent by NetEase.
+  // T is the heartbeat timestamp value sent by Netease.
   uint64 T = 5;
 }
 

@@ -7,11 +7,16 @@ import "packet_options.proto";
 
 // StoreBuySucc 是网易商店购买成功数据包。
 //
-// StoreBuySucc is a NetEase store purchase success packet.
+// StoreBuySucc is a Netease store purchase success packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message StoreBuySucc {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDStoreBuySucc;
+  // Data 是网易商店购买成功返回的原始载荷。
+  //
+  // Data is the raw payload returned for a Netease store purchase success.
+  //
+  // Added: Netease.
   // Go type: []byte
   bytes Data = 1;
 }

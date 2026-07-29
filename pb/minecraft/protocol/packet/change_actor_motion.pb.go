@@ -23,9 +23,9 @@ const (
 
 // ChangeActorMotion 是网易实体运动变更数据包。
 //
-// ChangeActorMotion is a NetEase actor motion change packet.
+// ChangeActorMotion is a Netease actor motion change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ChangeActorMotion struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ActorUniqueID 是要变更运动状态的实体唯一 ID。

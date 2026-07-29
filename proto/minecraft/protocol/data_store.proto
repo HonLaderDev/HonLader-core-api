@@ -19,7 +19,9 @@ enum DataStorePropertyTypeEnum {
   DataStorePropertyTypeNone = 0;
   DataStorePropertyTypeBool = 1;
   DataStorePropertyTypeInt64 = 2;
+  DataStorePropertyTypeDouble = 3;
   DataStorePropertyTypeString = 4;
+  DataStorePropertyTypeList = 5;
   DataStorePropertyTypeMap = 6;
 }
 
@@ -142,19 +144,29 @@ message DataStorePropertyValue {
   //
   // Added: v1.26.10
   int64 Int64Value = 3;
+  // DoubleValue 是 Type 为 DataStorePropertyTypeDouble 时的值。
+  //
+  // DoubleValue is the value if Type is DataStorePropertyTypeDouble.
+  // Go type: float64
+  double DoubleValue = 4;
   // StringValue 是 Type 为 DataStorePropertyTypeString 时的值。
   //
   // StringValue is the value if Type is DataStorePropertyTypeString.
   //
   // Added: v1.26.10
-  string StringValue = 4;
+  string StringValue = 5;
+  // ListValue 是 Type 为 DataStorePropertyTypeList 时的值。
+  //
+  // ListValue is the value if Type is DataStorePropertyTypeList.
+  // Go type: []DataStorePropertyValue
+  repeated DataStorePropertyValue ListValue = 6;
   // MapValue 是 Type 为 DataStorePropertyTypeMap 时的值。
   //
   // MapValue is the value if Type is DataStorePropertyTypeMap.
   //
   // Added: v1.26.10
   // Go type: []DataStoreMapEntry
-  repeated DataStoreMapEntry MapValue = 5;
+  repeated DataStoreMapEntry MapValue = 7;
 }
 
 // DataStoreMapEntry 表示数据存储映射属性中的键值对。

@@ -481,13 +481,22 @@ type StartGame struct {
 	//
 	// Added: v1.19.80
 	ExportedFromEditor bool `protobuf:"varint,19,opt,name=ExportedFromEditor,proto3" json:"ExportedFromEditor,omitempty"`
+	// ServerEditorConnectionPolicy 控制编辑器连接策略。
+	//
+	// ServerEditorConnectionPolicy controls the editor connection policy.
+	ServerEditorConnectionPolicy int32 `protobuf:"varint,20,opt,name=ServerEditorConnectionPolicy,proto3" json:"ServerEditorConnectionPolicy,omitempty"`
+	// AllowAnonymousBlockDropsInEditorWorlds 指定混合编辑器世界中是否允许匿名方块掉落。
+	//
+	// AllowAnonymousBlockDropsInEditorWorlds specifies if anonymous block
+	// drops are allowed in hybrid editor worlds.
+	AllowAnonymousBlockDropsInEditorWorlds bool `protobuf:"varint,21,opt,name=AllowAnonymousBlockDropsInEditorWorlds,proto3" json:"AllowAnonymousBlockDropsInEditorWorlds,omitempty"`
 	// DayCycleLockTime 是禁用日夜循环时锁定的时间。
 	//
 	// DayCycleLockTime is the time at which the day cycle was locked if the day cycle is disabled using the
 	// respective game rule. The client will maintain this time as long as the day cycle is disabled.
 	//
 	// Added: v1.11.1
-	DayCycleLockTime int32 `protobuf:"varint,20,opt,name=DayCycleLockTime,proto3" json:"DayCycleLockTime,omitempty"`
+	DayCycleLockTime int32 `protobuf:"varint,22,opt,name=DayCycleLockTime,proto3" json:"DayCycleLockTime,omitempty"`
 	// EducationEditionOffer 是 Minecraft: Education Edition 字段，用于指定世界所属的“region”。
 	//
 	// EducationEditionOffer is some Minecraft: Education Edition field that specifies what 'region' the world
@@ -495,21 +504,21 @@ type StartGame struct {
 	// The actual use of this field is unknown.
 	//
 	// Added: v1.13
-	EducationEditionOffer int32 `protobuf:"varint,21,opt,name=EducationEditionOffer,proto3" json:"EducationEditionOffer,omitempty"`
+	EducationEditionOffer int32 `protobuf:"varint,23,opt,name=EducationEditionOffer,proto3" json:"EducationEditionOffer,omitempty"`
 	// EducationFeaturesEnabled 指定世界是否启用教育版特性，例如教育版专属方块或实体。
 	//
 	// EducationFeaturesEnabled specifies if the world has education edition features enabled, such as the
 	// blocks or entities specific to education edition.
 	//
 	// Added: v1.11.1
-	EducationFeaturesEnabled bool `protobuf:"varint,22,opt,name=EducationFeaturesEnabled,proto3" json:"EducationFeaturesEnabled,omitempty"`
+	EducationFeaturesEnabled bool `protobuf:"varint,24,opt,name=EducationFeaturesEnabled,proto3" json:"EducationFeaturesEnabled,omitempty"`
 	// EducationProductID 是用于标识教育版服务器实例的 UUID，通常在教育版服务器之间保持唯一。
 	//
 	// EducationProductID is a UUID used to identify the education edition server instance. It is generally
 	// unique for education edition servers.
 	//
 	// Added: v1.16.0
-	EducationProductID string `protobuf:"bytes,23,opt,name=EducationProductID,proto3" json:"EducationProductID,omitempty"`
+	EducationProductID string `protobuf:"bytes,25,opt,name=EducationProductID,proto3" json:"EducationProductID,omitempty"`
 	// RainLevel 指定降雨强度。设为 0 时完全不下雨。
 	//
 	// RainLevel is the level specifying the intensity of the rain falling. When set to 0, no rain falls at
@@ -517,7 +526,7 @@ type StartGame struct {
 	//
 	// Added: v1.11.1
 	// Go type: float32
-	RainLevel float32 `protobuf:"fixed32,24,opt,name=RainLevel,proto3" json:"RainLevel,omitempty"`
+	RainLevel float32 `protobuf:"fixed32,26,opt,name=RainLevel,proto3" json:"RainLevel,omitempty"`
 	// LightningLevel 指定雷暴强度。它可独立于 RainLevel 设置。
 	//
 	// LightningLevel is the level specifying the intensity of the thunder. This may actually be set
@@ -525,26 +534,26 @@ type StartGame struct {
 	//
 	// Added: v1.11.1
 	// Go type: float32
-	LightningLevel float32 `protobuf:"fixed32,25,opt,name=LightningLevel,proto3" json:"LightningLevel,omitempty"`
+	LightningLevel float32 `protobuf:"fixed32,27,opt,name=LightningLevel,proto3" json:"LightningLevel,omitempty"`
 	// ConfirmedPlatformLockedContent 表示已确认的平台锁定内容。
 	//
 	// ConfirmedPlatformLockedContent indicates whether platform-locked content has been confirmed.
 	//
 	// Added: v1.9.0
-	ConfirmedPlatformLockedContent bool `protobuf:"varint,26,opt,name=ConfirmedPlatformLockedContent,proto3" json:"ConfirmedPlatformLockedContent,omitempty"`
+	ConfirmedPlatformLockedContent bool `protobuf:"varint,28,opt,name=ConfirmedPlatformLockedContent,proto3" json:"ConfirmedPlatformLockedContent,omitempty"`
 	// MultiPlayerGame 指定世界是否为多人游戏。服务器应始终将其设为 true。
 	//
 	// MultiPlayerGame specifies if the world is a multi-player game. This should always be set to true for
 	// servers.
 	//
 	// Added: v1.11.1
-	MultiPlayerGame bool `protobuf:"varint,27,opt,name=MultiPlayerGame,proto3" json:"MultiPlayerGame,omitempty"`
+	MultiPlayerGame bool `protobuf:"varint,29,opt,name=MultiPlayerGame,proto3" json:"MultiPlayerGame,omitempty"`
 	// LANBroadcastEnabled 指定世界是否预期启用 LAN 广播。
 	//
 	// LANBroadcastEnabled specifies if LAN broadcast was intended to be enabled for the world.
 	//
 	// Added: v1.11.1
-	LANBroadcastEnabled bool `protobuf:"varint,28,opt,name=LANBroadcastEnabled,proto3" json:"LANBroadcastEnabled,omitempty"`
+	LANBroadcastEnabled bool `protobuf:"varint,30,opt,name=LANBroadcastEnabled,proto3" json:"LANBroadcastEnabled,omitempty"`
 	// XBLBroadcastMode 是通过 Xbox Live 广播已加入游戏时使用的模式。
 	//
 	// XBLBroadcastMode is the mode used to broadcast the joined game across Xbox Live.
@@ -553,13 +562,13 @@ type StartGame struct {
 	// It only applies to worlds and has no effect on external servers.
 	//
 	// Added: v1.11.1
-	XBLBroadcastMode int32 `protobuf:"varint,29,opt,name=XBLBroadcastMode,proto3" json:"XBLBroadcastMode,omitempty"`
+	XBLBroadcastMode int32 `protobuf:"varint,31,opt,name=XBLBroadcastMode,proto3" json:"XBLBroadcastMode,omitempty"`
 	// PlatformBroadcastMode 是通过平台广播已加入游戏时使用的模式。
 	//
 	// PlatformBroadcastMode is the mode used to broadcast the joined game across the platform.
 	//
 	// Added: v1.11.1
-	PlatformBroadcastMode int32 `protobuf:"varint,30,opt,name=PlatformBroadcastMode,proto3" json:"PlatformBroadcastMode,omitempty"`
+	PlatformBroadcastMode int32 `protobuf:"varint,32,opt,name=PlatformBroadcastMode,proto3" json:"PlatformBroadcastMode,omitempty"`
 	// CommandsEnabled 指定是否为玩家启用命令。服务器建议始终设为 true。
 	//
 	// CommandsEnabled specifies if commands are enabled for the player. It is recommended to always set this
@@ -567,14 +576,14 @@ type StartGame struct {
 	// command.
 	//
 	// Added: v1.11.1
-	CommandsEnabled bool `protobuf:"varint,31,opt,name=CommandsEnabled,proto3" json:"CommandsEnabled,omitempty"`
+	CommandsEnabled bool `protobuf:"varint,33,opt,name=CommandsEnabled,proto3" json:"CommandsEnabled,omitempty"`
 	// TexturePackRequired 指定世界可能携带的材质包是否为必需，也就是客户端加入前必须下载。
 	//
 	// TexturePackRequired specifies if the texture pack the world might hold is required, meaning the client
 	// was forced to download it before joining.
 	//
 	// Added: v1.11.1
-	TexturePackRequired bool `protobuf:"varint,32,opt,name=TexturePackRequired,proto3" json:"TexturePackRequired,omitempty"`
+	TexturePackRequired bool `protobuf:"varint,34,opt,name=TexturePackRequired,proto3" json:"TexturePackRequired,omitempty"`
 	// GameRules 定义当前启用的游戏规则及其值。
 	//
 	// GameRules defines game rules currently active with their respective values. The value of these game
@@ -583,7 +592,7 @@ type StartGame struct {
 	//
 	// Added: v1.11.1, Changed: v1.17.0
 	// Go type: []protocol.GameRule
-	GameRules []*protocol.GameRule `protobuf:"bytes,33,rep,name=GameRules,proto3" json:"GameRules,omitempty"`
+	GameRules []*protocol.GameRule `protobuf:"bytes,35,rep,name=GameRules,proto3" json:"GameRules,omitempty"`
 	// Experiments 保存玩家出生世界中启用或禁用的实验性功能列表。
 	//
 	// Experiments holds a list of experiments that are either enabled or disabled in the world that the
@@ -591,21 +600,21 @@ type StartGame struct {
 	//
 	// Added: v1.16.100
 	// Go type: []protocol.ExperimentData
-	Experiments []*protocol.ExperimentData `protobuf:"bytes,34,rep,name=Experiments,proto3" json:"Experiments,omitempty"`
+	Experiments []*protocol.ExperimentData `protobuf:"bytes,36,rep,name=Experiments,proto3" json:"Experiments,omitempty"`
 	// ExperimentsPreviouslyToggled 指定该世界此前是否切换过任何实验性功能。
 	//
 	// ExperimentsPreviouslyToggled specifies if any experiments were previously toggled in this world. It is
 	// probably used for some kind of metrics.
 	//
 	// Added: v1.16.100
-	ExperimentsPreviouslyToggled bool `protobuf:"varint,35,opt,name=ExperimentsPreviouslyToggled,proto3" json:"ExperimentsPreviouslyToggled,omitempty"`
+	ExperimentsPreviouslyToggled bool `protobuf:"varint,37,opt,name=ExperimentsPreviouslyToggled,proto3" json:"ExperimentsPreviouslyToggled,omitempty"`
 	// BonusChestEnabled 指定世界生成时是否启用奖励箱设置。它不会影响客户端。
 	//
 	// BonusChestEnabled specifies if the world had the bonus map setting enabled when generating it. It does
 	// not have any effect client-side.
 	//
 	// Added: v1.11.1
-	BonusChestEnabled bool `protobuf:"varint,36,opt,name=BonusChestEnabled,proto3" json:"BonusChestEnabled,omitempty"`
+	BonusChestEnabled bool `protobuf:"varint,38,opt,name=BonusChestEnabled,proto3" json:"BonusChestEnabled,omitempty"`
 	// StartWithMapEnabled 指定世界是否启用初始地图设置，也就是每个加入的玩家会获得地图。
 	//
 	// StartWithMapEnabled specifies if the world has the start with map setting enabled, meaning each joining
@@ -613,45 +622,45 @@ type StartGame struct {
 	// own accord if this is set to true.
 	//
 	// Added: v1.11.1
-	StartWithMapEnabled bool `protobuf:"varint,37,opt,name=StartWithMapEnabled,proto3" json:"StartWithMapEnabled,omitempty"`
+	StartWithMapEnabled bool `protobuf:"varint,39,opt,name=StartWithMapEnabled,proto3" json:"StartWithMapEnabled,omitempty"`
 	// TrustPlayers 指定旧版世界中玩家是否应被信任并拥有类似管理员的能力。
 	//
 	// TrustPlayers specifies if players should be trusted with operator-like abilities in legacy worlds.
 	//
 	// Added: v1.11.1, Removed: v1.9.0
-	TrustPlayers bool `protobuf:"varint,38,opt,name=TrustPlayers,proto3" json:"TrustPlayers,omitempty"`
+	TrustPlayers bool `protobuf:"varint,40,opt,name=TrustPlayers,proto3" json:"TrustPlayers,omitempty"`
 	// PlayerPermissions 是玩家权限等级，取值为 0-3。
 	//
 	// PlayerPermissions is the permission level of the player. It is a value from 0-3, with 0 being visitor,
 	// 1 being member, 2 being operator and 3 being custom.
 	//
 	// Added: v1.11.1
-	PlayerPermissions int32 `protobuf:"varint,39,opt,name=PlayerPermissions,proto3" json:"PlayerPermissions,omitempty"`
+	PlayerPermissions int32 `protobuf:"varint,41,opt,name=PlayerPermissions,proto3" json:"PlayerPermissions,omitempty"`
 	// GamePublish 是广播模式拆分前使用的旧版游戏发布设置。
 	//
 	// GamePublish is the legacy game publish setting used before broadcast modes were split.
 	//
 	// Added: v1.11.1, Removed: v1.9.0
-	GamePublish int32 `protobuf:"varint,40,opt,name=GamePublish,proto3" json:"GamePublish,omitempty"`
+	GamePublish int32 `protobuf:"varint,42,opt,name=GamePublish,proto3" json:"GamePublish,omitempty"`
 	// ServerChunkTickRadius 是玩家周围会进行 tick 的区块半径。
 	//
 	// ServerChunkTickRadius is the radius around the player in which chunks are ticked. Most servers set this
 	// value to a fixed number, as it does not necessarily affect anything client-side.
 	//
 	// Added: v1.11.1
-	ServerChunkTickRadius int32 `protobuf:"varint,41,opt,name=ServerChunkTickRadius,proto3" json:"ServerChunkTickRadius,omitempty"`
+	ServerChunkTickRadius int32 `protobuf:"varint,43,opt,name=ServerChunkTickRadius,proto3" json:"ServerChunkTickRadius,omitempty"`
 	// PlatformBroadcast 指定旧版协议中世界是否广播到平台。
 	//
 	// PlatformBroadcast specifies if the world is broadcast to the platform in legacy protocols.
 	//
 	// Added: v1.11.1, Removed: v1.9.0
-	PlatformBroadcast bool `protobuf:"varint,42,opt,name=PlatformBroadcast,proto3" json:"PlatformBroadcast,omitempty"`
+	PlatformBroadcast bool `protobuf:"varint,44,opt,name=PlatformBroadcast,proto3" json:"PlatformBroadcast,omitempty"`
 	// XBLBroadcastIntent 是广播模式拆分前使用的旧版 Xbox Live 广播意图。
 	//
 	// XBLBroadcastIntent is the legacy Xbox Live broadcast intent used before broadcast modes were split.
 	//
 	// Added: v1.11.1, Removed: v1.9.0
-	XBLBroadcastIntent bool `protobuf:"varint,43,opt,name=XBLBroadcastIntent,proto3" json:"XBLBroadcastIntent,omitempty"`
+	XBLBroadcastIntent bool `protobuf:"varint,45,opt,name=XBLBroadcastIntent,proto3" json:"XBLBroadcastIntent,omitempty"`
 	// HasLockedBehaviourPack 指定世界行为包是否锁定，锁定后不能从世界中禁用。
 	//
 	// HasLockedBehaviourPack specifies if the behaviour pack of the world is locked, meaning it cannot be
@@ -659,7 +668,7 @@ type StartGame struct {
 	// behaviour pack.
 	//
 	// Added: v1.11.1
-	HasLockedBehaviourPack bool `protobuf:"varint,44,opt,name=HasLockedBehaviourPack,proto3" json:"HasLockedBehaviourPack,omitempty"`
+	HasLockedBehaviourPack bool `protobuf:"varint,46,opt,name=HasLockedBehaviourPack,proto3" json:"HasLockedBehaviourPack,omitempty"`
 	// HasLockedTexturePack 指定世界材质包是否锁定，锁定后不能从世界中禁用。
 	//
 	// HasLockedTexturePack specifies if the texture pack of the world is locked, meaning it cannot be
@@ -667,27 +676,27 @@ type StartGame struct {
 	// texture pack.
 	//
 	// Added: v1.11.1
-	HasLockedTexturePack bool `protobuf:"varint,45,opt,name=HasLockedTexturePack,proto3" json:"HasLockedTexturePack,omitempty"`
+	HasLockedTexturePack bool `protobuf:"varint,47,opt,name=HasLockedTexturePack,proto3" json:"HasLockedTexturePack,omitempty"`
 	// FromLockedWorldTemplate 指定服务器提供的世界是否来自锁定的世界模板。
 	//
 	// FromLockedWorldTemplate specifies if the world from the server was from a locked world template. For
 	// servers this should always be set to false.
 	//
 	// Added: v1.11.1
-	FromLockedWorldTemplate bool `protobuf:"varint,46,opt,name=FromLockedWorldTemplate,proto3" json:"FromLockedWorldTemplate,omitempty"`
+	FromLockedWorldTemplate bool `protobuf:"varint,48,opt,name=FromLockedWorldTemplate,proto3" json:"FromLockedWorldTemplate,omitempty"`
 	// MSAGamerTagsOnly 表示是否只使用 MSA 玩家标签。
 	//
 	// MSAGamerTagsOnly indicates whether only MSA gamer tags should be used.
 	//
 	// Added: v1.11.1
-	MSAGamerTagsOnly bool `protobuf:"varint,47,opt,name=MSAGamerTagsOnly,proto3" json:"MSAGamerTagsOnly,omitempty"`
+	MSAGamerTagsOnly bool `protobuf:"varint,49,opt,name=MSAGamerTagsOnly,proto3" json:"MSAGamerTagsOnly,omitempty"`
 	// FromWorldTemplate 指定服务器提供的世界是否来自世界模板。服务器应始终将其设为 false。
 	//
 	// FromWorldTemplate specifies if the world from the server was from a world template. For servers this
 	// should always be set to false.
 	//
 	// Added: v1.11.1
-	FromWorldTemplate bool `protobuf:"varint,48,opt,name=FromWorldTemplate,proto3" json:"FromWorldTemplate,omitempty"`
+	FromWorldTemplate bool `protobuf:"varint,50,opt,name=FromWorldTemplate,proto3" json:"FromWorldTemplate,omitempty"`
 	// WorldTemplateSettingsLocked 指定世界模板是否锁定所有会改变上述属性的设置。
 	//
 	// WorldTemplateSettingsLocked specifies if the world was a template that locks all settings that change
@@ -695,65 +704,65 @@ type StartGame struct {
 	// allow things such as setting game rules through the GUI.
 	//
 	// Added: v1.11.1
-	WorldTemplateSettingsLocked bool `protobuf:"varint,49,opt,name=WorldTemplateSettingsLocked,proto3" json:"WorldTemplateSettingsLocked,omitempty"`
+	WorldTemplateSettingsLocked bool `protobuf:"varint,51,opt,name=WorldTemplateSettingsLocked,proto3" json:"WorldTemplateSettingsLocked,omitempty"`
 	// OnlySpawnV1Villagers 是 Mojang 为保持旧村民向后兼容而加入的兼容字段。
 	//
 	// OnlySpawnV1Villagers is a hack that Mojang put in place to preserve backwards compatibility with old
 	// villagers. The bool is never actually read though, so it has no functionality.
 	//
 	// Added: v1.12.0
-	OnlySpawnV1Villagers bool `protobuf:"varint,50,opt,name=OnlySpawnV1Villagers,proto3" json:"OnlySpawnV1Villagers,omitempty"`
+	OnlySpawnV1Villagers bool `protobuf:"varint,52,opt,name=OnlySpawnV1Villagers,proto3" json:"OnlySpawnV1Villagers,omitempty"`
 	// PersonaDisabled 为 true 表示当前游戏会话禁用 persona 皮肤。
 	//
 	// PersonaDisabled is true if persona skins are disabled for the current game session.
 	//
 	// Added: v1.19.20
-	PersonaDisabled bool `protobuf:"varint,51,opt,name=PersonaDisabled,proto3" json:"PersonaDisabled,omitempty"`
+	PersonaDisabled bool `protobuf:"varint,53,opt,name=PersonaDisabled,proto3" json:"PersonaDisabled,omitempty"`
 	// CustomSkinsDisabled 为 true 表示当前游戏会话禁用自定义皮肤。
 	//
 	// CustomSkinsDisabled is true if custom skins are disabled for the current game session.
 	//
 	// Added: v1.19.20
-	CustomSkinsDisabled bool `protobuf:"varint,52,opt,name=CustomSkinsDisabled,proto3" json:"CustomSkinsDisabled,omitempty"`
+	CustomSkinsDisabled bool `protobuf:"varint,54,opt,name=CustomSkinsDisabled,proto3" json:"CustomSkinsDisabled,omitempty"`
 	// EmoteChatMuted 指定玩家使用某些表情时是否会收到聊天消息。
 	//
 	// EmoteChatMuted specifies if players will be sent a chat message when using certain emotes.
 	//
 	// Added: v1.19.60
-	EmoteChatMuted bool `protobuf:"varint,53,opt,name=EmoteChatMuted,proto3" json:"EmoteChatMuted,omitempty"`
+	EmoteChatMuted bool `protobuf:"varint,55,opt,name=EmoteChatMuted,proto3" json:"EmoteChatMuted,omitempty"`
 	// BaseGameVersion 是原版特性来源的游戏版本。该字段的确切功能尚不明确。
 	//
 	// BaseGameVersion is the version of the game from which Vanilla features will be used. The exact function
 	// of this field isn't clear.
 	//
 	// Added: v1.13.0
-	BaseGameVersion string `protobuf:"bytes,54,opt,name=BaseGameVersion,proto3" json:"BaseGameVersion,omitempty"`
+	BaseGameVersion string `protobuf:"bytes,56,opt,name=BaseGameVersion,proto3" json:"BaseGameVersion,omitempty"`
 	// LimitedWorldWidth 和 LimitedWorldDepth 是有限世界的尺寸。
 	//
 	// LimitedWorldWidth and LimitedWorldDepth are the dimensions of the world if the world is a limited
 	// world. For unlimited worlds, these may simply be left as 0.
 	//
 	// Added: v1.16.100
-	LimitedWorldWidth int32 `protobuf:"varint,55,opt,name=LimitedWorldWidth,proto3" json:"LimitedWorldWidth,omitempty"`
+	LimitedWorldWidth int32 `protobuf:"varint,57,opt,name=LimitedWorldWidth,proto3" json:"LimitedWorldWidth,omitempty"`
 	// LimitedWorldWidth 和 LimitedWorldDepth 是有限世界的尺寸。
 	//
 	// LimitedWorldWidth and LimitedWorldDepth are the dimensions of the world if the world is a limited
 	// world. For unlimited worlds, these may simply be left as 0.
 	//
 	// Added: v1.16.100
-	LimitedWorldDepth int32 `protobuf:"varint,56,opt,name=LimitedWorldDepth,proto3" json:"LimitedWorldDepth,omitempty"`
+	LimitedWorldDepth int32 `protobuf:"varint,58,opt,name=LimitedWorldDepth,proto3" json:"LimitedWorldDepth,omitempty"`
 	// NewNether 指定服务器是否使用 1.16 更新引入的新下界。
 	//
 	// NewNether specifies if the server runs with the new nether introduced in the 1.16 update.
 	//
 	// Added: v1.16.100
-	NewNether bool `protobuf:"varint,57,opt,name=NewNether,proto3" json:"NewNether,omitempty"`
+	NewNether bool `protobuf:"varint,59,opt,name=NewNether,proto3" json:"NewNether,omitempty"`
 	// EducationSharedResourceURI 是教育版特性，用于向客户端传输教育资源设置。
 	//
 	// EducationSharedResourceURI is an education edition feature that transmits education resource settings to clients.
 	//
 	// Added: v1.17.30
-	EducationSharedResourceURI *protocol.EducationSharedResourceURI `protobuf:"bytes,58,opt,name=EducationSharedResourceURI,proto3" json:"EducationSharedResourceURI,omitempty"`
+	EducationSharedResourceURI *protocol.EducationSharedResourceURI `protobuf:"bytes,60,opt,name=EducationSharedResourceURI,proto3" json:"EducationSharedResourceURI,omitempty"`
 	// ForceExperimentalGameplay 指定是否强制启用或禁用实验性玩法。服务器应始终留空。
 	//
 	// ForceExperimentalGameplay specifies if experimental gameplay should be force enabled/disabled. For servers this
@@ -761,13 +770,13 @@ type StartGame struct {
 	//
 	// Added: v1.20.0, Changed: v1.21.130.28
 	// Go type: protocol.Optional[bool]
-	ForceExperimentalGameplay *StartGameOptionalBool `protobuf:"bytes,59,opt,name=ForceExperimentalGameplay,proto3" json:"ForceExperimentalGameplay,omitempty"`
+	ForceExperimentalGameplay *StartGameOptionalBool `protobuf:"bytes,61,opt,name=ForceExperimentalGameplay,proto3" json:"ForceExperimentalGameplay,omitempty"`
 	// LevelID 是用于标识世界的 base64 编码世界 ID。
 	//
 	// LevelID is a base64 encoded world ID that is used to identify the world.
 	//
 	// Added: v1.11.1
-	LevelID string `protobuf:"bytes,60,opt,name=LevelID,proto3" json:"LevelID,omitempty"`
+	LevelID string `protobuf:"bytes,62,opt,name=LevelID,proto3" json:"LevelID,omitempty"`
 	// WorldName 是玩家正在加入的世界名称。
 	//
 	// WorldName is the name of the world that the player is joining. Note that this field shows up above the
@@ -775,34 +784,34 @@ type StartGame struct {
 	// field is recommended.
 	//
 	// Added: v1.11.1
-	WorldName string `protobuf:"bytes,61,opt,name=WorldName,proto3" json:"WorldName,omitempty"`
+	WorldName string `protobuf:"bytes,63,opt,name=WorldName,proto3" json:"WorldName,omitempty"`
 	// TemplateContentIdentity 是高级世界模板专用 UUID，该模板可能曾用于生成世界。
 	//
 	// TemplateContentIdentity is a UUID specific to the premium world template that might have been used to
 	// generate the world. Servers should always fill out an empty string for this.
 	//
 	// Added: v1.11.1, Changed: v1.19.0
-	TemplateContentIdentity string `protobuf:"bytes,62,opt,name=TemplateContentIdentity,proto3" json:"TemplateContentIdentity,omitempty"`
+	TemplateContentIdentity string `protobuf:"bytes,64,opt,name=TemplateContentIdentity,proto3" json:"TemplateContentIdentity,omitempty"`
 	// Trial 指定世界是否为试用世界；试用世界功能受限且有时间限制。
 	//
 	// Trial specifies if the world was a trial world, meaning features are limited and there is a time limit
 	// on the world.
 	//
 	// Added: v1.11.1
-	Trial bool `protobuf:"varint,63,opt,name=Trial,proto3" json:"Trial,omitempty"`
+	Trial bool `protobuf:"varint,65,opt,name=Trial,proto3" json:"Trial,omitempty"`
 	// PlayerMovementSettings 表示玩家移动设置。
 	//
 	// PlayerMovementSettings represents the player movement settings.
 	//
 	// Added: v1.16.0, Changed: v1.16.100, encoded as a varint movement mode.
 	// Changed: v1.16.210, added rewind history size and server authoritative block breaking.
-	PlayerMovementSettings *protocol.PlayerMovementSettings `protobuf:"bytes,64,opt,name=PlayerMovementSettings,proto3" json:"PlayerMovementSettings,omitempty"`
+	PlayerMovementSettings *protocol.PlayerMovementSettings `protobuf:"bytes,66,opt,name=PlayerMovementSettings,proto3" json:"PlayerMovementSettings,omitempty"`
 	// Time 是世界启动后经过的总时间。
 	//
 	// Time is the total time that has elapsed since the start of the world.
 	//
 	// Added: v1.11.1
-	Time int64 `protobuf:"varint,65,opt,name=Time,proto3" json:"Time,omitempty"`
+	Time int64 `protobuf:"varint,67,opt,name=Time,proto3" json:"Time,omitempty"`
 	// EnchantmentSeed 是用于初始化附魔台随机数的种子。
 	//
 	// EnchantmentSeed is the seed used to seed the random used to produce enchantments in the enchantment
@@ -810,14 +819,14 @@ type StartGame struct {
 	// both client- and server-side.
 	//
 	// Added: v1.11.1
-	EnchantmentSeed int32 `protobuf:"varint,66,opt,name=EnchantmentSeed,proto3" json:"EnchantmentSeed,omitempty"`
+	EnchantmentSeed int32 `protobuf:"varint,68,opt,name=EnchantmentSeed,proto3" json:"EnchantmentSeed,omitempty"`
 	// Blocks 是服务器注册的所有自定义方块列表。
 	//
 	// Blocks is a list of all custom blocks registered on the server.
 	//
 	// Added: v1.16.100
 	// Go type: []protocol.BlockEntry
-	Blocks []*protocol.BlockEntry `protobuf:"bytes,67,rep,name=Blocks,proto3" json:"Blocks,omitempty"`
+	Blocks []*protocol.BlockEntry `protobuf:"bytes,69,rep,name=Blocks,proto3" json:"Blocks,omitempty"`
 	// Items 是服务器注册的所有物品条目列表。v1.21.60 之前，该列表编码在 StartGame 中。
 	//
 	// Items is a list of all item entries registered on the server. Before v1.21.60, this list is encoded in
@@ -825,14 +834,14 @@ type StartGame struct {
 	//
 	// Added: v1.12.0, Removed: v1.21.60
 	// Go type: []protocol.ItemEntry
-	Items []*protocol.ItemEntry `protobuf:"bytes,68,rep,name=Items,proto3" json:"Items,omitempty"`
+	Items []*protocol.ItemEntry `protobuf:"bytes,70,rep,name=Items,proto3" json:"Items,omitempty"`
 	// MultiPlayerCorrelationID 是标识玩家多人会话的唯一 ID，应填入随机 UUID。
 	//
 	// MultiPlayerCorrelationID is a unique ID specifying the multi-player session of the player. A random
 	// UUID should be filled out for this field.
 	//
 	// Added: v1.11.1
-	MultiPlayerCorrelationID string `protobuf:"bytes,69,opt,name=MultiPlayerCorrelationID,proto3" json:"MultiPlayerCorrelationID,omitempty"`
+	MultiPlayerCorrelationID string `protobuf:"bytes,71,opt,name=MultiPlayerCorrelationID,proto3" json:"MultiPlayerCorrelationID,omitempty"`
 	// ServerAuthoritativeInventory 指定是否启用服务器权威物品栏系统。
 	//
 	// ServerAuthoritativeInventory specifies if the server authoritative inventory system is enabled. This
@@ -840,13 +849,13 @@ type StartGame struct {
 	// some extent been preserved, but will eventually be removed.
 	//
 	// Added: v1.16.0
-	ServerAuthoritativeInventory bool `protobuf:"varint,70,opt,name=ServerAuthoritativeInventory,proto3" json:"ServerAuthoritativeInventory,omitempty"`
+	ServerAuthoritativeInventory bool `protobuf:"varint,72,opt,name=ServerAuthoritativeInventory,proto3" json:"ServerAuthoritativeInventory,omitempty"`
 	// GameVersion 是服务器运行的游戏版本。该字段的确切功能尚不明确。
 	//
 	// GameVersion is the version of the game the server is running. The exact function of this field isn't clear.
 	//
 	// Added: v1.17.0
-	GameVersion string `protobuf:"bytes,71,opt,name=GameVersion,proto3" json:"GameVersion,omitempty"`
+	GameVersion string `protobuf:"bytes,73,opt,name=GameVersion,proto3" json:"GameVersion,omitempty"`
 	// PropertyData 包含应应用到玩家身上的属性，与 SyncActorProperty 数据包发送的属性相同。
 	//
 	// PropertyData contains properties that should be applied on the player. These properties are the same as the
@@ -854,21 +863,21 @@ type StartGame struct {
 	//
 	// Added: v1.19.0
 	// Go type: map[string]any
-	PropertyData map[string]*structpb.Value `protobuf:"bytes,72,rep,name=PropertyData,proto3" json:"PropertyData,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	PropertyData map[string]*structpb.Value `protobuf:"bytes,74,rep,name=PropertyData,proto3" json:"PropertyData,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// ServerBlockStateChecksum 是校验和，用于确保服务器与客户端的方块状态匹配。
 	//
 	// ServerBlockStateChecksum is a checksum to ensure block states between the server and client match.
 	// This can simply be left empty, and the client will avoid trying to verify it.
 	//
 	// Added: v1.18.0
-	ServerBlockStateChecksum uint64 `protobuf:"varint,73,opt,name=ServerBlockStateChecksum,proto3" json:"ServerBlockStateChecksum,omitempty"`
+	ServerBlockStateChecksum uint64 `protobuf:"varint,75,opt,name=ServerBlockStateChecksum,proto3" json:"ServerBlockStateChecksum,omitempty"`
 	// ClientSideGeneration 为 true 表示客户端应使用 FeatureRegistry 数据包中注册的 feature 在客户端生成地形。
 	//
 	// ClientSideGeneration is true if the client should use the features registered in the FeatureRegistry packet to
 	// generate terrain client-side to save on bandwidth.
 	//
 	// Added: v1.19.20
-	ClientSideGeneration bool `protobuf:"varint,74,opt,name=ClientSideGeneration,proto3" json:"ClientSideGeneration,omitempty"`
+	ClientSideGeneration bool `protobuf:"varint,76,opt,name=ClientSideGeneration,proto3" json:"ClientSideGeneration,omitempty"`
 	// WorldTemplateID 是标识生成世界所用模板的 UUID。
 	//
 	// WorldTemplateID is a UUID that identifies the template that was used to generate the world. Servers that do not
@@ -876,27 +885,27 @@ type StartGame struct {
 	//
 	// Added: v1.19.0
 	// Go type: uuid.UUID
-	WorldTemplateID string `protobuf:"bytes,75,opt,name=WorldTemplateID,proto3" json:"WorldTemplateID,omitempty"`
+	WorldTemplateID string `protobuf:"bytes,77,opt,name=WorldTemplateID,proto3" json:"WorldTemplateID,omitempty"`
 	// ChatRestrictionLevel 指定游戏内聊天限制等级，取值为上方常量之一。
 	//
 	// ChatRestrictionLevel specifies the level of restriction on in-game chat. It is one of the constants above.
 	//
 	// Added: v1.19.20
 	// Go type: uint8
-	ChatRestrictionLevel uint32 `protobuf:"varint,76,opt,name=ChatRestrictionLevel,proto3" json:"ChatRestrictionLevel,omitempty"`
+	ChatRestrictionLevel uint32 `protobuf:"varint,78,opt,name=ChatRestrictionLevel,proto3" json:"ChatRestrictionLevel,omitempty"`
 	// DisablePlayerInteractions 为 true 表示客户端与世界交互时应忽略其他玩家。
 	//
 	// DisablePlayerInteractions is true if the client should ignore other players when interacting with the world.
 	//
 	// Added: v1.19.20
-	DisablePlayerInteractions bool `protobuf:"varint,77,opt,name=DisablePlayerInteractions,proto3" json:"DisablePlayerInteractions,omitempty"`
+	DisablePlayerInteractions bool `protobuf:"varint,79,opt,name=DisablePlayerInteractions,proto3" json:"DisablePlayerInteractions,omitempty"`
 	// TickDeathSystemsEnabled 指定是否启用新的 tick death 系统。
 	//
 	// TickDeathSystemsEnabled specifies if the new tick death systems are enabled.
 	//
 	// Added: v1.21.100
 	// Removed: v1.21.130.28
-	TickDeathSystemsEnabled bool `protobuf:"varint,78,opt,name=TickDeathSystemsEnabled,proto3" json:"TickDeathSystemsEnabled,omitempty"`
+	TickDeathSystemsEnabled bool `protobuf:"varint,80,opt,name=TickDeathSystemsEnabled,proto3" json:"TickDeathSystemsEnabled,omitempty"`
 	// UseBlockNetworkIDHashes 为 true 表示客户端应使用方块名称哈希作为网络 ID，而不是使用预期方块调色板中的索引。
 	//
 	// UseBlockNetworkIDHashes is true if the client should use the hash of a block's name as its network ID rather than
@@ -904,237 +913,242 @@ type StartGame struct {
 	// and custom blocks, but it will result in extra bytes being written for every block in a sub chunk palette.
 	//
 	// Added: v1.20.0
-	UseBlockNetworkIDHashes bool `protobuf:"varint,79,opt,name=UseBlockNetworkIDHashes,proto3" json:"UseBlockNetworkIDHashes,omitempty"`
+	UseBlockNetworkIDHashes bool `protobuf:"varint,81,opt,name=UseBlockNetworkIDHashes,proto3" json:"UseBlockNetworkIDHashes,omitempty"`
 	// ServerAuthoritativeSound 的具体作用当前未知。
 	//
 	// ServerAuthoritativeSound is currently unknown as to what it does.
 	//
 	// Added: v1.20.0
-	ServerAuthoritativeSound bool `protobuf:"varint,80,opt,name=ServerAuthoritativeSound,proto3" json:"ServerAuthoritativeSound,omitempty"`
+	ServerAuthoritativeSound bool `protobuf:"varint,82,opt,name=ServerAuthoritativeSound,proto3" json:"ServerAuthoritativeSound,omitempty"`
+	// IsLoggingChat 表示服务器所有者是否在服务器机器上记录聊天消息。仅教育版使用。
+	//
+	// IsLoggingChat indicates that the server owner is logging chat messages
+	// on the server machine. Education Edition only.
+	IsLoggingChat bool `protobuf:"varint,83,opt,name=IsLoggingChat,proto3" json:"IsLoggingChat,omitempty"`
 	// ServerJoinInformation 包含玩家正在加入的服务器的可选信息。
 	//
 	// ServerJoinInformation contains optional information about the server the player is joining.
 	//
 	// Added: v1.26.0
 	// Go type: protocol.Optional[protocol.ServerJoinInformation]
-	ServerJoinInformation *StartGameOptionalServerJoinInformation `protobuf:"bytes,81,opt,name=ServerJoinInformation,proto3" json:"ServerJoinInformation,omitempty"`
+	ServerJoinInformation *StartGameOptionalServerJoinInformation `protobuf:"bytes,84,opt,name=ServerJoinInformation,proto3" json:"ServerJoinInformation,omitempty"`
 	// ServerID 是遥测使用的服务器标识符。
 	//
 	// ServerID is the server identifier for telemetry.
 	//
 	// Added: v1.21.130
-	ServerID string `protobuf:"bytes,82,opt,name=ServerID,proto3" json:"ServerID,omitempty"`
+	ServerID string `protobuf:"bytes,85,opt,name=ServerID,proto3" json:"ServerID,omitempty"`
 	// ScenarioID 是遥测使用的场景标识符。
 	//
 	// ScenarioID is the scenario identifier for telemetry.
 	//
 	// Added: v1.21.130
-	ScenarioID string `protobuf:"bytes,83,opt,name=ScenarioID,proto3" json:"ScenarioID,omitempty"`
+	ScenarioID string `protobuf:"bytes,86,opt,name=ScenarioID,proto3" json:"ScenarioID,omitempty"`
 	// WorldID 是遥测使用的世界标识符。
 	//
 	// WorldID is the world identifier for telemetry.
 	//
 	// Added: v1.21.130
-	WorldID string `protobuf:"bytes,84,opt,name=WorldID,proto3" json:"WorldID,omitempty"`
+	WorldID string `protobuf:"bytes,87,opt,name=WorldID,proto3" json:"WorldID,omitempty"`
 	// OwnerID 是遥测使用的所有者标识符。
 	//
 	// OwnerID is the owner identifier for telemetry.
 	//
 	// Added: v1.26.0
-	OwnerID string `protobuf:"bytes,85,opt,name=OwnerID,proto3" json:"OwnerID,omitempty"`
+	OwnerID string `protobuf:"bytes,88,opt,name=OwnerID,proto3" json:"OwnerID,omitempty"`
 	// HardcodedFalse 是网易 StartGame 尾部固定写入 false 的兼容标志。
 	//
-	// HardcodedFalse is the NetEase StartGame tail compatibility flag written as false.
+	// HardcodedFalse is the Netease StartGame tail compatibility flag written as false.
 	//
-	// Added: NetEase.
-	HardcodedFalse bool `protobuf:"varint,86,opt,name=HardcodedFalse,proto3" json:"HardcodedFalse,omitempty"`
+	// Added: Netease.
+	HardcodedFalse bool `protobuf:"varint,89,opt,name=HardcodedFalse,proto3" json:"HardcodedFalse,omitempty"`
 	// ModelName 是网易客户端使用的模型名称。
 	//
-	// ModelName is the model name used by the NetEase client.
+	// ModelName is the model name used by the Netease client.
 	//
-	// Added: NetEase.
-	ModelName string `protobuf:"bytes,87,opt,name=ModelName,proto3" json:"ModelName,omitempty"`
+	// Added: Netease.
+	ModelName string `protobuf:"bytes,90,opt,name=ModelName,proto3" json:"ModelName,omitempty"`
 	// ModelTexture 是网易客户端使用的模型纹理。
 	//
-	// ModelTexture is the model texture used by the NetEase client.
+	// ModelTexture is the model texture used by the Netease client.
 	//
-	// Added: NetEase.
-	ModelTexture string `protobuf:"bytes,88,opt,name=ModelTexture,proto3" json:"ModelTexture,omitempty"`
+	// Added: Netease.
+	ModelTexture string `protobuf:"bytes,91,opt,name=ModelTexture,proto3" json:"ModelTexture,omitempty"`
 	// UseModelSkin 表示网易客户端是否使用模型皮肤。
 	//
-	// UseModelSkin specifies if the NetEase client should use the model skin.
+	// UseModelSkin specifies if the Netease client should use the model skin.
 	//
-	// Added: NetEase.
-	UseModelSkin bool `protobuf:"varint,89,opt,name=UseModelSkin,proto3" json:"UseModelSkin,omitempty"`
+	// Added: Netease.
+	UseModelSkin bool `protobuf:"varint,92,opt,name=UseModelSkin,proto3" json:"UseModelSkin,omitempty"`
 	// UseLimitArea 表示网易客户端是否启用限制区域。
 	//
-	// UseLimitArea specifies if the NetEase client should enable the limit area.
+	// UseLimitArea specifies if the Netease client should enable the limit area.
 	//
-	// Added: NetEase.
-	UseLimitArea bool `protobuf:"varint,90,opt,name=UseLimitArea,proto3" json:"UseLimitArea,omitempty"`
+	// Added: Netease.
+	UseLimitArea bool `protobuf:"varint,93,opt,name=UseLimitArea,proto3" json:"UseLimitArea,omitempty"`
 	// LimitAreaCenterX 是网易限制区域中心 X 坐标。
 	//
-	// LimitAreaCenterX is the X coordinate of the NetEase limit area centre.
+	// LimitAreaCenterX is the X coordinate of the Netease limit area centre.
 	//
-	// Added: NetEase.
-	LimitAreaCenterX int32 `protobuf:"varint,91,opt,name=LimitAreaCenterX,proto3" json:"LimitAreaCenterX,omitempty"`
+	// Added: Netease.
+	LimitAreaCenterX int32 `protobuf:"varint,94,opt,name=LimitAreaCenterX,proto3" json:"LimitAreaCenterX,omitempty"`
 	// LimitAreaCenterY 是网易限制区域中心 Y 坐标。
 	//
-	// LimitAreaCenterY is the Y coordinate of the NetEase limit area centre.
+	// LimitAreaCenterY is the Y coordinate of the Netease limit area centre.
 	//
-	// Added: NetEase.
-	LimitAreaCenterY int32 `protobuf:"varint,92,opt,name=LimitAreaCenterY,proto3" json:"LimitAreaCenterY,omitempty"`
+	// Added: Netease.
+	LimitAreaCenterY int32 `protobuf:"varint,95,opt,name=LimitAreaCenterY,proto3" json:"LimitAreaCenterY,omitempty"`
 	// LimitAreaCenterZ 是网易限制区域中心 Z 坐标。
 	//
-	// LimitAreaCenterZ is the Z coordinate of the NetEase limit area centre.
+	// LimitAreaCenterZ is the Z coordinate of the Netease limit area centre.
 	//
-	// Added: NetEase.
-	LimitAreaCenterZ int32 `protobuf:"varint,93,opt,name=LimitAreaCenterZ,proto3" json:"LimitAreaCenterZ,omitempty"`
+	// Added: Netease.
+	LimitAreaCenterZ int32 `protobuf:"varint,96,opt,name=LimitAreaCenterZ,proto3" json:"LimitAreaCenterZ,omitempty"`
 	// LimitAreaOffsetX 是网易限制区域 X 轴偏移。
 	//
-	// LimitAreaOffsetX is the X-axis offset of the NetEase limit area.
+	// LimitAreaOffsetX is the X-axis offset of the Netease limit area.
 	//
-	// Added: NetEase.
-	LimitAreaOffsetX int32 `protobuf:"varint,94,opt,name=LimitAreaOffsetX,proto3" json:"LimitAreaOffsetX,omitempty"`
+	// Added: Netease.
+	LimitAreaOffsetX int32 `protobuf:"varint,97,opt,name=LimitAreaOffsetX,proto3" json:"LimitAreaOffsetX,omitempty"`
 	// LimitAreaOffsetZ 是网易限制区域 Z 轴偏移。
 	//
-	// LimitAreaOffsetZ is the Z-axis offset of the NetEase limit area.
+	// LimitAreaOffsetZ is the Z-axis offset of the Netease limit area.
 	//
-	// Added: NetEase.
-	LimitAreaOffsetZ int32 `protobuf:"varint,95,opt,name=LimitAreaOffsetZ,proto3" json:"LimitAreaOffsetZ,omitempty"`
+	// Added: Netease.
+	LimitAreaOffsetZ int32 `protobuf:"varint,98,opt,name=LimitAreaOffsetZ,proto3" json:"LimitAreaOffsetZ,omitempty"`
 	// DisableHunger 表示网易客户端是否禁用饥饿。
 	//
-	// DisableHunger specifies if hunger is disabled for the NetEase client.
+	// DisableHunger specifies if hunger is disabled for the Netease client.
 	//
-	// Added: NetEase.
-	DisableHunger bool `protobuf:"varint,96,opt,name=DisableHunger,proto3" json:"DisableHunger,omitempty"`
+	// Added: Netease.
+	DisableHunger bool `protobuf:"varint,99,opt,name=DisableHunger,proto3" json:"DisableHunger,omitempty"`
 	// LoadSubChunkFromClient 表示网易客户端是否从客户端加载子区块。
 	//
-	// LoadSubChunkFromClient specifies if sub-chunks are loaded from the NetEase client.
+	// LoadSubChunkFromClient specifies if sub-chunks are loaded from the Netease client.
 	//
-	// Added: NetEase.
-	LoadSubChunkFromClient bool `protobuf:"varint,97,opt,name=LoadSubChunkFromClient,proto3" json:"LoadSubChunkFromClient,omitempty"`
+	// Added: Netease.
+	LoadSubChunkFromClient bool `protobuf:"varint,100,opt,name=LoadSubChunkFromClient,proto3" json:"LoadSubChunkFromClient,omitempty"`
 	// LevelVersion 是网易存档版本。
 	//
-	// LevelVersion is the NetEase level version.
+	// LevelVersion is the Netease level version.
 	//
-	// Added: NetEase.
-	LevelVersion int32 `protobuf:"varint,98,opt,name=LevelVersion,proto3" json:"LevelVersion,omitempty"`
+	// Added: Netease.
+	LevelVersion int32 `protobuf:"varint,101,opt,name=LevelVersion,proto3" json:"LevelVersion,omitempty"`
 	// DisableDropItem 表示网易客户端是否禁用丢弃物品。
 	//
-	// DisableDropItem specifies if item dropping is disabled for the NetEase client.
+	// DisableDropItem specifies if item dropping is disabled for the Netease client.
 	//
-	// Added: NetEase.
-	DisableDropItem bool `protobuf:"varint,99,opt,name=DisableDropItem,proto3" json:"DisableDropItem,omitempty"`
+	// Added: Netease.
+	DisableDropItem bool `protobuf:"varint,102,opt,name=DisableDropItem,proto3" json:"DisableDropItem,omitempty"`
 	// DisableContainers 表示网易客户端是否禁用容器。
 	//
-	// DisableContainers specifies if containers are disabled for the NetEase client.
+	// DisableContainers specifies if containers are disabled for the Netease client.
 	//
-	// Added: NetEase.
-	DisableContainers bool `protobuf:"varint,100,opt,name=DisableContainers,proto3" json:"DisableContainers,omitempty"`
+	// Added: Netease.
+	DisableContainers bool `protobuf:"varint,103,opt,name=DisableContainers,proto3" json:"DisableContainers,omitempty"`
 	// DisableSolidify 表示网易客户端是否禁用固化。
 	//
-	// DisableSolidify specifies if solidify behaviour is disabled for the NetEase client.
+	// DisableSolidify specifies if solidify behaviour is disabled for the Netease client.
 	//
-	// Added: NetEase.
-	DisableSolidify bool `protobuf:"varint,101,opt,name=DisableSolidify,proto3" json:"DisableSolidify,omitempty"`
+	// Added: Netease.
+	DisableSolidify bool `protobuf:"varint,104,opt,name=DisableSolidify,proto3" json:"DisableSolidify,omitempty"`
 	// DisableGravityInLiquid 表示网易客户端是否禁用液体中的重力。
 	//
-	// DisableGravityInLiquid specifies if gravity in liquid is disabled for the NetEase client.
+	// DisableGravityInLiquid specifies if gravity in liquid is disabled for the Netease client.
 	//
-	// Added: NetEase.
-	DisableGravityInLiquid bool `protobuf:"varint,102,opt,name=DisableGravityInLiquid,proto3" json:"DisableGravityInLiquid,omitempty"`
+	// Added: Netease.
+	DisableGravityInLiquid bool `protobuf:"varint,105,opt,name=DisableGravityInLiquid,proto3" json:"DisableGravityInLiquid,omitempty"`
 	// LockDifficulty 表示网易客户端是否锁定难度。
 	//
-	// LockDifficulty specifies if difficulty is locked for the NetEase client.
+	// LockDifficulty specifies if difficulty is locked for the Netease client.
 	//
-	// Added: NetEase.
-	LockDifficulty bool `protobuf:"varint,103,opt,name=LockDifficulty,proto3" json:"LockDifficulty,omitempty"`
+	// Added: Netease.
+	LockDifficulty bool `protobuf:"varint,106,opt,name=LockDifficulty,proto3" json:"LockDifficulty,omitempty"`
 	// DisableItemUse 表示网易客户端是否禁用物品使用。
 	//
-	// DisableItemUse specifies if item use is disabled for the NetEase client.
+	// DisableItemUse specifies if item use is disabled for the Netease client.
 	//
-	// Added: NetEase.
-	DisableItemUse bool `protobuf:"varint,104,opt,name=DisableItemUse,proto3" json:"DisableItemUse,omitempty"`
+	// Added: Netease.
+	DisableItemUse bool `protobuf:"varint,107,opt,name=DisableItemUse,proto3" json:"DisableItemUse,omitempty"`
 	// DisableItemUseOnBlock 表示网易客户端是否禁用对方块使用物品。
 	//
-	// DisableItemUseOnBlock specifies if using items on blocks is disabled for the NetEase client.
+	// DisableItemUseOnBlock specifies if using items on blocks is disabled for the Netease client.
 	//
-	// Added: NetEase.
-	DisableItemUseOnBlock bool `protobuf:"varint,105,opt,name=DisableItemUseOnBlock,proto3" json:"DisableItemUseOnBlock,omitempty"`
-	// NetEaseUnknown1 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	DisableItemUseOnBlock bool `protobuf:"varint,108,opt,name=DisableItemUseOnBlock,proto3" json:"DisableItemUseOnBlock,omitempty"`
+	// NeteaseUnknown1 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown1 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown1 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown1 bool `protobuf:"varint,106,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown1 bool `protobuf:"varint,109,opt,name=NeteaseUnknown1,proto3" json:"NeteaseUnknown1,omitempty"`
+	// NeteaseUnknown2 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown2 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown2 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown2 bool `protobuf:"varint,107,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
+	// Added: Netease.
+	NeteaseUnknown2 bool `protobuf:"varint,110,opt,name=NeteaseUnknown2,proto3" json:"NeteaseUnknown2,omitempty"`
 	// ShearsDestroySpeeds 是网易剪刀破坏速度条目列表。
 	//
-	// ShearsDestroySpeeds is the list of NetEase shears destroy speed entries.
+	// ShearsDestroySpeeds is the list of Netease shears destroy speed entries.
 	//
-	// Added: NetEase.
-	// Go type: []protocol.NeteaseShearsDestroySpeedEntry
-	ShearsDestroySpeeds []*protocol.NeteaseShearsDestroySpeedEntry `protobuf:"bytes,108,rep,name=ShearsDestroySpeeds,proto3" json:"ShearsDestroySpeeds,omitempty"`
-	// NetEaseUnknown3 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	// Go type: []protocol.ShearsDestroySpeedEntry
+	ShearsDestroySpeeds []*protocol.ShearsDestroySpeedEntry `protobuf:"bytes,111,rep,name=ShearsDestroySpeeds,proto3" json:"ShearsDestroySpeeds,omitempty"`
+	// NeteaseUnknown3 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown3 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown3 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown3 bool `protobuf:"varint,109,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
-	// NetEaseUnknown4 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown3 bool `protobuf:"varint,112,opt,name=NeteaseUnknown3,proto3" json:"NeteaseUnknown3,omitempty"`
+	// NeteaseUnknown4 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown4 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown4 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown4 bool `protobuf:"varint,110,opt,name=NetEaseUnknown4,proto3" json:"NetEaseUnknown4,omitempty"`
-	// NetEaseUnknown5 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown4 bool `protobuf:"varint,113,opt,name=NeteaseUnknown4,proto3" json:"NeteaseUnknown4,omitempty"`
+	// NeteaseUnknown5 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown5 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown5 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown5 bool `protobuf:"varint,111,opt,name=NetEaseUnknown5,proto3" json:"NetEaseUnknown5,omitempty"`
-	// NetEaseUnknown6 是网易额外的 StartGame 字符串，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown5 bool `protobuf:"varint,114,opt,name=NeteaseUnknown5,proto3" json:"NeteaseUnknown5,omitempty"`
+	// NeteaseUnknown6 是网易额外的 StartGame 字符串，语义仍未知。
 	//
-	// NetEaseUnknown6 is an extra NetEase StartGame string with unknown semantics.
+	// NeteaseUnknown6 is an extra Netease StartGame string with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown6 string `protobuf:"bytes,112,opt,name=NetEaseUnknown6,proto3" json:"NetEaseUnknown6,omitempty"`
-	// NetEaseUnknown7 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown6 string `protobuf:"bytes,115,opt,name=NeteaseUnknown6,proto3" json:"NeteaseUnknown6,omitempty"`
+	// NeteaseUnknown7 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown7 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown7 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown7 bool `protobuf:"varint,113,opt,name=NetEaseUnknown7,proto3" json:"NetEaseUnknown7,omitempty"`
-	// NetEaseUnknown8 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown7 bool `protobuf:"varint,116,opt,name=NeteaseUnknown7,proto3" json:"NeteaseUnknown7,omitempty"`
+	// NeteaseUnknown8 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown8 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown8 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown8 bool `protobuf:"varint,114,opt,name=NetEaseUnknown8,proto3" json:"NetEaseUnknown8,omitempty"`
-	// NetEaseUnknown9 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown8 bool `protobuf:"varint,117,opt,name=NeteaseUnknown8,proto3" json:"NeteaseUnknown8,omitempty"`
+	// NeteaseUnknown9 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown9 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown9 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown9 bool `protobuf:"varint,115,opt,name=NetEaseUnknown9,proto3" json:"NetEaseUnknown9,omitempty"`
+	// Added: Netease.
+	NeteaseUnknown9 bool `protobuf:"varint,118,opt,name=NeteaseUnknown9,proto3" json:"NeteaseUnknown9,omitempty"`
 	// HardcodedTrue 是网易 StartGame 尾部固定写入 true 的兼容标志。
 	//
-	// HardcodedTrue is the NetEase StartGame tail compatibility flag written as true.
+	// HardcodedTrue is the Netease StartGame tail compatibility flag written as true.
 	//
-	// Added: NetEase.
-	HardcodedTrue bool `protobuf:"varint,116,opt,name=HardcodedTrue,proto3" json:"HardcodedTrue,omitempty"`
-	// NetEaseUnknown10 是网易额外的 StartGame 标志，语义仍未知。
+	// Added: Netease.
+	HardcodedTrue bool `protobuf:"varint,119,opt,name=HardcodedTrue,proto3" json:"HardcodedTrue,omitempty"`
+	// NeteaseUnknown10 是网易额外的 StartGame 标志，语义仍未知。
 	//
-	// NetEaseUnknown10 is an extra NetEase StartGame flag with unknown semantics.
+	// NeteaseUnknown10 is an extra Netease StartGame flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown10 bool `protobuf:"varint,117,opt,name=NetEaseUnknown10,proto3" json:"NetEaseUnknown10,omitempty"`
+	// Added: Netease.
+	NeteaseUnknown10 bool `protobuf:"varint,120,opt,name=NeteaseUnknown10,proto3" json:"NeteaseUnknown10,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1298,6 +1312,20 @@ func (x *StartGame) GetCreatedInEditor() bool {
 func (x *StartGame) GetExportedFromEditor() bool {
 	if x != nil {
 		return x.ExportedFromEditor
+	}
+	return false
+}
+
+func (x *StartGame) GetServerEditorConnectionPolicy() int32 {
+	if x != nil {
+		return x.ServerEditorConnectionPolicy
+	}
+	return 0
+}
+
+func (x *StartGame) GetAllowAnonymousBlockDropsInEditorWorlds() bool {
+	if x != nil {
+		return x.AllowAnonymousBlockDropsInEditorWorlds
 	}
 	return false
 }
@@ -1729,6 +1757,13 @@ func (x *StartGame) GetServerAuthoritativeSound() bool {
 	return false
 }
 
+func (x *StartGame) GetIsLoggingChat() bool {
+	if x != nil {
+		return x.IsLoggingChat
+	}
+	return false
+}
+
 func (x *StartGame) GetServerJoinInformation() *StartGameOptionalServerJoinInformation {
 	if x != nil {
 		return x.ServerJoinInformation
@@ -1904,72 +1939,72 @@ func (x *StartGame) GetDisableItemUseOnBlock() bool {
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown1() bool {
+func (x *StartGame) GetNeteaseUnknown1() bool {
 	if x != nil {
-		return x.NetEaseUnknown1
+		return x.NeteaseUnknown1
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown2() bool {
+func (x *StartGame) GetNeteaseUnknown2() bool {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.NeteaseUnknown2
 	}
 	return false
 }
 
-func (x *StartGame) GetShearsDestroySpeeds() []*protocol.NeteaseShearsDestroySpeedEntry {
+func (x *StartGame) GetShearsDestroySpeeds() []*protocol.ShearsDestroySpeedEntry {
 	if x != nil {
 		return x.ShearsDestroySpeeds
 	}
 	return nil
 }
 
-func (x *StartGame) GetNetEaseUnknown3() bool {
+func (x *StartGame) GetNeteaseUnknown3() bool {
 	if x != nil {
-		return x.NetEaseUnknown3
+		return x.NeteaseUnknown3
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown4() bool {
+func (x *StartGame) GetNeteaseUnknown4() bool {
 	if x != nil {
-		return x.NetEaseUnknown4
+		return x.NeteaseUnknown4
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown5() bool {
+func (x *StartGame) GetNeteaseUnknown5() bool {
 	if x != nil {
-		return x.NetEaseUnknown5
+		return x.NeteaseUnknown5
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown6() string {
+func (x *StartGame) GetNeteaseUnknown6() string {
 	if x != nil {
-		return x.NetEaseUnknown6
+		return x.NeteaseUnknown6
 	}
 	return ""
 }
 
-func (x *StartGame) GetNetEaseUnknown7() bool {
+func (x *StartGame) GetNeteaseUnknown7() bool {
 	if x != nil {
-		return x.NetEaseUnknown7
+		return x.NeteaseUnknown7
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown8() bool {
+func (x *StartGame) GetNeteaseUnknown8() bool {
 	if x != nil {
-		return x.NetEaseUnknown8
+		return x.NeteaseUnknown8
 	}
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown9() bool {
+func (x *StartGame) GetNeteaseUnknown9() bool {
 	if x != nil {
-		return x.NetEaseUnknown9
+		return x.NeteaseUnknown9
 	}
 	return false
 }
@@ -1981,9 +2016,9 @@ func (x *StartGame) GetHardcodedTrue() bool {
 	return false
 }
 
-func (x *StartGame) GetNetEaseUnknown10() bool {
+func (x *StartGame) GetNeteaseUnknown10() bool {
 	if x != nil {
-		return x.NetEaseUnknown10
+		return x.NeteaseUnknown10
 	}
 	return false
 }
@@ -1993,13 +2028,13 @@ var File_packet_start_game_proto protoreflect.FileDescriptor
 const file_packet_start_game_proto_rawDesc = "" +
 	"\n" +
 	"\x17packet/start_game.proto\x120mousetunnel.minecraft.protocol.packet.start_game\x1a\vblock.proto\x1a\x0fblock_pos.proto\x1a\x0feducation.proto\x1a\x11experiments.proto\x1a\x0fgame_rule.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\n" +
-	"item.proto\x1a\vmgl32.proto\x1a\rnetease.proto\x1a\x14packet_options.proto\x1a\fplayer.proto\x1a\x1dserver_join_information.proto\"G\n" +
+	"item.proto\x1a\vmgl32.proto\x1a\x14packet_options.proto\x1a\fplayer.proto\x1a\x1dserver_join_information.proto\x1a\fshears.proto\"G\n" +
 	"\x15StartGameOptionalBool\x12\x18\n" +
 	"\aPresent\x18\x01 \x01(\bR\aPresent\x12\x14\n" +
 	"\x05Value\x18\x02 \x01(\bR\x05Value\"\xa7\x01\n" +
 	"&StartGameOptionalServerJoinInformation\x12\x18\n" +
 	"\aPresent\x18\x01 \x01(\bR\aPresent\x12c\n" +
-	"\x05Value\x18\x02 \x01(\v2M.mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformationR\x05Value\"\xb8.\n" +
+	"\x05Value\x18\x02 \x01(\v2M.mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformationR\x05Value\"\xf2/\n" +
 	"\tStartGame\x12&\n" +
 	"\x0eEntityUniqueID\x18\x01 \x01(\x03R\x0eEntityUniqueID\x12(\n" +
 	"\x0fEntityRuntimeID\x18\x02 \x01(\x04R\x0fEntityRuntimeID\x12&\n" +
@@ -2024,107 +2059,110 @@ const file_packet_start_game_proto_rawDesc = "" +
 	"\x14AchievementsDisabled\x18\x10 \x01(\bR\x14AchievementsDisabled\x12(\n" +
 	"\x0fEditorWorldType\x18\x11 \x01(\x05R\x0fEditorWorldType\x12(\n" +
 	"\x0fCreatedInEditor\x18\x12 \x01(\bR\x0fCreatedInEditor\x12.\n" +
-	"\x12ExportedFromEditor\x18\x13 \x01(\bR\x12ExportedFromEditor\x12*\n" +
-	"\x10DayCycleLockTime\x18\x14 \x01(\x05R\x10DayCycleLockTime\x124\n" +
-	"\x15EducationEditionOffer\x18\x15 \x01(\x05R\x15EducationEditionOffer\x12:\n" +
-	"\x18EducationFeaturesEnabled\x18\x16 \x01(\bR\x18EducationFeaturesEnabled\x12.\n" +
-	"\x12EducationProductID\x18\x17 \x01(\tR\x12EducationProductID\x12\x1c\n" +
-	"\tRainLevel\x18\x18 \x01(\x02R\tRainLevel\x12&\n" +
-	"\x0eLightningLevel\x18\x19 \x01(\x02R\x0eLightningLevel\x12F\n" +
-	"\x1eConfirmedPlatformLockedContent\x18\x1a \x01(\bR\x1eConfirmedPlatformLockedContent\x12(\n" +
-	"\x0fMultiPlayerGame\x18\x1b \x01(\bR\x0fMultiPlayerGame\x120\n" +
-	"\x13LANBroadcastEnabled\x18\x1c \x01(\bR\x13LANBroadcastEnabled\x12*\n" +
-	"\x10XBLBroadcastMode\x18\x1d \x01(\x05R\x10XBLBroadcastMode\x124\n" +
-	"\x15PlatformBroadcastMode\x18\x1e \x01(\x05R\x15PlatformBroadcastMode\x12(\n" +
-	"\x0fCommandsEnabled\x18\x1f \x01(\bR\x0fCommandsEnabled\x120\n" +
-	"\x13TexturePackRequired\x18  \x01(\bR\x13TexturePackRequired\x12P\n" +
-	"\tGameRules\x18! \x03(\v22.mousetunnel.minecraft.protocol.game_rule.GameRuleR\tGameRules\x12\\\n" +
-	"\vExperiments\x18\" \x03(\v2:.mousetunnel.minecraft.protocol.experiments.ExperimentDataR\vExperiments\x12B\n" +
-	"\x1cExperimentsPreviouslyToggled\x18# \x01(\bR\x1cExperimentsPreviouslyToggled\x12,\n" +
-	"\x11BonusChestEnabled\x18$ \x01(\bR\x11BonusChestEnabled\x120\n" +
-	"\x13StartWithMapEnabled\x18% \x01(\bR\x13StartWithMapEnabled\x12\"\n" +
-	"\fTrustPlayers\x18& \x01(\bR\fTrustPlayers\x12,\n" +
-	"\x11PlayerPermissions\x18' \x01(\x05R\x11PlayerPermissions\x12 \n" +
-	"\vGamePublish\x18( \x01(\x05R\vGamePublish\x124\n" +
-	"\x15ServerChunkTickRadius\x18) \x01(\x05R\x15ServerChunkTickRadius\x12,\n" +
-	"\x11PlatformBroadcast\x18* \x01(\bR\x11PlatformBroadcast\x12.\n" +
-	"\x12XBLBroadcastIntent\x18+ \x01(\bR\x12XBLBroadcastIntent\x126\n" +
-	"\x16HasLockedBehaviourPack\x18, \x01(\bR\x16HasLockedBehaviourPack\x122\n" +
-	"\x14HasLockedTexturePack\x18- \x01(\bR\x14HasLockedTexturePack\x128\n" +
-	"\x17FromLockedWorldTemplate\x18. \x01(\bR\x17FromLockedWorldTemplate\x12*\n" +
-	"\x10MSAGamerTagsOnly\x18/ \x01(\bR\x10MSAGamerTagsOnly\x12,\n" +
-	"\x11FromWorldTemplate\x180 \x01(\bR\x11FromWorldTemplate\x12@\n" +
-	"\x1bWorldTemplateSettingsLocked\x181 \x01(\bR\x1bWorldTemplateSettingsLocked\x122\n" +
-	"\x14OnlySpawnV1Villagers\x182 \x01(\bR\x14OnlySpawnV1Villagers\x12(\n" +
-	"\x0fPersonaDisabled\x183 \x01(\bR\x0fPersonaDisabled\x120\n" +
-	"\x13CustomSkinsDisabled\x184 \x01(\bR\x13CustomSkinsDisabled\x12&\n" +
-	"\x0eEmoteChatMuted\x185 \x01(\bR\x0eEmoteChatMuted\x12(\n" +
-	"\x0fBaseGameVersion\x186 \x01(\tR\x0fBaseGameVersion\x12,\n" +
-	"\x11LimitedWorldWidth\x187 \x01(\x05R\x11LimitedWorldWidth\x12,\n" +
-	"\x11LimitedWorldDepth\x188 \x01(\x05R\x11LimitedWorldDepth\x12\x1c\n" +
-	"\tNewNether\x189 \x01(\bR\tNewNether\x12\x84\x01\n" +
-	"\x1aEducationSharedResourceURI\x18: \x01(\v2D.mousetunnel.minecraft.protocol.education.EducationSharedResourceURIR\x1aEducationSharedResourceURI\x12\x85\x01\n" +
-	"\x19ForceExperimentalGameplay\x18; \x01(\v2G.mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalBoolR\x19ForceExperimentalGameplay\x12\x18\n" +
-	"\aLevelID\x18< \x01(\tR\aLevelID\x12\x1c\n" +
-	"\tWorldName\x18= \x01(\tR\tWorldName\x128\n" +
-	"\x17TemplateContentIdentity\x18> \x01(\tR\x17TemplateContentIdentity\x12\x14\n" +
-	"\x05Trial\x18? \x01(\bR\x05Trial\x12u\n" +
-	"\x16PlayerMovementSettings\x18@ \x01(\v2=.mousetunnel.minecraft.protocol.player.PlayerMovementSettingsR\x16PlayerMovementSettings\x12\x12\n" +
-	"\x04Time\x18A \x01(\x03R\x04Time\x12(\n" +
-	"\x0fEnchantmentSeed\x18B \x01(\x05R\x0fEnchantmentSeed\x12H\n" +
-	"\x06Blocks\x18C \x03(\v20.mousetunnel.minecraft.protocol.block.BlockEntryR\x06Blocks\x12D\n" +
-	"\x05Items\x18D \x03(\v2..mousetunnel.minecraft.protocol.item.ItemEntryR\x05Items\x12:\n" +
-	"\x18MultiPlayerCorrelationID\x18E \x01(\tR\x18MultiPlayerCorrelationID\x12B\n" +
-	"\x1cServerAuthoritativeInventory\x18F \x01(\bR\x1cServerAuthoritativeInventory\x12 \n" +
-	"\vGameVersion\x18G \x01(\tR\vGameVersion\x12q\n" +
-	"\fPropertyData\x18H \x03(\v2M.mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntryR\fPropertyData\x12:\n" +
-	"\x18ServerBlockStateChecksum\x18I \x01(\x04R\x18ServerBlockStateChecksum\x122\n" +
-	"\x14ClientSideGeneration\x18J \x01(\bR\x14ClientSideGeneration\x12(\n" +
-	"\x0fWorldTemplateID\x18K \x01(\tR\x0fWorldTemplateID\x122\n" +
-	"\x14ChatRestrictionLevel\x18L \x01(\rR\x14ChatRestrictionLevel\x12<\n" +
-	"\x19DisablePlayerInteractions\x18M \x01(\bR\x19DisablePlayerInteractions\x128\n" +
-	"\x17TickDeathSystemsEnabled\x18N \x01(\bR\x17TickDeathSystemsEnabled\x128\n" +
-	"\x17UseBlockNetworkIDHashes\x18O \x01(\bR\x17UseBlockNetworkIDHashes\x12:\n" +
-	"\x18ServerAuthoritativeSound\x18P \x01(\bR\x18ServerAuthoritativeSound\x12\x8e\x01\n" +
-	"\x15ServerJoinInformation\x18Q \x01(\v2X.mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformationR\x15ServerJoinInformation\x12\x1a\n" +
-	"\bServerID\x18R \x01(\tR\bServerID\x12\x1e\n" +
+	"\x12ExportedFromEditor\x18\x13 \x01(\bR\x12ExportedFromEditor\x12B\n" +
+	"\x1cServerEditorConnectionPolicy\x18\x14 \x01(\x05R\x1cServerEditorConnectionPolicy\x12V\n" +
+	"&AllowAnonymousBlockDropsInEditorWorlds\x18\x15 \x01(\bR&AllowAnonymousBlockDropsInEditorWorlds\x12*\n" +
+	"\x10DayCycleLockTime\x18\x16 \x01(\x05R\x10DayCycleLockTime\x124\n" +
+	"\x15EducationEditionOffer\x18\x17 \x01(\x05R\x15EducationEditionOffer\x12:\n" +
+	"\x18EducationFeaturesEnabled\x18\x18 \x01(\bR\x18EducationFeaturesEnabled\x12.\n" +
+	"\x12EducationProductID\x18\x19 \x01(\tR\x12EducationProductID\x12\x1c\n" +
+	"\tRainLevel\x18\x1a \x01(\x02R\tRainLevel\x12&\n" +
+	"\x0eLightningLevel\x18\x1b \x01(\x02R\x0eLightningLevel\x12F\n" +
+	"\x1eConfirmedPlatformLockedContent\x18\x1c \x01(\bR\x1eConfirmedPlatformLockedContent\x12(\n" +
+	"\x0fMultiPlayerGame\x18\x1d \x01(\bR\x0fMultiPlayerGame\x120\n" +
+	"\x13LANBroadcastEnabled\x18\x1e \x01(\bR\x13LANBroadcastEnabled\x12*\n" +
+	"\x10XBLBroadcastMode\x18\x1f \x01(\x05R\x10XBLBroadcastMode\x124\n" +
+	"\x15PlatformBroadcastMode\x18  \x01(\x05R\x15PlatformBroadcastMode\x12(\n" +
+	"\x0fCommandsEnabled\x18! \x01(\bR\x0fCommandsEnabled\x120\n" +
+	"\x13TexturePackRequired\x18\" \x01(\bR\x13TexturePackRequired\x12P\n" +
+	"\tGameRules\x18# \x03(\v22.mousetunnel.minecraft.protocol.game_rule.GameRuleR\tGameRules\x12\\\n" +
+	"\vExperiments\x18$ \x03(\v2:.mousetunnel.minecraft.protocol.experiments.ExperimentDataR\vExperiments\x12B\n" +
+	"\x1cExperimentsPreviouslyToggled\x18% \x01(\bR\x1cExperimentsPreviouslyToggled\x12,\n" +
+	"\x11BonusChestEnabled\x18& \x01(\bR\x11BonusChestEnabled\x120\n" +
+	"\x13StartWithMapEnabled\x18' \x01(\bR\x13StartWithMapEnabled\x12\"\n" +
+	"\fTrustPlayers\x18( \x01(\bR\fTrustPlayers\x12,\n" +
+	"\x11PlayerPermissions\x18) \x01(\x05R\x11PlayerPermissions\x12 \n" +
+	"\vGamePublish\x18* \x01(\x05R\vGamePublish\x124\n" +
+	"\x15ServerChunkTickRadius\x18+ \x01(\x05R\x15ServerChunkTickRadius\x12,\n" +
+	"\x11PlatformBroadcast\x18, \x01(\bR\x11PlatformBroadcast\x12.\n" +
+	"\x12XBLBroadcastIntent\x18- \x01(\bR\x12XBLBroadcastIntent\x126\n" +
+	"\x16HasLockedBehaviourPack\x18. \x01(\bR\x16HasLockedBehaviourPack\x122\n" +
+	"\x14HasLockedTexturePack\x18/ \x01(\bR\x14HasLockedTexturePack\x128\n" +
+	"\x17FromLockedWorldTemplate\x180 \x01(\bR\x17FromLockedWorldTemplate\x12*\n" +
+	"\x10MSAGamerTagsOnly\x181 \x01(\bR\x10MSAGamerTagsOnly\x12,\n" +
+	"\x11FromWorldTemplate\x182 \x01(\bR\x11FromWorldTemplate\x12@\n" +
+	"\x1bWorldTemplateSettingsLocked\x183 \x01(\bR\x1bWorldTemplateSettingsLocked\x122\n" +
+	"\x14OnlySpawnV1Villagers\x184 \x01(\bR\x14OnlySpawnV1Villagers\x12(\n" +
+	"\x0fPersonaDisabled\x185 \x01(\bR\x0fPersonaDisabled\x120\n" +
+	"\x13CustomSkinsDisabled\x186 \x01(\bR\x13CustomSkinsDisabled\x12&\n" +
+	"\x0eEmoteChatMuted\x187 \x01(\bR\x0eEmoteChatMuted\x12(\n" +
+	"\x0fBaseGameVersion\x188 \x01(\tR\x0fBaseGameVersion\x12,\n" +
+	"\x11LimitedWorldWidth\x189 \x01(\x05R\x11LimitedWorldWidth\x12,\n" +
+	"\x11LimitedWorldDepth\x18: \x01(\x05R\x11LimitedWorldDepth\x12\x1c\n" +
+	"\tNewNether\x18; \x01(\bR\tNewNether\x12\x84\x01\n" +
+	"\x1aEducationSharedResourceURI\x18< \x01(\v2D.mousetunnel.minecraft.protocol.education.EducationSharedResourceURIR\x1aEducationSharedResourceURI\x12\x85\x01\n" +
+	"\x19ForceExperimentalGameplay\x18= \x01(\v2G.mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalBoolR\x19ForceExperimentalGameplay\x12\x18\n" +
+	"\aLevelID\x18> \x01(\tR\aLevelID\x12\x1c\n" +
+	"\tWorldName\x18? \x01(\tR\tWorldName\x128\n" +
+	"\x17TemplateContentIdentity\x18@ \x01(\tR\x17TemplateContentIdentity\x12\x14\n" +
+	"\x05Trial\x18A \x01(\bR\x05Trial\x12u\n" +
+	"\x16PlayerMovementSettings\x18B \x01(\v2=.mousetunnel.minecraft.protocol.player.PlayerMovementSettingsR\x16PlayerMovementSettings\x12\x12\n" +
+	"\x04Time\x18C \x01(\x03R\x04Time\x12(\n" +
+	"\x0fEnchantmentSeed\x18D \x01(\x05R\x0fEnchantmentSeed\x12H\n" +
+	"\x06Blocks\x18E \x03(\v20.mousetunnel.minecraft.protocol.block.BlockEntryR\x06Blocks\x12D\n" +
+	"\x05Items\x18F \x03(\v2..mousetunnel.minecraft.protocol.item.ItemEntryR\x05Items\x12:\n" +
+	"\x18MultiPlayerCorrelationID\x18G \x01(\tR\x18MultiPlayerCorrelationID\x12B\n" +
+	"\x1cServerAuthoritativeInventory\x18H \x01(\bR\x1cServerAuthoritativeInventory\x12 \n" +
+	"\vGameVersion\x18I \x01(\tR\vGameVersion\x12q\n" +
+	"\fPropertyData\x18J \x03(\v2M.mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntryR\fPropertyData\x12:\n" +
+	"\x18ServerBlockStateChecksum\x18K \x01(\x04R\x18ServerBlockStateChecksum\x122\n" +
+	"\x14ClientSideGeneration\x18L \x01(\bR\x14ClientSideGeneration\x12(\n" +
+	"\x0fWorldTemplateID\x18M \x01(\tR\x0fWorldTemplateID\x122\n" +
+	"\x14ChatRestrictionLevel\x18N \x01(\rR\x14ChatRestrictionLevel\x12<\n" +
+	"\x19DisablePlayerInteractions\x18O \x01(\bR\x19DisablePlayerInteractions\x128\n" +
+	"\x17TickDeathSystemsEnabled\x18P \x01(\bR\x17TickDeathSystemsEnabled\x128\n" +
+	"\x17UseBlockNetworkIDHashes\x18Q \x01(\bR\x17UseBlockNetworkIDHashes\x12:\n" +
+	"\x18ServerAuthoritativeSound\x18R \x01(\bR\x18ServerAuthoritativeSound\x12$\n" +
+	"\rIsLoggingChat\x18S \x01(\bR\rIsLoggingChat\x12\x8e\x01\n" +
+	"\x15ServerJoinInformation\x18T \x01(\v2X.mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformationR\x15ServerJoinInformation\x12\x1a\n" +
+	"\bServerID\x18U \x01(\tR\bServerID\x12\x1e\n" +
 	"\n" +
-	"ScenarioID\x18S \x01(\tR\n" +
+	"ScenarioID\x18V \x01(\tR\n" +
 	"ScenarioID\x12\x18\n" +
-	"\aWorldID\x18T \x01(\tR\aWorldID\x12\x18\n" +
-	"\aOwnerID\x18U \x01(\tR\aOwnerID\x12&\n" +
-	"\x0eHardcodedFalse\x18V \x01(\bR\x0eHardcodedFalse\x12\x1c\n" +
-	"\tModelName\x18W \x01(\tR\tModelName\x12\"\n" +
-	"\fModelTexture\x18X \x01(\tR\fModelTexture\x12\"\n" +
-	"\fUseModelSkin\x18Y \x01(\bR\fUseModelSkin\x12\"\n" +
-	"\fUseLimitArea\x18Z \x01(\bR\fUseLimitArea\x12*\n" +
-	"\x10LimitAreaCenterX\x18[ \x01(\x05R\x10LimitAreaCenterX\x12*\n" +
-	"\x10LimitAreaCenterY\x18\\ \x01(\x05R\x10LimitAreaCenterY\x12*\n" +
-	"\x10LimitAreaCenterZ\x18] \x01(\x05R\x10LimitAreaCenterZ\x12*\n" +
-	"\x10LimitAreaOffsetX\x18^ \x01(\x05R\x10LimitAreaOffsetX\x12*\n" +
-	"\x10LimitAreaOffsetZ\x18_ \x01(\x05R\x10LimitAreaOffsetZ\x12$\n" +
-	"\rDisableHunger\x18` \x01(\bR\rDisableHunger\x126\n" +
-	"\x16LoadSubChunkFromClient\x18a \x01(\bR\x16LoadSubChunkFromClient\x12\"\n" +
-	"\fLevelVersion\x18b \x01(\x05R\fLevelVersion\x12(\n" +
-	"\x0fDisableDropItem\x18c \x01(\bR\x0fDisableDropItem\x12,\n" +
-	"\x11DisableContainers\x18d \x01(\bR\x11DisableContainers\x12(\n" +
-	"\x0fDisableSolidify\x18e \x01(\bR\x0fDisableSolidify\x126\n" +
-	"\x16DisableGravityInLiquid\x18f \x01(\bR\x16DisableGravityInLiquid\x12&\n" +
-	"\x0eLockDifficulty\x18g \x01(\bR\x0eLockDifficulty\x12&\n" +
-	"\x0eDisableItemUse\x18h \x01(\bR\x0eDisableItemUse\x124\n" +
-	"\x15DisableItemUseOnBlock\x18i \x01(\bR\x15DisableItemUseOnBlock\x12(\n" +
-	"\x0fNetEaseUnknown1\x18j \x01(\bR\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18k \x01(\bR\x0fNetEaseUnknown2\x12x\n" +
-	"\x13ShearsDestroySpeeds\x18l \x03(\v2F.mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntryR\x13ShearsDestroySpeeds\x12(\n" +
-	"\x0fNetEaseUnknown3\x18m \x01(\bR\x0fNetEaseUnknown3\x12(\n" +
-	"\x0fNetEaseUnknown4\x18n \x01(\bR\x0fNetEaseUnknown4\x12(\n" +
-	"\x0fNetEaseUnknown5\x18o \x01(\bR\x0fNetEaseUnknown5\x12(\n" +
-	"\x0fNetEaseUnknown6\x18p \x01(\tR\x0fNetEaseUnknown6\x12(\n" +
-	"\x0fNetEaseUnknown7\x18q \x01(\bR\x0fNetEaseUnknown7\x12(\n" +
-	"\x0fNetEaseUnknown8\x18r \x01(\bR\x0fNetEaseUnknown8\x12(\n" +
-	"\x0fNetEaseUnknown9\x18s \x01(\bR\x0fNetEaseUnknown9\x12$\n" +
-	"\rHardcodedTrue\x18t \x01(\bR\rHardcodedTrue\x12*\n" +
-	"\x10NetEaseUnknown10\x18u \x01(\bR\x10NetEaseUnknown10\x1aW\n" +
+	"\aWorldID\x18W \x01(\tR\aWorldID\x12\x18\n" +
+	"\aOwnerID\x18X \x01(\tR\aOwnerID\x12&\n" +
+	"\x0eHardcodedFalse\x18Y \x01(\bR\x0eHardcodedFalse\x12\x1c\n" +
+	"\tModelName\x18Z \x01(\tR\tModelName\x12\"\n" +
+	"\fModelTexture\x18[ \x01(\tR\fModelTexture\x12\"\n" +
+	"\fUseModelSkin\x18\\ \x01(\bR\fUseModelSkin\x12\"\n" +
+	"\fUseLimitArea\x18] \x01(\bR\fUseLimitArea\x12*\n" +
+	"\x10LimitAreaCenterX\x18^ \x01(\x05R\x10LimitAreaCenterX\x12*\n" +
+	"\x10LimitAreaCenterY\x18_ \x01(\x05R\x10LimitAreaCenterY\x12*\n" +
+	"\x10LimitAreaCenterZ\x18` \x01(\x05R\x10LimitAreaCenterZ\x12*\n" +
+	"\x10LimitAreaOffsetX\x18a \x01(\x05R\x10LimitAreaOffsetX\x12*\n" +
+	"\x10LimitAreaOffsetZ\x18b \x01(\x05R\x10LimitAreaOffsetZ\x12$\n" +
+	"\rDisableHunger\x18c \x01(\bR\rDisableHunger\x126\n" +
+	"\x16LoadSubChunkFromClient\x18d \x01(\bR\x16LoadSubChunkFromClient\x12\"\n" +
+	"\fLevelVersion\x18e \x01(\x05R\fLevelVersion\x12(\n" +
+	"\x0fDisableDropItem\x18f \x01(\bR\x0fDisableDropItem\x12,\n" +
+	"\x11DisableContainers\x18g \x01(\bR\x11DisableContainers\x12(\n" +
+	"\x0fDisableSolidify\x18h \x01(\bR\x0fDisableSolidify\x126\n" +
+	"\x16DisableGravityInLiquid\x18i \x01(\bR\x16DisableGravityInLiquid\x12&\n" +
+	"\x0eLockDifficulty\x18j \x01(\bR\x0eLockDifficulty\x12&\n" +
+	"\x0eDisableItemUse\x18k \x01(\bR\x0eDisableItemUse\x124\n" +
+	"\x15DisableItemUseOnBlock\x18l \x01(\bR\x15DisableItemUseOnBlock\x12(\n" +
+	"\x0fNeteaseUnknown1\x18m \x01(\bR\x0fNeteaseUnknown1\x12(\n" +
+	"\x0fNeteaseUnknown2\x18n \x01(\bR\x0fNeteaseUnknown2\x12p\n" +
+	"\x13ShearsDestroySpeeds\x18o \x03(\v2>.mousetunnel.minecraft.protocol.shears.ShearsDestroySpeedEntryR\x13ShearsDestroySpeeds\x12(\n" +
+	"\x0fNeteaseUnknown3\x18p \x01(\bR\x0fNeteaseUnknown3\x12(\n" +
+	"\x0fNeteaseUnknown4\x18q \x01(\bR\x0fNeteaseUnknown4\x12(\n" +
+	"\x0fNeteaseUnknown5\x18r \x01(\bR\x0fNeteaseUnknown5\x12(\n" +
+	"\x0fNeteaseUnknown6\x18s \x01(\tR\x0fNeteaseUnknown6\x12(\n" +
+	"\x0fNeteaseUnknown7\x18t \x01(\bR\x0fNeteaseUnknown7\x12(\n" +
+	"\x0fNeteaseUnknown8\x18u \x01(\bR\x0fNeteaseUnknown8\x12(\n" +
+	"\x0fNeteaseUnknown9\x18v \x01(\bR\x0fNeteaseUnknown9\x12$\n" +
+	"\rHardcodedTrue\x18w \x01(\bR\rHardcodedTrue\x12*\n" +
+	"\x10NeteaseUnknown10\x18x \x01(\bR\x10NeteaseUnknown10\x1aW\n" +
 	"\x11PropertyDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12,\n" +
 	"\x05value\x18\x02 \x01(\v2\x16.google.protobuf.ValueR\x05value:\x028\x01:\x04\xc0\xc8\x05\v*N\n" +
@@ -2162,25 +2200,25 @@ func file_packet_start_game_proto_rawDescGZIP() []byte {
 var file_packet_start_game_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
 var file_packet_start_game_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_packet_start_game_proto_goTypes = []any{
-	(SpawnBiomeTypeEnum)(0),                         // 0: mousetunnel.minecraft.protocol.packet.start_game.SpawnBiomeTypeEnum
-	(XBLBroadcastModeEnum)(0),                       // 1: mousetunnel.minecraft.protocol.packet.start_game.XBLBroadcastModeEnum
-	(ChatRestrictionLevelEnum)(0),                   // 2: mousetunnel.minecraft.protocol.packet.start_game.ChatRestrictionLevelEnum
-	(EditorWorldTypeEnum)(0),                        // 3: mousetunnel.minecraft.protocol.packet.start_game.EditorWorldTypeEnum
-	(*StartGameOptionalBool)(nil),                   // 4: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalBool
-	(*StartGameOptionalServerJoinInformation)(nil),  // 5: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformation
-	(*StartGame)(nil),                               // 6: mousetunnel.minecraft.protocol.packet.start_game.StartGame
-	nil,                                             // 7: mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntry
-	(*protocol.ServerJoinInformation)(nil),          // 8: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation
-	(*mgl32.Vec3)(nil),                              // 9: mousetunnel.minecraft.protocol.mgl32.Vec3
-	(*protocol.BlockPos)(nil),                       // 10: mousetunnel.minecraft.protocol.block_pos.BlockPos
-	(*protocol.GameRule)(nil),                       // 11: mousetunnel.minecraft.protocol.game_rule.GameRule
-	(*protocol.ExperimentData)(nil),                 // 12: mousetunnel.minecraft.protocol.experiments.ExperimentData
-	(*protocol.EducationSharedResourceURI)(nil),     // 13: mousetunnel.minecraft.protocol.education.EducationSharedResourceURI
-	(*protocol.PlayerMovementSettings)(nil),         // 14: mousetunnel.minecraft.protocol.player.PlayerMovementSettings
-	(*protocol.BlockEntry)(nil),                     // 15: mousetunnel.minecraft.protocol.block.BlockEntry
-	(*protocol.ItemEntry)(nil),                      // 16: mousetunnel.minecraft.protocol.item.ItemEntry
-	(*protocol.NeteaseShearsDestroySpeedEntry)(nil), // 17: mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntry
-	(*structpb.Value)(nil),                          // 18: google.protobuf.Value
+	(SpawnBiomeTypeEnum)(0),                        // 0: mousetunnel.minecraft.protocol.packet.start_game.SpawnBiomeTypeEnum
+	(XBLBroadcastModeEnum)(0),                      // 1: mousetunnel.minecraft.protocol.packet.start_game.XBLBroadcastModeEnum
+	(ChatRestrictionLevelEnum)(0),                  // 2: mousetunnel.minecraft.protocol.packet.start_game.ChatRestrictionLevelEnum
+	(EditorWorldTypeEnum)(0),                       // 3: mousetunnel.minecraft.protocol.packet.start_game.EditorWorldTypeEnum
+	(*StartGameOptionalBool)(nil),                  // 4: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalBool
+	(*StartGameOptionalServerJoinInformation)(nil), // 5: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformation
+	(*StartGame)(nil),                              // 6: mousetunnel.minecraft.protocol.packet.start_game.StartGame
+	nil,                                            // 7: mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntry
+	(*protocol.ServerJoinInformation)(nil),         // 8: mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation
+	(*mgl32.Vec3)(nil),                             // 9: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(*protocol.BlockPos)(nil),                      // 10: mousetunnel.minecraft.protocol.block_pos.BlockPos
+	(*protocol.GameRule)(nil),                      // 11: mousetunnel.minecraft.protocol.game_rule.GameRule
+	(*protocol.ExperimentData)(nil),                // 12: mousetunnel.minecraft.protocol.experiments.ExperimentData
+	(*protocol.EducationSharedResourceURI)(nil),    // 13: mousetunnel.minecraft.protocol.education.EducationSharedResourceURI
+	(*protocol.PlayerMovementSettings)(nil),        // 14: mousetunnel.minecraft.protocol.player.PlayerMovementSettings
+	(*protocol.BlockEntry)(nil),                    // 15: mousetunnel.minecraft.protocol.block.BlockEntry
+	(*protocol.ItemEntry)(nil),                     // 16: mousetunnel.minecraft.protocol.item.ItemEntry
+	(*protocol.ShearsDestroySpeedEntry)(nil),       // 17: mousetunnel.minecraft.protocol.shears.ShearsDestroySpeedEntry
+	(*structpb.Value)(nil),                         // 18: google.protobuf.Value
 }
 var file_packet_start_game_proto_depIdxs = []int32{
 	8,  // 0: mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformation.Value:type_name -> mousetunnel.minecraft.protocol.server_join_information.ServerJoinInformation
@@ -2195,7 +2233,7 @@ var file_packet_start_game_proto_depIdxs = []int32{
 	16, // 9: mousetunnel.minecraft.protocol.packet.start_game.StartGame.Items:type_name -> mousetunnel.minecraft.protocol.item.ItemEntry
 	7,  // 10: mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyData:type_name -> mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntry
 	5,  // 11: mousetunnel.minecraft.protocol.packet.start_game.StartGame.ServerJoinInformation:type_name -> mousetunnel.minecraft.protocol.packet.start_game.StartGameOptionalServerJoinInformation
-	17, // 12: mousetunnel.minecraft.protocol.packet.start_game.StartGame.ShearsDestroySpeeds:type_name -> mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntry
+	17, // 12: mousetunnel.minecraft.protocol.packet.start_game.StartGame.ShearsDestroySpeeds:type_name -> mousetunnel.minecraft.protocol.shears.ShearsDestroySpeedEntry
 	18, // 13: mousetunnel.minecraft.protocol.packet.start_game.StartGame.PropertyDataEntry.value:type_name -> google.protobuf.Value
 	14, // [14:14] is the sub-list for method output_type
 	14, // [14:14] is the sub-list for method input_type

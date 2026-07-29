@@ -29,9 +29,9 @@ type PlayerExitRoom struct {
 	Basic *Basic                 `protobuf:"bytes,1,opt,name=Basic,proto3" json:"Basic,omitempty"`
 	// UID 保存离开房间的网易 UID 列表。
 	//
-	// UID stores the list of NetEase UIDs that left the room.
-	// Go type: []NetEaseUserUID
-	UID []*NetEaseUserUID `protobuf:"bytes,2,rep,name=UID,proto3" json:"UID,omitempty"`
+	// UID stores the list of Netease UIDs that left the room.
+	// Go type: []NeteaseUserUID
+	UID []*NeteaseUserUID `protobuf:"bytes,2,rep,name=UID,proto3" json:"UID,omitempty"`
 	// ExitPlayerID 是退出房间的玩家运行时 ID。
 	//
 	// ExitPlayerID is the runtime ID of the player that left the room.
@@ -77,7 +77,7 @@ func (x *PlayerExitRoom) GetBasic() *Basic {
 	return nil
 }
 
-func (x *PlayerExitRoom) GetUID() []*NetEaseUserUID {
+func (x *PlayerExitRoom) GetUID() []*NeteaseUserUID {
 	if x != nil {
 		return x.UID
 	}
@@ -98,7 +98,7 @@ const file_py_rpc_mod_event_minecraft_chat_extension_player_exit_room_proto_rawD
 	"@py_rpc/mod_event/minecraft/chat_extension/player_exit_room.proto\x12Ymousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_exit_room\x1a5py_rpc/mod_event/minecraft/chat_extension/basic.proto\x1a?py_rpc/mod_event/minecraft/chat_extension/player_add_room.proto\"\x83\x03\n" +
 	"\x0ePlayerExitRoom\x12k\n" +
 	"\x05Basic\x18\x01 \x01(\v2U.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.basic.BasicR\x05Basic\x12z\n" +
-	"\x03UID\x18\x02 \x03(\v2h.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUIDR\x03UID\x12\x87\x01\n" +
+	"\x03UID\x18\x02 \x03(\v2h.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUIDR\x03UID\x12\x87\x01\n" +
 	"\fExitPlayerID\x18\x03 \x01(\v2c.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.RuntimeIDR\fExitPlayerIDByZwgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/chat_extension;chat_extensionb\x06proto3"
 
 var (
@@ -117,12 +117,12 @@ var file_py_rpc_mod_event_minecraft_chat_extension_player_exit_room_proto_msgTyp
 var file_py_rpc_mod_event_minecraft_chat_extension_player_exit_room_proto_goTypes = []any{
 	(*PlayerExitRoom)(nil), // 0: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_exit_room.PlayerExitRoom
 	(*Basic)(nil),          // 1: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.basic.Basic
-	(*NetEaseUserUID)(nil), // 2: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUID
+	(*NeteaseUserUID)(nil), // 2: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUID
 	(*RuntimeID)(nil),      // 3: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.RuntimeID
 }
 var file_py_rpc_mod_event_minecraft_chat_extension_player_exit_room_proto_depIdxs = []int32{
 	1, // 0: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_exit_room.PlayerExitRoom.Basic:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.basic.Basic
-	2, // 1: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_exit_room.PlayerExitRoom.UID:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUID
+	2, // 1: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_exit_room.PlayerExitRoom.UID:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUID
 	3, // 2: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_exit_room.PlayerExitRoom.ExitPlayerID:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.RuntimeID
 	3, // [3:3] is the sub-list for method output_type
 	3, // [3:3] is the sub-list for method input_type

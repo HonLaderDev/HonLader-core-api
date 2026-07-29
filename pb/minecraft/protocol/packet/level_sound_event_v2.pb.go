@@ -24,21 +24,51 @@ const (
 
 // LevelSoundEventV2 是网易声音事件数据包。
 //
-// LevelSoundEventV2 is a NetEase sound event packet.
+// LevelSoundEventV2 is a Netease sound event packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type LevelSoundEventV2 struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// SoundType 是要播放的声音事件类型。
+	//
+	// SoundType is the sound event type to play.
+	//
+	// Added: Netease.
 	// Go type: uint8
 	SoundType uint32 `protobuf:"varint,1,opt,name=SoundType,proto3" json:"SoundType,omitempty"`
+	// Position 是声音事件发生的位置。
+	//
+	// Position is the position where the sound event occurs.
+	//
+	// Added: Netease.
 	// Go type: mgl32.Vec3
-	Position         *mgl32.Vec3 `protobuf:"bytes,2,opt,name=Position,proto3" json:"Position,omitempty"`
-	ExtraData        int32       `protobuf:"varint,3,opt,name=ExtraData,proto3" json:"ExtraData,omitempty"`
-	EntityIdentifier string      `protobuf:"bytes,4,opt,name=EntityIdentifier,proto3" json:"EntityIdentifier,omitempty"`
-	IsBabyMob        bool        `protobuf:"varint,5,opt,name=IsBabyMob,proto3" json:"IsBabyMob,omitempty"`
-	IsGlobal         bool        `protobuf:"varint,6,opt,name=IsGlobal,proto3" json:"IsGlobal,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	Position *mgl32.Vec3 `protobuf:"bytes,2,opt,name=Position,proto3" json:"Position,omitempty"`
+	// ExtraData 是随声音事件发送的额外数据。
+	//
+	// ExtraData is extra data sent with the sound event.
+	//
+	// Added: Netease.
+	ExtraData int32 `protobuf:"varint,3,opt,name=ExtraData,proto3" json:"ExtraData,omitempty"`
+	// EntityIdentifier 是与声音事件关联的实体标识符。
+	//
+	// EntityIdentifier is the entity identifier associated with the sound event.
+	//
+	// Added: Netease.
+	EntityIdentifier string `protobuf:"bytes,4,opt,name=EntityIdentifier,proto3" json:"EntityIdentifier,omitempty"`
+	// IsBabyMob 指示声音事件是否来自幼年生物。
+	//
+	// IsBabyMob specifies if the sound event comes from a baby mob.
+	//
+	// Added: Netease.
+	IsBabyMob bool `protobuf:"varint,5,opt,name=IsBabyMob,proto3" json:"IsBabyMob,omitempty"`
+	// IsGlobal 指示声音事件是否为全局声音。
+	//
+	// IsGlobal specifies if the sound event is global.
+	//
+	// Added: Netease.
+	IsGlobal      bool `protobuf:"varint,6,opt,name=IsGlobal,proto3" json:"IsGlobal,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LevelSoundEventV2) Reset() {

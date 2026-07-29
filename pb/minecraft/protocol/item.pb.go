@@ -617,7 +617,7 @@ func (x *MaterialReducer) GetOutputs() []*MaterialReducerOutput {
 
 // DurabilityDataEntry 保存网易配方耐久范围。
 //
-// DurabilityDataEntry holds NetEase recipe durability bounds.
+// DurabilityDataEntry holds Netease recipe durability bounds.
 type DurabilityDataEntry struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MinDurability int32                  `protobuf:"varint,1,opt,name=MinDurability,proto3" json:"MinDurability,omitempty"`

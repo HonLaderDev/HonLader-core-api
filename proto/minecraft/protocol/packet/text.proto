@@ -111,18 +111,18 @@ message Text {
   // Added: v1.21.0
   // Go type: protocol.Optional[string]
   TextOptionalString FilteredMessage = 8;
-  // NetEaseExtraData 是 TextType 为 TextTypeChat 时网易附加的额外聊天数据。
+  // NeteaseExtraData 是 TextType 为 TextTypeChat 时网易附加的额外聊天数据。
   //
-  // NetEaseExtraData is extra chat data appended by NetEase when TextType is TextTypeChat.
+  // NeteaseExtraData is extra chat data appended by Netease when TextType is TextTypeChat.
   //
-  // Added: NetEase.
+  // Added: Netease.
   // Go type: []string
-  repeated string NetEaseExtraData = 9;
-  // NetEasePopupExtra 是 TextType 为 TextTypePopup 时网易附加的额外字符串。
+  repeated string NeteaseExtraData = 9;
+  // NeteasePopupExtra 是 TextType 为 TextTypePopup 时网易附加的额外字符串。
   //
-  // NetEasePopupExtra is an extra string appended by NetEase when TextType is TextTypePopup.
+  // NeteasePopupExtra is an extra string appended by Netease when TextType is TextTypePopup.
   //
-  // Added: NetEase.
-  string NetEasePopupExtra = 10;
+  // Added: Netease.
+  string NeteasePopupExtra = 10;
 }
 

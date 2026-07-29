@@ -7,9 +7,9 @@ import "packet_options.proto";
 
 // ChangeModelOffset 是网易模型偏移变更数据包。
 //
-// ChangeModelOffset is a NetEase model offset change packet.
+// ChangeModelOffset is a Netease model offset change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ChangeModelOffset {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeModelOffset;
   // ActorUniqueID 是要变更模型偏移的实体唯一 ID。

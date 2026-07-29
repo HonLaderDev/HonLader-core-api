@@ -3,21 +3,36 @@ syntax = "proto3";
 package mousetunnel.minecraft.protocol.packet.confirm_skin;
 option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
-import "netease.proto";
 import "packet_options.proto";
+import "player.proto";
 
 // ConfirmSkin 是网易皮肤确认数据包。
 //
-// ConfirmSkin is a NetEase skin confirmation packet.
+// ConfirmSkin is a Netease skin confirmation packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ConfirmSkin {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDConfirmSkin;
-  // Go type: []protocol.NetEasePlayerData
-  repeated .mousetunnel.minecraft.protocol.netease.NetEasePlayerData PlayerData = 1;
+  // PlayerData 是要确认皮肤的网易玩家数据列表。
+  //
+  // PlayerData is the Netease player data list whose skins should be confirmed.
+  //
+  // Added: Netease.
+  // Go type: []protocol.PlayerData
+  repeated .mousetunnel.minecraft.protocol.player.PlayerData PlayerData = 1;
+  // PlayerUIDs 是与 PlayerData 一一对应的玩家 UID 列表。
+  //
+  // PlayerUIDs is the player UID list aligned with PlayerData.
+  //
+  // Added: Netease.
   // Go type: []string
-  repeated string Uids = 2;
+  repeated string PlayerUIDs = 2;
+  // Unknown 是与 PlayerData 一一对应的未知字符串列表。
+  //
+  // Unknown is an unknown string list aligned with PlayerData.
+  //
+  // Added: Netease.
   // Go type: []string
-  repeated string Unknown3 = 3;
+  repeated string Unknown = 3;
 }
 

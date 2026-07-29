@@ -23,9 +23,9 @@ const (
 
 // ChangeModel 是网易模型变更数据包。
 //
-// ChangeModel is a NetEase model change packet.
+// ChangeModel is a Netease model change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ChangeModel struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ActorUniqueID 是要变更模型的实体唯一 ID。

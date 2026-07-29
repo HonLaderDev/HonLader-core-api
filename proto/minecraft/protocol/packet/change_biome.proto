@@ -7,9 +7,9 @@ import "packet_options.proto";
 
 // ChangeBiome 是网易生物群系变更数据包。
 //
-// ChangeBiome is a NetEase biome change packet.
+// ChangeBiome is a Netease biome change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ChangeBiome {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeBiome;
   // BiomeName 是要应用的生物群系名称。
@@ -18,22 +18,22 @@ message ChangeBiome {
   string BiomeName = 1;
   // Value1 是网易生物群系变更数据中的第一个浮点值。
   //
-  // Value1 is the first float value in the NetEase biome change data.
+  // Value1 is the first float value in the Netease biome change data.
   // Go type: float32
   float Value1 = 2;
   // Value2 是网易生物群系变更数据中的第二个浮点值。
   //
-  // Value2 is the second float value in the NetEase biome change data.
+  // Value2 is the second float value in the Netease biome change data.
   // Go type: float32
   float Value2 = 3;
   // Value3 是网易生物群系变更数据中的第三个浮点值。
   //
-  // Value3 is the third float value in the NetEase biome change data.
+  // Value3 is the third float value in the Netease biome change data.
   // Go type: float32
   float Value3 = 4;
   // Value4 是网易生物群系变更数据中的第四个浮点值。
   //
-  // Value4 is the fourth float value in the NetEase biome change data.
+  // Value4 is the fourth float value in the Netease biome change data.
   // Go type: float32
   float Value4 = 5;
   // Enabled 表示该生物群系变更是否启用。

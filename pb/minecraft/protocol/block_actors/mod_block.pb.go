@@ -24,7 +24,7 @@ const (
 
 // ModBlock 描述网易特有方块，可能被用于储存模组的自定义数据方块实体。
 //
-// ModBlock describes the NetEase-specific block that may store custom add-on data block actor.
+// ModBlock describes the Netease-specific block that may store custom add-on data block actor.
 type ModBlock struct {
 	state      protoimpl.MessageState     `protogen:"open.v1"`
 	BlockActor *general_actors.BlockActor `protobuf:"bytes,1,opt,name=BlockActor,proto3" json:"BlockActor,omitempty"`

@@ -73,14 +73,24 @@ func (PyRpcOperationTypeEnum) EnumDescriptor() ([]byte, []int) {
 
 // PyRpc 是网易 Python RPC 数据包。
 //
-// PyRpc is a NetEase Python RPC packet.
+// PyRpc is a Netease Python RPC packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type PyRpc struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Value 是 PyRpc 的 MsgPack 载荷。
+	//
+	// Value is the MsgPack payload of the PyRpc packet.
+	//
+	// Added: Netease.
 	// Go type: any
-	Value         *structpb.Value `protobuf:"bytes,1,opt,name=Value,proto3" json:"Value,omitempty"`
-	OperationType uint32          `protobuf:"varint,2,opt,name=OperationType,proto3" json:"OperationType,omitempty"`
+	Value *structpb.Value `protobuf:"bytes,1,opt,name=Value,proto3" json:"Value,omitempty"`
+	// OperationType 是 PyRpc 操作类型，应为 PyRpcOperationType 常量之一。
+	//
+	// OperationType is the PyRpc operation type. It is one of the PyRpcOperationType constants.
+	//
+	// Added: Netease.
+	OperationType uint32 `protobuf:"varint,2,opt,name=OperationType,proto3" json:"OperationType,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }

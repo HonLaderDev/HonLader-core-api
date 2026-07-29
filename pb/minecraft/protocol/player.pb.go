@@ -224,6 +224,81 @@ func (PlayerMovementModeEnum) EnumDescriptor() ([]byte, []int) {
 	return file_player_proto_rawDescGZIP(), []int{1}
 }
 
+// PlayerData 是网易皮肤数据包使用的玩家元数据。
+//
+// PlayerData is player metadata used by Netease skin packets.
+//
+// Added: Netease.
+type PlayerData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unknown1 是网易玩家数据中的额外标志，语义仍未知。
+	//
+	// Unknown1 is an extra flag in Netease player data with unknown semantics.
+	Unknown1 bool `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	// UUID 是该网易玩家数据关联的玩家 UUID。
+	//
+	// UUID is the player UUID associated with this Netease player data.
+	// Go type: uuid.UUID
+	UUID string `protobuf:"bytes,2,opt,name=UUID,proto3" json:"UUID,omitempty"`
+	// Unknown2 是网易玩家数据中的额外字符串，语义仍未知。
+	//
+	// Unknown2 is an extra string in Netease player data with unknown semantics.
+	Unknown2      string `protobuf:"bytes,3,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlayerData) Reset() {
+	*x = PlayerData{}
+	mi := &file_player_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlayerData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlayerData) ProtoMessage() {}
+
+func (x *PlayerData) ProtoReflect() protoreflect.Message {
+	mi := &file_player_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlayerData.ProtoReflect.Descriptor instead.
+func (*PlayerData) Descriptor() ([]byte, []int) {
+	return file_player_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *PlayerData) GetUnknown1() bool {
+	if x != nil {
+		return x.Unknown1
+	}
+	return false
+}
+
+func (x *PlayerData) GetUUID() string {
+	if x != nil {
+		return x.UUID
+	}
+	return ""
+}
+
+func (x *PlayerData) GetUnknown2() string {
+	if x != nil {
+		return x.Unknown2
+	}
+	return ""
+}
+
 // PlayerListEntry 是 PlayerList 数据包中的条目。它使用条目中的 UUID 表示单个玩家，
 // 并包含皮肤等多个属性。
 //
@@ -258,6 +333,20 @@ type PlayerListEntry struct {
 	//
 	// Added: v1.16
 	Username string `protobuf:"bytes,3,opt,name=Username,proto3" json:"Username,omitempty"`
+	// ThirdPartyName 是旧协议中玩家的第三方名称。
+	//
+	// ThirdPartyName is the third-party name of the player in legacy protocols.
+	//
+	// Added: v1.2.13
+	// Removed: v1.7.0
+	ThirdPartyName string `protobuf:"bytes,4,opt,name=ThirdPartyName,proto3" json:"ThirdPartyName,omitempty"`
+	// ThirdPartyID 是旧协议中玩家的第三方 ID。
+	//
+	// ThirdPartyID is the third-party ID of the player in legacy protocols.
+	//
+	// Added: v1.2.13
+	// Removed: v1.7.0
+	ThirdPartyID int32 `protobuf:"varint,5,opt,name=ThirdPartyID,proto3" json:"ThirdPartyID,omitempty"`
 	// XUID 是玩家的 XBOX Live 用户 ID。只要玩家使用该 XBOX Live 帐户登录，
 	// 它就会保持一致。
 	//
@@ -265,7 +354,7 @@ type PlayerListEntry struct {
 	// logged in with the XBOX Live account.
 	//
 	// Added: v1.16
-	XUID string `protobuf:"bytes,4,opt,name=XUID,proto3" json:"XUID,omitempty"`
+	XUID string `protobuf:"bytes,6,opt,name=XUID,proto3" json:"XUID,omitempty"`
 	// PlatformChatID 是聊天时仅为特定平台设置的标识符（推测仅用于 Nintendo Switch）。
 	// 否则它为空字符串，并用于决定哪些玩家可以互相聊天。
 	//
@@ -274,39 +363,39 @@ type PlayerListEntry struct {
 	// chat with each other.
 	//
 	// Added: v1.16
-	PlatformChatID string `protobuf:"bytes,5,opt,name=PlatformChatID,proto3" json:"PlatformChatID,omitempty"`
+	PlatformChatID string `protobuf:"bytes,7,opt,name=PlatformChatID,proto3" json:"PlatformChatID,omitempty"`
 	// BuildPlatform 是该玩家在 Login 数据包中发送的玩家平台。
 	//
 	// BuildPlatform is the platform of the player as sent by that player in the Login packet.
 	//
 	// Added: v1.16
-	BuildPlatform int32 `protobuf:"varint,6,opt,name=BuildPlatform,proto3" json:"BuildPlatform,omitempty"`
+	BuildPlatform int32 `protobuf:"varint,8,opt,name=BuildPlatform,proto3" json:"BuildPlatform,omitempty"`
 	// Skin 是应添加到玩家列表的玩家皮肤。一旦在这里发送，就不必再次发送。
 	//
 	// Skin is the skin of the player that should be added to the player list. Once sent here, it will not
 	// have to be sent again.
 	//
 	// Added: v1.16
-	Skin *Skin `protobuf:"bytes,7,opt,name=Skin,proto3" json:"Skin,omitempty"`
+	Skin *Skin `protobuf:"bytes,9,opt,name=Skin,proto3" json:"Skin,omitempty"`
 	// Teacher 是 Minecraft: Education Edition 字段，用于指定要添加到玩家列表的玩家是否为教师。
 	//
 	// Teacher is a Minecraft: Education Edition field. It specifies if the player to be added to the player
 	// list is a teacher.
 	//
 	// Added: v1.16
-	Teacher bool `protobuf:"varint,8,opt,name=Teacher,proto3" json:"Teacher,omitempty"`
+	Teacher bool `protobuf:"varint,10,opt,name=Teacher,proto3" json:"Teacher,omitempty"`
 	// Host 指定添加到玩家列表的玩家是否为游戏房主。
 	//
 	// Host specifies if the player that is added to the player list is the host of the game.
 	//
 	// Added: v1.16
-	Host bool `protobuf:"varint,9,opt,name=Host,proto3" json:"Host,omitempty"`
+	Host bool `protobuf:"varint,11,opt,name=Host,proto3" json:"Host,omitempty"`
 	// SubClient 指定添加到玩家列表的玩家是否为另一个玩家的子客户端。
 	//
 	// SubClient specifies if the player that is added to the player list is a sub-client of another player.
 	//
 	// Added: v1.20.60
-	SubClient bool `protobuf:"varint,10,opt,name=SubClient,proto3" json:"SubClient,omitempty"`
+	SubClient bool `protobuf:"varint,12,opt,name=SubClient,proto3" json:"SubClient,omitempty"`
 	// PlayerColour 是 UI 元素中显示的玩家颜色，目前仅用于玩家定位栏。
 	//
 	// PlayerColour is the colour of the player that is shown in UI elements, currently only used for the
@@ -314,14 +403,14 @@ type PlayerListEntry struct {
 	//
 	// Added: v1.21.80
 	// Go type: color.RGBA
-	PlayerColour  []byte `protobuf:"bytes,11,opt,name=PlayerColour,proto3" json:"PlayerColour,omitempty"`
+	PlayerColour  []byte `protobuf:"bytes,13,opt,name=PlayerColour,proto3" json:"PlayerColour,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PlayerListEntry) Reset() {
 	*x = PlayerListEntry{}
-	mi := &file_player_proto_msgTypes[0]
+	mi := &file_player_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -333,7 +422,7 @@ func (x *PlayerListEntry) String() string {
 func (*PlayerListEntry) ProtoMessage() {}
 
 func (x *PlayerListEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_player_proto_msgTypes[0]
+	mi := &file_player_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -346,7 +435,7 @@ func (x *PlayerListEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayerListEntry.ProtoReflect.Descriptor instead.
 func (*PlayerListEntry) Descriptor() ([]byte, []int) {
-	return file_player_proto_rawDescGZIP(), []int{0}
+	return file_player_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *PlayerListEntry) GetUUID() string {
@@ -368,6 +457,20 @@ func (x *PlayerListEntry) GetUsername() string {
 		return x.Username
 	}
 	return ""
+}
+
+func (x *PlayerListEntry) GetThirdPartyName() string {
+	if x != nil {
+		return x.ThirdPartyName
+	}
+	return ""
+}
+
+func (x *PlayerListEntry) GetThirdPartyID() int32 {
+	if x != nil {
+		return x.ThirdPartyID
+	}
+	return 0
 }
 
 func (x *PlayerListEntry) GetXUID() string {
@@ -465,7 +568,7 @@ type PlayerMovementSettings struct {
 
 func (x *PlayerMovementSettings) Reset() {
 	*x = PlayerMovementSettings{}
-	mi := &file_player_proto_msgTypes[1]
+	mi := &file_player_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -477,7 +580,7 @@ func (x *PlayerMovementSettings) String() string {
 func (*PlayerMovementSettings) ProtoMessage() {}
 
 func (x *PlayerMovementSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_player_proto_msgTypes[1]
+	mi := &file_player_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -490,7 +593,7 @@ func (x *PlayerMovementSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayerMovementSettings.ProtoReflect.Descriptor instead.
 func (*PlayerMovementSettings) Descriptor() ([]byte, []int) {
-	return file_player_proto_rawDescGZIP(), []int{1}
+	return file_player_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *PlayerMovementSettings) GetMovementType() int32 {
@@ -545,7 +648,7 @@ type PlayerBlockAction struct {
 
 func (x *PlayerBlockAction) Reset() {
 	*x = PlayerBlockAction{}
-	mi := &file_player_proto_msgTypes[2]
+	mi := &file_player_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -557,7 +660,7 @@ func (x *PlayerBlockAction) String() string {
 func (*PlayerBlockAction) ProtoMessage() {}
 
 func (x *PlayerBlockAction) ProtoReflect() protoreflect.Message {
-	mi := &file_player_proto_msgTypes[2]
+	mi := &file_player_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -570,7 +673,7 @@ func (x *PlayerBlockAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayerBlockAction.ProtoReflect.Descriptor instead.
 func (*PlayerBlockAction) Descriptor() ([]byte, []int) {
-	return file_player_proto_rawDescGZIP(), []int{2}
+	return file_player_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *PlayerBlockAction) GetAction() int32 {
@@ -620,7 +723,7 @@ type PlayerArmourDamageEntry struct {
 
 func (x *PlayerArmourDamageEntry) Reset() {
 	*x = PlayerArmourDamageEntry{}
-	mi := &file_player_proto_msgTypes[3]
+	mi := &file_player_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -632,7 +735,7 @@ func (x *PlayerArmourDamageEntry) String() string {
 func (*PlayerArmourDamageEntry) ProtoMessage() {}
 
 func (x *PlayerArmourDamageEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_player_proto_msgTypes[3]
+	mi := &file_player_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -645,7 +748,7 @@ func (x *PlayerArmourDamageEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlayerArmourDamageEntry.ProtoReflect.Descriptor instead.
 func (*PlayerArmourDamageEntry) Descriptor() ([]byte, []int) {
-	return file_player_proto_rawDescGZIP(), []int{3}
+	return file_player_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *PlayerArmourDamageEntry) GetArmourSlot() int32 {
@@ -667,20 +770,27 @@ var File_player_proto protoreflect.FileDescriptor
 const file_player_proto_rawDesc = "" +
 	"\n" +
 	"\fplayer.proto\x12%mousetunnel.minecraft.protocol.player\x1a\x0fblock_pos.proto\x1a\n" +
-	"skin.proto\"\xfa\x02\n" +
+	"skin.proto\"X\n" +
+	"\n" +
+	"PlayerData\x12\x1a\n" +
+	"\bUnknown1\x18\x01 \x01(\bR\bUnknown1\x12\x12\n" +
+	"\x04UUID\x18\x02 \x01(\tR\x04UUID\x12\x1a\n" +
+	"\bUnknown2\x18\x03 \x01(\tR\bUnknown2\"\xc6\x03\n" +
 	"\x0fPlayerListEntry\x12\x12\n" +
 	"\x04UUID\x18\x01 \x01(\tR\x04UUID\x12&\n" +
 	"\x0eEntityUniqueID\x18\x02 \x01(\x03R\x0eEntityUniqueID\x12\x1a\n" +
-	"\bUsername\x18\x03 \x01(\tR\bUsername\x12\x12\n" +
-	"\x04XUID\x18\x04 \x01(\tR\x04XUID\x12&\n" +
-	"\x0ePlatformChatID\x18\x05 \x01(\tR\x0ePlatformChatID\x12$\n" +
-	"\rBuildPlatform\x18\x06 \x01(\x05R\rBuildPlatform\x12=\n" +
-	"\x04Skin\x18\a \x01(\v2).mousetunnel.minecraft.protocol.skin.SkinR\x04Skin\x12\x18\n" +
-	"\aTeacher\x18\b \x01(\bR\aTeacher\x12\x12\n" +
-	"\x04Host\x18\t \x01(\bR\x04Host\x12\x1c\n" +
-	"\tSubClient\x18\n" +
-	" \x01(\bR\tSubClient\x12\"\n" +
-	"\fPlayerColour\x18\v \x01(\fR\fPlayerColour\"\xb6\x01\n" +
+	"\bUsername\x18\x03 \x01(\tR\bUsername\x12&\n" +
+	"\x0eThirdPartyName\x18\x04 \x01(\tR\x0eThirdPartyName\x12\"\n" +
+	"\fThirdPartyID\x18\x05 \x01(\x05R\fThirdPartyID\x12\x12\n" +
+	"\x04XUID\x18\x06 \x01(\tR\x04XUID\x12&\n" +
+	"\x0ePlatformChatID\x18\a \x01(\tR\x0ePlatformChatID\x12$\n" +
+	"\rBuildPlatform\x18\b \x01(\x05R\rBuildPlatform\x12=\n" +
+	"\x04Skin\x18\t \x01(\v2).mousetunnel.minecraft.protocol.skin.SkinR\x04Skin\x12\x18\n" +
+	"\aTeacher\x18\n" +
+	" \x01(\bR\aTeacher\x12\x12\n" +
+	"\x04Host\x18\v \x01(\bR\x04Host\x12\x1c\n" +
+	"\tSubClient\x18\f \x01(\bR\tSubClient\x12\"\n" +
+	"\fPlayerColour\x18\r \x01(\fR\fPlayerColour\"\xb6\x01\n" +
 	"\x16PlayerMovementSettings\x12\"\n" +
 	"\fMovementType\x18\x01 \x01(\x05R\fMovementType\x12,\n" +
 	"\x11RewindHistorySize\x18\x02 \x01(\x05R\x11RewindHistorySize\x12J\n" +
@@ -752,20 +862,21 @@ func file_player_proto_rawDescGZIP() []byte {
 }
 
 var file_player_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_player_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_player_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_player_proto_goTypes = []any{
 	(PlayerActionEnum)(0),           // 0: mousetunnel.minecraft.protocol.player.PlayerActionEnum
 	(PlayerMovementModeEnum)(0),     // 1: mousetunnel.minecraft.protocol.player.PlayerMovementModeEnum
-	(*PlayerListEntry)(nil),         // 2: mousetunnel.minecraft.protocol.player.PlayerListEntry
-	(*PlayerMovementSettings)(nil),  // 3: mousetunnel.minecraft.protocol.player.PlayerMovementSettings
-	(*PlayerBlockAction)(nil),       // 4: mousetunnel.minecraft.protocol.player.PlayerBlockAction
-	(*PlayerArmourDamageEntry)(nil), // 5: mousetunnel.minecraft.protocol.player.PlayerArmourDamageEntry
-	(*Skin)(nil),                    // 6: mousetunnel.minecraft.protocol.skin.Skin
-	(*BlockPos)(nil),                // 7: mousetunnel.minecraft.protocol.block_pos.BlockPos
+	(*PlayerData)(nil),              // 2: mousetunnel.minecraft.protocol.player.PlayerData
+	(*PlayerListEntry)(nil),         // 3: mousetunnel.minecraft.protocol.player.PlayerListEntry
+	(*PlayerMovementSettings)(nil),  // 4: mousetunnel.minecraft.protocol.player.PlayerMovementSettings
+	(*PlayerBlockAction)(nil),       // 5: mousetunnel.minecraft.protocol.player.PlayerBlockAction
+	(*PlayerArmourDamageEntry)(nil), // 6: mousetunnel.minecraft.protocol.player.PlayerArmourDamageEntry
+	(*Skin)(nil),                    // 7: mousetunnel.minecraft.protocol.skin.Skin
+	(*BlockPos)(nil),                // 8: mousetunnel.minecraft.protocol.block_pos.BlockPos
 }
 var file_player_proto_depIdxs = []int32{
-	6, // 0: mousetunnel.minecraft.protocol.player.PlayerListEntry.Skin:type_name -> mousetunnel.minecraft.protocol.skin.Skin
-	7, // 1: mousetunnel.minecraft.protocol.player.PlayerBlockAction.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	7, // 0: mousetunnel.minecraft.protocol.player.PlayerListEntry.Skin:type_name -> mousetunnel.minecraft.protocol.skin.Skin
+	8, // 1: mousetunnel.minecraft.protocol.player.PlayerBlockAction.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
 	2, // [2:2] is the sub-list for method output_type
 	2, // [2:2] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
@@ -786,7 +897,7 @@ func file_player_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_player_proto_rawDesc), len(file_player_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

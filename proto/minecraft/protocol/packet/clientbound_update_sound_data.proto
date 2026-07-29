@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.packet.clientbound_update_sound_data;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
+
+import "packet_options.proto";
+
+// ClientboundUpdateSoundData 由服务器发送，用于更新服务器控制的声音状态。
+//
+// ClientboundUpdateSoundData is sent by the server to update the state of a server-controlled sound.
+//
+// Added: v1.26.30
+message ClientboundUpdateSoundData {
+  option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDClientboundUpdateSoundData;
+  // ServerSoundHandle 是服务端用于标识待更新声音的句柄。
+  //
+  // ServerSoundHandle is the server-side handle identifying the sound to update.
+  //
+  // Added: v1.26.30
+  uint64 ServerSoundHandle = 1;
+  // SoundEvent 是要应用到声音上的动作，应为 SoundDataEvent 常量之一。
+  //
+  // SoundEvent is the action to apply to the sound. It is one of the SoundDataEvent constants.
+  //
+  // Added: v1.26.30
+  string SoundEvent = 2;
+}
+

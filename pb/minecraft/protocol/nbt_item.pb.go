@@ -22,9 +22,9 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Enchant 描述 NetEase __tag NBT 物品栈中的单个附魔属性。
+// Enchant 描述 Netease __tag NBT 物品栈中的单个附魔属性。
 //
-// Enchant describes one enchantment entry in a NetEase __tag NBT item stack.
+// Enchant describes one enchantment entry in a Netease __tag NBT item stack.
 type Enchant struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: int16
@@ -87,9 +87,9 @@ func (x *Enchant) GetModEnchant() string {
 	return ""
 }
 
-// Item 描述 NetEase __tag NBT 物品栈实例。
+// Item 描述 Netease __tag NBT 物品栈实例。
 //
-// Item describes a NetEase __tag NBT item stack instance.
+// Item describes a Netease __tag NBT item stack instance.
 type Item struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: byte
@@ -206,9 +206,9 @@ func (x *Item) GetCanPlaceOn() []*structpb.Value {
 	return nil
 }
 
-// ItemWithSlot 描述带容器槽位的 NetEase __tag NBT 物品栈实例。
+// ItemWithSlot 描述带容器槽位的 Netease __tag NBT 物品栈实例。
 //
-// ItemWithSlot describes a NetEase __tag NBT item stack instance with a container slot.
+// ItemWithSlot describes a Netease __tag NBT item stack instance with a container slot.
 type ItemWithSlot struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: byte

@@ -7,9 +7,9 @@ import "packet_options.proto";
 
 // SetDimensionLocalWeather 是网易维度本地天气数据包。
 //
-// SetDimensionLocalWeather is a NetEase local dimension weather packet.
+// SetDimensionLocalWeather is a Netease local dimension weather packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message SetDimensionLocalWeather {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDSetDimensionLocalWeather;
   // Raining 表示本地维度是否正在下雨。

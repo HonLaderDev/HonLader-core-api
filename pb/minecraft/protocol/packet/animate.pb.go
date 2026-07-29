@@ -244,9 +244,9 @@ type Animate struct {
 	SwingSource uint32 `protobuf:"varint,5,opt,name=SwingSource,proto3" json:"SwingSource,omitempty"`
 	// AttackerEntityUniqueID 是暴击动画中发送的网易额外字段。
 	//
-	// AttackerEntityUniqueID is an extra NetEase field sent for critical hit animations.
+	// AttackerEntityUniqueID is an extra Netease field sent for critical hit animations.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	AttackerEntityUniqueID int64 `protobuf:"varint,6,opt,name=AttackerEntityUniqueID,proto3" json:"AttackerEntityUniqueID,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache

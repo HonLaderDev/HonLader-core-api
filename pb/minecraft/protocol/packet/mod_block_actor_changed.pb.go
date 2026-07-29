@@ -24,9 +24,9 @@ const (
 
 // ModBlockActorChanged 是网易模组方块实体变更数据包。
 //
-// ModBlockActorChanged is a NetEase mod block actor change packet.
+// ModBlockActorChanged is a Netease mod block actor change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ModBlockActorChanged struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Position      *protocol.BlockPos     `protobuf:"bytes,1,opt,name=Position,proto3" json:"Position,omitempty"`

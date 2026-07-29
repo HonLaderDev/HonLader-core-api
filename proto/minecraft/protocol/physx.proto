@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.physx;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
+
+// EntityPhysxShapes 是网易实体物理形状数据。
+//
+// EntityPhysxShapes is Netease entity physics shape data.
+//
+// Added: Netease.
+message EntityPhysxShapes {
+  // Unknown1 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown1 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown1 = 1;
+  // Unknown2 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown2 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown2 = 2;
+  // Unknown3 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown3 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown3 = 3;
+  // Unknown4 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown4 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown4 = 4;
+  // Unknown5 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown5 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown5 = 5;
+  // Unknown6 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown6 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown6 = 6;
+  // Unknown7 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown7 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown7 = 7;
+  // Unknown8 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown8 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown8 = 8;
+  // Unknown9 是网易实体物理形状数据中的额外浮点值，语义仍未知。
+  //
+  // Unknown9 is an extra float in Netease entity physics shape data with unknown semantics.
+  // Go type: float32
+  float Unknown9 = 9;
+  // Unknown10 是网易实体物理形状数据中的额外整数，语义仍未知。
+  //
+  // Unknown10 is an extra integer in Netease entity physics shape data with unknown semantics.
+  uint32 Unknown10 = 10;
+  // UserData 是网易实体物理形状数据中的用户数据。
+  //
+  // UserData is the user data in Netease entity physics shape data.
+  // Go type: []byte
+  bytes UserData = 11;
+}
+

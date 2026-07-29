@@ -3,17 +3,22 @@ syntax = "proto3";
 package mousetunnel.minecraft.protocol.packet.mod_effect;
 option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
-import "netease.proto";
+import "effect.proto";
 import "packet_options.proto";
 
 // ModEffect 是网易模组效果数据包。
 //
-// ModEffect is a NetEase mod effect packet.
+// ModEffect is a Netease mod effect packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ModEffect {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDModEffect;
-  // Go type: []protocol.MobEffectV2UnknownEntry
-  repeated .mousetunnel.minecraft.protocol.netease.MobEffectV2UnknownEntry Items = 1;
+  // Items 是网易模组效果条目列表。
+  //
+  // Items is the list of Netease mod effect entries.
+  //
+  // Added: Netease.
+  // Go type: []protocol.MobEffectEntry
+  repeated .mousetunnel.minecraft.protocol.effect.MobEffectEntry Items = 1;
 }
 

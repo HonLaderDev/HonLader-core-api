@@ -198,13 +198,7 @@ type ClientBoundMapItemData struct {
 	// Added: v1.11.1
 	// Changed: v1.19.20, flattened from a 2D slice to a single slice indexed as Pixels[y*height + x].
 	// Go type: []color.RGBA
-	Pixels [][]byte `protobuf:"bytes,14,rep,name=Pixels,proto3" json:"Pixels,omitempty"`
-	// NetEasePixels 是使用网易地图像素变体编码的地图像素数据。
-	//
-	// NetEasePixels is map pixel data encoded using NetEase's map pixel variants.
-	//
-	// Added: NetEase.
-	NetEasePixels *protocol.MapPixels `protobuf:"bytes,15,opt,name=NetEasePixels,proto3" json:"NetEasePixels,omitempty"`
+	Pixels        [][]byte `protobuf:"bytes,14,rep,name=Pixels,proto3" json:"Pixels,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -337,18 +331,11 @@ func (x *ClientBoundMapItemData) GetPixels() [][]byte {
 	return nil
 }
 
-func (x *ClientBoundMapItemData) GetNetEasePixels() *protocol.MapPixels {
-	if x != nil {
-		return x.NetEasePixels
-	}
-	return nil
-}
-
 var File_packet_client_bound_map_item_data_proto protoreflect.FileDescriptor
 
 const file_packet_client_bound_map_item_data_proto_rawDesc = "" +
 	"\n" +
-	"'packet/client_bound_map_item_data.proto\x12@mousetunnel.minecraft.protocol.packet.client_bound_map_item_data\x1a\x0fblock_pos.proto\x1a\tmap.proto\x1a\x10map_pixels.proto\x1a\x14packet_options.proto\"\xa5\x05\n" +
+	"'packet/client_bound_map_item_data.proto\x12@mousetunnel.minecraft.protocol.packet.client_bound_map_item_data\x1a\x0fblock_pos.proto\x1a\tmap.proto\x1a\x14packet_options.proto\"\xc9\x04\n" +
 	"\x16ClientBoundMapItemData\x12\x14\n" +
 	"\x05MapID\x18\x01 \x01(\x03R\x05MapID\x12 \n" +
 	"\vUpdateFlags\x18\x02 \x01(\rR\vUpdateFlags\x12\x1c\n" +
@@ -364,8 +351,7 @@ const file_packet_client_bound_map_item_data_proto_rawDesc = "" +
 	"\x05Width\x18\v \x01(\x05R\x05Width\x12\x18\n" +
 	"\aXOffset\x18\f \x01(\x05R\aXOffset\x12\x18\n" +
 	"\aYOffset\x18\r \x01(\x05R\aYOffset\x12\x16\n" +
-	"\x06Pixels\x18\x0e \x03(\fR\x06Pixels\x12Z\n" +
-	"\rNetEasePixels\x18\x0f \x01(\v24.mousetunnel.minecraft.protocol.map_pixels.MapPixelsR\rNetEasePixels:\x04\xc0\xc8\x05C*\x8e\x01\n" +
+	"\x06Pixels\x18\x0e \x03(\fR\x06Pixels:\x04\xc0\xc8\x05C*\x8e\x01\n" +
 	"\x11MapUpdateFlagEnum\x12!\n" +
 	"\x1dMAPUPDATEFLAGENUM_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14MapUpdateFlagTexture\x10\x02\x12\x1b\n" +
@@ -392,18 +378,16 @@ var file_packet_client_bound_map_item_data_proto_goTypes = []any{
 	(*protocol.BlockPos)(nil),         // 2: mousetunnel.minecraft.protocol.block_pos.BlockPos
 	(*protocol.MapTrackedObject)(nil), // 3: mousetunnel.minecraft.protocol.map.MapTrackedObject
 	(*protocol.MapDecoration)(nil),    // 4: mousetunnel.minecraft.protocol.map.MapDecoration
-	(*protocol.MapPixels)(nil),        // 5: mousetunnel.minecraft.protocol.map_pixels.MapPixels
 }
 var file_packet_client_bound_map_item_data_proto_depIdxs = []int32{
 	2, // 0: mousetunnel.minecraft.protocol.packet.client_bound_map_item_data.ClientBoundMapItemData.Origin:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
 	3, // 1: mousetunnel.minecraft.protocol.packet.client_bound_map_item_data.ClientBoundMapItemData.TrackedObjects:type_name -> mousetunnel.minecraft.protocol.map.MapTrackedObject
 	4, // 2: mousetunnel.minecraft.protocol.packet.client_bound_map_item_data.ClientBoundMapItemData.Decorations:type_name -> mousetunnel.minecraft.protocol.map.MapDecoration
-	5, // 3: mousetunnel.minecraft.protocol.packet.client_bound_map_item_data.ClientBoundMapItemData.NetEasePixels:type_name -> mousetunnel.minecraft.protocol.map_pixels.MapPixels
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_packet_client_bound_map_item_data_proto_init() }

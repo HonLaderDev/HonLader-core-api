@@ -22,7 +22,7 @@ message Optional {
 message IO {
   // Go type: interface {
   // 	Protocol() int32
-  // 	NetEase() bool
+  // 	Netease() bool
   // 	Uint16(x *uint16)
   // 	Int16(x *int16)
   // 	Varint16(x *int16)
@@ -70,6 +70,7 @@ message IO {
   // 	ARGB(x *color.RGBA)
   // 	BEARGB(x *color.RGBA)
   // 	VarRGBA(x *color.RGBA)
+  // 	Pixels(x *[]color.RGBA)
   // 	EntityMetadata(x *EntityMetadata)
   // 	Item(x *ItemStack)
   // 	ItemInstance(i *ItemInstance)
@@ -106,7 +107,7 @@ message Marshaler {
 
 // Int 描述 __tag NBT 在网络传输时可用的整数编码类型。
 //
-// Int describes integer encoding types used by NetEase __tag NBT network data.
+// Int describes integer encoding types used by Netease __tag NBT network data.
 message Int {
   // Go type: interface {
   // 	uint16 | uint32 | uint64 | int16 | int32 | int64

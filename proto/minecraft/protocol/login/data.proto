@@ -93,63 +93,63 @@ message IdentityData {
   string PlayFabID = 6;
   // UID 是 网易 user ID。
   //
-  // UID is the NetEase user ID.
+  // UID is the Netease user ID.
   //
-  // Added: NetEase.
+  // Added: Netease.
   int64 UID = 7;
   // Version 是网易客户端版本标识，用于伪装客户端版本。
   //
-  // Version is the client version identifier for NetEase, used for fake client version.
+  // Version is the client version identifier for Netease, used for fake client version.
   //
-  // Added: NetEase.
+  // Added: Netease.
   int64 Version = 8;
   // Env 是网易客户端运行环境标识。
   //
-  // Env indicates the running environment of NetEase client.
+  // Env indicates the running environment of Netease client.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string Env = 9;
   // Platform 是客户端运行平台。
   //
   // Platform represents the running platform of the client.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string Platform = 10;
   // NeteaseSid 是网易服务端会话标识。
   //
-  // NeteaseSid is the server session ID of NetEase.
+  // NeteaseSid is the server session ID of Netease.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string NeteaseSid = 11;
   // GameType 是游戏类型，例如 "RentalGame" 租赁游戏。
   //
   // GameType indicates the game type, e.g. "RentalGame".
   //
-  // Added: NetEase.
+  // Added: Netease.
   string GameType = 12;
   // EngineVersion 是启动器引擎版本号。
   //
   // EngineVersion is the version of the launcher engine.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string EngineVersion = 13;
   // PatchVersion 是启动器补丁版本号。
   //
   // PatchVersion is the patch version of the launcher.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string PatchVersion = 14;
   // OSName 是客户端操作系统名称。
   //
   // OSName is the name of the operating system.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string OSName = 15;
   // Bit 是系统位数标识。
   //
   // Bit indicates the system bit version.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string Bit = 16;
 }
 
@@ -267,6 +267,19 @@ message ClientData {
   //
   // Added: v1.19.40
   bool IsEditorMode = 15;
+  // FilterProfanity 表示客户端是否启用了不当用语过滤。
+  //
+  // FilterProfanity indicates if the client has profanity filtering enabled.
+  bool FilterProfanity = 16;
+  // ClientEditorConnectionIntent 表示客户端打算如何连接到编辑器世界。
+  //
+  // ClientEditorConnectionIntent indicates how the client intends to connect to an editor world.
+  // Go type: int
+  int64 ClientEditorConnectionIntent = 17;
+  // ClientIsEditorCapable 表示客户端是否支持编辑器功能。
+  //
+  // ClientIsEditorCapable specifies if the client supports editor features.
+  bool ClientIsEditorCapable = 18;
   // LanguageCode 是玩家语言代码，形式类似 "en_UK"。它遵循 ISO 语言代码，
   // 但会把连字符 "-" 替换为下划线 "_"。
   //
@@ -274,46 +287,46 @@ message ClientData {
   // codes, but hyphens ('-') are replaced with underscores. ('_')
   //
   // Added: v1.11.1
-  string LanguageCode = 16;
+  string LanguageCode = 19;
   // PersonaSkin 指定皮肤是否为 persona skin，即是否通过游戏内皮肤创建器创建。
   //
   // PersonaSkin specifies if the skin was a persona skin, meaning that it was created through the in-game
   // skin creator.
   //
   // Added: v1.13.0
-  bool PersonaSkin = 17;
+  bool PersonaSkin = 20;
   // PlatformOfflineID 是 UUID 或空字符串。
   //
   // PlatformOfflineID is either a UUID or an empty string.
   //
   // Added: v1.11.1
-  string PlatformOfflineID = 18;
+  string PlatformOfflineID = 21;
   // PlatformOnlineID 是 uint64 字符串或空字符串。
   //
   // PlatformOnlineID is either a uint64 string or an empty string.
   //
   // Added: v1.11.1
-  string PlatformOnlineID = 19;
+  string PlatformOnlineID = 22;
   // PlatformUserID 保存仅在 DeviceOS 为 device.XBOX 时发送的 UUID。其具体用途尚不明确。
   //
   // PlatformUserID holds a UUID which is only sent if the DeviceOS is of type device.XBOX. Its function
   // is not exactly clear.
   //
   // Added: v1.12
-  string PlatformUserID = 20;
+  string PlatformUserID = 23;
   // PremiumSkin 表示玩家持有的皮肤是否为付费获得的 premium skin。
   //
   // PremiumSkin indicates if the skin the player held was a premium skin, meaning it was obtained through
   // payment.
   //
   // Added: v1.11.1
-  bool PremiumSkin = 21;
+  bool PremiumSkin = 24;
   // SelfSignedID 是一个 UUID，会在游戏重启和新游戏会话之间保持一致。
   //
   // SelfSignedID is a UUID that remains consistent through restarts of the game and new game sessions.
   //
   // Added: v1.11.1
-  string SelfSignedID = 22;
+  string SelfSignedID = 25;
   // ServerAddress 是玩家用于加入服务器的精确地址。它可以是实际地址，也可以是主机名，
   // 并包含端口，格式为 "address:port"。
   //
@@ -322,13 +335,13 @@ message ClientData {
   // 'address:port`.
   //
   // Added: v1.11.1
-  string ServerAddress = 23;
+  string ServerAddress = 26;
   // TODO：确认 SkinAnimationData 保存什么值，以及它何时会非空。
   //
   // TODO: Find out what value SkinAnimationData holds and when it does hold something.
   //
   // Added: v1.13.0
-  string SkinAnimationData = 24;
+  string SkinAnimationData = 27;
   // SkinData 是 base64 编码字节切片，长度为 64*32*4、64*64*4 或 128*128*4 字节。
   // 它按 RGBA 顺序表示皮肤颜色。
   //
@@ -336,20 +349,20 @@ message ClientData {
   // byte representation of the skin colours.
   //
   // Added: v1.11.1
-  string SkinData = 25;
+  string SkinData = 28;
   // SkinGeometry 是皮肤几何数据结构的 base64 JSON 编码，包含 bones、uv、pivot 等属性。
   //
   // SkinGeometry is a base64 JSON encoded structure of the geometry data of a skin, containing properties
   // such as bones, uv, pivot etc.
   //
   // Added: v1.11.1
-  string SkinGeometry = 26;
+  string SkinGeometry = 29;
   // SkinGeometryVersion 是 SkinGeometry 的版本。
   //
   // SkinGeometryVersion is the version for SkinGeometry.
   //
   // Added: v1.17.30
-  string SkinGeometryVersion = 27;
+  string SkinGeometryVersion = 30;
   // SkinID 是为皮肤生成的唯一 ID，例如默认 Alex 皮肤的
   // "c18e65aa-7b21-4637-9b63-8ad63622ef01_Alex"。
   //
@@ -357,7 +370,7 @@ message ClientData {
   // for the default Alex skin.
   //
   // Added: v1.11.1
-  string SkinID = 28;
+  string SkinID = 31;
   // PlayFabID 是 PlayFab 后端平台使用的玩家唯一字母数字标识符。
   // PlayFab 后端承载游戏内 Marketplace、皮肤和其他相关服务。
   // PlayFabID 是半十六进制编码字符串，通常由 16 个字符组成；不过它不一定总是合法十六进制，
@@ -371,16 +384,16 @@ message ClientData {
   // omitted.
   //
   // Added: v1.16.210
-  string PlayFabID = 29;
+  string PlayFabID = 32;
   // SkinImageHeight 和 SkinImageWidth 是皮肤图像数据的尺寸。
   //
   // SkinImageHeight and SkinImageWidth are the dimensions of the skin's image data.
   //
   // Added: v1.13.0
   // Go type: int
-  int64 SkinImageHeight = 30;
+  int64 SkinImageHeight = 33;
   // Go type: int
-  int64 SkinImageWidth = 31;
+  int64 SkinImageWidth = 34;
   // SkinResourcePatch 是保存 JSON 数据的 base64 编码字符串。JSON 内容指向塑造皮肤时应使用的资源。
   // 下方是一个带头部动画的示例。
   //
@@ -397,28 +410,28 @@ message ClientData {
   // is {"geometry": {"default": "geometry.persona_d1625e47f4c9399f_0_1"}}
   //
   // Added: v1.13.0
-  string SkinResourcePatch = 32;
+  string SkinResourcePatch = 35;
   // SkinColour 是皮肤基础颜色的十六进制表示（包含 #）。这里发送的颜色示例为 "#b37b62"。
   //
   // SkinColour is a hex representation (including #) of the base colour of the skin. An example of the
   // colour sent here is '#b37b62'.
   //
   // Added: v1.14.60
-  string SkinColour = 33;
+  string SkinColour = 36;
   // ArmSize 是玩家模型手臂尺寸。该值为 "wide"（通常用于男性皮肤）或 "slim"（通常用于女性皮肤）。
   //
   // ArmSize is the size of the arms of the player's model. This is either 'wide' (generally for male skins)
   // or 'slim' (generally for female skins).
   //
   // Added: v1.14.60
-  string ArmSize = 34;
+  string ArmSize = 37;
   // PersonaPieces 是组成该皮肤的所有 persona piece 列表。
   //
   // PersonaPieces is a list of all persona pieces that the skin is composed of.
   //
   // Added: v1.14.60
   // Go type: []PersonaPiece
-  repeated PersonaPiece PersonaPieces = 35;
+  repeated PersonaPiece PersonaPieces = 38;
   // PieceTintColours 是上方 persona piece 列表中部分 piece 的特定染色颜色列表。
   //
   // PieceTintColours is a list of specific tint colours for (some of) the persona pieces found in the list
@@ -426,14 +439,14 @@ message ClientData {
   //
   // Added: v1.14.60
   // Go type: []PersonaPieceTintColour
-  repeated PersonaPieceTintColour PieceTintColours = 36;
+  repeated PersonaPieceTintColour PieceTintColours = 39;
   // ThirdPartyName 是玩家用户名。不过不应使用该用户名，应优先使用 IdentityData 中发送的 DisplayName。
   //
   // ThirdPartyName is the username of the player. This username should not be used however. The DisplayName
   // sent in the IdentityData should be preferred over this.
   //
   // Added: v1.11.1
-  string ThirdPartyName = 37;
+  string ThirdPartyName = 40;
   // ThirdPartyNameOnly 指定用户是否只有第三方名称。应始终假设该值为 false，
   // 因为第三方名称不受 XBOX Live Auth 保护，可能被篡改并改变用户名。
   // 虽然该字段显然有其存在原因，但允许它过于危险，不应这样做。
@@ -446,40 +459,40 @@ message ClientData {
   //
   // Added: v1.13.0
   // Go type: *bool
-  bool ThirdPartyNameOnly = 38;
+  bool ThirdPartyNameOnly = 41;
   // UIProfile 是使用的 UI profile。"Pocket" UI 为 1，"Classic" UI 为 0。
   //
   // UIProfile is the UI profile used. For the 'Pocket' UI, this is 1. For the 'Classic' UI, this is 0.
   //
   // Added: v1.11.1
   // Go type: int
-  int64 UIProfile = 39;
+  int64 UIProfile = 42;
   // TrustedSkin 表示客户端使用的皮肤是否可信。
   //
   // TrustedSkin is a boolean indicating if the skin the client is using is trusted.
   //
   // Added: v1.19.70
-  bool TrustedSkin = 40;
+  bool TrustedSkin = 43;
   // OverrideSkin 是一个目前用途未知的布尔字段；它出现在这里的意义尚不明确。
   //
   // OverrideSkin is a boolean that does not make sense to be here. The current usage of this field is unknown.
   //
   // Added: v1.19.80
-  bool OverrideSkin = 41;
+  bool OverrideSkin = 44;
   // CompatibleWithClientSideChunkGen 表示客户端硬件是否能够使用客户端侧区块生成系统。
   //
   // CompatibleWithClientSideChunkGen is a boolean indicating if the client's hardware is capable of using the client
   // side chunk generation system.
   //
   // Added: v1.19.80
-  bool CompatibleWithClientSideChunkGen = 42;
+  bool CompatibleWithClientSideChunkGen = 45;
   // MaxViewDistance 是客户端硬件可承受的最高渲染距离。
   //
   // MaxViewDistance is the highest render distance that the client's hardware can handle.
   //
   // Added: v1.21.40
   // Go type: int
-  int64 MaxViewDistance = 43;
+  int64 MaxViewDistance = 46;
   // MemoryTier 是客户端硬件内存等级，取值为 0 到 4。
   // 该等级的完整计算方式目前未知；下方是 Mojang 开发者给出的粗略估计。
   //
@@ -494,58 +507,58 @@ message ClientData {
   //
   // Added: v1.21.40
   // Go type: int
-  int64 MemoryTier = 44;
+  int64 MemoryTier = 47;
   // PlatformType 是客户端运行平台的类型。
   //
   // PlatformType is the type of platform the client is running.
   //
   // Added: v1.21.40
   // Go type: int
-  int64 PlatformType = 45;
+  int64 PlatformType = 48;
   // GraphicsMode 是客户端正在使用的图形模式。
   //
   // GraphicsMode is the graphics mode the client is running.
   //
   // Added: v1.21.70
   // Go type: int
-  int64 GraphicsMode = 46;
+  int64 GraphicsMode = 49;
   // PartyID 是客户端所在队伍的标识符；如果客户端不在队伍中，则为空。
   //
   // PartyID is the identifier of the client's party, or empty if they are not in a party.
   //
   // Added: v1.26.20
-  string PartyID = 47;
+  string PartyID = 50;
   // PartyLeader 表示客户端是否为所在队伍的队长。
   //
   // PartyLeader is if the client is the leader of the party they are in.
   //
   // Added: v1.26.20
-  bool PartyLeader = 48;
+  bool PartyLeader = 51;
   // SkinItemID 是皮肤对应的网易物品 ID。
   //
-  // SkinItemID is the NetEase item ID of the skin.
+  // SkinItemID is the Netease item ID of the skin.
   //
-  // Added: NetEase.
-  string SkinItemID = 49;
+  // Added: Netease.
+  string SkinItemID = 52;
   // GrowthLevel 是玩家的网易成长等级。
   //
-  // GrowthLevel is the NetEase growth level of the player.
+  // GrowthLevel is the Netease growth level of the player.
   //
-  // Added: NetEase.
+  // Added: Netease.
   // Go type: int
-  int64 GrowthLevel = 50;
+  int64 GrowthLevel = 53;
   // BloomData 是网易登录数据中携带的 Bloom 过滤数据。
   //
-  // BloomData is the Bloom filter data carried by NetEase login data.
+  // BloomData is the Bloom filter data carried by Netease login data.
   //
-  // Added: NetEase.
-  string BloomData = 51;
+  // Added: Netease.
+  string BloomData = 54;
   // IsReconnect 表示该登录是否为网易客户端重连。
   //
-  // IsReconnect indicates if the login is a NetEase client reconnect.
+  // IsReconnect indicates if the login is a Netease client reconnect.
   //
-  // Added: NetEase.
-  bool IsReconnect = 52;
+  // Added: Netease.
+  bool IsReconnect = 55;
 }
 
 // PersonaPiece 表示 persona 皮肤中的一个部件。所有部件都会分别发送。

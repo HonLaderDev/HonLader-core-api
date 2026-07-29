@@ -21,17 +21,17 @@ message UpdateAbilities {
   //
   // Added: v1.19.10
   .mousetunnel.minecraft.protocol.ability.AbilityData AbilityData = 1;
-  // NetEaseAbilityDataValue 是网易从序列化能力数据起始位置读取的额外能力值。
+  // AbilityDataValue 是网易从序列化能力数据起始位置读取的额外能力值。
   //
-  // NetEaseAbilityDataValue is an extra NetEase ability value read from the start of serialised ability data.
+  // AbilityDataValue is an extra Netease ability value read from the start of serialised ability data.
   //
-  // Added: NetEase.
-  uint32 NetEaseAbilityDataValue = 2;
-  // NetEaseActorUniqueID 是网易从能力数据读取的实体唯一 ID。
+  // Added: Netease.
+  uint32 AbilityDataValue = 2;
+  // ActorUniqueID 是网易从能力数据读取的实体唯一 ID。
   //
-  // NetEaseActorUniqueID is the actor unique ID read by NetEase from ability data.
+  // ActorUniqueID is the actor unique ID read by Netease from ability data.
   //
-  // Added: NetEase.
-  int64 NetEaseActorUniqueID = 3;
+  // Added: Netease.
+  int64 ActorUniqueID = 3;
 }
 

@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.number;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
+
+import "google/protobuf/struct.proto";
+
+// Number 描述协议中可在不同数值类型之间转换读写的类型。
+//
+// Number describes protocol number types that may be read/written by converting between numeric types.
+message Number {
+  // Go type: interface {
+  // 	constraints.Integer | constraints.Float
+  // }
+  google.protobuf.Value Value = 1;
+}
+

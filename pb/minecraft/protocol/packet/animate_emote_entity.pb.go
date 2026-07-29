@@ -23,18 +23,53 @@ const (
 
 // AnimateEmoteEntity 是网易实体表情动画数据包。
 //
-// AnimateEmoteEntity is a NetEase entity emote animation packet.
+// AnimateEmoteEntity is a Netease entity emote animation packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type AnimateEmoteEntity struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	Animation             string                 `protobuf:"bytes,1,opt,name=Animation,proto3" json:"Animation,omitempty"`
-	NextState             string                 `protobuf:"bytes,2,opt,name=NextState,proto3" json:"NextState,omitempty"`
-	StopExpression        string                 `protobuf:"bytes,3,opt,name=StopExpression,proto3" json:"StopExpression,omitempty"`
-	StopExpressionVersion int32                  `protobuf:"varint,4,opt,name=StopExpressionVersion,proto3" json:"StopExpressionVersion,omitempty"`
-	Controller            string                 `protobuf:"bytes,5,opt,name=Controller,proto3" json:"Controller,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Animation 是要播放的表情动画名称。
+	//
+	// Animation is the emote animation name to play.
+	//
+	// Added: Netease.
+	Animation string `protobuf:"bytes,1,opt,name=Animation,proto3" json:"Animation,omitempty"`
+	// NextState 是动画结束后切换到的下一个状态。
+	//
+	// NextState is the next state to switch to after the animation ends.
+	//
+	// Added: Netease.
+	NextState string `protobuf:"bytes,2,opt,name=NextState,proto3" json:"NextState,omitempty"`
+	// StopExpression 是用于停止动画的 Molang 表达式。
+	//
+	// StopExpression is the Molang expression used to stop the animation.
+	//
+	// Added: Netease.
+	StopExpression string `protobuf:"bytes,3,opt,name=StopExpression,proto3" json:"StopExpression,omitempty"`
+	// StopExpressionVersion 是 StopExpression 使用的表达式版本。
+	//
+	// StopExpressionVersion is the expression version used by StopExpression.
+	//
+	// Added: Netease.
+	StopExpressionVersion int32 `protobuf:"varint,4,opt,name=StopExpressionVersion,proto3" json:"StopExpressionVersion,omitempty"`
+	// Controller 是播放该表情动画的动画控制器名称。
+	//
+	// Controller is the animation controller name used to play the emote animation.
+	//
+	// Added: Netease.
+	Controller string `protobuf:"bytes,5,opt,name=Controller,proto3" json:"Controller,omitempty"`
+	// BlendOutTime 是动画淡出时间。
+	//
+	// BlendOutTime is the animation blend-out time.
+	//
+	// Added: Netease.
 	// Go type: float32
 	BlendOutTime float32 `protobuf:"fixed32,6,opt,name=BlendOutTime,proto3" json:"BlendOutTime,omitempty"`
+	// RuntimeEntityIDs 是要播放该表情动画的实体运行时 ID 列表。
+	//
+	// RuntimeEntityIDs is the list of runtime entity IDs that should play the emote animation.
+	//
+	// Added: Netease.
 	// Go type: []uint64
 	RuntimeEntityIDs []uint64 `protobuf:"varint,7,rep,packed,name=RuntimeEntityIDs,proto3" json:"RuntimeEntityIDs,omitempty"`
 	unknownFields    protoimpl.UnknownFields

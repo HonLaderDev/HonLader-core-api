@@ -23,9 +23,9 @@ const (
 
 // ChangeModelTexture 是网易模型纹理变更数据包。
 //
-// ChangeModelTexture is a NetEase model texture change packet.
+// ChangeModelTexture is a Netease model texture change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ChangeModelTexture struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ActorUniqueID 是要变更纹理的实体唯一 ID。

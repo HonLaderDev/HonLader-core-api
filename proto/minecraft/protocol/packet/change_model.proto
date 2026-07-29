@@ -7,9 +7,9 @@ import "packet_options.proto";
 
 // ChangeModel 是网易模型变更数据包。
 //
-// ChangeModel is a NetEase model change packet.
+// ChangeModel is a Netease model change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ChangeModel {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeModel;
   // ActorUniqueID 是要变更模型的实体唯一 ID。

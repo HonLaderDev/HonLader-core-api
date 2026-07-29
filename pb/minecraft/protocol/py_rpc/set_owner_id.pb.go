@@ -23,12 +23,12 @@ const (
 
 // SetOwnerID 设置玩家的网易 User ID。
 //
-// SetOwnerID sets the NetEase user ID of the player.
+// SetOwnerID sets the Netease user ID of the player.
 type SetOwnerID struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// OwnerID 是分配给该客户端的网易 User ID。
 	//
-	// OwnerID is the NetEase user ID assigned to this client.
+	// OwnerID is the Netease user ID assigned to this client.
 	OwnerID       uint64 `protobuf:"varint,1,opt,name=OwnerID,proto3" json:"OwnerID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

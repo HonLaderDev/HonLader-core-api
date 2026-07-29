@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.replay;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
+
+// ClientAdditionalReplayData 是网易回放保存数据的一部分。
+//
+// ClientAdditionalReplayData is part of Netease replay save data.
+//
+// Added: Netease.
+message ClientAdditionalReplayData {
+  // Enabled 表示该附加回放数据是否启用。
+  //
+  // Enabled specifies if this additional replay data is enabled.
+  bool Enabled = 1;
+  // DataType 是该附加回放数据的类型。
+  //
+  // DataType is the type of this additional replay data.
+  // Go type: byte
+  uint32 DataType = 2;
+  // Name 是该附加回放数据的名称。
+  //
+  // Name is the name of this additional replay data.
+  string Name = 3;
+  // ScriptData 是名称为 scriptData 时携带的脚本数据。
+  //
+  // ScriptData is the script payload carried when Name is scriptData.
+  string ScriptData = 4;
+}
+

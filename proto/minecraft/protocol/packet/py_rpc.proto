@@ -14,13 +14,23 @@ enum PyRpcOperationTypeEnum {
 
 // PyRpc 是网易 Python RPC 数据包。
 //
-// PyRpc is a NetEase Python RPC packet.
+// PyRpc is a Netease Python RPC packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message PyRpc {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDPyRpc;
+  // Value 是 PyRpc 的 MsgPack 载荷。
+  //
+  // Value is the MsgPack payload of the PyRpc packet.
+  //
+  // Added: Netease.
   // Go type: any
   google.protobuf.Value Value = 1;
+  // OperationType 是 PyRpc 操作类型，应为 PyRpcOperationType 常量之一。
+  //
+  // OperationType is the PyRpc operation type. It is one of the PyRpcOperationType constants.
+  //
+  // Added: Netease.
   uint32 OperationType = 2;
 }
 

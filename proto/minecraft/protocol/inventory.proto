@@ -275,6 +275,7 @@ message UseItemTransactionData {
   // prediction found in the constants above.
   //
   // Added: v1.21.20
+  // Go type: uint8
   uint32 ClientPrediction = 13;
   // ClientCooldownState 是客户端使用物品时的冷却状态，取值为上面的 ClientCooldownState 常量之一。
   //
@@ -307,7 +308,7 @@ message UseItemOnEntityTransactionData {
   // found in the constants above, and specifies the way the player interacted with the entity.
   //
   // Added: v1.16
-  uint32 ActionType = 2;
+  int32 ActionType = 2;
   // HotBarSlot 是玩家点击实体时手持物品所在的快捷栏槽位。应使用它确保快捷栏槽位和手持物品
   // 与服务端正确同步。
   //
@@ -358,7 +359,7 @@ message ReleaseItemTransactionData {
   // it) or releasing a bow (to shoot an arrow) is essentially the same.
   //
   // Added: v1.16
-  uint32 ActionType = 1;
+  int32 ActionType = 1;
   // HotBarSlot 是玩家释放物品时手持物品所在的快捷栏槽位。应使用它确保快捷栏槽位和手持物品
   // 与服务端正确同步。
   //

@@ -5,16 +5,16 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 
 enum MapPixelsTypeEnum {
   MAPPIXELSTYPEENUM_UNSPECIFIED = 0;
-  MapPixelsTypeNetEaseUint8 = 1;
-  MapPixelsTypeNetEaseUint16 = 2;
+  MapPixelsTypeNeteaseUint8 = 1;
+  MapPixelsTypeNeteaseUint16 = 2;
   MapPixelsTypeStandard = 3;
 }
 
 // Uint8ColorMap 是网易 uint8 地图像素颜色映射。
 //
-// Uint8ColorMap is a NetEase uint8 map pixel colour mapping.
+// Uint8ColorMap is a Netease uint8 map pixel colour mapping.
 //
-// Added: NetEase.
+// Added: Netease.
 message Uint8ColorMap {
   // Go type: color.RGBA
   bytes Colour = 1;
@@ -24,9 +24,9 @@ message Uint8ColorMap {
 
 // Uint8Pixels 是网易 uint8 索引地图像素数据。
 //
-// Uint8Pixels is NetEase uint8 indexed map pixel data.
+// Uint8Pixels is Netease uint8 indexed map pixel data.
 //
-// Added: NetEase.
+// Added: Netease.
 message Uint8Pixels {
   // Go type: []uint8
   bytes Pixels = 1;
@@ -36,9 +36,9 @@ message Uint8Pixels {
 
 // Uint16ColorMap 是网易 uint16 地图像素颜色映射。
 //
-// Uint16ColorMap is a NetEase uint16 map pixel colour mapping.
+// Uint16ColorMap is a Netease uint16 map pixel colour mapping.
 //
-// Added: NetEase.
+// Added: Netease.
 message Uint16ColorMap {
   // Go type: color.RGBA
   bytes Colour = 1;
@@ -48,9 +48,9 @@ message Uint16ColorMap {
 
 // Uint16Pixels 是网易 uint16 索引地图像素数据。
 //
-// Uint16Pixels is NetEase uint16 indexed map pixel data.
+// Uint16Pixels is Netease uint16 indexed map pixel data.
 //
-// Added: NetEase.
+// Added: Netease.
 message Uint16Pixels {
   // Go type: []uint16
   repeated uint32 Pixels = 1;
@@ -62,7 +62,7 @@ message Uint16Pixels {
 //
 // StandardPixels is map pixel data using standard RGBA values.
 //
-// Added: NetEase.
+// Added: Netease.
 message StandardPixels {
   // Go type: []color.RGBA
   repeated bytes Pixels = 1;
@@ -70,9 +70,9 @@ message StandardPixels {
 
 // MapPixels 是网易使用的可选地图像素数据。
 //
-// MapPixels is optional map pixel data used by NetEase.
+// MapPixels is optional map pixel data used by Netease.
 //
-// Added: NetEase.
+// Added: Netease.
 message MapPixels {
   bool IsEmpty = 1;
   MapPixelsData Data = 2;
@@ -82,7 +82,7 @@ message MapPixels {
 //
 // MapPixelsData represents map pixel data.
 //
-// Added: NetEase.
+// Added: Netease.
 message MapPixelsData {
   int64 Type = 1;
   Uint8Pixels Uint8 = 2;

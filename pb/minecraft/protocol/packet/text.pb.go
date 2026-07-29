@@ -278,19 +278,19 @@ type Text struct {
 	// Added: v1.21.0
 	// Go type: protocol.Optional[string]
 	FilteredMessage *TextOptionalString `protobuf:"bytes,8,opt,name=FilteredMessage,proto3" json:"FilteredMessage,omitempty"`
-	// NetEaseExtraData 是 TextType 为 TextTypeChat 时网易附加的额外聊天数据。
+	// NeteaseExtraData 是 TextType 为 TextTypeChat 时网易附加的额外聊天数据。
 	//
-	// NetEaseExtraData is extra chat data appended by NetEase when TextType is TextTypeChat.
+	// NeteaseExtraData is extra chat data appended by Netease when TextType is TextTypeChat.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: []string
-	NetEaseExtraData []string `protobuf:"bytes,9,rep,name=NetEaseExtraData,proto3" json:"NetEaseExtraData,omitempty"`
-	// NetEasePopupExtra 是 TextType 为 TextTypePopup 时网易附加的额外字符串。
+	NeteaseExtraData []string `protobuf:"bytes,9,rep,name=NeteaseExtraData,proto3" json:"NeteaseExtraData,omitempty"`
+	// NeteasePopupExtra 是 TextType 为 TextTypePopup 时网易附加的额外字符串。
 	//
-	// NetEasePopupExtra is an extra string appended by NetEase when TextType is TextTypePopup.
+	// NeteasePopupExtra is an extra string appended by Netease when TextType is TextTypePopup.
 	//
-	// Added: NetEase.
-	NetEasePopupExtra string `protobuf:"bytes,10,opt,name=NetEasePopupExtra,proto3" json:"NetEasePopupExtra,omitempty"`
+	// Added: Netease.
+	NeteasePopupExtra string `protobuf:"bytes,10,opt,name=NeteasePopupExtra,proto3" json:"NeteasePopupExtra,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -381,16 +381,16 @@ func (x *Text) GetFilteredMessage() *TextOptionalString {
 	return nil
 }
 
-func (x *Text) GetNetEaseExtraData() []string {
+func (x *Text) GetNeteaseExtraData() []string {
 	if x != nil {
-		return x.NetEaseExtraData
+		return x.NeteaseExtraData
 	}
 	return nil
 }
 
-func (x *Text) GetNetEasePopupExtra() string {
+func (x *Text) GetNeteasePopupExtra() string {
 	if x != nil {
-		return x.NetEasePopupExtra
+		return x.NeteasePopupExtra
 	}
 	return ""
 }
@@ -416,9 +416,9 @@ const file_packet_text_proto_rawDesc = "" +
 	"\x04XUID\x18\x06 \x01(\tR\x04XUID\x12&\n" +
 	"\x0ePlatformChatID\x18\a \x01(\tR\x0ePlatformChatID\x12h\n" +
 	"\x0fFilteredMessage\x18\b \x01(\v2>.mousetunnel.minecraft.protocol.packet.text.TextOptionalStringR\x0fFilteredMessage\x12*\n" +
-	"\x10NetEaseExtraData\x18\t \x03(\tR\x10NetEaseExtraData\x12,\n" +
-	"\x11NetEasePopupExtra\x18\n" +
-	" \x01(\tR\x11NetEasePopupExtra:\x04\xc0\xc8\x05\t*\x9a\x02\n" +
+	"\x10NeteaseExtraData\x18\t \x03(\tR\x10NeteaseExtraData\x12,\n" +
+	"\x11NeteasePopupExtra\x18\n" +
+	" \x01(\tR\x11NeteasePopupExtra:\x04\xc0\xc8\x05\t*\x9a\x02\n" +
 	"\fTextTypeEnum\x12\x0f\n" +
 	"\vTextTypeRaw\x10\x00\x12\x10\n" +
 	"\fTextTypeChat\x10\x01\x12\x17\n" +

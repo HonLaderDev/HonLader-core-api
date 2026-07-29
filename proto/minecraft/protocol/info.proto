@@ -9,6 +9,6 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 message Profile {
   int32 Protocol = 1;
   string Version = 2;
-  bool NetEase = 3;
+  bool Netease = 3;
 }
 

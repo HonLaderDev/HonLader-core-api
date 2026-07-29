@@ -24,9 +24,9 @@ const (
 
 // WithdrawFurnaceXp 是网易熔炉经验提取数据包。
 //
-// WithdrawFurnaceXp is a NetEase furnace XP withdrawal packet.
+// WithdrawFurnaceXp is a Netease furnace XP withdrawal packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type WithdrawFurnaceXp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Position      *protocol.BlockPos     `protobuf:"bytes,1,opt,name=Position,proto3" json:"Position,omitempty"`

@@ -13,6 +13,10 @@ enum ShapeDataEnum {
   ShapeDataBox = 3;
   ShapeDataLine = 4;
   ShapeDataSphere = 5;
+  ShapeDataCylinder = 6;
+  ShapeDataPyramid = 7;
+  ShapeDataEllipsoid = 8;
+  ShapeDataCone = 9;
 }
 
 enum PrimitiveShapeEnum {
@@ -22,6 +26,10 @@ enum PrimitiveShapeEnum {
   PrimitiveShapeCircle = 3;
   PrimitiveShapeText = 4;
   PrimitiveShapeArrow = 5;
+  PrimitiveShapeCylinder = 6;
+  PrimitiveShapePyramid = 7;
+  PrimitiveShapeEllipsoid = 8;
+  PrimitiveShapeCone = 9;
 }
 
 // LastShape 表示使用上一个形状设置。
@@ -155,6 +163,58 @@ message ArrowShape {
   // Added: v1.26.0
   // Go type: Optional[byte]
   .mousetunnel.minecraft.protocol.Optional Segments = 4;
+}
+
+// CylinderShape represents a cylinder debug shape.
+message CylinderShape {
+  // RadiusX is the radius of the cylinder along the X axis.
+  // Go type: mgl32.Vec2
+  .mousetunnel.minecraft.protocol.mgl32.Vec2 RadiusX = 1;
+  // RadiusZ is the radius of the cylinder along the Z axis.
+  // Go type: mgl32.Vec2
+  .mousetunnel.minecraft.protocol.mgl32.Vec2 RadiusZ = 2;
+  // Height is the height of the cylinder.
+  // Go type: float32
+  float Height = 3;
+  // NumSegments is the number of segments used for the cylinder.
+  // Go type: byte
+  uint32 NumSegments = 4;
+}
+
+// PyramidShape represents a pyramid debug shape.
+message PyramidShape {
+  // Width is the width along the X axis of the pyramid base.
+  // Go type: float32
+  float Width = 1;
+  // Depth is the optional depth along the Z axis of the pyramid base. It defaults to Width if unset.
+  // Go type: Optional[float32]
+  .mousetunnel.minecraft.protocol.Optional Depth = 2;
+  // Height is the height of the pyramid.
+  // Go type: float32
+  float Height = 3;
+}
+
+// EllipsoidShape represents an ellipsoid debug shape.
+message EllipsoidShape {
+  // Radii are the radii of the ellipsoid along the X, Y and Z axes.
+  // Go type: mgl32.Vec3
+  .mousetunnel.minecraft.protocol.mgl32.Vec3 Radii = 1;
+  // SegmentsPerAxis is the number of segments used per axis for the ellipsoid.
+  // Go type: byte
+  uint32 SegmentsPerAxis = 2;
+}
+
+// ConeShape represents a cone debug shape.
+message ConeShape {
+  // Radii are the radii along the X/Z axes of the cone base.
+  // Go type: mgl32.Vec2
+  .mousetunnel.minecraft.protocol.mgl32.Vec2 Radii = 1;
+  // Height is the height of the cone.
+  // Go type: float32
+  float Height = 2;
+  // NumSegments is the number of segments used for the cone.
+  // Go type: byte
+  uint32 NumSegments = 3;
 }
 
 // PrimitiveShape 定义客户端要渲染的单个形状。每个形状都有唯一的 NetworkID，

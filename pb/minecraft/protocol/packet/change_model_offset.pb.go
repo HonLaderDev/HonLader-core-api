@@ -23,9 +23,9 @@ const (
 
 // ChangeModelOffset 是网易模型偏移变更数据包。
 //
-// ChangeModelOffset is a NetEase model offset change packet.
+// ChangeModelOffset is a Netease model offset change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ChangeModelOffset struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ActorUniqueID 是要变更模型偏移的实体唯一 ID。

@@ -25,12 +25,16 @@ const (
 type ShapeDataEnum int32
 
 const (
-	ShapeDataEnum_ShapeDataLast   ShapeDataEnum = 0
-	ShapeDataEnum_ShapeDataArrow  ShapeDataEnum = 1
-	ShapeDataEnum_ShapeDataText   ShapeDataEnum = 2
-	ShapeDataEnum_ShapeDataBox    ShapeDataEnum = 3
-	ShapeDataEnum_ShapeDataLine   ShapeDataEnum = 4
-	ShapeDataEnum_ShapeDataSphere ShapeDataEnum = 5
+	ShapeDataEnum_ShapeDataLast      ShapeDataEnum = 0
+	ShapeDataEnum_ShapeDataArrow     ShapeDataEnum = 1
+	ShapeDataEnum_ShapeDataText      ShapeDataEnum = 2
+	ShapeDataEnum_ShapeDataBox       ShapeDataEnum = 3
+	ShapeDataEnum_ShapeDataLine      ShapeDataEnum = 4
+	ShapeDataEnum_ShapeDataSphere    ShapeDataEnum = 5
+	ShapeDataEnum_ShapeDataCylinder  ShapeDataEnum = 6
+	ShapeDataEnum_ShapeDataPyramid   ShapeDataEnum = 7
+	ShapeDataEnum_ShapeDataEllipsoid ShapeDataEnum = 8
+	ShapeDataEnum_ShapeDataCone      ShapeDataEnum = 9
 )
 
 // Enum value maps for ShapeDataEnum.
@@ -42,14 +46,22 @@ var (
 		3: "ShapeDataBox",
 		4: "ShapeDataLine",
 		5: "ShapeDataSphere",
+		6: "ShapeDataCylinder",
+		7: "ShapeDataPyramid",
+		8: "ShapeDataEllipsoid",
+		9: "ShapeDataCone",
 	}
 	ShapeDataEnum_value = map[string]int32{
-		"ShapeDataLast":   0,
-		"ShapeDataArrow":  1,
-		"ShapeDataText":   2,
-		"ShapeDataBox":    3,
-		"ShapeDataLine":   4,
-		"ShapeDataSphere": 5,
+		"ShapeDataLast":      0,
+		"ShapeDataArrow":     1,
+		"ShapeDataText":      2,
+		"ShapeDataBox":       3,
+		"ShapeDataLine":      4,
+		"ShapeDataSphere":    5,
+		"ShapeDataCylinder":  6,
+		"ShapeDataPyramid":   7,
+		"ShapeDataEllipsoid": 8,
+		"ShapeDataCone":      9,
 	}
 )
 
@@ -83,12 +95,16 @@ func (ShapeDataEnum) EnumDescriptor() ([]byte, []int) {
 type PrimitiveShapeEnum int32
 
 const (
-	PrimitiveShapeEnum_PrimitiveShapeLine   PrimitiveShapeEnum = 0
-	PrimitiveShapeEnum_PrimitiveShapeBox    PrimitiveShapeEnum = 1
-	PrimitiveShapeEnum_PrimitiveShapeSphere PrimitiveShapeEnum = 2
-	PrimitiveShapeEnum_PrimitiveShapeCircle PrimitiveShapeEnum = 3
-	PrimitiveShapeEnum_PrimitiveShapeText   PrimitiveShapeEnum = 4
-	PrimitiveShapeEnum_PrimitiveShapeArrow  PrimitiveShapeEnum = 5
+	PrimitiveShapeEnum_PrimitiveShapeLine      PrimitiveShapeEnum = 0
+	PrimitiveShapeEnum_PrimitiveShapeBox       PrimitiveShapeEnum = 1
+	PrimitiveShapeEnum_PrimitiveShapeSphere    PrimitiveShapeEnum = 2
+	PrimitiveShapeEnum_PrimitiveShapeCircle    PrimitiveShapeEnum = 3
+	PrimitiveShapeEnum_PrimitiveShapeText      PrimitiveShapeEnum = 4
+	PrimitiveShapeEnum_PrimitiveShapeArrow     PrimitiveShapeEnum = 5
+	PrimitiveShapeEnum_PrimitiveShapeCylinder  PrimitiveShapeEnum = 6
+	PrimitiveShapeEnum_PrimitiveShapePyramid   PrimitiveShapeEnum = 7
+	PrimitiveShapeEnum_PrimitiveShapeEllipsoid PrimitiveShapeEnum = 8
+	PrimitiveShapeEnum_PrimitiveShapeCone      PrimitiveShapeEnum = 9
 )
 
 // Enum value maps for PrimitiveShapeEnum.
@@ -100,14 +116,22 @@ var (
 		3: "PrimitiveShapeCircle",
 		4: "PrimitiveShapeText",
 		5: "PrimitiveShapeArrow",
+		6: "PrimitiveShapeCylinder",
+		7: "PrimitiveShapePyramid",
+		8: "PrimitiveShapeEllipsoid",
+		9: "PrimitiveShapeCone",
 	}
 	PrimitiveShapeEnum_value = map[string]int32{
-		"PrimitiveShapeLine":   0,
-		"PrimitiveShapeBox":    1,
-		"PrimitiveShapeSphere": 2,
-		"PrimitiveShapeCircle": 3,
-		"PrimitiveShapeText":   4,
-		"PrimitiveShapeArrow":  5,
+		"PrimitiveShapeLine":      0,
+		"PrimitiveShapeBox":       1,
+		"PrimitiveShapeSphere":    2,
+		"PrimitiveShapeCircle":    3,
+		"PrimitiveShapeText":      4,
+		"PrimitiveShapeArrow":     5,
+		"PrimitiveShapeCylinder":  6,
+		"PrimitiveShapePyramid":   7,
+		"PrimitiveShapeEllipsoid": 8,
+		"PrimitiveShapeCone":      9,
 	}
 )
 
@@ -553,6 +577,274 @@ func (x *ArrowShape) GetSegments() *Optional {
 	return nil
 }
 
+// CylinderShape represents a cylinder debug shape.
+type CylinderShape struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// RadiusX is the radius of the cylinder along the X axis.
+	// Go type: mgl32.Vec2
+	RadiusX *mgl32.Vec2 `protobuf:"bytes,1,opt,name=RadiusX,proto3" json:"RadiusX,omitempty"`
+	// RadiusZ is the radius of the cylinder along the Z axis.
+	// Go type: mgl32.Vec2
+	RadiusZ *mgl32.Vec2 `protobuf:"bytes,2,opt,name=RadiusZ,proto3" json:"RadiusZ,omitempty"`
+	// Height is the height of the cylinder.
+	// Go type: float32
+	Height float32 `protobuf:"fixed32,3,opt,name=Height,proto3" json:"Height,omitempty"`
+	// NumSegments is the number of segments used for the cylinder.
+	// Go type: byte
+	NumSegments   uint32 `protobuf:"varint,4,opt,name=NumSegments,proto3" json:"NumSegments,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CylinderShape) Reset() {
+	*x = CylinderShape{}
+	mi := &file_shape_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CylinderShape) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CylinderShape) ProtoMessage() {}
+
+func (x *CylinderShape) ProtoReflect() protoreflect.Message {
+	mi := &file_shape_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CylinderShape.ProtoReflect.Descriptor instead.
+func (*CylinderShape) Descriptor() ([]byte, []int) {
+	return file_shape_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *CylinderShape) GetRadiusX() *mgl32.Vec2 {
+	if x != nil {
+		return x.RadiusX
+	}
+	return nil
+}
+
+func (x *CylinderShape) GetRadiusZ() *mgl32.Vec2 {
+	if x != nil {
+		return x.RadiusZ
+	}
+	return nil
+}
+
+func (x *CylinderShape) GetHeight() float32 {
+	if x != nil {
+		return x.Height
+	}
+	return 0
+}
+
+func (x *CylinderShape) GetNumSegments() uint32 {
+	if x != nil {
+		return x.NumSegments
+	}
+	return 0
+}
+
+// PyramidShape represents a pyramid debug shape.
+type PyramidShape struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Width is the width along the X axis of the pyramid base.
+	// Go type: float32
+	Width float32 `protobuf:"fixed32,1,opt,name=Width,proto3" json:"Width,omitempty"`
+	// Depth is the optional depth along the Z axis of the pyramid base. It defaults to Width if unset.
+	// Go type: Optional[float32]
+	Depth *Optional `protobuf:"bytes,2,opt,name=Depth,proto3" json:"Depth,omitempty"`
+	// Height is the height of the pyramid.
+	// Go type: float32
+	Height        float32 `protobuf:"fixed32,3,opt,name=Height,proto3" json:"Height,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PyramidShape) Reset() {
+	*x = PyramidShape{}
+	mi := &file_shape_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PyramidShape) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PyramidShape) ProtoMessage() {}
+
+func (x *PyramidShape) ProtoReflect() protoreflect.Message {
+	mi := &file_shape_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PyramidShape.ProtoReflect.Descriptor instead.
+func (*PyramidShape) Descriptor() ([]byte, []int) {
+	return file_shape_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *PyramidShape) GetWidth() float32 {
+	if x != nil {
+		return x.Width
+	}
+	return 0
+}
+
+func (x *PyramidShape) GetDepth() *Optional {
+	if x != nil {
+		return x.Depth
+	}
+	return nil
+}
+
+func (x *PyramidShape) GetHeight() float32 {
+	if x != nil {
+		return x.Height
+	}
+	return 0
+}
+
+// EllipsoidShape represents an ellipsoid debug shape.
+type EllipsoidShape struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Radii are the radii of the ellipsoid along the X, Y and Z axes.
+	// Go type: mgl32.Vec3
+	Radii *mgl32.Vec3 `protobuf:"bytes,1,opt,name=Radii,proto3" json:"Radii,omitempty"`
+	// SegmentsPerAxis is the number of segments used per axis for the ellipsoid.
+	// Go type: byte
+	SegmentsPerAxis uint32 `protobuf:"varint,2,opt,name=SegmentsPerAxis,proto3" json:"SegmentsPerAxis,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *EllipsoidShape) Reset() {
+	*x = EllipsoidShape{}
+	mi := &file_shape_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EllipsoidShape) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EllipsoidShape) ProtoMessage() {}
+
+func (x *EllipsoidShape) ProtoReflect() protoreflect.Message {
+	mi := &file_shape_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EllipsoidShape.ProtoReflect.Descriptor instead.
+func (*EllipsoidShape) Descriptor() ([]byte, []int) {
+	return file_shape_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *EllipsoidShape) GetRadii() *mgl32.Vec3 {
+	if x != nil {
+		return x.Radii
+	}
+	return nil
+}
+
+func (x *EllipsoidShape) GetSegmentsPerAxis() uint32 {
+	if x != nil {
+		return x.SegmentsPerAxis
+	}
+	return 0
+}
+
+// ConeShape represents a cone debug shape.
+type ConeShape struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Radii are the radii along the X/Z axes of the cone base.
+	// Go type: mgl32.Vec2
+	Radii *mgl32.Vec2 `protobuf:"bytes,1,opt,name=Radii,proto3" json:"Radii,omitempty"`
+	// Height is the height of the cone.
+	// Go type: float32
+	Height float32 `protobuf:"fixed32,2,opt,name=Height,proto3" json:"Height,omitempty"`
+	// NumSegments is the number of segments used for the cone.
+	// Go type: byte
+	NumSegments   uint32 `protobuf:"varint,3,opt,name=NumSegments,proto3" json:"NumSegments,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ConeShape) Reset() {
+	*x = ConeShape{}
+	mi := &file_shape_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConeShape) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConeShape) ProtoMessage() {}
+
+func (x *ConeShape) ProtoReflect() protoreflect.Message {
+	mi := &file_shape_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConeShape.ProtoReflect.Descriptor instead.
+func (*ConeShape) Descriptor() ([]byte, []int) {
+	return file_shape_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ConeShape) GetRadii() *mgl32.Vec2 {
+	if x != nil {
+		return x.Radii
+	}
+	return nil
+}
+
+func (x *ConeShape) GetHeight() float32 {
+	if x != nil {
+		return x.Height
+	}
+	return 0
+}
+
+func (x *ConeShape) GetNumSegments() uint32 {
+	if x != nil {
+		return x.NumSegments
+	}
+	return 0
+}
+
 // PrimitiveShape 定义客户端要渲染的单个形状。每个形状都有唯一的 NetworkID，
 // 并根据其类型拥有一组可选参数。
 //
@@ -644,7 +936,7 @@ type PrimitiveShape struct {
 
 func (x *PrimitiveShape) Reset() {
 	*x = PrimitiveShape{}
-	mi := &file_shape_proto_msgTypes[6]
+	mi := &file_shape_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -656,7 +948,7 @@ func (x *PrimitiveShape) String() string {
 func (*PrimitiveShape) ProtoMessage() {}
 
 func (x *PrimitiveShape) ProtoReflect() protoreflect.Message {
-	mi := &file_shape_proto_msgTypes[6]
+	mi := &file_shape_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -669,7 +961,7 @@ func (x *PrimitiveShape) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrimitiveShape.ProtoReflect.Descriptor instead.
 func (*PrimitiveShape) Descriptor() ([]byte, []int) {
-	return file_shape_proto_rawDescGZIP(), []int{6}
+	return file_shape_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PrimitiveShape) GetNetworkID() uint64 {
@@ -771,7 +1063,7 @@ type ShapeData struct {
 
 func (x *ShapeData) Reset() {
 	*x = ShapeData{}
-	mi := &file_shape_proto_msgTypes[7]
+	mi := &file_shape_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -783,7 +1075,7 @@ func (x *ShapeData) String() string {
 func (*ShapeData) ProtoMessage() {}
 
 func (x *ShapeData) ProtoReflect() protoreflect.Message {
-	mi := &file_shape_proto_msgTypes[7]
+	mi := &file_shape_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -796,7 +1088,7 @@ func (x *ShapeData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ShapeData.ProtoReflect.Descriptor instead.
 func (*ShapeData) Descriptor() ([]byte, []int) {
-	return file_shape_proto_rawDescGZIP(), []int{7}
+	return file_shape_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ShapeData) GetType() int64 {
@@ -871,7 +1163,23 @@ const file_shape_proto_rawDesc = "" +
 	"\x10ArrowEndLocation\x18\x01 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x10ArrowEndLocation\x12R\n" +
 	"\x0fArrowHeadLength\x18\x02 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x0fArrowHeadLength\x12R\n" +
 	"\x0fArrowHeadRadius\x18\x03 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x0fArrowHeadRadius\x12D\n" +
-	"\bSegments\x18\x04 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\bSegments\"\xa1\x06\n" +
+	"\bSegments\x18\x04 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\bSegments\"\xd5\x01\n" +
+	"\rCylinderShape\x12D\n" +
+	"\aRadiusX\x18\x01 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec2R\aRadiusX\x12D\n" +
+	"\aRadiusZ\x18\x02 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec2R\aRadiusZ\x12\x16\n" +
+	"\x06Height\x18\x03 \x01(\x02R\x06Height\x12 \n" +
+	"\vNumSegments\x18\x04 \x01(\rR\vNumSegments\"|\n" +
+	"\fPyramidShape\x12\x14\n" +
+	"\x05Width\x18\x01 \x01(\x02R\x05Width\x12>\n" +
+	"\x05Depth\x18\x02 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x05Depth\x12\x16\n" +
+	"\x06Height\x18\x03 \x01(\x02R\x06Height\"|\n" +
+	"\x0eEllipsoidShape\x12@\n" +
+	"\x05Radii\x18\x01 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\x05Radii\x12(\n" +
+	"\x0fSegmentsPerAxis\x18\x02 \x01(\rR\x0fSegmentsPerAxis\"\x87\x01\n" +
+	"\tConeShape\x12@\n" +
+	"\x05Radii\x18\x01 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec2R\x05Radii\x12\x16\n" +
+	"\x06Height\x18\x02 \x01(\x02R\x06Height\x12 \n" +
+	"\vNumSegments\x18\x03 \x01(\rR\vNumSegments\"\xa1\x06\n" +
 	"\x0ePrimitiveShape\x12\x1c\n" +
 	"\tNetworkID\x18\x01 \x01(\x04R\tNetworkID\x12J\n" +
 	"\vDimensionID\x18\x02 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\vDimensionID\x12X\n" +
@@ -892,21 +1200,29 @@ const file_shape_proto_rawDesc = "" +
 	"\x04Text\x18\x04 \x01(\v2/.mousetunnel.minecraft.protocol.shape.TextShapeR\x04Text\x12@\n" +
 	"\x03Box\x18\x05 \x01(\v2..mousetunnel.minecraft.protocol.shape.BoxShapeR\x03Box\x12C\n" +
 	"\x04Line\x18\x06 \x01(\v2/.mousetunnel.minecraft.protocol.shape.LineShapeR\x04Line\x12I\n" +
-	"\x06Sphere\x18\a \x01(\v21.mousetunnel.minecraft.protocol.shape.SphereShapeR\x06Sphere*\x83\x01\n" +
+	"\x06Sphere\x18\a \x01(\v21.mousetunnel.minecraft.protocol.shape.SphereShapeR\x06Sphere*\xdb\x01\n" +
 	"\rShapeDataEnum\x12\x11\n" +
 	"\rShapeDataLast\x10\x00\x12\x12\n" +
 	"\x0eShapeDataArrow\x10\x01\x12\x11\n" +
 	"\rShapeDataText\x10\x02\x12\x10\n" +
 	"\fShapeDataBox\x10\x03\x12\x11\n" +
 	"\rShapeDataLine\x10\x04\x12\x13\n" +
-	"\x0fShapeDataSphere\x10\x05*\xa8\x01\n" +
+	"\x0fShapeDataSphere\x10\x05\x12\x15\n" +
+	"\x11ShapeDataCylinder\x10\x06\x12\x14\n" +
+	"\x10ShapeDataPyramid\x10\a\x12\x16\n" +
+	"\x12ShapeDataEllipsoid\x10\b\x12\x11\n" +
+	"\rShapeDataCone\x10\t*\x94\x02\n" +
 	"\x12PrimitiveShapeEnum\x12\x16\n" +
 	"\x12PrimitiveShapeLine\x10\x00\x12\x15\n" +
 	"\x11PrimitiveShapeBox\x10\x01\x12\x18\n" +
 	"\x14PrimitiveShapeSphere\x10\x02\x12\x18\n" +
 	"\x14PrimitiveShapeCircle\x10\x03\x12\x16\n" +
 	"\x12PrimitiveShapeText\x10\x04\x12\x17\n" +
-	"\x13PrimitiveShapeArrow\x10\x05BIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
+	"\x13PrimitiveShapeArrow\x10\x05\x12\x1a\n" +
+	"\x16PrimitiveShapeCylinder\x10\x06\x12\x19\n" +
+	"\x15PrimitiveShapePyramid\x10\a\x12\x1b\n" +
+	"\x17PrimitiveShapeEllipsoid\x10\b\x12\x16\n" +
+	"\x12PrimitiveShapeCone\x10\tBIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
 
 var (
 	file_shape_proto_rawDescOnce sync.Once
@@ -921,7 +1237,7 @@ func file_shape_proto_rawDescGZIP() []byte {
 }
 
 var file_shape_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_shape_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_shape_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_shape_proto_goTypes = []any{
 	(ShapeDataEnum)(0),      // 0: mousetunnel.minecraft.protocol.shape.ShapeDataEnum
 	(PrimitiveShapeEnum)(0), // 1: mousetunnel.minecraft.protocol.shape.PrimitiveShapeEnum
@@ -931,40 +1247,50 @@ var file_shape_proto_goTypes = []any{
 	(*BoxShape)(nil),        // 5: mousetunnel.minecraft.protocol.shape.BoxShape
 	(*SphereShape)(nil),     // 6: mousetunnel.minecraft.protocol.shape.SphereShape
 	(*ArrowShape)(nil),      // 7: mousetunnel.minecraft.protocol.shape.ArrowShape
-	(*PrimitiveShape)(nil),  // 8: mousetunnel.minecraft.protocol.shape.PrimitiveShape
-	(*ShapeData)(nil),       // 9: mousetunnel.minecraft.protocol.shape.ShapeData
-	(*mgl32.Vec3)(nil),      // 10: mousetunnel.minecraft.protocol.mgl32.Vec3
-	(*Optional)(nil),        // 11: mousetunnel.minecraft.protocol.Optional
+	(*CylinderShape)(nil),   // 8: mousetunnel.minecraft.protocol.shape.CylinderShape
+	(*PyramidShape)(nil),    // 9: mousetunnel.minecraft.protocol.shape.PyramidShape
+	(*EllipsoidShape)(nil),  // 10: mousetunnel.minecraft.protocol.shape.EllipsoidShape
+	(*ConeShape)(nil),       // 11: mousetunnel.minecraft.protocol.shape.ConeShape
+	(*PrimitiveShape)(nil),  // 12: mousetunnel.minecraft.protocol.shape.PrimitiveShape
+	(*ShapeData)(nil),       // 13: mousetunnel.minecraft.protocol.shape.ShapeData
+	(*mgl32.Vec3)(nil),      // 14: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(*Optional)(nil),        // 15: mousetunnel.minecraft.protocol.Optional
+	(*mgl32.Vec2)(nil),      // 16: mousetunnel.minecraft.protocol.mgl32.Vec2
 }
 var file_shape_proto_depIdxs = []int32{
-	10, // 0: mousetunnel.minecraft.protocol.shape.LineShape.LineEndLocation:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	11, // 1: mousetunnel.minecraft.protocol.shape.TextShape.BackgroundColour:type_name -> mousetunnel.minecraft.protocol.Optional
-	10, // 2: mousetunnel.minecraft.protocol.shape.BoxShape.BoxBound:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	11, // 3: mousetunnel.minecraft.protocol.shape.ArrowShape.ArrowEndLocation:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 4: mousetunnel.minecraft.protocol.shape.ArrowShape.ArrowHeadLength:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 5: mousetunnel.minecraft.protocol.shape.ArrowShape.ArrowHeadRadius:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 6: mousetunnel.minecraft.protocol.shape.ArrowShape.Segments:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 7: mousetunnel.minecraft.protocol.shape.PrimitiveShape.DimensionID:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 8: mousetunnel.minecraft.protocol.shape.PrimitiveShape.AttachedToEntityID:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 9: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Type:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 10: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Location:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 11: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Scale:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 12: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Rotation:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 13: mousetunnel.minecraft.protocol.shape.PrimitiveShape.TotalTimeLeft:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 14: mousetunnel.minecraft.protocol.shape.PrimitiveShape.MaxRenderDistance:type_name -> mousetunnel.minecraft.protocol.Optional
-	11, // 15: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Colour:type_name -> mousetunnel.minecraft.protocol.Optional
-	9,  // 16: mousetunnel.minecraft.protocol.shape.PrimitiveShape.ExtraShapeData:type_name -> mousetunnel.minecraft.protocol.shape.ShapeData
-	2,  // 17: mousetunnel.minecraft.protocol.shape.ShapeData.Last:type_name -> mousetunnel.minecraft.protocol.shape.LastShape
-	7,  // 18: mousetunnel.minecraft.protocol.shape.ShapeData.Arrow:type_name -> mousetunnel.minecraft.protocol.shape.ArrowShape
-	4,  // 19: mousetunnel.minecraft.protocol.shape.ShapeData.Text:type_name -> mousetunnel.minecraft.protocol.shape.TextShape
-	5,  // 20: mousetunnel.minecraft.protocol.shape.ShapeData.Box:type_name -> mousetunnel.minecraft.protocol.shape.BoxShape
-	3,  // 21: mousetunnel.minecraft.protocol.shape.ShapeData.Line:type_name -> mousetunnel.minecraft.protocol.shape.LineShape
-	6,  // 22: mousetunnel.minecraft.protocol.shape.ShapeData.Sphere:type_name -> mousetunnel.minecraft.protocol.shape.SphereShape
-	23, // [23:23] is the sub-list for method output_type
-	23, // [23:23] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	14, // 0: mousetunnel.minecraft.protocol.shape.LineShape.LineEndLocation:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	15, // 1: mousetunnel.minecraft.protocol.shape.TextShape.BackgroundColour:type_name -> mousetunnel.minecraft.protocol.Optional
+	14, // 2: mousetunnel.minecraft.protocol.shape.BoxShape.BoxBound:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	15, // 3: mousetunnel.minecraft.protocol.shape.ArrowShape.ArrowEndLocation:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 4: mousetunnel.minecraft.protocol.shape.ArrowShape.ArrowHeadLength:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 5: mousetunnel.minecraft.protocol.shape.ArrowShape.ArrowHeadRadius:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 6: mousetunnel.minecraft.protocol.shape.ArrowShape.Segments:type_name -> mousetunnel.minecraft.protocol.Optional
+	16, // 7: mousetunnel.minecraft.protocol.shape.CylinderShape.RadiusX:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec2
+	16, // 8: mousetunnel.minecraft.protocol.shape.CylinderShape.RadiusZ:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec2
+	15, // 9: mousetunnel.minecraft.protocol.shape.PyramidShape.Depth:type_name -> mousetunnel.minecraft.protocol.Optional
+	14, // 10: mousetunnel.minecraft.protocol.shape.EllipsoidShape.Radii:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	16, // 11: mousetunnel.minecraft.protocol.shape.ConeShape.Radii:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec2
+	15, // 12: mousetunnel.minecraft.protocol.shape.PrimitiveShape.DimensionID:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 13: mousetunnel.minecraft.protocol.shape.PrimitiveShape.AttachedToEntityID:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 14: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Type:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 15: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Location:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 16: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Scale:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 17: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Rotation:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 18: mousetunnel.minecraft.protocol.shape.PrimitiveShape.TotalTimeLeft:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 19: mousetunnel.minecraft.protocol.shape.PrimitiveShape.MaxRenderDistance:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 20: mousetunnel.minecraft.protocol.shape.PrimitiveShape.Colour:type_name -> mousetunnel.minecraft.protocol.Optional
+	13, // 21: mousetunnel.minecraft.protocol.shape.PrimitiveShape.ExtraShapeData:type_name -> mousetunnel.minecraft.protocol.shape.ShapeData
+	2,  // 22: mousetunnel.minecraft.protocol.shape.ShapeData.Last:type_name -> mousetunnel.minecraft.protocol.shape.LastShape
+	7,  // 23: mousetunnel.minecraft.protocol.shape.ShapeData.Arrow:type_name -> mousetunnel.minecraft.protocol.shape.ArrowShape
+	4,  // 24: mousetunnel.minecraft.protocol.shape.ShapeData.Text:type_name -> mousetunnel.minecraft.protocol.shape.TextShape
+	5,  // 25: mousetunnel.minecraft.protocol.shape.ShapeData.Box:type_name -> mousetunnel.minecraft.protocol.shape.BoxShape
+	3,  // 26: mousetunnel.minecraft.protocol.shape.ShapeData.Line:type_name -> mousetunnel.minecraft.protocol.shape.LineShape
+	6,  // 27: mousetunnel.minecraft.protocol.shape.ShapeData.Sphere:type_name -> mousetunnel.minecraft.protocol.shape.SphereShape
+	28, // [28:28] is the sub-list for method output_type
+	28, // [28:28] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_shape_proto_init() }
@@ -979,7 +1305,7 @@ func file_shape_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shape_proto_rawDesc), len(file_shape_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   8,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

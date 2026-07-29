@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.packet.party_destination_cookie_response;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
+
+import "packet_options.proto";
+
+// PartyDestinationCookieResponse 由客户端发送给服务器，用于响应 SendPartyDestinationCookie 数据包。
+//
+// PartyDestinationCookieResponse is sent by the client to the server in response to a
+// SendPartyDestinationCookie packet.
+//
+// Added: v1.26.30
+message PartyDestinationCookieResponse {
+  option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDPartyDestinationCookieResponse;
+  // Cookie 是从 SendPartyDestinationCookie 数据包回显的不透明队伍目标 cookie。
+  //
+  // Cookie is the opaque party destination cookie echoed back from the SendPartyDestinationCookie packet.
+  //
+  // Added: v1.26.30
+  string Cookie = 1;
+  // Accepted 指示客户端是否接受该队伍目标。
+  //
+  // Accepted is true if the client accepted the party destination.
+  //
+  // Added: v1.26.30
+  bool Accepted = 2;
+}
+

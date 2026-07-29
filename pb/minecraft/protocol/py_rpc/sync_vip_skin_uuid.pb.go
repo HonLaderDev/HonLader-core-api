@@ -23,7 +23,7 @@ const (
 
 // SyncVipSkinUUID 同步网易 VIP 皮肤 UUID 数据。
 //
-// SyncVipSkinUUID syncs NetEase VIP skin UUID data.
+// SyncVipSkinUUID syncs Netease VIP skin UUID data.
 type SyncVipSkinUUID struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// UUID 是 VIP 皮肤 UUID。为空表示未使用 VIP 皮肤 UUID。

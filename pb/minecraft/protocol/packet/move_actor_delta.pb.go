@@ -153,23 +153,23 @@ type MoveActorDelta struct {
 	Rotation *mgl32.Vec3 `protobuf:"bytes,4,opt,name=Rotation,proto3" json:"Rotation,omitempty"`
 	// FloatDeltaPosition 是网易额外的移动增量数据，按 ByteFloat 编码。
 	//
-	// FloatDeltaPosition is extra NetEase movement delta data encoded as ByteFloat.
+	// FloatDeltaPosition is extra Netease movement delta data encoded as ByteFloat.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: mgl32.Vec3
 	FloatDeltaPosition *mgl32.Vec3 `protobuf:"bytes,5,opt,name=FloatDeltaPosition,proto3" json:"FloatDeltaPosition,omitempty"`
 	// UintDeltaPosition 是网易额外的移动增量数据。
 	//
-	// UintDeltaPosition is extra NetEase movement delta data.
+	// UintDeltaPosition is extra Netease movement delta data.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: [3]uint16
 	UintDeltaPosition []uint32 `protobuf:"varint,6,rep,packed,name=UintDeltaPosition,proto3" json:"UintDeltaPosition,omitempty"`
 	// Quat 是网易额外的移动旋转数据。
 	//
-	// Quat is extra NetEase movement rotation data.
+	// Quat is extra Netease movement rotation data.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	Quat          uint32 `protobuf:"varint,7,opt,name=Quat,proto3" json:"Quat,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -7,18 +7,53 @@ import "packet_options.proto";
 
 // AnimateEmoteEntity 是网易实体表情动画数据包。
 //
-// AnimateEmoteEntity is a NetEase entity emote animation packet.
+// AnimateEmoteEntity is a Netease entity emote animation packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message AnimateEmoteEntity {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDAnimateEmoteEntity;
+  // Animation 是要播放的表情动画名称。
+  //
+  // Animation is the emote animation name to play.
+  //
+  // Added: Netease.
   string Animation = 1;
+  // NextState 是动画结束后切换到的下一个状态。
+  //
+  // NextState is the next state to switch to after the animation ends.
+  //
+  // Added: Netease.
   string NextState = 2;
+  // StopExpression 是用于停止动画的 Molang 表达式。
+  //
+  // StopExpression is the Molang expression used to stop the animation.
+  //
+  // Added: Netease.
   string StopExpression = 3;
+  // StopExpressionVersion 是 StopExpression 使用的表达式版本。
+  //
+  // StopExpressionVersion is the expression version used by StopExpression.
+  //
+  // Added: Netease.
   int32 StopExpressionVersion = 4;
+  // Controller 是播放该表情动画的动画控制器名称。
+  //
+  // Controller is the animation controller name used to play the emote animation.
+  //
+  // Added: Netease.
   string Controller = 5;
+  // BlendOutTime 是动画淡出时间。
+  //
+  // BlendOutTime is the animation blend-out time.
+  //
+  // Added: Netease.
   // Go type: float32
   float BlendOutTime = 6;
+  // RuntimeEntityIDs 是要播放该表情动画的实体运行时 ID 列表。
+  //
+  // RuntimeEntityIDs is the list of runtime entity IDs that should play the emote animation.
+  //
+  // Added: Netease.
   // Go type: []uint64
   repeated uint64 RuntimeEntityIDs = 7;
 }

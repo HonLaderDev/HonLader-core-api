@@ -74,41 +74,41 @@ type CraftingData struct {
 	//
 	// Added: v1.13
 	ClearRecipes bool `protobuf:"varint,5,opt,name=ClearRecipes,proto3" json:"ClearRecipes,omitempty"`
-	// NetEaseRecipeModDataEntries 是网易额外的配方材料 mod 数据。
+	// RecipeModDataEntries 是网易额外的配方材料 mod 数据。
 	//
-	// NetEaseRecipeModDataEntries is extra NetEase recipe ingredient mod data.
+	// RecipeModDataEntries is extra Netease recipe ingredient mod data.
 	//
-	// Added: NetEase.
-	// Go type: []protocol.NetEaseRecipeModDataEntry
-	NetEaseRecipeModDataEntries []*protocol.NetEaseRecipeModDataEntry `protobuf:"bytes,6,rep,name=NetEaseRecipeModDataEntries,proto3" json:"NetEaseRecipeModDataEntries,omitempty"`
-	// NetEaseRecipeAuxDataEntries 是网易额外的配方 aux 数据。
+	// Added: Netease.
+	// Go type: []protocol.RecipeModDataEntry
+	RecipeModDataEntries []*protocol.RecipeModDataEntry `protobuf:"bytes,6,rep,name=RecipeModDataEntries,proto3" json:"RecipeModDataEntries,omitempty"`
+	// RecipeAuxDataEntries 是网易额外的配方 aux 数据。
 	//
-	// NetEaseRecipeAuxDataEntries is extra NetEase recipe aux data.
+	// RecipeAuxDataEntries is extra Netease recipe aux data.
 	//
-	// Added: NetEase.
-	// Go type: []protocol.NetEaseRecipeAuxDataEntry
-	NetEaseRecipeAuxDataEntries []*protocol.NetEaseRecipeAuxDataEntry `protobuf:"bytes,7,rep,name=NetEaseRecipeAuxDataEntries,proto3" json:"NetEaseRecipeAuxDataEntries,omitempty"`
-	// NetEaseDurabilityDataEntries 是网易额外的配方耐久范围数据。
+	// Added: Netease.
+	// Go type: []protocol.RecipeAuxDataEntry
+	RecipeAuxDataEntries []*protocol.RecipeAuxDataEntry `protobuf:"bytes,7,rep,name=RecipeAuxDataEntries,proto3" json:"RecipeAuxDataEntries,omitempty"`
+	// DurabilityDataEntries 是网易额外的配方耐久范围数据。
 	//
-	// NetEaseDurabilityDataEntries is extra NetEase recipe durability bounds data.
+	// DurabilityDataEntries is extra Netease recipe durability bounds data.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: []protocol.DurabilityDataEntry
-	NetEaseDurabilityDataEntries []*protocol.DurabilityDataEntry `protobuf:"bytes,8,rep,name=NetEaseDurabilityDataEntries,proto3" json:"NetEaseDurabilityDataEntries,omitempty"`
-	// NetEaseExtraDataJSON 是网易额外的可选 JSON 数据。
+	DurabilityDataEntries []*protocol.DurabilityDataEntry `protobuf:"bytes,8,rep,name=DurabilityDataEntries,proto3" json:"DurabilityDataEntries,omitempty"`
+	// ExtraDataJSON 是网易额外的可选 JSON 数据。
 	//
-	// NetEaseExtraDataJSON is extra optional NetEase JSON data.
+	// ExtraDataJSON is extra optional Netease JSON data.
 	//
-	// Added: NetEase.
-	NetEaseExtraDataJSON string `protobuf:"bytes,9,opt,name=NetEaseExtraDataJSON,proto3" json:"NetEaseExtraDataJSON,omitempty"`
-	// HasNetEaseExtraData 指定是否存在网易额外 JSON 数据。
+	// Added: Netease.
+	ExtraDataJSON string `protobuf:"bytes,9,opt,name=ExtraDataJSON,proto3" json:"ExtraDataJSON,omitempty"`
+	// HasExtraData 指定是否存在网易额外 JSON 数据。
 	//
-	// HasNetEaseExtraData specifies if extra NetEase JSON data is present.
+	// HasExtraData specifies if extra Netease JSON data is present.
 	//
-	// Added: NetEase.
-	HasNetEaseExtraData bool `protobuf:"varint,10,opt,name=HasNetEaseExtraData,proto3" json:"HasNetEaseExtraData,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Added: Netease.
+	HasExtraData  bool `protobuf:"varint,10,opt,name=HasExtraData,proto3" json:"HasExtraData,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CraftingData) Reset() {
@@ -176,37 +176,37 @@ func (x *CraftingData) GetClearRecipes() bool {
 	return false
 }
 
-func (x *CraftingData) GetNetEaseRecipeModDataEntries() []*protocol.NetEaseRecipeModDataEntry {
+func (x *CraftingData) GetRecipeModDataEntries() []*protocol.RecipeModDataEntry {
 	if x != nil {
-		return x.NetEaseRecipeModDataEntries
+		return x.RecipeModDataEntries
 	}
 	return nil
 }
 
-func (x *CraftingData) GetNetEaseRecipeAuxDataEntries() []*protocol.NetEaseRecipeAuxDataEntry {
+func (x *CraftingData) GetRecipeAuxDataEntries() []*protocol.RecipeAuxDataEntry {
 	if x != nil {
-		return x.NetEaseRecipeAuxDataEntries
+		return x.RecipeAuxDataEntries
 	}
 	return nil
 }
 
-func (x *CraftingData) GetNetEaseDurabilityDataEntries() []*protocol.DurabilityDataEntry {
+func (x *CraftingData) GetDurabilityDataEntries() []*protocol.DurabilityDataEntry {
 	if x != nil {
-		return x.NetEaseDurabilityDataEntries
+		return x.DurabilityDataEntries
 	}
 	return nil
 }
 
-func (x *CraftingData) GetNetEaseExtraDataJSON() string {
+func (x *CraftingData) GetExtraDataJSON() string {
 	if x != nil {
-		return x.NetEaseExtraDataJSON
+		return x.ExtraDataJSON
 	}
 	return ""
 }
 
-func (x *CraftingData) GetHasNetEaseExtraData() bool {
+func (x *CraftingData) GetHasExtraData() bool {
 	if x != nil {
-		return x.HasNetEaseExtraData
+		return x.HasExtraData
 	}
 	return false
 }
@@ -216,19 +216,19 @@ var File_packet_crafting_data_proto protoreflect.FileDescriptor
 const file_packet_crafting_data_proto_rawDesc = "" +
 	"\n" +
 	"\x1apacket/crafting_data.proto\x123mousetunnel.minecraft.protocol.packet.crafting_data\x1a\n" +
-	"item.proto\x1a\x14packet_options.proto\x1a\frecipe.proto\"\xb5\a\n" +
+	"item.proto\x1a\x14packet_options.proto\x1a\frecipe.proto\"\xdf\x06\n" +
 	"\fCraftingData\x12G\n" +
 	"\aRecipes\x18\x01 \x03(\v2-.mousetunnel.minecraft.protocol.recipe.RecipeR\aRecipes\x12Y\n" +
 	"\rPotionRecipes\x18\x02 \x03(\v23.mousetunnel.minecraft.protocol.recipe.PotionRecipeR\rPotionRecipes\x12\x86\x01\n" +
 	"\x1cPotionContainerChangeRecipes\x18\x03 \x03(\v2B.mousetunnel.minecraft.protocol.recipe.PotionContainerChangeRecipeR\x1cPotionContainerChangeRecipes\x12`\n" +
 	"\x10MaterialReducers\x18\x04 \x03(\v24.mousetunnel.minecraft.protocol.item.MaterialReducerR\x10MaterialReducers\x12\"\n" +
-	"\fClearRecipes\x18\x05 \x01(\bR\fClearRecipes\x12\x82\x01\n" +
-	"\x1bNetEaseRecipeModDataEntries\x18\x06 \x03(\v2@.mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataEntryR\x1bNetEaseRecipeModDataEntries\x12\x82\x01\n" +
-	"\x1bNetEaseRecipeAuxDataEntries\x18\a \x03(\v2@.mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataEntryR\x1bNetEaseRecipeAuxDataEntries\x12|\n" +
-	"\x1cNetEaseDurabilityDataEntries\x18\b \x03(\v28.mousetunnel.minecraft.protocol.item.DurabilityDataEntryR\x1cNetEaseDurabilityDataEntries\x122\n" +
-	"\x14NetEaseExtraDataJSON\x18\t \x01(\tR\x14NetEaseExtraDataJSON\x120\n" +
-	"\x13HasNetEaseExtraData\x18\n" +
-	" \x01(\bR\x13HasNetEaseExtraData:\x04\xc0\xc8\x054BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\fClearRecipes\x18\x05 \x01(\bR\fClearRecipes\x12m\n" +
+	"\x14RecipeModDataEntries\x18\x06 \x03(\v29.mousetunnel.minecraft.protocol.recipe.RecipeModDataEntryR\x14RecipeModDataEntries\x12m\n" +
+	"\x14RecipeAuxDataEntries\x18\a \x03(\v29.mousetunnel.minecraft.protocol.recipe.RecipeAuxDataEntryR\x14RecipeAuxDataEntries\x12n\n" +
+	"\x15DurabilityDataEntries\x18\b \x03(\v28.mousetunnel.minecraft.protocol.item.DurabilityDataEntryR\x15DurabilityDataEntries\x12$\n" +
+	"\rExtraDataJSON\x18\t \x01(\tR\rExtraDataJSON\x12\"\n" +
+	"\fHasExtraData\x18\n" +
+	" \x01(\bR\fHasExtraData:\x04\xc0\xc8\x054BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_crafting_data_proto_rawDescOnce sync.Once
@@ -249,8 +249,8 @@ var file_packet_crafting_data_proto_goTypes = []any{
 	(*protocol.PotionRecipe)(nil),                // 2: mousetunnel.minecraft.protocol.recipe.PotionRecipe
 	(*protocol.PotionContainerChangeRecipe)(nil), // 3: mousetunnel.minecraft.protocol.recipe.PotionContainerChangeRecipe
 	(*protocol.MaterialReducer)(nil),             // 4: mousetunnel.minecraft.protocol.item.MaterialReducer
-	(*protocol.NetEaseRecipeModDataEntry)(nil),   // 5: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataEntry
-	(*protocol.NetEaseRecipeAuxDataEntry)(nil),   // 6: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataEntry
+	(*protocol.RecipeModDataEntry)(nil),          // 5: mousetunnel.minecraft.protocol.recipe.RecipeModDataEntry
+	(*protocol.RecipeAuxDataEntry)(nil),          // 6: mousetunnel.minecraft.protocol.recipe.RecipeAuxDataEntry
 	(*protocol.DurabilityDataEntry)(nil),         // 7: mousetunnel.minecraft.protocol.item.DurabilityDataEntry
 }
 var file_packet_crafting_data_proto_depIdxs = []int32{
@@ -258,9 +258,9 @@ var file_packet_crafting_data_proto_depIdxs = []int32{
 	2, // 1: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.PotionRecipes:type_name -> mousetunnel.minecraft.protocol.recipe.PotionRecipe
 	3, // 2: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.PotionContainerChangeRecipes:type_name -> mousetunnel.minecraft.protocol.recipe.PotionContainerChangeRecipe
 	4, // 3: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.MaterialReducers:type_name -> mousetunnel.minecraft.protocol.item.MaterialReducer
-	5, // 4: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.NetEaseRecipeModDataEntries:type_name -> mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataEntry
-	6, // 5: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.NetEaseRecipeAuxDataEntries:type_name -> mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataEntry
-	7, // 6: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.NetEaseDurabilityDataEntries:type_name -> mousetunnel.minecraft.protocol.item.DurabilityDataEntry
+	5, // 4: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.RecipeModDataEntries:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeModDataEntry
+	6, // 5: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.RecipeAuxDataEntries:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeAuxDataEntry
+	7, // 6: mousetunnel.minecraft.protocol.packet.crafting_data.CraftingData.DurabilityDataEntries:type_name -> mousetunnel.minecraft.protocol.item.DurabilityDataEntry
 	7, // [7:7] is the sub-list for method output_type
 	7, // [7:7] is the sub-list for method input_type
 	7, // [7:7] is the sub-list for extension type_name

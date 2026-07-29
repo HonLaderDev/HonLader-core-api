@@ -109,18 +109,29 @@ message StoreEntryPointInfo {
 //
 // Added: v1.26.10
 message PresenceInfo {
-  // ExperienceName 是在线状态数据中显示的体验名称。
+  // ExperienceName 是体验的可选名称。
   //
-  // ExperienceName is the experience name shown in presence data.
-  //
-  // Added: v1.26.10
-  string ExperienceName = 1;
-  // WorldName 是在线状态数据中显示的世界名称。
-  //
-  // WorldName is the world name shown in presence data.
+  // ExperienceName is the optional name of the experience.
   //
   // Added: v1.26.10
-  string WorldName = 2;
+  // Changed: v1.26.30, encoded as Optional[string].
+  // Go type: Optional[string]
+  .mousetunnel.minecraft.protocol.Optional ExperienceName = 1;
+  // WorldName 是世界的可选名称。
+  //
+  // WorldName is the optional name of the world.
+  //
+  // Added: v1.26.10
+  // Changed: v1.26.30, encoded as Optional[string].
+  // Go type: Optional[string]
+  .mousetunnel.minecraft.protocol.Optional WorldName = 2;
+  // RichPresenceID 是覆盖客户端驱动 rich presence 的 ID。
+  //
+  // RichPresenceID is the rich presence ID overriding the client-driven
+  // rich presence.
+  //
+  // Added: v1.26.30
+  string RichPresenceID = 3;
 }
 
 // ServerJoinInformation 包含玩家正在加入的服务器的可选信息。

@@ -23,9 +23,9 @@ const (
 
 // HungerAttr 是网易饥饿属性数据包。
 //
-// HungerAttr is a NetEase hunger attribute packet.
+// HungerAttr is a Netease hunger attribute packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type HungerAttr struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Go type: []byte

@@ -97,20 +97,20 @@ type ResourcePackStack struct {
 	// Added: v1.20.80
 	// Changed: v1.21.130.28, retained after behaviour packs were removed from this packet.
 	IncludeEditorPacks bool `protobuf:"varint,8,opt,name=IncludeEditorPacks,proto3" json:"IncludeEditorPacks,omitempty"`
-	// NetEaseBehaviourPacks 是网易额外的行为包栈。
+	// NeteaseBehaviourPacks 是网易额外的行为包栈。
 	//
-	// NetEaseBehaviourPacks is an extra NetEase behaviour pack stack.
+	// NeteaseBehaviourPacks is an extra Netease behaviour pack stack.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: []protocol.StackResourcePack
-	NetEaseBehaviourPacks []*protocol.StackResourcePack `protobuf:"bytes,9,rep,name=NetEaseBehaviourPacks,proto3" json:"NetEaseBehaviourPacks,omitempty"`
-	// NetEaseTexturePacks 是网易额外的材质包栈。
+	NeteaseBehaviourPacks []*protocol.StackResourcePack `protobuf:"bytes,9,rep,name=NeteaseBehaviourPacks,proto3" json:"NeteaseBehaviourPacks,omitempty"`
+	// NeteaseTexturePacks 是网易额外的材质包栈。
 	//
-	// NetEaseTexturePacks is an extra NetEase texture pack stack.
+	// NeteaseTexturePacks is an extra Netease texture pack stack.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: []protocol.StackResourcePack
-	NetEaseTexturePacks []*protocol.StackResourcePack `protobuf:"bytes,10,rep,name=NetEaseTexturePacks,proto3" json:"NetEaseTexturePacks,omitempty"`
+	NeteaseTexturePacks []*protocol.StackResourcePack `protobuf:"bytes,10,rep,name=NeteaseTexturePacks,proto3" json:"NeteaseTexturePacks,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -201,16 +201,16 @@ func (x *ResourcePackStack) GetIncludeEditorPacks() bool {
 	return false
 }
 
-func (x *ResourcePackStack) GetNetEaseBehaviourPacks() []*protocol.StackResourcePack {
+func (x *ResourcePackStack) GetNeteaseBehaviourPacks() []*protocol.StackResourcePack {
 	if x != nil {
-		return x.NetEaseBehaviourPacks
+		return x.NeteaseBehaviourPacks
 	}
 	return nil
 }
 
-func (x *ResourcePackStack) GetNetEaseTexturePacks() []*protocol.StackResourcePack {
+func (x *ResourcePackStack) GetNeteaseTexturePacks() []*protocol.StackResourcePack {
 	if x != nil {
-		return x.NetEaseTexturePacks
+		return x.NeteaseTexturePacks
 	}
 	return nil
 }
@@ -229,9 +229,9 @@ const file_packet_resource_pack_stack_proto_rawDesc = "" +
 	"\vExperiments\x18\x06 \x03(\v2:.mousetunnel.minecraft.protocol.experiments.ExperimentDataR\vExperiments\x12B\n" +
 	"\x1cExperimentsPreviouslyToggled\x18\a \x01(\bR\x1cExperimentsPreviouslyToggled\x12.\n" +
 	"\x12IncludeEditorPacks\x18\b \x01(\bR\x12IncludeEditorPacks\x12u\n" +
-	"\x15NetEaseBehaviourPacks\x18\t \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x15NetEaseBehaviourPacks\x12q\n" +
-	"\x13NetEaseTexturePacks\x18\n" +
-	" \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x13NetEaseTexturePacks:\x04\xc0\xc8\x05\aBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x15NeteaseBehaviourPacks\x18\t \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x15NeteaseBehaviourPacks\x12q\n" +
+	"\x13NeteaseTexturePacks\x18\n" +
+	" \x03(\v2?.mousetunnel.minecraft.protocol.resource_pack.StackResourcePackR\x13NeteaseTexturePacks:\x04\xc0\xc8\x05\aBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_resource_pack_stack_proto_rawDescOnce sync.Once
@@ -255,8 +255,8 @@ var file_packet_resource_pack_stack_proto_depIdxs = []int32{
 	1, // 0: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.BehaviourPacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
 	1, // 1: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.TexturePacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
 	2, // 2: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.Experiments:type_name -> mousetunnel.minecraft.protocol.experiments.ExperimentData
-	1, // 3: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.NetEaseBehaviourPacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
-	1, // 4: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.NetEaseTexturePacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
+	1, // 3: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.NeteaseBehaviourPacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
+	1, // 4: mousetunnel.minecraft.protocol.packet.resource_pack_stack.ResourcePackStack.NeteaseTexturePacks:type_name -> mousetunnel.minecraft.protocol.resource_pack.StackResourcePack
 	5, // [5:5] is the sub-list for method output_type
 	5, // [5:5] is the sub-list for method input_type
 	5, // [5:5] is the sub-list for extension type_name

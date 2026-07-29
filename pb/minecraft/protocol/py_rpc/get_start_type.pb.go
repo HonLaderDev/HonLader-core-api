@@ -23,7 +23,7 @@ const (
 
 // GetStartType 是网易登录流程中的 start-type 挑战请求。
 //
-// GetStartType is one of the NetEase login challenges.
+// GetStartType is one of the Netease login challenges.
 type GetStartType struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Content 是需要客户端转换的服务器挑战字符串。

@@ -11,10 +11,10 @@ import "game_rule.proto";
 import "google/protobuf/struct.proto";
 import "item.proto";
 import "mgl32.proto";
-import "netease.proto";
 import "packet_options.proto";
 import "player.proto";
 import "server_join_information.proto";
+import "shears.proto";
 
 message StartGameOptionalBool {
   bool Present = 1;
@@ -203,13 +203,22 @@ message StartGame {
   //
   // Added: v1.19.80
   bool ExportedFromEditor = 19;
+  // ServerEditorConnectionPolicy 控制编辑器连接策略。
+  //
+  // ServerEditorConnectionPolicy controls the editor connection policy.
+  int32 ServerEditorConnectionPolicy = 20;
+  // AllowAnonymousBlockDropsInEditorWorlds 指定混合编辑器世界中是否允许匿名方块掉落。
+  //
+  // AllowAnonymousBlockDropsInEditorWorlds specifies if anonymous block
+  // drops are allowed in hybrid editor worlds.
+  bool AllowAnonymousBlockDropsInEditorWorlds = 21;
   // DayCycleLockTime 是禁用日夜循环时锁定的时间。
   //
   // DayCycleLockTime is the time at which the day cycle was locked if the day cycle is disabled using the
   // respective game rule. The client will maintain this time as long as the day cycle is disabled.
   //
   // Added: v1.11.1
-  int32 DayCycleLockTime = 20;
+  int32 DayCycleLockTime = 22;
   // EducationEditionOffer 是 Minecraft: Education Edition 字段，用于指定世界所属的“region”。
   //
   // EducationEditionOffer is some Minecraft: Education Edition field that specifies what 'region' the world
@@ -217,21 +226,21 @@ message StartGame {
   // The actual use of this field is unknown.
   //
   // Added: v1.13
-  int32 EducationEditionOffer = 21;
+  int32 EducationEditionOffer = 23;
   // EducationFeaturesEnabled 指定世界是否启用教育版特性，例如教育版专属方块或实体。
   //
   // EducationFeaturesEnabled specifies if the world has education edition features enabled, such as the
   // blocks or entities specific to education edition.
   //
   // Added: v1.11.1
-  bool EducationFeaturesEnabled = 22;
+  bool EducationFeaturesEnabled = 24;
   // EducationProductID 是用于标识教育版服务器实例的 UUID，通常在教育版服务器之间保持唯一。
   //
   // EducationProductID is a UUID used to identify the education edition server instance. It is generally
   // unique for education edition servers.
   //
   // Added: v1.16.0
-  string EducationProductID = 23;
+  string EducationProductID = 25;
   // RainLevel 指定降雨强度。设为 0 时完全不下雨。
   //
   // RainLevel is the level specifying the intensity of the rain falling. When set to 0, no rain falls at
@@ -239,7 +248,7 @@ message StartGame {
   //
   // Added: v1.11.1
   // Go type: float32
-  float RainLevel = 24;
+  float RainLevel = 26;
   // LightningLevel 指定雷暴强度。它可独立于 RainLevel 设置。
   //
   // LightningLevel is the level specifying the intensity of the thunder. This may actually be set
@@ -247,26 +256,26 @@ message StartGame {
   //
   // Added: v1.11.1
   // Go type: float32
-  float LightningLevel = 25;
+  float LightningLevel = 27;
   // ConfirmedPlatformLockedContent 表示已确认的平台锁定内容。
   //
   // ConfirmedPlatformLockedContent indicates whether platform-locked content has been confirmed.
   //
   // Added: v1.9.0
-  bool ConfirmedPlatformLockedContent = 26;
+  bool ConfirmedPlatformLockedContent = 28;
   // MultiPlayerGame 指定世界是否为多人游戏。服务器应始终将其设为 true。
   //
   // MultiPlayerGame specifies if the world is a multi-player game. This should always be set to true for
   // servers.
   //
   // Added: v1.11.1
-  bool MultiPlayerGame = 27;
+  bool MultiPlayerGame = 29;
   // LANBroadcastEnabled 指定世界是否预期启用 LAN 广播。
   //
   // LANBroadcastEnabled specifies if LAN broadcast was intended to be enabled for the world.
   //
   // Added: v1.11.1
-  bool LANBroadcastEnabled = 28;
+  bool LANBroadcastEnabled = 30;
   // XBLBroadcastMode 是通过 Xbox Live 广播已加入游戏时使用的模式。
   //
   // XBLBroadcastMode is the mode used to broadcast the joined game across Xbox Live.
@@ -275,13 +284,13 @@ message StartGame {
   // It only applies to worlds and has no effect on external servers.
   //
   // Added: v1.11.1
-  int32 XBLBroadcastMode = 29;
+  int32 XBLBroadcastMode = 31;
   // PlatformBroadcastMode 是通过平台广播已加入游戏时使用的模式。
   //
   // PlatformBroadcastMode is the mode used to broadcast the joined game across the platform.
   //
   // Added: v1.11.1
-  int32 PlatformBroadcastMode = 30;
+  int32 PlatformBroadcastMode = 32;
   // CommandsEnabled 指定是否为玩家启用命令。服务器建议始终设为 true。
   //
   // CommandsEnabled specifies if commands are enabled for the player. It is recommended to always set this
@@ -289,14 +298,14 @@ message StartGame {
   // command.
   //
   // Added: v1.11.1
-  bool CommandsEnabled = 31;
+  bool CommandsEnabled = 33;
   // TexturePackRequired 指定世界可能携带的材质包是否为必需，也就是客户端加入前必须下载。
   //
   // TexturePackRequired specifies if the texture pack the world might hold is required, meaning the client
   // was forced to download it before joining.
   //
   // Added: v1.11.1
-  bool TexturePackRequired = 32;
+  bool TexturePackRequired = 34;
   // GameRules 定义当前启用的游戏规则及其值。
   //
   // GameRules defines game rules currently active with their respective values. The value of these game
@@ -305,7 +314,7 @@ message StartGame {
   //
   // Added: v1.11.1, Changed: v1.17.0
   // Go type: []protocol.GameRule
-  repeated .mousetunnel.minecraft.protocol.game_rule.GameRule GameRules = 33;
+  repeated .mousetunnel.minecraft.protocol.game_rule.GameRule GameRules = 35;
   // Experiments 保存玩家出生世界中启用或禁用的实验性功能列表。
   //
   // Experiments holds a list of experiments that are either enabled or disabled in the world that the
@@ -313,21 +322,21 @@ message StartGame {
   //
   // Added: v1.16.100
   // Go type: []protocol.ExperimentData
-  repeated .mousetunnel.minecraft.protocol.experiments.ExperimentData Experiments = 34;
+  repeated .mousetunnel.minecraft.protocol.experiments.ExperimentData Experiments = 36;
   // ExperimentsPreviouslyToggled 指定该世界此前是否切换过任何实验性功能。
   //
   // ExperimentsPreviouslyToggled specifies if any experiments were previously toggled in this world. It is
   // probably used for some kind of metrics.
   //
   // Added: v1.16.100
-  bool ExperimentsPreviouslyToggled = 35;
+  bool ExperimentsPreviouslyToggled = 37;
   // BonusChestEnabled 指定世界生成时是否启用奖励箱设置。它不会影响客户端。
   //
   // BonusChestEnabled specifies if the world had the bonus map setting enabled when generating it. It does
   // not have any effect client-side.
   //
   // Added: v1.11.1
-  bool BonusChestEnabled = 36;
+  bool BonusChestEnabled = 38;
   // StartWithMapEnabled 指定世界是否启用初始地图设置，也就是每个加入的玩家会获得地图。
   //
   // StartWithMapEnabled specifies if the world has the start with map setting enabled, meaning each joining
@@ -335,45 +344,45 @@ message StartGame {
   // own accord if this is set to true.
   //
   // Added: v1.11.1
-  bool StartWithMapEnabled = 37;
+  bool StartWithMapEnabled = 39;
   // TrustPlayers 指定旧版世界中玩家是否应被信任并拥有类似管理员的能力。
   //
   // TrustPlayers specifies if players should be trusted with operator-like abilities in legacy worlds.
   //
   // Added: v1.11.1, Removed: v1.9.0
-  bool TrustPlayers = 38;
+  bool TrustPlayers = 40;
   // PlayerPermissions 是玩家权限等级，取值为 0-3。
   //
   // PlayerPermissions is the permission level of the player. It is a value from 0-3, with 0 being visitor,
   // 1 being member, 2 being operator and 3 being custom.
   //
   // Added: v1.11.1
-  int32 PlayerPermissions = 39;
+  int32 PlayerPermissions = 41;
   // GamePublish 是广播模式拆分前使用的旧版游戏发布设置。
   //
   // GamePublish is the legacy game publish setting used before broadcast modes were split.
   //
   // Added: v1.11.1, Removed: v1.9.0
-  int32 GamePublish = 40;
+  int32 GamePublish = 42;
   // ServerChunkTickRadius 是玩家周围会进行 tick 的区块半径。
   //
   // ServerChunkTickRadius is the radius around the player in which chunks are ticked. Most servers set this
   // value to a fixed number, as it does not necessarily affect anything client-side.
   //
   // Added: v1.11.1
-  int32 ServerChunkTickRadius = 41;
+  int32 ServerChunkTickRadius = 43;
   // PlatformBroadcast 指定旧版协议中世界是否广播到平台。
   //
   // PlatformBroadcast specifies if the world is broadcast to the platform in legacy protocols.
   //
   // Added: v1.11.1, Removed: v1.9.0
-  bool PlatformBroadcast = 42;
+  bool PlatformBroadcast = 44;
   // XBLBroadcastIntent 是广播模式拆分前使用的旧版 Xbox Live 广播意图。
   //
   // XBLBroadcastIntent is the legacy Xbox Live broadcast intent used before broadcast modes were split.
   //
   // Added: v1.11.1, Removed: v1.9.0
-  bool XBLBroadcastIntent = 43;
+  bool XBLBroadcastIntent = 45;
   // HasLockedBehaviourPack 指定世界行为包是否锁定，锁定后不能从世界中禁用。
   //
   // HasLockedBehaviourPack specifies if the behaviour pack of the world is locked, meaning it cannot be
@@ -381,7 +390,7 @@ message StartGame {
   // behaviour pack.
   //
   // Added: v1.11.1
-  bool HasLockedBehaviourPack = 44;
+  bool HasLockedBehaviourPack = 46;
   // HasLockedTexturePack 指定世界材质包是否锁定，锁定后不能从世界中禁用。
   //
   // HasLockedTexturePack specifies if the texture pack of the world is locked, meaning it cannot be
@@ -389,27 +398,27 @@ message StartGame {
   // texture pack.
   //
   // Added: v1.11.1
-  bool HasLockedTexturePack = 45;
+  bool HasLockedTexturePack = 47;
   // FromLockedWorldTemplate 指定服务器提供的世界是否来自锁定的世界模板。
   //
   // FromLockedWorldTemplate specifies if the world from the server was from a locked world template. For
   // servers this should always be set to false.
   //
   // Added: v1.11.1
-  bool FromLockedWorldTemplate = 46;
+  bool FromLockedWorldTemplate = 48;
   // MSAGamerTagsOnly 表示是否只使用 MSA 玩家标签。
   //
   // MSAGamerTagsOnly indicates whether only MSA gamer tags should be used.
   //
   // Added: v1.11.1
-  bool MSAGamerTagsOnly = 47;
+  bool MSAGamerTagsOnly = 49;
   // FromWorldTemplate 指定服务器提供的世界是否来自世界模板。服务器应始终将其设为 false。
   //
   // FromWorldTemplate specifies if the world from the server was from a world template. For servers this
   // should always be set to false.
   //
   // Added: v1.11.1
-  bool FromWorldTemplate = 48;
+  bool FromWorldTemplate = 50;
   // WorldTemplateSettingsLocked 指定世界模板是否锁定所有会改变上述属性的设置。
   //
   // WorldTemplateSettingsLocked specifies if the world was a template that locks all settings that change
@@ -417,65 +426,65 @@ message StartGame {
   // allow things such as setting game rules through the GUI.
   //
   // Added: v1.11.1
-  bool WorldTemplateSettingsLocked = 49;
+  bool WorldTemplateSettingsLocked = 51;
   // OnlySpawnV1Villagers 是 Mojang 为保持旧村民向后兼容而加入的兼容字段。
   //
   // OnlySpawnV1Villagers is a hack that Mojang put in place to preserve backwards compatibility with old
   // villagers. The bool is never actually read though, so it has no functionality.
   //
   // Added: v1.12.0
-  bool OnlySpawnV1Villagers = 50;
+  bool OnlySpawnV1Villagers = 52;
   // PersonaDisabled 为 true 表示当前游戏会话禁用 persona 皮肤。
   //
   // PersonaDisabled is true if persona skins are disabled for the current game session.
   //
   // Added: v1.19.20
-  bool PersonaDisabled = 51;
+  bool PersonaDisabled = 53;
   // CustomSkinsDisabled 为 true 表示当前游戏会话禁用自定义皮肤。
   //
   // CustomSkinsDisabled is true if custom skins are disabled for the current game session.
   //
   // Added: v1.19.20
-  bool CustomSkinsDisabled = 52;
+  bool CustomSkinsDisabled = 54;
   // EmoteChatMuted 指定玩家使用某些表情时是否会收到聊天消息。
   //
   // EmoteChatMuted specifies if players will be sent a chat message when using certain emotes.
   //
   // Added: v1.19.60
-  bool EmoteChatMuted = 53;
+  bool EmoteChatMuted = 55;
   // BaseGameVersion 是原版特性来源的游戏版本。该字段的确切功能尚不明确。
   //
   // BaseGameVersion is the version of the game from which Vanilla features will be used. The exact function
   // of this field isn't clear.
   //
   // Added: v1.13.0
-  string BaseGameVersion = 54;
+  string BaseGameVersion = 56;
   // LimitedWorldWidth 和 LimitedWorldDepth 是有限世界的尺寸。
   //
   // LimitedWorldWidth and LimitedWorldDepth are the dimensions of the world if the world is a limited
   // world. For unlimited worlds, these may simply be left as 0.
   //
   // Added: v1.16.100
-  int32 LimitedWorldWidth = 55;
+  int32 LimitedWorldWidth = 57;
   // LimitedWorldWidth 和 LimitedWorldDepth 是有限世界的尺寸。
   //
   // LimitedWorldWidth and LimitedWorldDepth are the dimensions of the world if the world is a limited
   // world. For unlimited worlds, these may simply be left as 0.
   //
   // Added: v1.16.100
-  int32 LimitedWorldDepth = 56;
+  int32 LimitedWorldDepth = 58;
   // NewNether 指定服务器是否使用 1.16 更新引入的新下界。
   //
   // NewNether specifies if the server runs with the new nether introduced in the 1.16 update.
   //
   // Added: v1.16.100
-  bool NewNether = 57;
+  bool NewNether = 59;
   // EducationSharedResourceURI 是教育版特性，用于向客户端传输教育资源设置。
   //
   // EducationSharedResourceURI is an education edition feature that transmits education resource settings to clients.
   //
   // Added: v1.17.30
-  .mousetunnel.minecraft.protocol.education.EducationSharedResourceURI EducationSharedResourceURI = 58;
+  .mousetunnel.minecraft.protocol.education.EducationSharedResourceURI EducationSharedResourceURI = 60;
   // ForceExperimentalGameplay 指定是否强制启用或禁用实验性玩法。服务器应始终留空。
   //
   // ForceExperimentalGameplay specifies if experimental gameplay should be force enabled/disabled. For servers this
@@ -483,13 +492,13 @@ message StartGame {
   //
   // Added: v1.20.0, Changed: v1.21.130.28
   // Go type: protocol.Optional[bool]
-  StartGameOptionalBool ForceExperimentalGameplay = 59;
+  StartGameOptionalBool ForceExperimentalGameplay = 61;
   // LevelID 是用于标识世界的 base64 编码世界 ID。
   //
   // LevelID is a base64 encoded world ID that is used to identify the world.
   //
   // Added: v1.11.1
-  string LevelID = 60;
+  string LevelID = 62;
   // WorldName 是玩家正在加入的世界名称。
   //
   // WorldName is the name of the world that the player is joining. Note that this field shows up above the
@@ -497,34 +506,34 @@ message StartGame {
   // field is recommended.
   //
   // Added: v1.11.1
-  string WorldName = 61;
+  string WorldName = 63;
   // TemplateContentIdentity 是高级世界模板专用 UUID，该模板可能曾用于生成世界。
   //
   // TemplateContentIdentity is a UUID specific to the premium world template that might have been used to
   // generate the world. Servers should always fill out an empty string for this.
   //
   // Added: v1.11.1, Changed: v1.19.0
-  string TemplateContentIdentity = 62;
+  string TemplateContentIdentity = 64;
   // Trial 指定世界是否为试用世界；试用世界功能受限且有时间限制。
   //
   // Trial specifies if the world was a trial world, meaning features are limited and there is a time limit
   // on the world.
   //
   // Added: v1.11.1
-  bool Trial = 63;
+  bool Trial = 65;
   // PlayerMovementSettings 表示玩家移动设置。
   //
   // PlayerMovementSettings represents the player movement settings.
   //
   // Added: v1.16.0, Changed: v1.16.100, encoded as a varint movement mode.
   // Changed: v1.16.210, added rewind history size and server authoritative block breaking.
-  .mousetunnel.minecraft.protocol.player.PlayerMovementSettings PlayerMovementSettings = 64;
+  .mousetunnel.minecraft.protocol.player.PlayerMovementSettings PlayerMovementSettings = 66;
   // Time 是世界启动后经过的总时间。
   //
   // Time is the total time that has elapsed since the start of the world.
   //
   // Added: v1.11.1
-  int64 Time = 65;
+  int64 Time = 67;
   // EnchantmentSeed 是用于初始化附魔台随机数的种子。
   //
   // EnchantmentSeed is the seed used to seed the random used to produce enchantments in the enchantment
@@ -532,14 +541,14 @@ message StartGame {
   // both client- and server-side.
   //
   // Added: v1.11.1
-  int32 EnchantmentSeed = 66;
+  int32 EnchantmentSeed = 68;
   // Blocks 是服务器注册的所有自定义方块列表。
   //
   // Blocks is a list of all custom blocks registered on the server.
   //
   // Added: v1.16.100
   // Go type: []protocol.BlockEntry
-  repeated .mousetunnel.minecraft.protocol.block.BlockEntry Blocks = 67;
+  repeated .mousetunnel.minecraft.protocol.block.BlockEntry Blocks = 69;
   // Items 是服务器注册的所有物品条目列表。v1.21.60 之前，该列表编码在 StartGame 中。
   //
   // Items is a list of all item entries registered on the server. Before v1.21.60, this list is encoded in
@@ -547,14 +556,14 @@ message StartGame {
   //
   // Added: v1.12.0, Removed: v1.21.60
   // Go type: []protocol.ItemEntry
-  repeated .mousetunnel.minecraft.protocol.item.ItemEntry Items = 68;
+  repeated .mousetunnel.minecraft.protocol.item.ItemEntry Items = 70;
   // MultiPlayerCorrelationID 是标识玩家多人会话的唯一 ID，应填入随机 UUID。
   //
   // MultiPlayerCorrelationID is a unique ID specifying the multi-player session of the player. A random
   // UUID should be filled out for this field.
   //
   // Added: v1.11.1
-  string MultiPlayerCorrelationID = 69;
+  string MultiPlayerCorrelationID = 71;
   // ServerAuthoritativeInventory 指定是否启用服务器权威物品栏系统。
   //
   // ServerAuthoritativeInventory specifies if the server authoritative inventory system is enabled. This
@@ -562,13 +571,13 @@ message StartGame {
   // some extent been preserved, but will eventually be removed.
   //
   // Added: v1.16.0
-  bool ServerAuthoritativeInventory = 70;
+  bool ServerAuthoritativeInventory = 72;
   // GameVersion 是服务器运行的游戏版本。该字段的确切功能尚不明确。
   //
   // GameVersion is the version of the game the server is running. The exact function of this field isn't clear.
   //
   // Added: v1.17.0
-  string GameVersion = 71;
+  string GameVersion = 73;
   // PropertyData 包含应应用到玩家身上的属性，与 SyncActorProperty 数据包发送的属性相同。
   //
   // PropertyData contains properties that should be applied on the player. These properties are the same as the
@@ -576,21 +585,21 @@ message StartGame {
   //
   // Added: v1.19.0
   // Go type: map[string]any
-  map<string, google.protobuf.Value> PropertyData = 72;
+  map<string, google.protobuf.Value> PropertyData = 74;
   // ServerBlockStateChecksum 是校验和，用于确保服务器与客户端的方块状态匹配。
   //
   // ServerBlockStateChecksum is a checksum to ensure block states between the server and client match.
   // This can simply be left empty, and the client will avoid trying to verify it.
   //
   // Added: v1.18.0
-  uint64 ServerBlockStateChecksum = 73;
+  uint64 ServerBlockStateChecksum = 75;
   // ClientSideGeneration 为 true 表示客户端应使用 FeatureRegistry 数据包中注册的 feature 在客户端生成地形。
   //
   // ClientSideGeneration is true if the client should use the features registered in the FeatureRegistry packet to
   // generate terrain client-side to save on bandwidth.
   //
   // Added: v1.19.20
-  bool ClientSideGeneration = 74;
+  bool ClientSideGeneration = 76;
   // WorldTemplateID 是标识生成世界所用模板的 UUID。
   //
   // WorldTemplateID is a UUID that identifies the template that was used to generate the world. Servers that do not
@@ -598,27 +607,27 @@ message StartGame {
   //
   // Added: v1.19.0
   // Go type: uuid.UUID
-  string WorldTemplateID = 75;
+  string WorldTemplateID = 77;
   // ChatRestrictionLevel 指定游戏内聊天限制等级，取值为上方常量之一。
   //
   // ChatRestrictionLevel specifies the level of restriction on in-game chat. It is one of the constants above.
   //
   // Added: v1.19.20
   // Go type: uint8
-  uint32 ChatRestrictionLevel = 76;
+  uint32 ChatRestrictionLevel = 78;
   // DisablePlayerInteractions 为 true 表示客户端与世界交互时应忽略其他玩家。
   //
   // DisablePlayerInteractions is true if the client should ignore other players when interacting with the world.
   //
   // Added: v1.19.20
-  bool DisablePlayerInteractions = 77;
+  bool DisablePlayerInteractions = 79;
   // TickDeathSystemsEnabled 指定是否启用新的 tick death 系统。
   //
   // TickDeathSystemsEnabled specifies if the new tick death systems are enabled.
   //
   // Added: v1.21.100
   // Removed: v1.21.130.28
-  bool TickDeathSystemsEnabled = 78;
+  bool TickDeathSystemsEnabled = 80;
   // UseBlockNetworkIDHashes 为 true 表示客户端应使用方块名称哈希作为网络 ID，而不是使用预期方块调色板中的索引。
   //
   // UseBlockNetworkIDHashes is true if the client should use the hash of a block's name as its network ID rather than
@@ -626,236 +635,241 @@ message StartGame {
   // and custom blocks, but it will result in extra bytes being written for every block in a sub chunk palette.
   //
   // Added: v1.20.0
-  bool UseBlockNetworkIDHashes = 79;
+  bool UseBlockNetworkIDHashes = 81;
   // ServerAuthoritativeSound 的具体作用当前未知。
   //
   // ServerAuthoritativeSound is currently unknown as to what it does.
   //
   // Added: v1.20.0
-  bool ServerAuthoritativeSound = 80;
+  bool ServerAuthoritativeSound = 82;
+  // IsLoggingChat 表示服务器所有者是否在服务器机器上记录聊天消息。仅教育版使用。
+  //
+  // IsLoggingChat indicates that the server owner is logging chat messages
+  // on the server machine. Education Edition only.
+  bool IsLoggingChat = 83;
   // ServerJoinInformation 包含玩家正在加入的服务器的可选信息。
   //
   // ServerJoinInformation contains optional information about the server the player is joining.
   //
   // Added: v1.26.0
   // Go type: protocol.Optional[protocol.ServerJoinInformation]
-  StartGameOptionalServerJoinInformation ServerJoinInformation = 81;
+  StartGameOptionalServerJoinInformation ServerJoinInformation = 84;
   // ServerID 是遥测使用的服务器标识符。
   //
   // ServerID is the server identifier for telemetry.
   //
   // Added: v1.21.130
-  string ServerID = 82;
+  string ServerID = 85;
   // ScenarioID 是遥测使用的场景标识符。
   //
   // ScenarioID is the scenario identifier for telemetry.
   //
   // Added: v1.21.130
-  string ScenarioID = 83;
+  string ScenarioID = 86;
   // WorldID 是遥测使用的世界标识符。
   //
   // WorldID is the world identifier for telemetry.
   //
   // Added: v1.21.130
-  string WorldID = 84;
+  string WorldID = 87;
   // OwnerID 是遥测使用的所有者标识符。
   //
   // OwnerID is the owner identifier for telemetry.
   //
   // Added: v1.26.0
-  string OwnerID = 85;
+  string OwnerID = 88;
   // HardcodedFalse 是网易 StartGame 尾部固定写入 false 的兼容标志。
   //
-  // HardcodedFalse is the NetEase StartGame tail compatibility flag written as false.
+  // HardcodedFalse is the Netease StartGame tail compatibility flag written as false.
   //
-  // Added: NetEase.
-  bool HardcodedFalse = 86;
+  // Added: Netease.
+  bool HardcodedFalse = 89;
   // ModelName 是网易客户端使用的模型名称。
   //
-  // ModelName is the model name used by the NetEase client.
+  // ModelName is the model name used by the Netease client.
   //
-  // Added: NetEase.
-  string ModelName = 87;
+  // Added: Netease.
+  string ModelName = 90;
   // ModelTexture 是网易客户端使用的模型纹理。
   //
-  // ModelTexture is the model texture used by the NetEase client.
+  // ModelTexture is the model texture used by the Netease client.
   //
-  // Added: NetEase.
-  string ModelTexture = 88;
+  // Added: Netease.
+  string ModelTexture = 91;
   // UseModelSkin 表示网易客户端是否使用模型皮肤。
   //
-  // UseModelSkin specifies if the NetEase client should use the model skin.
+  // UseModelSkin specifies if the Netease client should use the model skin.
   //
-  // Added: NetEase.
-  bool UseModelSkin = 89;
+  // Added: Netease.
+  bool UseModelSkin = 92;
   // UseLimitArea 表示网易客户端是否启用限制区域。
   //
-  // UseLimitArea specifies if the NetEase client should enable the limit area.
+  // UseLimitArea specifies if the Netease client should enable the limit area.
   //
-  // Added: NetEase.
-  bool UseLimitArea = 90;
+  // Added: Netease.
+  bool UseLimitArea = 93;
   // LimitAreaCenterX 是网易限制区域中心 X 坐标。
   //
-  // LimitAreaCenterX is the X coordinate of the NetEase limit area centre.
+  // LimitAreaCenterX is the X coordinate of the Netease limit area centre.
   //
-  // Added: NetEase.
-  int32 LimitAreaCenterX = 91;
+  // Added: Netease.
+  int32 LimitAreaCenterX = 94;
   // LimitAreaCenterY 是网易限制区域中心 Y 坐标。
   //
-  // LimitAreaCenterY is the Y coordinate of the NetEase limit area centre.
+  // LimitAreaCenterY is the Y coordinate of the Netease limit area centre.
   //
-  // Added: NetEase.
-  int32 LimitAreaCenterY = 92;
+  // Added: Netease.
+  int32 LimitAreaCenterY = 95;
   // LimitAreaCenterZ 是网易限制区域中心 Z 坐标。
   //
-  // LimitAreaCenterZ is the Z coordinate of the NetEase limit area centre.
+  // LimitAreaCenterZ is the Z coordinate of the Netease limit area centre.
   //
-  // Added: NetEase.
-  int32 LimitAreaCenterZ = 93;
+  // Added: Netease.
+  int32 LimitAreaCenterZ = 96;
   // LimitAreaOffsetX 是网易限制区域 X 轴偏移。
   //
-  // LimitAreaOffsetX is the X-axis offset of the NetEase limit area.
+  // LimitAreaOffsetX is the X-axis offset of the Netease limit area.
   //
-  // Added: NetEase.
-  int32 LimitAreaOffsetX = 94;
+  // Added: Netease.
+  int32 LimitAreaOffsetX = 97;
   // LimitAreaOffsetZ 是网易限制区域 Z 轴偏移。
   //
-  // LimitAreaOffsetZ is the Z-axis offset of the NetEase limit area.
+  // LimitAreaOffsetZ is the Z-axis offset of the Netease limit area.
   //
-  // Added: NetEase.
-  int32 LimitAreaOffsetZ = 95;
+  // Added: Netease.
+  int32 LimitAreaOffsetZ = 98;
   // DisableHunger 表示网易客户端是否禁用饥饿。
   //
-  // DisableHunger specifies if hunger is disabled for the NetEase client.
+  // DisableHunger specifies if hunger is disabled for the Netease client.
   //
-  // Added: NetEase.
-  bool DisableHunger = 96;
+  // Added: Netease.
+  bool DisableHunger = 99;
   // LoadSubChunkFromClient 表示网易客户端是否从客户端加载子区块。
   //
-  // LoadSubChunkFromClient specifies if sub-chunks are loaded from the NetEase client.
+  // LoadSubChunkFromClient specifies if sub-chunks are loaded from the Netease client.
   //
-  // Added: NetEase.
-  bool LoadSubChunkFromClient = 97;
+  // Added: Netease.
+  bool LoadSubChunkFromClient = 100;
   // LevelVersion 是网易存档版本。
   //
-  // LevelVersion is the NetEase level version.
+  // LevelVersion is the Netease level version.
   //
-  // Added: NetEase.
-  int32 LevelVersion = 98;
+  // Added: Netease.
+  int32 LevelVersion = 101;
   // DisableDropItem 表示网易客户端是否禁用丢弃物品。
   //
-  // DisableDropItem specifies if item dropping is disabled for the NetEase client.
+  // DisableDropItem specifies if item dropping is disabled for the Netease client.
   //
-  // Added: NetEase.
-  bool DisableDropItem = 99;
+  // Added: Netease.
+  bool DisableDropItem = 102;
   // DisableContainers 表示网易客户端是否禁用容器。
   //
-  // DisableContainers specifies if containers are disabled for the NetEase client.
+  // DisableContainers specifies if containers are disabled for the Netease client.
   //
-  // Added: NetEase.
-  bool DisableContainers = 100;
+  // Added: Netease.
+  bool DisableContainers = 103;
   // DisableSolidify 表示网易客户端是否禁用固化。
   //
-  // DisableSolidify specifies if solidify behaviour is disabled for the NetEase client.
+  // DisableSolidify specifies if solidify behaviour is disabled for the Netease client.
   //
-  // Added: NetEase.
-  bool DisableSolidify = 101;
+  // Added: Netease.
+  bool DisableSolidify = 104;
   // DisableGravityInLiquid 表示网易客户端是否禁用液体中的重力。
   //
-  // DisableGravityInLiquid specifies if gravity in liquid is disabled for the NetEase client.
+  // DisableGravityInLiquid specifies if gravity in liquid is disabled for the Netease client.
   //
-  // Added: NetEase.
-  bool DisableGravityInLiquid = 102;
+  // Added: Netease.
+  bool DisableGravityInLiquid = 105;
   // LockDifficulty 表示网易客户端是否锁定难度。
   //
-  // LockDifficulty specifies if difficulty is locked for the NetEase client.
+  // LockDifficulty specifies if difficulty is locked for the Netease client.
   //
-  // Added: NetEase.
-  bool LockDifficulty = 103;
+  // Added: Netease.
+  bool LockDifficulty = 106;
   // DisableItemUse 表示网易客户端是否禁用物品使用。
   //
-  // DisableItemUse specifies if item use is disabled for the NetEase client.
+  // DisableItemUse specifies if item use is disabled for the Netease client.
   //
-  // Added: NetEase.
-  bool DisableItemUse = 104;
+  // Added: Netease.
+  bool DisableItemUse = 107;
   // DisableItemUseOnBlock 表示网易客户端是否禁用对方块使用物品。
   //
-  // DisableItemUseOnBlock specifies if using items on blocks is disabled for the NetEase client.
+  // DisableItemUseOnBlock specifies if using items on blocks is disabled for the Netease client.
   //
-  // Added: NetEase.
-  bool DisableItemUseOnBlock = 105;
-  // NetEaseUnknown1 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  bool DisableItemUseOnBlock = 108;
+  // NeteaseUnknown1 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown1 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown1 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown1 = 106;
-  // NetEaseUnknown2 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  bool NeteaseUnknown1 = 109;
+  // NeteaseUnknown2 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown2 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown2 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown2 = 107;
+  // Added: Netease.
+  bool NeteaseUnknown2 = 110;
   // ShearsDestroySpeeds 是网易剪刀破坏速度条目列表。
   //
-  // ShearsDestroySpeeds is the list of NetEase shears destroy speed entries.
+  // ShearsDestroySpeeds is the list of Netease shears destroy speed entries.
   //
-  // Added: NetEase.
-  // Go type: []protocol.NeteaseShearsDestroySpeedEntry
-  repeated .mousetunnel.minecraft.protocol.netease.NeteaseShearsDestroySpeedEntry ShearsDestroySpeeds = 108;
-  // NetEaseUnknown3 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  // Go type: []protocol.ShearsDestroySpeedEntry
+  repeated .mousetunnel.minecraft.protocol.shears.ShearsDestroySpeedEntry ShearsDestroySpeeds = 111;
+  // NeteaseUnknown3 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown3 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown3 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown3 = 109;
-  // NetEaseUnknown4 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  bool NeteaseUnknown3 = 112;
+  // NeteaseUnknown4 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown4 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown4 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown4 = 110;
-  // NetEaseUnknown5 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  bool NeteaseUnknown4 = 113;
+  // NeteaseUnknown5 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown5 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown5 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown5 = 111;
-  // NetEaseUnknown6 是网易额外的 StartGame 字符串，语义仍未知。
+  // Added: Netease.
+  bool NeteaseUnknown5 = 114;
+  // NeteaseUnknown6 是网易额外的 StartGame 字符串，语义仍未知。
   //
-  // NetEaseUnknown6 is an extra NetEase StartGame string with unknown semantics.
+  // NeteaseUnknown6 is an extra Netease StartGame string with unknown semantics.
   //
-  // Added: NetEase.
-  string NetEaseUnknown6 = 112;
-  // NetEaseUnknown7 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  string NeteaseUnknown6 = 115;
+  // NeteaseUnknown7 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown7 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown7 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown7 = 113;
-  // NetEaseUnknown8 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  bool NeteaseUnknown7 = 116;
+  // NeteaseUnknown8 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown8 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown8 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown8 = 114;
-  // NetEaseUnknown9 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  bool NeteaseUnknown8 = 117;
+  // NeteaseUnknown9 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown9 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown9 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown9 = 115;
+  // Added: Netease.
+  bool NeteaseUnknown9 = 118;
   // HardcodedTrue 是网易 StartGame 尾部固定写入 true 的兼容标志。
   //
-  // HardcodedTrue is the NetEase StartGame tail compatibility flag written as true.
+  // HardcodedTrue is the Netease StartGame tail compatibility flag written as true.
   //
-  // Added: NetEase.
-  bool HardcodedTrue = 116;
-  // NetEaseUnknown10 是网易额外的 StartGame 标志，语义仍未知。
+  // Added: Netease.
+  bool HardcodedTrue = 119;
+  // NeteaseUnknown10 是网易额外的 StartGame 标志，语义仍未知。
   //
-  // NetEaseUnknown10 is an extra NetEase StartGame flag with unknown semantics.
+  // NeteaseUnknown10 is an extra Netease StartGame flag with unknown semantics.
   //
-  // Added: NetEase.
-  bool NetEaseUnknown10 = 117;
+  // Added: Netease.
+  bool NeteaseUnknown10 = 120;
 }
 

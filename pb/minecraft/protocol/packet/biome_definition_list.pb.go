@@ -36,7 +36,7 @@ type BiomeDefinitionList struct {
 	//
 	// BiomeDefinitions is a list of biomes that are available on the server.
 	//
-	// Added: v1.21.110.26
+	// Added: v1.12
 	// Go type: []protocol.BiomeDefinition
 	BiomeDefinitions []*protocol.BiomeDefinition `protobuf:"bytes,1,rep,name=BiomeDefinitions,proto3" json:"BiomeDefinitions,omitempty"`
 	// StringList 是 Mojang 为尝试减小整体数据包体积而创建的临时字典实现。
@@ -46,7 +46,7 @@ type BiomeDefinitionList struct {
 	// overall packet. It is a list of common strings that are used in the biome definitions, such as
 	// biome names, float values or query expressions.
 	//
-	// Added: v1.21.110.26
+	// Added: v1.12
 	// Go type: []string
 	StringList    []string `protobuf:"bytes,2,rep,name=StringList,proto3" json:"StringList,omitempty"`
 	unknownFields protoimpl.UnknownFields

@@ -23,14 +23,14 @@ const (
 
 // SetDimensionLocalTime 是网易维度本地时间数据包。
 //
-// SetDimensionLocalTime is a NetEase local dimension time packet.
+// SetDimensionLocalTime is a Netease local dimension time packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type SetDimensionLocalTime struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// HasTime 表示数据包是否包含本地时间更新。网易也可能发送空载荷。
 	//
-	// HasTime specifies if the packet contains a local time update. NetEase may also send this packet with an empty payload.
+	// HasTime specifies if the packet contains a local time update. Netease may also send this packet with an empty payload.
 	HasTime bool `protobuf:"varint,1,opt,name=HasTime,proto3" json:"HasTime,omitempty"`
 	// Time 是要应用的维度本地时间。
 	//

@@ -247,10 +247,11 @@ type MobEffect struct {
 	//
 	// Added: v1.12
 	Particles bool `protobuf:"varint,5,opt,name=Particles,proto3" json:"Particles,omitempty"`
-	// Duration 是效果持续时间，以秒为单位。持续时间结束后，客户端侧会自动移除该效果。
+	// Duration 是效果持续时间，以 tick 为单位（每秒 20 tick）。持续时间结束后，客户端侧会自动移除该效果。
+	// 负数持续时间表示效果永不过期。
 	//
-	// Duration is the duration of the effect in seconds. After the duration has elapsed, the effect will be
-	// removed automatically client-side.
+	// Duration is the duration of the effect in ticks (20 per second). After the duration has elapsed, the
+	// effect will be removed automatically client-side. A negative duration means the effect never expires.
 	//
 	// Added: v1.12
 	Duration int32 `protobuf:"varint,6,opt,name=Duration,proto3" json:"Duration,omitempty"`

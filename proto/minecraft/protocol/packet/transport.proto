@@ -3,17 +3,65 @@ syntax = "proto3";
 package mousetunnel.minecraft.protocol.packet.transport;
 option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
+import "google/protobuf/struct.proto";
 import "packet_options.proto";
 
 // Transport 是网易传输载荷数据包。
 //
-// Transport is a NetEase transport payload packet.
+// Transport is a Netease transport payload packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message Transport {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDTransport;
   int32 Unknown1 = 1;
   // Go type: []byte
   bytes Unknown2 = 2;
+}
+
+// BatchHeaderer 可由需要自定义批次前缀的传输实现。
+//
+// BatchHeaderer may be implemented by transports that need a custom batch prefix.
+//
+// The default Minecraft packet transport uses the standard batch header. Transports
+// such as NetherNet can return nil when packets are already framed by the transport.
+message BatchHeaderer {
+  // Go type: interface{ BatchHeader() []byte }
+  google.protobuf.Value Value = 1;
+}
+
+// EncryptionDisabler 可由必须禁用 Minecraft 数据包加密的传输实现。
+//
+// EncryptionDisabler may be implemented by transports that must not use
+// Minecraft packet encryption.
+//
+// This is intended for transports that already provide their own encryption.
+message EncryptionDisabler {
+  // Go type: interface{ DisableEncryption() bool }
+  google.protobuf.Value Value = 1;
+}
+
+// PacketReader 可由能直接读取完整数据包负载的传输实现。
+//
+// PacketReader may be implemented by transports that can read complete packet
+// payloads directly.
+message PacketReader {
+  // Go type: interface{ ReadPacket() ([]byte, error) }
+  google.protobuf.Value Value = 1;
+}
+
+// TransportCapabilities 是可选数据包传输方法的完整集合。
+//
+// TransportCapabilities is the full set of optional packet transport methods.
+//
+// Normal transports do not need to implement this interface. If code wraps a
+// connection that has any of these methods, the wrapper must expose the same
+// methods too so Encoder and Decoder keep using the transport-specific behavior.
+message TransportCapabilities {
+  // Go type: interface {
+  // 	BatchHeaderer
+  // 	EncryptionDisabler
+  // 	PacketReader
+  // }
+  google.protobuf.Value Value = 1;
 }
 

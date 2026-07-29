@@ -70,11 +70,11 @@ message SetPlayerInventoryOptions {
   //
   // Added: v1.20.50
   int32 CraftingLayout = 5;
-  // NetEaseOption 是网易额外添加的物品栏选项字段。
+  // Option 是网易额外添加的物品栏选项字段。
   //
-  // NetEaseOption is an extra NetEase inventory options field.
+  // Option is an extra Netease inventory options field.
   //
-  // Added: NetEase.
-  int32 NetEaseOption = 6;
+  // Added: Netease.
+  int32 Option = 6;
 }
 

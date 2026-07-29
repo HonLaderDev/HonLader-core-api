@@ -17,7 +17,7 @@ message ServerBoundDataDrivenScreenClosed {
   // FormID is the unique instance ID of the form that was closed.
   //
   // Added: v1.26.10
-  int32 FormID = 1;
+  uint32 FormID = 1;
   // CloseReason 是界面关闭原因，它是 DataDrivenScreenCloseReason 常量之一。
   //
   // CloseReason is the reason the screen was closed. It is one of the DataDrivenScreenCloseReason constants.

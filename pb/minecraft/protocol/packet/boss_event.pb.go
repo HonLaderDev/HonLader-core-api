@@ -91,34 +91,37 @@ func (BossEventEnum) EnumDescriptor() ([]byte, []int) {
 type BossEventColourEnum int32
 
 const (
-	BossEventColourEnum_BossEventColourGrey   BossEventColourEnum = 0
-	BossEventColourEnum_BossEventColourBlue   BossEventColourEnum = 1
-	BossEventColourEnum_BossEventColourRed    BossEventColourEnum = 2
-	BossEventColourEnum_BossEventColourGreen  BossEventColourEnum = 3
-	BossEventColourEnum_BossEventColourYellow BossEventColourEnum = 4
-	BossEventColourEnum_BossEventColourPurple BossEventColourEnum = 5
-	BossEventColourEnum_BossEventColourWhite  BossEventColourEnum = 6
+	BossEventColourEnum_BossEventColourPink          BossEventColourEnum = 0
+	BossEventColourEnum_BossEventColourBlue          BossEventColourEnum = 1
+	BossEventColourEnum_BossEventColourRed           BossEventColourEnum = 2
+	BossEventColourEnum_BossEventColourGreen         BossEventColourEnum = 3
+	BossEventColourEnum_BossEventColourYellow        BossEventColourEnum = 4
+	BossEventColourEnum_BossEventColourPurple        BossEventColourEnum = 5
+	BossEventColourEnum_BossEventColourRebeccaPurple BossEventColourEnum = 6
+	BossEventColourEnum_BossEventColourWhite         BossEventColourEnum = 7
 )
 
 // Enum value maps for BossEventColourEnum.
 var (
 	BossEventColourEnum_name = map[int32]string{
-		0: "BossEventColourGrey",
+		0: "BossEventColourPink",
 		1: "BossEventColourBlue",
 		2: "BossEventColourRed",
 		3: "BossEventColourGreen",
 		4: "BossEventColourYellow",
 		5: "BossEventColourPurple",
-		6: "BossEventColourWhite",
+		6: "BossEventColourRebeccaPurple",
+		7: "BossEventColourWhite",
 	}
 	BossEventColourEnum_value = map[string]int32{
-		"BossEventColourGrey":   0,
-		"BossEventColourBlue":   1,
-		"BossEventColourRed":    2,
-		"BossEventColourGreen":  3,
-		"BossEventColourYellow": 4,
-		"BossEventColourPurple": 5,
-		"BossEventColourWhite":  6,
+		"BossEventColourPink":          0,
+		"BossEventColourBlue":          1,
+		"BossEventColourRed":           2,
+		"BossEventColourGreen":         3,
+		"BossEventColourYellow":        4,
+		"BossEventColourPurple":        5,
+		"BossEventColourRebeccaPurple": 6,
+		"BossEventColourWhite":         7,
 	}
 )
 
@@ -147,6 +150,61 @@ func (x BossEventColourEnum) Number() protoreflect.EnumNumber {
 // Deprecated: Use BossEventColourEnum.Descriptor instead.
 func (BossEventColourEnum) EnumDescriptor() ([]byte, []int) {
 	return file_packet_boss_event_proto_rawDescGZIP(), []int{1}
+}
+
+type BossEventOverlayEnum int32
+
+const (
+	BossEventOverlayEnum_BossEventOverlayProgress  BossEventOverlayEnum = 0
+	BossEventOverlayEnum_BossEventOverlayNotched6  BossEventOverlayEnum = 1
+	BossEventOverlayEnum_BossEventOverlayNotched10 BossEventOverlayEnum = 2
+	BossEventOverlayEnum_BossEventOverlayNotched12 BossEventOverlayEnum = 3
+	BossEventOverlayEnum_BossEventOverlayNotched20 BossEventOverlayEnum = 4
+)
+
+// Enum value maps for BossEventOverlayEnum.
+var (
+	BossEventOverlayEnum_name = map[int32]string{
+		0: "BossEventOverlayProgress",
+		1: "BossEventOverlayNotched6",
+		2: "BossEventOverlayNotched10",
+		3: "BossEventOverlayNotched12",
+		4: "BossEventOverlayNotched20",
+	}
+	BossEventOverlayEnum_value = map[string]int32{
+		"BossEventOverlayProgress":  0,
+		"BossEventOverlayNotched6":  1,
+		"BossEventOverlayNotched10": 2,
+		"BossEventOverlayNotched12": 3,
+		"BossEventOverlayNotched20": 4,
+	}
+)
+
+func (x BossEventOverlayEnum) Enum() *BossEventOverlayEnum {
+	p := new(BossEventOverlayEnum)
+	*p = x
+	return p
+}
+
+func (x BossEventOverlayEnum) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BossEventOverlayEnum) Descriptor() protoreflect.EnumDescriptor {
+	return file_packet_boss_event_proto_enumTypes[2].Descriptor()
+}
+
+func (BossEventOverlayEnum) Type() protoreflect.EnumType {
+	return &file_packet_boss_event_proto_enumTypes[2]
+}
+
+func (x BossEventOverlayEnum) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use BossEventOverlayEnum.Descriptor instead.
+func (BossEventOverlayEnum) EnumDescriptor() ([]byte, []int) {
+	return file_packet_boss_event_proto_rawDescGZIP(), []int{2}
 }
 
 // BossEvent 由服务器发送，用于在世界中触发特定的“Boss 事件”。
@@ -180,6 +238,8 @@ type BossEvent struct {
 	// above.
 	//
 	// Added: v1.11.1
+	// Changed: v1.26.30, encoded as uint8.
+	// Go type: uint8
 	EventType uint32 `protobuf:"varint,2,opt,name=EventType,proto3" json:"EventType,omitempty"`
 	// PlayerUniqueID 是注册到或从 Boss 战注销的玩家唯一 ID。
 	// 当 EventType 为 BossEventRegisterPlayer 或 BossEventUnregisterPlayer 时设置。
@@ -189,6 +249,7 @@ type BossEvent struct {
 	// BossEventRegisterPlayer or BossEventUnregisterPlayer.
 	//
 	// Added: v1.11.1
+	// Changed: v1.26.30, always written.
 	PlayerUniqueID int64 `protobuf:"varint,3,opt,name=PlayerUniqueID,proto3" json:"PlayerUniqueID,omitempty"`
 	// BossBarTitle 是显示在 Boss 血条上方的标题。如果 BossEntityUniqueID
 	// 与客户端实体唯一 ID 匹配，可设置它来使用不同标题。
@@ -198,6 +259,7 @@ type BossEvent struct {
 	// unique ID.
 	//
 	// Added: v1.11.1
+	// Changed: v1.26.30, always written.
 	BossBarTitle string `protobuf:"bytes,4,opt,name=BossBarTitle,proto3" json:"BossBarTitle,omitempty"`
 	// FilteredBossBarTitle 是移除了所有不当用语后的 BossBarTitle 过滤版本。
 	// 如果该字段非空，且客户端启用了“过滤不当用语”设置，客户端会优先使用它而不是 BossBarTitle。
@@ -207,6 +269,7 @@ type BossEvent struct {
 	// field is not empty and they have the "Filter Profanity" setting enabled.
 	//
 	// Added: v1.21.60
+	// Changed: v1.26.30, always written.
 	FilteredBossBarTitle string `protobuf:"bytes,5,opt,name=FilteredBossBarTitle,proto3" json:"FilteredBossBarTitle,omitempty"`
 	// HealthPercentage 是 Boss 血条中显示的生命百分比（0.0-1.0）。
 	// 如果 BossEntityUniqueID 与客户端实体唯一 ID 匹配，可以将 HealthPercentage 设置为特定值。
@@ -216,6 +279,7 @@ type BossEvent struct {
 	// BossEntityUniqueID matches the client's entity unique ID.
 	//
 	// Added: v1.11.1
+	// Changed: v1.26.30, always written.
 	// Go type: float32
 	HealthPercentage float32 `protobuf:"fixed32,6,opt,name=HealthPercentage,proto3" json:"HealthPercentage,omitempty"`
 	// ScreenDarkening 目前看起来没有实际效果。
@@ -223,6 +287,7 @@ type BossEvent struct {
 	// ScreenDarkening currently seems not to do anything.
 	//
 	// Added: v1.11.1
+	// Removed: v1.26.30
 	// Go type: uint16
 	ScreenDarkening uint32 `protobuf:"varint,7,opt,name=ScreenDarkening,proto3" json:"ScreenDarkening,omitempty"`
 	// Colour 是玩家订阅时显示的 Boss 血条颜色。只有 EventType 为 BossEventShow、
@@ -235,6 +300,8 @@ type BossEvent struct {
 	// of 1.18 and can be any of the BossEventColour constants listed above.
 	//
 	// Added: v1.11.1
+	// Changed: v1.26.30, always written and encoded as uint8.
+	// Go type: uint8
 	Colour uint32 `protobuf:"varint,8,opt,name=Colour,proto3" json:"Colour,omitempty"`
 	// Overlay 是玩家订阅时显示在 Boss 血条上方的覆盖层。目前该字段不起作用。
 	// 只有 EventType 为 BossEventShow、BossEventAppearanceProperties 或 BossEventTexture 时才会设置。
@@ -245,6 +312,8 @@ type BossEvent struct {
 	// or BossEventTexture.
 	//
 	// Added: v1.11.1
+	// Changed: v1.26.30, always written and encoded as uint8.
+	// Go type: uint8
 	Overlay       uint32 `protobuf:"varint,9,opt,name=Overlay,proto3" json:"Overlay,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -367,15 +436,22 @@ const file_packet_boss_event_proto_rawDesc = "" +
 	"\x0eBossEventTitle\x10\x05\x12!\n" +
 	"\x1dBossEventAppearanceProperties\x10\x06\x12\x14\n" +
 	"\x10BossEventTexture\x10\a\x12\x14\n" +
-	"\x10BossEventRequest\x10\b*\xc9\x01\n" +
+	"\x10BossEventRequest\x10\b*\xeb\x01\n" +
 	"\x13BossEventColourEnum\x12\x17\n" +
-	"\x13BossEventColourGrey\x10\x00\x12\x17\n" +
+	"\x13BossEventColourPink\x10\x00\x12\x17\n" +
 	"\x13BossEventColourBlue\x10\x01\x12\x16\n" +
 	"\x12BossEventColourRed\x10\x02\x12\x18\n" +
 	"\x14BossEventColourGreen\x10\x03\x12\x19\n" +
 	"\x15BossEventColourYellow\x10\x04\x12\x19\n" +
-	"\x15BossEventColourPurple\x10\x05\x12\x18\n" +
-	"\x14BossEventColourWhite\x10\x06BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x15BossEventColourPurple\x10\x05\x12 \n" +
+	"\x1cBossEventColourRebeccaPurple\x10\x06\x12\x18\n" +
+	"\x14BossEventColourWhite\x10\a*\xaf\x01\n" +
+	"\x14BossEventOverlayEnum\x12\x1c\n" +
+	"\x18BossEventOverlayProgress\x10\x00\x12\x1c\n" +
+	"\x18BossEventOverlayNotched6\x10\x01\x12\x1d\n" +
+	"\x19BossEventOverlayNotched10\x10\x02\x12\x1d\n" +
+	"\x19BossEventOverlayNotched12\x10\x03\x12\x1d\n" +
+	"\x19BossEventOverlayNotched20\x10\x04BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_boss_event_proto_rawDescOnce sync.Once
@@ -389,12 +465,13 @@ func file_packet_boss_event_proto_rawDescGZIP() []byte {
 	return file_packet_boss_event_proto_rawDescData
 }
 
-var file_packet_boss_event_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_packet_boss_event_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_packet_boss_event_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_boss_event_proto_goTypes = []any{
-	(BossEventEnum)(0),       // 0: mousetunnel.minecraft.protocol.packet.boss_event.BossEventEnum
-	(BossEventColourEnum)(0), // 1: mousetunnel.minecraft.protocol.packet.boss_event.BossEventColourEnum
-	(*BossEvent)(nil),        // 2: mousetunnel.minecraft.protocol.packet.boss_event.BossEvent
+	(BossEventEnum)(0),        // 0: mousetunnel.minecraft.protocol.packet.boss_event.BossEventEnum
+	(BossEventColourEnum)(0),  // 1: mousetunnel.minecraft.protocol.packet.boss_event.BossEventColourEnum
+	(BossEventOverlayEnum)(0), // 2: mousetunnel.minecraft.protocol.packet.boss_event.BossEventOverlayEnum
+	(*BossEvent)(nil),         // 3: mousetunnel.minecraft.protocol.packet.boss_event.BossEvent
 }
 var file_packet_boss_event_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -415,7 +492,7 @@ func file_packet_boss_event_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_packet_boss_event_proto_rawDesc), len(file_packet_boss_event_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      3,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,

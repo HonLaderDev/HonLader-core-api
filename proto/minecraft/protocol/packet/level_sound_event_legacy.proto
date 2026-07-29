@@ -1,5 +1,5 @@
 syntax = "proto3";
 
-package mousetunnel.minecraft.protocol.packet.pool_netease_test;
+package mousetunnel.minecraft.protocol.packet.level_sound_event_legacy;
 option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 

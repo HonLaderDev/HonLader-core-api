@@ -123,8 +123,11 @@ type ServerBoundDiagnostics struct {
 	// Added: v1.26.20
 	// Go type: []protocol.SystemDiagnosticTimingInfo
 	SystemDiagnostics []*protocol.SystemDiagnosticTimingInfo `protobuf:"bytes,12,rep,name=SystemDiagnostics,proto3" json:"SystemDiagnostics,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// WhiskerScopes is a list of whisker profiler scope diagnostic summaries sent by the client.
+	// Go type: []protocol.WhiskerScopeDataSummary
+	WhiskerScopes []*protocol.WhiskerScopeDataSummary `protobuf:"bytes,13,rep,name=WhiskerScopes,proto3" json:"WhiskerScopes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ServerBoundDiagnostics) Reset() {
@@ -241,11 +244,18 @@ func (x *ServerBoundDiagnostics) GetSystemDiagnostics() []*protocol.SystemDiagno
 	return nil
 }
 
+func (x *ServerBoundDiagnostics) GetWhiskerScopes() []*protocol.WhiskerScopeDataSummary {
+	if x != nil {
+		return x.WhiskerScopes
+	}
+	return nil
+}
+
 var File_packet_server_bound_diagnostics_proto protoreflect.FileDescriptor
 
 const file_packet_server_bound_diagnostics_proto_rawDesc = "" +
 	"\n" +
-	"%packet/server_bound_diagnostics.proto\x12>mousetunnel.minecraft.protocol.packet.server_bound_diagnostics\x1a\x15memory_category.proto\x1a\x14packet_options.proto\"\x88\a\n" +
+	"%packet/server_bound_diagnostics.proto\x12>mousetunnel.minecraft.protocol.packet.server_bound_diagnostics\x1a\x15memory_category.proto\x1a\x14packet_options.proto\"\xf7\a\n" +
 	"\x16ServerBoundDiagnostics\x126\n" +
 	"\x16AverageFramesPerSecond\x18\x01 \x01(\x02R\x16AverageFramesPerSecond\x12:\n" +
 	"\x18AverageServerSimTickTime\x18\x02 \x01(\x02R\x18AverageServerSimTickTime\x12:\n" +
@@ -259,7 +269,8 @@ const file_packet_server_bound_diagnostics_proto_rawDesc = "" +
 	"\x14MemoryCategoryValues\x18\n" +
 	" \x03(\v2E.mousetunnel.minecraft.protocol.memory_category.MemoryCategoryCounterR\x14MemoryCategoryValues\x12x\n" +
 	"\x11EntityDiagnostics\x18\v \x03(\v2J.mousetunnel.minecraft.protocol.memory_category.EntityDiagnosticTimingInfoR\x11EntityDiagnostics\x12x\n" +
-	"\x11SystemDiagnostics\x18\f \x03(\v2J.mousetunnel.minecraft.protocol.memory_category.SystemDiagnosticTimingInfoR\x11SystemDiagnostics:\x05\xc0\xc8\x05\xbb\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x11SystemDiagnostics\x18\f \x03(\v2J.mousetunnel.minecraft.protocol.memory_category.SystemDiagnosticTimingInfoR\x11SystemDiagnostics\x12m\n" +
+	"\rWhiskerScopes\x18\r \x03(\v2G.mousetunnel.minecraft.protocol.memory_category.WhiskerScopeDataSummaryR\rWhiskerScopes:\x05\xc0\xc8\x05\xbb\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_server_bound_diagnostics_proto_rawDescOnce sync.Once
@@ -279,16 +290,18 @@ var file_packet_server_bound_diagnostics_proto_goTypes = []any{
 	(*protocol.MemoryCategoryCounter)(nil),      // 1: mousetunnel.minecraft.protocol.memory_category.MemoryCategoryCounter
 	(*protocol.EntityDiagnosticTimingInfo)(nil), // 2: mousetunnel.minecraft.protocol.memory_category.EntityDiagnosticTimingInfo
 	(*protocol.SystemDiagnosticTimingInfo)(nil), // 3: mousetunnel.minecraft.protocol.memory_category.SystemDiagnosticTimingInfo
+	(*protocol.WhiskerScopeDataSummary)(nil),    // 4: mousetunnel.minecraft.protocol.memory_category.WhiskerScopeDataSummary
 }
 var file_packet_server_bound_diagnostics_proto_depIdxs = []int32{
 	1, // 0: mousetunnel.minecraft.protocol.packet.server_bound_diagnostics.ServerBoundDiagnostics.MemoryCategoryValues:type_name -> mousetunnel.minecraft.protocol.memory_category.MemoryCategoryCounter
 	2, // 1: mousetunnel.minecraft.protocol.packet.server_bound_diagnostics.ServerBoundDiagnostics.EntityDiagnostics:type_name -> mousetunnel.minecraft.protocol.memory_category.EntityDiagnosticTimingInfo
 	3, // 2: mousetunnel.minecraft.protocol.packet.server_bound_diagnostics.ServerBoundDiagnostics.SystemDiagnostics:type_name -> mousetunnel.minecraft.protocol.memory_category.SystemDiagnosticTimingInfo
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	4, // 3: mousetunnel.minecraft.protocol.packet.server_bound_diagnostics.ServerBoundDiagnostics.WhiskerScopes:type_name -> mousetunnel.minecraft.protocol.memory_category.WhiskerScopeDataSummary
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_packet_server_bound_diagnostics_proto_init() }

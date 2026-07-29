@@ -7,19 +7,19 @@ import "packet_options.proto";
 
 // Combine 是网易合并数据包。
 //
-// Combine is a NetEase combine packet.
+// Combine is a Netease combine packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message Combine {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDCombine;
   // Action 是网易合并数据包动作。
   //
-  // Action is the action of the NetEase combine packet.
+  // Action is the action of the Netease combine packet.
   // Go type: uint8
   uint32 Action = 1;
   // Payload 是网易合并数据包载荷。
   //
-  // Payload is the payload of the NetEase combine packet.
+  // Payload is the payload of the Netease combine packet.
   string Payload = 2;
 }
 

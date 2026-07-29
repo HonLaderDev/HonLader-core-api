@@ -80,13 +80,13 @@ message ItemEnchantments {
   // Added: v1.16
   // Go type: [3][]EnchantmentInstance
   repeated EnchantmentInstance Enchantments = 2;
-  // NetEaseUnknown 是网易额外的附魔数据。
+  // NeteaseUnknown 是网易额外的附魔数据。
   //
-  // NetEaseUnknown is extra NetEase enchantment data.
+  // NeteaseUnknown is extra Netease enchantment data.
   //
-  // Added: NetEase.
+  // Added: Netease.
   // Go type: byte
-  uint32 NetEaseUnknown = 3;
+  uint32 NeteaseUnknown = 3;
 }
 
 // EnchantmentInstance 表示单个附魔实例，包含附魔类型及其等级。
@@ -112,9 +112,9 @@ message EnchantmentInstance {
   uint32 Level = 2;
   // ModEnchant 是网易额外的附魔数据。
   //
-  // ModEnchant is extra NetEase enchantment data.
+  // ModEnchant is extra Netease enchantment data.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string ModEnchant = 3;
 }
 

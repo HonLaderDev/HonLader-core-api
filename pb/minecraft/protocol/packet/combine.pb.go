@@ -23,19 +23,19 @@ const (
 
 // Combine 是网易合并数据包。
 //
-// Combine is a NetEase combine packet.
+// Combine is a Netease combine packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type Combine struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Action 是网易合并数据包动作。
 	//
-	// Action is the action of the NetEase combine packet.
+	// Action is the action of the Netease combine packet.
 	// Go type: uint8
 	Action uint32 `protobuf:"varint,1,opt,name=Action,proto3" json:"Action,omitempty"`
 	// Payload 是网易合并数据包载荷。
 	//
-	// Payload is the payload of the NetEase combine packet.
+	// Payload is the payload of the Netease combine packet.
 	Payload       string `protobuf:"bytes,2,opt,name=Payload,proto3" json:"Payload,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

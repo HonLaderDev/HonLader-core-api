@@ -151,57 +151,57 @@ type AddActor struct {
 	EntityLinks []*protocol.EntityLink `protobuf:"bytes,14,rep,name=EntityLinks,proto3" json:"EntityLinks,omitempty"`
 	// ModelName 是网易额外的实体模型名称。
 	//
-	// ModelName is an extra NetEase actor model name.
+	// ModelName is an extra Netease actor model name.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	ModelName string `protobuf:"bytes,15,opt,name=ModelName,proto3" json:"ModelName,omitempty"`
 	// ModelTexture 是网易额外的实体模型贴图。
 	//
-	// ModelTexture is an extra NetEase actor model texture.
+	// ModelTexture is an extra Netease actor model texture.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	ModelTexture string `protobuf:"bytes,16,opt,name=ModelTexture,proto3" json:"ModelTexture,omitempty"`
 	// ModelGeometry 是网易额外的实体模型几何数据。
 	//
-	// ModelGeometry is an extra NetEase actor model geometry.
+	// ModelGeometry is an extra Netease actor model geometry.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	ModelGeometry string `protobuf:"bytes,17,opt,name=ModelGeometry,proto3" json:"ModelGeometry,omitempty"`
 	// UseModelSkin 是网易额外的模型皮肤标志。
 	//
-	// UseModelSkin is an extra NetEase model skin flag.
+	// UseModelSkin is an extra Netease model skin flag.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	UseModelSkin bool `protobuf:"varint,18,opt,name=UseModelSkin,proto3" json:"UseModelSkin,omitempty"`
 	// SendNotify 是网易额外的通知标志。
 	//
-	// SendNotify is an extra NetEase notify flag.
+	// SendNotify is an extra Netease notify flag.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	SendNotify bool `protobuf:"varint,19,opt,name=SendNotify,proto3" json:"SendNotify,omitempty"`
-	// NetEaseUnknown1 是网易额外的添加实体标志，语义仍未知。
+	// NeteaseUnknown1 是网易额外的添加实体标志，语义仍未知。
 	//
-	// NetEaseUnknown1 is an extra NetEase add actor flag with unknown semantics.
+	// NeteaseUnknown1 is an extra Netease add actor flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown1 bool `protobuf:"varint,20,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	// NetEaseUnknown2 是网易额外的添加实体标志，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown1 bool `protobuf:"varint,20,opt,name=NeteaseUnknown1,proto3" json:"NeteaseUnknown1,omitempty"`
+	// NeteaseUnknown2 是网易额外的添加实体标志，语义仍未知。
 	//
-	// NetEaseUnknown2 is an extra NetEase add actor flag with unknown semantics.
+	// NeteaseUnknown2 is an extra Netease add actor flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown2 bool `protobuf:"varint,21,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	// NetEaseUnknown3 是网易额外的添加实体标志，语义仍未知。
+	// Added: Netease.
+	NeteaseUnknown2 bool `protobuf:"varint,21,opt,name=NeteaseUnknown2,proto3" json:"NeteaseUnknown2,omitempty"`
+	// NeteaseUnknown3 是网易额外的添加实体标志，语义仍未知。
 	//
-	// NetEaseUnknown3 is an extra NetEase add actor flag with unknown semantics.
+	// NeteaseUnknown3 is an extra Netease add actor flag with unknown semantics.
 	//
-	// Added: NetEase.
-	NetEaseUnknown3 bool `protobuf:"varint,22,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
+	// Added: Netease.
+	NeteaseUnknown3 bool `protobuf:"varint,22,opt,name=NeteaseUnknown3,proto3" json:"NeteaseUnknown3,omitempty"`
 	// EntityPhysxShapes 是网易额外的实体物理形状数据。
 	//
-	// EntityPhysxShapes is extra NetEase entity physics shape data.
+	// EntityPhysxShapes is extra Netease entity physics shape data.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: []protocol.EntityPhysxShapes
 	EntityPhysxShapes []*protocol.EntityPhysxShapes `protobuf:"bytes,23,rep,name=EntityPhysxShapes,proto3" json:"EntityPhysxShapes,omitempty"`
 	unknownFields     protoimpl.UnknownFields
@@ -371,23 +371,23 @@ func (x *AddActor) GetSendNotify() bool {
 	return false
 }
 
-func (x *AddActor) GetNetEaseUnknown1() bool {
+func (x *AddActor) GetNeteaseUnknown1() bool {
 	if x != nil {
-		return x.NetEaseUnknown1
+		return x.NeteaseUnknown1
 	}
 	return false
 }
 
-func (x *AddActor) GetNetEaseUnknown2() bool {
+func (x *AddActor) GetNeteaseUnknown2() bool {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.NeteaseUnknown2
 	}
 	return false
 }
 
-func (x *AddActor) GetNetEaseUnknown3() bool {
+func (x *AddActor) GetNeteaseUnknown3() bool {
 	if x != nil {
-		return x.NetEaseUnknown3
+		return x.NeteaseUnknown3
 	}
 	return false
 }
@@ -403,7 +403,7 @@ var File_packet_add_actor_proto protoreflect.FileDescriptor
 
 const file_packet_add_actor_proto_rawDesc = "" +
 	"\n" +
-	"\x16packet/add_actor.proto\x12/mousetunnel.minecraft.protocol.packet.add_actor\x1a\x0fattribute.proto\x1a\x11entity_link.proto\x1a\x15entity_metadata.proto\x1a\x17entity_properties.proto\x1a\vmgl32.proto\x1a\rnetease.proto\x1a\x14packet_options.proto\"\xb9\t\n" +
+	"\x16packet/add_actor.proto\x12/mousetunnel.minecraft.protocol.packet.add_actor\x1a\x0fattribute.proto\x1a\x11entity_link.proto\x1a\x15entity_metadata.proto\x1a\x17entity_properties.proto\x1a\vmgl32.proto\x1a\x14packet_options.proto\x1a\vphysx.proto\"\xb7\t\n" +
 	"\bAddActor\x12&\n" +
 	"\x0eEntityUniqueID\x18\x01 \x01(\x03R\x0eEntityUniqueID\x12(\n" +
 	"\x0fEntityRuntimeID\x18\x02 \x01(\x04R\x0fEntityRuntimeID\x12\x1e\n" +
@@ -431,10 +431,10 @@ const file_packet_add_actor_proto_rawDesc = "" +
 	"\n" +
 	"SendNotify\x18\x13 \x01(\bR\n" +
 	"SendNotify\x12(\n" +
-	"\x0fNetEaseUnknown1\x18\x14 \x01(\bR\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\x15 \x01(\bR\x0fNetEaseUnknown2\x12(\n" +
-	"\x0fNetEaseUnknown3\x18\x16 \x01(\bR\x0fNetEaseUnknown3\x12g\n" +
-	"\x11EntityPhysxShapes\x18\x17 \x03(\v29.mousetunnel.minecraft.protocol.netease.EntityPhysxShapesR\x11EntityPhysxShapes:\x04\xc0\xc8\x05\rBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x0fNeteaseUnknown1\x18\x14 \x01(\bR\x0fNeteaseUnknown1\x12(\n" +
+	"\x0fNeteaseUnknown2\x18\x15 \x01(\bR\x0fNeteaseUnknown2\x12(\n" +
+	"\x0fNeteaseUnknown3\x18\x16 \x01(\bR\x0fNeteaseUnknown3\x12e\n" +
+	"\x11EntityPhysxShapes\x18\x17 \x03(\v27.mousetunnel.minecraft.protocol.physx.EntityPhysxShapesR\x11EntityPhysxShapes:\x04\xc0\xc8\x05\rBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_add_actor_proto_rawDescOnce sync.Once
@@ -456,7 +456,7 @@ var file_packet_add_actor_proto_goTypes = []any{
 	(*protocol.EntityMetadata)(nil),    // 3: mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
 	(*protocol.EntityProperties)(nil),  // 4: mousetunnel.minecraft.protocol.entity_properties.EntityProperties
 	(*protocol.EntityLink)(nil),        // 5: mousetunnel.minecraft.protocol.entity_link.EntityLink
-	(*protocol.EntityPhysxShapes)(nil), // 6: mousetunnel.minecraft.protocol.netease.EntityPhysxShapes
+	(*protocol.EntityPhysxShapes)(nil), // 6: mousetunnel.minecraft.protocol.physx.EntityPhysxShapes
 }
 var file_packet_add_actor_proto_depIdxs = []int32{
 	1, // 0: mousetunnel.minecraft.protocol.packet.add_actor.AddActor.Position:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
@@ -465,7 +465,7 @@ var file_packet_add_actor_proto_depIdxs = []int32{
 	3, // 3: mousetunnel.minecraft.protocol.packet.add_actor.AddActor.EntityMetadata:type_name -> mousetunnel.minecraft.protocol.entity_metadata.EntityMetadata
 	4, // 4: mousetunnel.minecraft.protocol.packet.add_actor.AddActor.EntityProperties:type_name -> mousetunnel.minecraft.protocol.entity_properties.EntityProperties
 	5, // 5: mousetunnel.minecraft.protocol.packet.add_actor.AddActor.EntityLinks:type_name -> mousetunnel.minecraft.protocol.entity_link.EntityLink
-	6, // 6: mousetunnel.minecraft.protocol.packet.add_actor.AddActor.EntityPhysxShapes:type_name -> mousetunnel.minecraft.protocol.netease.EntityPhysxShapes
+	6, // 6: mousetunnel.minecraft.protocol.packet.add_actor.AddActor.EntityPhysxShapes:type_name -> mousetunnel.minecraft.protocol.physx.EntityPhysxShapes
 	7, // [7:7] is the sub-list for method output_type
 	7, // [7:7] is the sub-list for method input_type
 	7, // [7:7] is the sub-list for extension type_name

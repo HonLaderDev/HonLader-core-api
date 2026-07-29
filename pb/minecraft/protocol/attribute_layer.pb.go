@@ -745,9 +745,13 @@ type EnvironmentAttributeData struct {
 	// EaseType is the easing function used for the transition. It is one of the EasingType constants.
 	//
 	// Added: v1.26.10
-	EaseType      int32 `protobuf:"varint,7,opt,name=EaseType,proto3" json:"EaseType,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	EaseType int32 `protobuf:"varint,7,opt,name=EaseType,proto3" json:"EaseType,omitempty"`
+	// LocalTransitionTicks is the number of ticks elapsed in the local transition.
+	LocalTransitionTicks uint32 `protobuf:"varint,8,opt,name=LocalTransitionTicks,proto3" json:"LocalTransitionTicks,omitempty"`
+	// NoiseTransition indicates whether the transition uses noise.
+	NoiseTransition bool `protobuf:"varint,9,opt,name=NoiseTransition,proto3" json:"NoiseTransition,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EnvironmentAttributeData) Reset() {
@@ -827,6 +831,20 @@ func (x *EnvironmentAttributeData) GetEaseType() int32 {
 		return x.EaseType
 	}
 	return 0
+}
+
+func (x *EnvironmentAttributeData) GetLocalTransitionTicks() uint32 {
+	if x != nil {
+		return x.LocalTransitionTicks
+	}
+	return 0
+}
+
+func (x *EnvironmentAttributeData) GetNoiseTransition() bool {
+	if x != nil {
+		return x.NoiseTransition
+	}
+	return false
 }
 
 // AttributeLayerSettings 表示属性图层的设置。
@@ -958,25 +976,30 @@ type AttributeLayerData struct {
 	//
 	// Added: v1.26.10
 	Name string `protobuf:"bytes,1,opt,name=Name,proto3" json:"Name,omitempty"`
+	// NoiseName 是该图层使用噪声的可选名称。
+	//
+	// NoiseName is the optional name of the noise used by the layer.
+	// Go type: Optional[string]
+	NoiseName *Optional `protobuf:"bytes,2,opt,name=NoiseName,proto3" json:"NoiseName,omitempty"`
 	// DimensionID 是该图层适用的维度 ID。
 	//
 	// DimensionID is the dimension the layer applies to.
 	//
 	// Added: v1.26.10
-	DimensionID int32 `protobuf:"varint,2,opt,name=DimensionID,proto3" json:"DimensionID,omitempty"`
+	DimensionID int32 `protobuf:"varint,3,opt,name=DimensionID,proto3" json:"DimensionID,omitempty"`
 	// Settings 是该图层的设置。
 	//
 	// Settings is the layer's settings.
 	//
 	// Added: v1.26.10
-	Settings *AttributeLayerSettings `protobuf:"bytes,3,opt,name=Settings,proto3" json:"Settings,omitempty"`
+	Settings *AttributeLayerSettings `protobuf:"bytes,4,opt,name=Settings,proto3" json:"Settings,omitempty"`
 	// EnvironmentAttributes 是该图层包含的环境属性列表。
 	//
 	// EnvironmentAttributes is the list of environment attributes in this layer.
 	//
 	// Added: v1.26.10
 	// Go type: []EnvironmentAttributeData
-	EnvironmentAttributes []*EnvironmentAttributeData `protobuf:"bytes,4,rep,name=EnvironmentAttributes,proto3" json:"EnvironmentAttributes,omitempty"`
+	EnvironmentAttributes []*EnvironmentAttributeData `protobuf:"bytes,5,rep,name=EnvironmentAttributes,proto3" json:"EnvironmentAttributes,omitempty"`
 	unknownFields         protoimpl.UnknownFields
 	sizeCache             protoimpl.SizeCache
 }
@@ -1016,6 +1039,13 @@ func (x *AttributeLayerData) GetName() string {
 		return x.Name
 	}
 	return ""
+}
+
+func (x *AttributeLayerData) GetNoiseName() *Optional {
+	if x != nil {
+		return x.NoiseName
+	}
+	return nil
 }
 
 func (x *AttributeLayerData) GetDimensionID() int32 {
@@ -1061,7 +1091,7 @@ const file_attribute_layer_proto_rawDesc = "" +
 	"\fColourString\x18\n" +
 	" \x01(\tR\fColourString\x12\"\n" +
 	"\fColourValues\x18\v \x03(\x05R\fColourValues\x12R\n" +
-	"\x0fColourOperation\x18\f \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x0fColourOperation\"\xc1\x03\n" +
+	"\x0fColourOperation\x18\f \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x0fColourOperation\"\x9f\x04\n" +
 	"\x18EnvironmentAttributeData\x12$\n" +
 	"\rAttributeName\x18\x01 \x01(\tR\rAttributeName\x12N\n" +
 	"\rFromAttribute\x18\x02 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\rFromAttribute\x12[\n" +
@@ -1069,7 +1099,9 @@ const file_attribute_layer_proto_rawDesc = "" +
 	"\vToAttribute\x18\x04 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\vToAttribute\x126\n" +
 	"\x16CurrentTransitionTicks\x18\x05 \x01(\rR\x16CurrentTransitionTicks\x122\n" +
 	"\x14TotalTransitionTicks\x18\x06 \x01(\rR\x14TotalTransitionTicks\x12\x1a\n" +
-	"\bEaseType\x18\a \x01(\x05R\bEaseType\"\xe2\x01\n" +
+	"\bEaseType\x18\a \x01(\x05R\bEaseType\x122\n" +
+	"\x14LocalTransitionTicks\x18\b \x01(\rR\x14LocalTransitionTicks\x12(\n" +
+	"\x0fNoiseTransition\x18\t \x01(\bR\x0fNoiseTransition\"\xe2\x01\n" +
 	"\x16AttributeLayerSettings\x12\x1a\n" +
 	"\bPriority\x18\x01 \x01(\x05R\bPriority\x12\x1e\n" +
 	"\n" +
@@ -1078,12 +1110,13 @@ const file_attribute_layer_proto_rawDesc = "" +
 	"\vFloatWeight\x18\x03 \x01(\x02R\vFloatWeight\x12\"\n" +
 	"\fStringWeight\x18\x04 \x01(\tR\fStringWeight\x12\x18\n" +
 	"\aEnabled\x18\x05 \x01(\bR\aEnabled\x12,\n" +
-	"\x11TransitionsPaused\x18\x06 \x01(\bR\x11TransitionsPaused\"\xae\x02\n" +
+	"\x11TransitionsPaused\x18\x06 \x01(\bR\x11TransitionsPaused\"\xf6\x02\n" +
 	"\x12AttributeLayerData\x12\x12\n" +
-	"\x04Name\x18\x01 \x01(\tR\x04Name\x12 \n" +
-	"\vDimensionID\x18\x02 \x01(\x05R\vDimensionID\x12b\n" +
-	"\bSettings\x18\x03 \x01(\v2F.mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerSettingsR\bSettings\x12~\n" +
-	"\x15EnvironmentAttributes\x18\x04 \x03(\v2H.mousetunnel.minecraft.protocol.attribute_layer.EnvironmentAttributeDataR\x15EnvironmentAttributes*\xd7\x01\n" +
+	"\x04Name\x18\x01 \x01(\tR\x04Name\x12F\n" +
+	"\tNoiseName\x18\x02 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\tNoiseName\x12 \n" +
+	"\vDimensionID\x18\x03 \x01(\x05R\vDimensionID\x12b\n" +
+	"\bSettings\x18\x04 \x01(\v2F.mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerSettingsR\bSettings\x12~\n" +
+	"\x15EnvironmentAttributes\x18\x05 \x03(\v2H.mousetunnel.minecraft.protocol.attribute_layer.EnvironmentAttributeDataR\x15EnvironmentAttributes*\xd7\x01\n" +
 	"\x1dAttributeLayerPayloadTypeEnum\x12)\n" +
 	"%AttributeLayerPayloadTypeUpdateLayers\x10\x00\x12+\n" +
 	"'AttributeLayerPayloadTypeUpdateSettings\x10\x01\x12.\n" +
@@ -1160,13 +1193,14 @@ var file_attribute_layer_proto_depIdxs = []int32{
 	11, // 5: mousetunnel.minecraft.protocol.attribute_layer.EnvironmentAttributeData.FromAttribute:type_name -> mousetunnel.minecraft.protocol.Optional
 	7,  // 6: mousetunnel.minecraft.protocol.attribute_layer.EnvironmentAttributeData.Attribute:type_name -> mousetunnel.minecraft.protocol.attribute_layer.AttributeData
 	11, // 7: mousetunnel.minecraft.protocol.attribute_layer.EnvironmentAttributeData.ToAttribute:type_name -> mousetunnel.minecraft.protocol.Optional
-	9,  // 8: mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerData.Settings:type_name -> mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerSettings
-	8,  // 9: mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerData.EnvironmentAttributes:type_name -> mousetunnel.minecraft.protocol.attribute_layer.EnvironmentAttributeData
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	11, // 8: mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerData.NoiseName:type_name -> mousetunnel.minecraft.protocol.Optional
+	9,  // 9: mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerData.Settings:type_name -> mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerSettings
+	8,  // 10: mousetunnel.minecraft.protocol.attribute_layer.AttributeLayerData.EnvironmentAttributes:type_name -> mousetunnel.minecraft.protocol.attribute_layer.EnvironmentAttributeData
+	11, // [11:11] is the sub-list for method output_type
+	11, // [11:11] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_attribute_layer_proto_init() }

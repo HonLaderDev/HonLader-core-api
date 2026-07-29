@@ -77,7 +77,7 @@ func (ModEventTypeEnum) EnumDescriptor() ([]byte, []int) {
 
 // ModEvent 保存网易 ModEvent PyRpc 载荷。
 //
-// ModEvent stores a NetEase ModEvent PyRpc payload.
+// ModEvent stores a Netease ModEvent PyRpc payload.
 type ModEvent struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Type 选择 Name 返回 ModEventC2S 还是 ModEventS2C。
@@ -87,7 +87,7 @@ type ModEvent struct {
 	Type uint32 `protobuf:"varint,1,opt,name=Type,proto3" json:"Type,omitempty"`
 	// PackageName 是顶层网易模块包名，例如 Minecraft。
 	//
-	// PackageName is the top-level NetEase module package, for example Minecraft.
+	// PackageName is the top-level Netease module package, for example Minecraft.
 	PackageName string `protobuf:"bytes,2,opt,name=PackageName,proto3" json:"PackageName,omitempty"`
 	// ModuleName 是包内模块名，例如 chatExtension。
 	//

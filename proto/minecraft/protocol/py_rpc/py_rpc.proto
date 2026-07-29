@@ -7,7 +7,7 @@ import "google/protobuf/struct.proto";
 
 // PyRpc 是强类型的网易 Python RPC 载荷。
 //
-// PyRpc is a strongly typed NetEase Python RPC payload.
+// PyRpc is a strongly typed Netease Python RPC payload.
 message PyRpc {
   // Go type: interface {
   // 	Name() string

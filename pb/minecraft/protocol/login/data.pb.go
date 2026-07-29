@@ -158,63 +158,63 @@ type IdentityData struct {
 	PlayFabID string `protobuf:"bytes,6,opt,name=PlayFabID,proto3" json:"PlayFabID,omitempty"`
 	// UID 是 网易 user ID。
 	//
-	// UID is the NetEase user ID.
+	// UID is the Netease user ID.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	UID int64 `protobuf:"varint,7,opt,name=UID,proto3" json:"UID,omitempty"`
 	// Version 是网易客户端版本标识，用于伪装客户端版本。
 	//
-	// Version is the client version identifier for NetEase, used for fake client version.
+	// Version is the client version identifier for Netease, used for fake client version.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	Version int64 `protobuf:"varint,8,opt,name=Version,proto3" json:"Version,omitempty"`
 	// Env 是网易客户端运行环境标识。
 	//
-	// Env indicates the running environment of NetEase client.
+	// Env indicates the running environment of Netease client.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	Env string `protobuf:"bytes,9,opt,name=Env,proto3" json:"Env,omitempty"`
 	// Platform 是客户端运行平台。
 	//
 	// Platform represents the running platform of the client.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	Platform string `protobuf:"bytes,10,opt,name=Platform,proto3" json:"Platform,omitempty"`
 	// NeteaseSid 是网易服务端会话标识。
 	//
-	// NeteaseSid is the server session ID of NetEase.
+	// NeteaseSid is the server session ID of Netease.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	NeteaseSid string `protobuf:"bytes,11,opt,name=NeteaseSid,proto3" json:"NeteaseSid,omitempty"`
 	// GameType 是游戏类型，例如 "RentalGame" 租赁游戏。
 	//
 	// GameType indicates the game type, e.g. "RentalGame".
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	GameType string `protobuf:"bytes,12,opt,name=GameType,proto3" json:"GameType,omitempty"`
 	// EngineVersion 是启动器引擎版本号。
 	//
 	// EngineVersion is the version of the launcher engine.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	EngineVersion string `protobuf:"bytes,13,opt,name=EngineVersion,proto3" json:"EngineVersion,omitempty"`
 	// PatchVersion 是启动器补丁版本号。
 	//
 	// PatchVersion is the patch version of the launcher.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	PatchVersion string `protobuf:"bytes,14,opt,name=PatchVersion,proto3" json:"PatchVersion,omitempty"`
 	// OSName 是客户端操作系统名称。
 	//
 	// OSName is the name of the operating system.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	OSName string `protobuf:"bytes,15,opt,name=OSName,proto3" json:"OSName,omitempty"`
 	// Bit 是系统位数标识。
 	//
 	// Bit indicates the system bit version.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	Bit           string `protobuf:"bytes,16,opt,name=Bit,proto3" json:"Bit,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -477,6 +477,19 @@ type ClientData struct {
 	//
 	// Added: v1.19.40
 	IsEditorMode bool `protobuf:"varint,15,opt,name=IsEditorMode,proto3" json:"IsEditorMode,omitempty"`
+	// FilterProfanity 表示客户端是否启用了不当用语过滤。
+	//
+	// FilterProfanity indicates if the client has profanity filtering enabled.
+	FilterProfanity bool `protobuf:"varint,16,opt,name=FilterProfanity,proto3" json:"FilterProfanity,omitempty"`
+	// ClientEditorConnectionIntent 表示客户端打算如何连接到编辑器世界。
+	//
+	// ClientEditorConnectionIntent indicates how the client intends to connect to an editor world.
+	// Go type: int
+	ClientEditorConnectionIntent int64 `protobuf:"varint,17,opt,name=ClientEditorConnectionIntent,proto3" json:"ClientEditorConnectionIntent,omitempty"`
+	// ClientIsEditorCapable 表示客户端是否支持编辑器功能。
+	//
+	// ClientIsEditorCapable specifies if the client supports editor features.
+	ClientIsEditorCapable bool `protobuf:"varint,18,opt,name=ClientIsEditorCapable,proto3" json:"ClientIsEditorCapable,omitempty"`
 	// LanguageCode 是玩家语言代码，形式类似 "en_UK"。它遵循 ISO 语言代码，
 	// 但会把连字符 "-" 替换为下划线 "_"。
 	//
@@ -484,46 +497,46 @@ type ClientData struct {
 	// codes, but hyphens ('-') are replaced with underscores. ('_')
 	//
 	// Added: v1.11.1
-	LanguageCode string `protobuf:"bytes,16,opt,name=LanguageCode,proto3" json:"LanguageCode,omitempty"`
+	LanguageCode string `protobuf:"bytes,19,opt,name=LanguageCode,proto3" json:"LanguageCode,omitempty"`
 	// PersonaSkin 指定皮肤是否为 persona skin，即是否通过游戏内皮肤创建器创建。
 	//
 	// PersonaSkin specifies if the skin was a persona skin, meaning that it was created through the in-game
 	// skin creator.
 	//
 	// Added: v1.13.0
-	PersonaSkin bool `protobuf:"varint,17,opt,name=PersonaSkin,proto3" json:"PersonaSkin,omitempty"`
+	PersonaSkin bool `protobuf:"varint,20,opt,name=PersonaSkin,proto3" json:"PersonaSkin,omitempty"`
 	// PlatformOfflineID 是 UUID 或空字符串。
 	//
 	// PlatformOfflineID is either a UUID or an empty string.
 	//
 	// Added: v1.11.1
-	PlatformOfflineID string `protobuf:"bytes,18,opt,name=PlatformOfflineID,proto3" json:"PlatformOfflineID,omitempty"`
+	PlatformOfflineID string `protobuf:"bytes,21,opt,name=PlatformOfflineID,proto3" json:"PlatformOfflineID,omitempty"`
 	// PlatformOnlineID 是 uint64 字符串或空字符串。
 	//
 	// PlatformOnlineID is either a uint64 string or an empty string.
 	//
 	// Added: v1.11.1
-	PlatformOnlineID string `protobuf:"bytes,19,opt,name=PlatformOnlineID,proto3" json:"PlatformOnlineID,omitempty"`
+	PlatformOnlineID string `protobuf:"bytes,22,opt,name=PlatformOnlineID,proto3" json:"PlatformOnlineID,omitempty"`
 	// PlatformUserID 保存仅在 DeviceOS 为 device.XBOX 时发送的 UUID。其具体用途尚不明确。
 	//
 	// PlatformUserID holds a UUID which is only sent if the DeviceOS is of type device.XBOX. Its function
 	// is not exactly clear.
 	//
 	// Added: v1.12
-	PlatformUserID string `protobuf:"bytes,20,opt,name=PlatformUserID,proto3" json:"PlatformUserID,omitempty"`
+	PlatformUserID string `protobuf:"bytes,23,opt,name=PlatformUserID,proto3" json:"PlatformUserID,omitempty"`
 	// PremiumSkin 表示玩家持有的皮肤是否为付费获得的 premium skin。
 	//
 	// PremiumSkin indicates if the skin the player held was a premium skin, meaning it was obtained through
 	// payment.
 	//
 	// Added: v1.11.1
-	PremiumSkin bool `protobuf:"varint,21,opt,name=PremiumSkin,proto3" json:"PremiumSkin,omitempty"`
+	PremiumSkin bool `protobuf:"varint,24,opt,name=PremiumSkin,proto3" json:"PremiumSkin,omitempty"`
 	// SelfSignedID 是一个 UUID，会在游戏重启和新游戏会话之间保持一致。
 	//
 	// SelfSignedID is a UUID that remains consistent through restarts of the game and new game sessions.
 	//
 	// Added: v1.11.1
-	SelfSignedID string `protobuf:"bytes,22,opt,name=SelfSignedID,proto3" json:"SelfSignedID,omitempty"`
+	SelfSignedID string `protobuf:"bytes,25,opt,name=SelfSignedID,proto3" json:"SelfSignedID,omitempty"`
 	// ServerAddress 是玩家用于加入服务器的精确地址。它可以是实际地址，也可以是主机名，
 	// 并包含端口，格式为 "address:port"。
 	//
@@ -532,13 +545,13 @@ type ClientData struct {
 	// 'address:port`.
 	//
 	// Added: v1.11.1
-	ServerAddress string `protobuf:"bytes,23,opt,name=ServerAddress,proto3" json:"ServerAddress,omitempty"`
+	ServerAddress string `protobuf:"bytes,26,opt,name=ServerAddress,proto3" json:"ServerAddress,omitempty"`
 	// TODO：确认 SkinAnimationData 保存什么值，以及它何时会非空。
 	//
 	// TODO: Find out what value SkinAnimationData holds and when it does hold something.
 	//
 	// Added: v1.13.0
-	SkinAnimationData string `protobuf:"bytes,24,opt,name=SkinAnimationData,proto3" json:"SkinAnimationData,omitempty"`
+	SkinAnimationData string `protobuf:"bytes,27,opt,name=SkinAnimationData,proto3" json:"SkinAnimationData,omitempty"`
 	// SkinData 是 base64 编码字节切片，长度为 64*32*4、64*64*4 或 128*128*4 字节。
 	// 它按 RGBA 顺序表示皮肤颜色。
 	//
@@ -546,20 +559,20 @@ type ClientData struct {
 	// byte representation of the skin colours.
 	//
 	// Added: v1.11.1
-	SkinData string `protobuf:"bytes,25,opt,name=SkinData,proto3" json:"SkinData,omitempty"`
+	SkinData string `protobuf:"bytes,28,opt,name=SkinData,proto3" json:"SkinData,omitempty"`
 	// SkinGeometry 是皮肤几何数据结构的 base64 JSON 编码，包含 bones、uv、pivot 等属性。
 	//
 	// SkinGeometry is a base64 JSON encoded structure of the geometry data of a skin, containing properties
 	// such as bones, uv, pivot etc.
 	//
 	// Added: v1.11.1
-	SkinGeometry string `protobuf:"bytes,26,opt,name=SkinGeometry,proto3" json:"SkinGeometry,omitempty"`
+	SkinGeometry string `protobuf:"bytes,29,opt,name=SkinGeometry,proto3" json:"SkinGeometry,omitempty"`
 	// SkinGeometryVersion 是 SkinGeometry 的版本。
 	//
 	// SkinGeometryVersion is the version for SkinGeometry.
 	//
 	// Added: v1.17.30
-	SkinGeometryVersion string `protobuf:"bytes,27,opt,name=SkinGeometryVersion,proto3" json:"SkinGeometryVersion,omitempty"`
+	SkinGeometryVersion string `protobuf:"bytes,30,opt,name=SkinGeometryVersion,proto3" json:"SkinGeometryVersion,omitempty"`
 	// SkinID 是为皮肤生成的唯一 ID，例如默认 Alex 皮肤的
 	// "c18e65aa-7b21-4637-9b63-8ad63622ef01_Alex"。
 	//
@@ -567,7 +580,7 @@ type ClientData struct {
 	// for the default Alex skin.
 	//
 	// Added: v1.11.1
-	SkinID string `protobuf:"bytes,28,opt,name=SkinID,proto3" json:"SkinID,omitempty"`
+	SkinID string `protobuf:"bytes,31,opt,name=SkinID,proto3" json:"SkinID,omitempty"`
 	// PlayFabID 是 PlayFab 后端平台使用的玩家唯一字母数字标识符。
 	// PlayFab 后端承载游戏内 Marketplace、皮肤和其他相关服务。
 	// PlayFabID 是半十六进制编码字符串，通常由 16 个字符组成；不过它不一定总是合法十六进制，
@@ -581,16 +594,16 @@ type ClientData struct {
 	// omitted.
 	//
 	// Added: v1.16.210
-	PlayFabID string `protobuf:"bytes,29,opt,name=PlayFabID,proto3" json:"PlayFabID,omitempty"`
+	PlayFabID string `protobuf:"bytes,32,opt,name=PlayFabID,proto3" json:"PlayFabID,omitempty"`
 	// SkinImageHeight 和 SkinImageWidth 是皮肤图像数据的尺寸。
 	//
 	// SkinImageHeight and SkinImageWidth are the dimensions of the skin's image data.
 	//
 	// Added: v1.13.0
 	// Go type: int
-	SkinImageHeight int64 `protobuf:"varint,30,opt,name=SkinImageHeight,proto3" json:"SkinImageHeight,omitempty"`
+	SkinImageHeight int64 `protobuf:"varint,33,opt,name=SkinImageHeight,proto3" json:"SkinImageHeight,omitempty"`
 	// Go type: int
-	SkinImageWidth int64 `protobuf:"varint,31,opt,name=SkinImageWidth,proto3" json:"SkinImageWidth,omitempty"`
+	SkinImageWidth int64 `protobuf:"varint,34,opt,name=SkinImageWidth,proto3" json:"SkinImageWidth,omitempty"`
 	// SkinResourcePatch 是保存 JSON 数据的 base64 编码字符串。JSON 内容指向塑造皮肤时应使用的资源。
 	// 下方是一个带头部动画的示例。
 	//
@@ -609,28 +622,28 @@ type ClientData struct {
 	// is {"geometry": {"default": "geometry.persona_d1625e47f4c9399f_0_1"}}
 	//
 	// Added: v1.13.0
-	SkinResourcePatch string `protobuf:"bytes,32,opt,name=SkinResourcePatch,proto3" json:"SkinResourcePatch,omitempty"`
+	SkinResourcePatch string `protobuf:"bytes,35,opt,name=SkinResourcePatch,proto3" json:"SkinResourcePatch,omitempty"`
 	// SkinColour 是皮肤基础颜色的十六进制表示（包含 #）。这里发送的颜色示例为 "#b37b62"。
 	//
 	// SkinColour is a hex representation (including #) of the base colour of the skin. An example of the
 	// colour sent here is '#b37b62'.
 	//
 	// Added: v1.14.60
-	SkinColour string `protobuf:"bytes,33,opt,name=SkinColour,proto3" json:"SkinColour,omitempty"`
+	SkinColour string `protobuf:"bytes,36,opt,name=SkinColour,proto3" json:"SkinColour,omitempty"`
 	// ArmSize 是玩家模型手臂尺寸。该值为 "wide"（通常用于男性皮肤）或 "slim"（通常用于女性皮肤）。
 	//
 	// ArmSize is the size of the arms of the player's model. This is either 'wide' (generally for male skins)
 	// or 'slim' (generally for female skins).
 	//
 	// Added: v1.14.60
-	ArmSize string `protobuf:"bytes,34,opt,name=ArmSize,proto3" json:"ArmSize,omitempty"`
+	ArmSize string `protobuf:"bytes,37,opt,name=ArmSize,proto3" json:"ArmSize,omitempty"`
 	// PersonaPieces 是组成该皮肤的所有 persona piece 列表。
 	//
 	// PersonaPieces is a list of all persona pieces that the skin is composed of.
 	//
 	// Added: v1.14.60
 	// Go type: []PersonaPiece
-	PersonaPieces []*PersonaPiece `protobuf:"bytes,35,rep,name=PersonaPieces,proto3" json:"PersonaPieces,omitempty"`
+	PersonaPieces []*PersonaPiece `protobuf:"bytes,38,rep,name=PersonaPieces,proto3" json:"PersonaPieces,omitempty"`
 	// PieceTintColours 是上方 persona piece 列表中部分 piece 的特定染色颜色列表。
 	//
 	// PieceTintColours is a list of specific tint colours for (some of) the persona pieces found in the list
@@ -638,14 +651,14 @@ type ClientData struct {
 	//
 	// Added: v1.14.60
 	// Go type: []PersonaPieceTintColour
-	PieceTintColours []*PersonaPieceTintColour `protobuf:"bytes,36,rep,name=PieceTintColours,proto3" json:"PieceTintColours,omitempty"`
+	PieceTintColours []*PersonaPieceTintColour `protobuf:"bytes,39,rep,name=PieceTintColours,proto3" json:"PieceTintColours,omitempty"`
 	// ThirdPartyName 是玩家用户名。不过不应使用该用户名，应优先使用 IdentityData 中发送的 DisplayName。
 	//
 	// ThirdPartyName is the username of the player. This username should not be used however. The DisplayName
 	// sent in the IdentityData should be preferred over this.
 	//
 	// Added: v1.11.1
-	ThirdPartyName string `protobuf:"bytes,37,opt,name=ThirdPartyName,proto3" json:"ThirdPartyName,omitempty"`
+	ThirdPartyName string `protobuf:"bytes,40,opt,name=ThirdPartyName,proto3" json:"ThirdPartyName,omitempty"`
 	// ThirdPartyNameOnly 指定用户是否只有第三方名称。应始终假设该值为 false，
 	// 因为第三方名称不受 XBOX Live Auth 保护，可能被篡改并改变用户名。
 	// 虽然该字段显然有其存在原因，但允许它过于危险，不应这样做。
@@ -658,40 +671,40 @@ type ClientData struct {
 	//
 	// Added: v1.13.0
 	// Go type: *bool
-	ThirdPartyNameOnly bool `protobuf:"varint,38,opt,name=ThirdPartyNameOnly,proto3" json:"ThirdPartyNameOnly,omitempty"`
+	ThirdPartyNameOnly bool `protobuf:"varint,41,opt,name=ThirdPartyNameOnly,proto3" json:"ThirdPartyNameOnly,omitempty"`
 	// UIProfile 是使用的 UI profile。"Pocket" UI 为 1，"Classic" UI 为 0。
 	//
 	// UIProfile is the UI profile used. For the 'Pocket' UI, this is 1. For the 'Classic' UI, this is 0.
 	//
 	// Added: v1.11.1
 	// Go type: int
-	UIProfile int64 `protobuf:"varint,39,opt,name=UIProfile,proto3" json:"UIProfile,omitempty"`
+	UIProfile int64 `protobuf:"varint,42,opt,name=UIProfile,proto3" json:"UIProfile,omitempty"`
 	// TrustedSkin 表示客户端使用的皮肤是否可信。
 	//
 	// TrustedSkin is a boolean indicating if the skin the client is using is trusted.
 	//
 	// Added: v1.19.70
-	TrustedSkin bool `protobuf:"varint,40,opt,name=TrustedSkin,proto3" json:"TrustedSkin,omitempty"`
+	TrustedSkin bool `protobuf:"varint,43,opt,name=TrustedSkin,proto3" json:"TrustedSkin,omitempty"`
 	// OverrideSkin 是一个目前用途未知的布尔字段；它出现在这里的意义尚不明确。
 	//
 	// OverrideSkin is a boolean that does not make sense to be here. The current usage of this field is unknown.
 	//
 	// Added: v1.19.80
-	OverrideSkin bool `protobuf:"varint,41,opt,name=OverrideSkin,proto3" json:"OverrideSkin,omitempty"`
+	OverrideSkin bool `protobuf:"varint,44,opt,name=OverrideSkin,proto3" json:"OverrideSkin,omitempty"`
 	// CompatibleWithClientSideChunkGen 表示客户端硬件是否能够使用客户端侧区块生成系统。
 	//
 	// CompatibleWithClientSideChunkGen is a boolean indicating if the client's hardware is capable of using the client
 	// side chunk generation system.
 	//
 	// Added: v1.19.80
-	CompatibleWithClientSideChunkGen bool `protobuf:"varint,42,opt,name=CompatibleWithClientSideChunkGen,proto3" json:"CompatibleWithClientSideChunkGen,omitempty"`
+	CompatibleWithClientSideChunkGen bool `protobuf:"varint,45,opt,name=CompatibleWithClientSideChunkGen,proto3" json:"CompatibleWithClientSideChunkGen,omitempty"`
 	// MaxViewDistance 是客户端硬件可承受的最高渲染距离。
 	//
 	// MaxViewDistance is the highest render distance that the client's hardware can handle.
 	//
 	// Added: v1.21.40
 	// Go type: int
-	MaxViewDistance int64 `protobuf:"varint,43,opt,name=MaxViewDistance,proto3" json:"MaxViewDistance,omitempty"`
+	MaxViewDistance int64 `protobuf:"varint,46,opt,name=MaxViewDistance,proto3" json:"MaxViewDistance,omitempty"`
 	// MemoryTier 是客户端硬件内存等级，取值为 0 到 4。
 	// 该等级的完整计算方式目前未知；下方是 Mojang 开发者给出的粗略估计。
 	//
@@ -706,58 +719,58 @@ type ClientData struct {
 	//
 	// Added: v1.21.40
 	// Go type: int
-	MemoryTier int64 `protobuf:"varint,44,opt,name=MemoryTier,proto3" json:"MemoryTier,omitempty"`
+	MemoryTier int64 `protobuf:"varint,47,opt,name=MemoryTier,proto3" json:"MemoryTier,omitempty"`
 	// PlatformType 是客户端运行平台的类型。
 	//
 	// PlatformType is the type of platform the client is running.
 	//
 	// Added: v1.21.40
 	// Go type: int
-	PlatformType int64 `protobuf:"varint,45,opt,name=PlatformType,proto3" json:"PlatformType,omitempty"`
+	PlatformType int64 `protobuf:"varint,48,opt,name=PlatformType,proto3" json:"PlatformType,omitempty"`
 	// GraphicsMode 是客户端正在使用的图形模式。
 	//
 	// GraphicsMode is the graphics mode the client is running.
 	//
 	// Added: v1.21.70
 	// Go type: int
-	GraphicsMode int64 `protobuf:"varint,46,opt,name=GraphicsMode,proto3" json:"GraphicsMode,omitempty"`
+	GraphicsMode int64 `protobuf:"varint,49,opt,name=GraphicsMode,proto3" json:"GraphicsMode,omitempty"`
 	// PartyID 是客户端所在队伍的标识符；如果客户端不在队伍中，则为空。
 	//
 	// PartyID is the identifier of the client's party, or empty if they are not in a party.
 	//
 	// Added: v1.26.20
-	PartyID string `protobuf:"bytes,47,opt,name=PartyID,proto3" json:"PartyID,omitempty"`
+	PartyID string `protobuf:"bytes,50,opt,name=PartyID,proto3" json:"PartyID,omitempty"`
 	// PartyLeader 表示客户端是否为所在队伍的队长。
 	//
 	// PartyLeader is if the client is the leader of the party they are in.
 	//
 	// Added: v1.26.20
-	PartyLeader bool `protobuf:"varint,48,opt,name=PartyLeader,proto3" json:"PartyLeader,omitempty"`
+	PartyLeader bool `protobuf:"varint,51,opt,name=PartyLeader,proto3" json:"PartyLeader,omitempty"`
 	// SkinItemID 是皮肤对应的网易物品 ID。
 	//
-	// SkinItemID is the NetEase item ID of the skin.
+	// SkinItemID is the Netease item ID of the skin.
 	//
-	// Added: NetEase.
-	SkinItemID string `protobuf:"bytes,49,opt,name=SkinItemID,proto3" json:"SkinItemID,omitempty"`
+	// Added: Netease.
+	SkinItemID string `protobuf:"bytes,52,opt,name=SkinItemID,proto3" json:"SkinItemID,omitempty"`
 	// GrowthLevel 是玩家的网易成长等级。
 	//
-	// GrowthLevel is the NetEase growth level of the player.
+	// GrowthLevel is the Netease growth level of the player.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	// Go type: int
-	GrowthLevel int64 `protobuf:"varint,50,opt,name=GrowthLevel,proto3" json:"GrowthLevel,omitempty"`
+	GrowthLevel int64 `protobuf:"varint,53,opt,name=GrowthLevel,proto3" json:"GrowthLevel,omitempty"`
 	// BloomData 是网易登录数据中携带的 Bloom 过滤数据。
 	//
-	// BloomData is the Bloom filter data carried by NetEase login data.
+	// BloomData is the Bloom filter data carried by Netease login data.
 	//
-	// Added: NetEase.
-	BloomData string `protobuf:"bytes,51,opt,name=BloomData,proto3" json:"BloomData,omitempty"`
+	// Added: Netease.
+	BloomData string `protobuf:"bytes,54,opt,name=BloomData,proto3" json:"BloomData,omitempty"`
 	// IsReconnect 表示该登录是否为网易客户端重连。
 	//
-	// IsReconnect indicates if the login is a NetEase client reconnect.
+	// IsReconnect indicates if the login is a Netease client reconnect.
 	//
-	// Added: NetEase.
-	IsReconnect   bool `protobuf:"varint,52,opt,name=IsReconnect,proto3" json:"IsReconnect,omitempty"`
+	// Added: Netease.
+	IsReconnect   bool `protobuf:"varint,55,opt,name=IsReconnect,proto3" json:"IsReconnect,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -893,6 +906,27 @@ func (x *ClientData) GetGUIScale() int64 {
 func (x *ClientData) GetIsEditorMode() bool {
 	if x != nil {
 		return x.IsEditorMode
+	}
+	return false
+}
+
+func (x *ClientData) GetFilterProfanity() bool {
+	if x != nil {
+		return x.FilterProfanity
+	}
+	return false
+}
+
+func (x *ClientData) GetClientEditorConnectionIntent() int64 {
+	if x != nil {
+		return x.ClientEditorConnectionIntent
+	}
+	return 0
+}
+
+func (x *ClientData) GetClientIsEditorCapable() bool {
+	if x != nil {
+		return x.ClientIsEditorCapable
 	}
 	return false
 }
@@ -1622,7 +1656,7 @@ const file_login_data_proto_rawDesc = "" +
 	"\rEngineVersion\x18\r \x01(\tR\rEngineVersion\x12\"\n" +
 	"\fPatchVersion\x18\x0e \x01(\tR\fPatchVersion\x12\x16\n" +
 	"\x06OSName\x18\x0f \x01(\tR\x06OSName\x12\x10\n" +
-	"\x03Bit\x18\x10 \x01(\tR\x03Bit\"\xb0\x11\n" +
+	"\x03Bit\x18\x10 \x01(\tR\x03Bit\"\xd4\x12\n" +
 	"\n" +
 	"ClientData\x12f\n" +
 	"\x11AnimatedImageData\x18\x01 \x03(\v28.mousetunnel.minecraft.protocol.login.data.SkinAnimationR\x11AnimatedImageData\x12\x1a\n" +
@@ -1640,50 +1674,53 @@ const file_login_data_proto_rawDesc = "" +
 	"\bDeviceID\x18\f \x01(\v23.mousetunnel.minecraft.protocol.login.data.DeviceIDR\bDeviceID\x12 \n" +
 	"\vGameVersion\x18\r \x01(\tR\vGameVersion\x12\x1a\n" +
 	"\bGUIScale\x18\x0e \x01(\x03R\bGUIScale\x12\"\n" +
-	"\fIsEditorMode\x18\x0f \x01(\bR\fIsEditorMode\x12\"\n" +
-	"\fLanguageCode\x18\x10 \x01(\tR\fLanguageCode\x12 \n" +
-	"\vPersonaSkin\x18\x11 \x01(\bR\vPersonaSkin\x12,\n" +
-	"\x11PlatformOfflineID\x18\x12 \x01(\tR\x11PlatformOfflineID\x12*\n" +
-	"\x10PlatformOnlineID\x18\x13 \x01(\tR\x10PlatformOnlineID\x12&\n" +
-	"\x0ePlatformUserID\x18\x14 \x01(\tR\x0ePlatformUserID\x12 \n" +
-	"\vPremiumSkin\x18\x15 \x01(\bR\vPremiumSkin\x12\"\n" +
-	"\fSelfSignedID\x18\x16 \x01(\tR\fSelfSignedID\x12$\n" +
-	"\rServerAddress\x18\x17 \x01(\tR\rServerAddress\x12,\n" +
-	"\x11SkinAnimationData\x18\x18 \x01(\tR\x11SkinAnimationData\x12\x1a\n" +
-	"\bSkinData\x18\x19 \x01(\tR\bSkinData\x12\"\n" +
-	"\fSkinGeometry\x18\x1a \x01(\tR\fSkinGeometry\x120\n" +
-	"\x13SkinGeometryVersion\x18\x1b \x01(\tR\x13SkinGeometryVersion\x12\x16\n" +
-	"\x06SkinID\x18\x1c \x01(\tR\x06SkinID\x12\x1c\n" +
-	"\tPlayFabID\x18\x1d \x01(\tR\tPlayFabID\x12(\n" +
-	"\x0fSkinImageHeight\x18\x1e \x01(\x03R\x0fSkinImageHeight\x12&\n" +
-	"\x0eSkinImageWidth\x18\x1f \x01(\x03R\x0eSkinImageWidth\x12,\n" +
-	"\x11SkinResourcePatch\x18  \x01(\tR\x11SkinResourcePatch\x12\x1e\n" +
+	"\fIsEditorMode\x18\x0f \x01(\bR\fIsEditorMode\x12(\n" +
+	"\x0fFilterProfanity\x18\x10 \x01(\bR\x0fFilterProfanity\x12B\n" +
+	"\x1cClientEditorConnectionIntent\x18\x11 \x01(\x03R\x1cClientEditorConnectionIntent\x124\n" +
+	"\x15ClientIsEditorCapable\x18\x12 \x01(\bR\x15ClientIsEditorCapable\x12\"\n" +
+	"\fLanguageCode\x18\x13 \x01(\tR\fLanguageCode\x12 \n" +
+	"\vPersonaSkin\x18\x14 \x01(\bR\vPersonaSkin\x12,\n" +
+	"\x11PlatformOfflineID\x18\x15 \x01(\tR\x11PlatformOfflineID\x12*\n" +
+	"\x10PlatformOnlineID\x18\x16 \x01(\tR\x10PlatformOnlineID\x12&\n" +
+	"\x0ePlatformUserID\x18\x17 \x01(\tR\x0ePlatformUserID\x12 \n" +
+	"\vPremiumSkin\x18\x18 \x01(\bR\vPremiumSkin\x12\"\n" +
+	"\fSelfSignedID\x18\x19 \x01(\tR\fSelfSignedID\x12$\n" +
+	"\rServerAddress\x18\x1a \x01(\tR\rServerAddress\x12,\n" +
+	"\x11SkinAnimationData\x18\x1b \x01(\tR\x11SkinAnimationData\x12\x1a\n" +
+	"\bSkinData\x18\x1c \x01(\tR\bSkinData\x12\"\n" +
+	"\fSkinGeometry\x18\x1d \x01(\tR\fSkinGeometry\x120\n" +
+	"\x13SkinGeometryVersion\x18\x1e \x01(\tR\x13SkinGeometryVersion\x12\x16\n" +
+	"\x06SkinID\x18\x1f \x01(\tR\x06SkinID\x12\x1c\n" +
+	"\tPlayFabID\x18  \x01(\tR\tPlayFabID\x12(\n" +
+	"\x0fSkinImageHeight\x18! \x01(\x03R\x0fSkinImageHeight\x12&\n" +
+	"\x0eSkinImageWidth\x18\" \x01(\x03R\x0eSkinImageWidth\x12,\n" +
+	"\x11SkinResourcePatch\x18# \x01(\tR\x11SkinResourcePatch\x12\x1e\n" +
 	"\n" +
-	"SkinColour\x18! \x01(\tR\n" +
+	"SkinColour\x18$ \x01(\tR\n" +
 	"SkinColour\x12\x18\n" +
-	"\aArmSize\x18\" \x01(\tR\aArmSize\x12]\n" +
-	"\rPersonaPieces\x18# \x03(\v27.mousetunnel.minecraft.protocol.login.data.PersonaPieceR\rPersonaPieces\x12m\n" +
-	"\x10PieceTintColours\x18$ \x03(\v2A.mousetunnel.minecraft.protocol.login.data.PersonaPieceTintColourR\x10PieceTintColours\x12&\n" +
-	"\x0eThirdPartyName\x18% \x01(\tR\x0eThirdPartyName\x12.\n" +
-	"\x12ThirdPartyNameOnly\x18& \x01(\bR\x12ThirdPartyNameOnly\x12\x1c\n" +
-	"\tUIProfile\x18' \x01(\x03R\tUIProfile\x12 \n" +
-	"\vTrustedSkin\x18( \x01(\bR\vTrustedSkin\x12\"\n" +
-	"\fOverrideSkin\x18) \x01(\bR\fOverrideSkin\x12J\n" +
-	" CompatibleWithClientSideChunkGen\x18* \x01(\bR CompatibleWithClientSideChunkGen\x12(\n" +
-	"\x0fMaxViewDistance\x18+ \x01(\x03R\x0fMaxViewDistance\x12\x1e\n" +
+	"\aArmSize\x18% \x01(\tR\aArmSize\x12]\n" +
+	"\rPersonaPieces\x18& \x03(\v27.mousetunnel.minecraft.protocol.login.data.PersonaPieceR\rPersonaPieces\x12m\n" +
+	"\x10PieceTintColours\x18' \x03(\v2A.mousetunnel.minecraft.protocol.login.data.PersonaPieceTintColourR\x10PieceTintColours\x12&\n" +
+	"\x0eThirdPartyName\x18( \x01(\tR\x0eThirdPartyName\x12.\n" +
+	"\x12ThirdPartyNameOnly\x18) \x01(\bR\x12ThirdPartyNameOnly\x12\x1c\n" +
+	"\tUIProfile\x18* \x01(\x03R\tUIProfile\x12 \n" +
+	"\vTrustedSkin\x18+ \x01(\bR\vTrustedSkin\x12\"\n" +
+	"\fOverrideSkin\x18, \x01(\bR\fOverrideSkin\x12J\n" +
+	" CompatibleWithClientSideChunkGen\x18- \x01(\bR CompatibleWithClientSideChunkGen\x12(\n" +
+	"\x0fMaxViewDistance\x18. \x01(\x03R\x0fMaxViewDistance\x12\x1e\n" +
 	"\n" +
-	"MemoryTier\x18, \x01(\x03R\n" +
+	"MemoryTier\x18/ \x01(\x03R\n" +
 	"MemoryTier\x12\"\n" +
-	"\fPlatformType\x18- \x01(\x03R\fPlatformType\x12\"\n" +
-	"\fGraphicsMode\x18. \x01(\x03R\fGraphicsMode\x12\x18\n" +
-	"\aPartyID\x18/ \x01(\tR\aPartyID\x12 \n" +
-	"\vPartyLeader\x180 \x01(\bR\vPartyLeader\x12\x1e\n" +
+	"\fPlatformType\x180 \x01(\x03R\fPlatformType\x12\"\n" +
+	"\fGraphicsMode\x181 \x01(\x03R\fGraphicsMode\x12\x18\n" +
+	"\aPartyID\x182 \x01(\tR\aPartyID\x12 \n" +
+	"\vPartyLeader\x183 \x01(\bR\vPartyLeader\x12\x1e\n" +
 	"\n" +
-	"SkinItemID\x181 \x01(\tR\n" +
+	"SkinItemID\x184 \x01(\tR\n" +
 	"SkinItemID\x12 \n" +
-	"\vGrowthLevel\x182 \x01(\x03R\vGrowthLevel\x12\x1c\n" +
-	"\tBloomData\x183 \x01(\tR\tBloomData\x12 \n" +
-	"\vIsReconnect\x184 \x01(\bR\vIsReconnect\"\x96\x01\n" +
+	"\vGrowthLevel\x185 \x01(\x03R\vGrowthLevel\x12\x1c\n" +
+	"\tBloomData\x186 \x01(\tR\tBloomData\x12 \n" +
+	"\vIsReconnect\x187 \x01(\bR\vIsReconnect\"\x96\x01\n" +
 	"\fPersonaPiece\x12\x18\n" +
 	"\aDefault\x18\x01 \x01(\bR\aDefault\x12\x16\n" +
 	"\x06PackID\x18\x02 \x01(\tR\x06PackID\x12\x18\n" +

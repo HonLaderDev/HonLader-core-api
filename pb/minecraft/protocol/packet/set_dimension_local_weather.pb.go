@@ -23,9 +23,9 @@ const (
 
 // SetDimensionLocalWeather 是网易维度本地天气数据包。
 //
-// SetDimensionLocalWeather is a NetEase local dimension weather packet.
+// SetDimensionLocalWeather is a Netease local dimension weather packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type SetDimensionLocalWeather struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Raining 表示本地维度是否正在下雨。

@@ -41,7 +41,7 @@ const (
 	ContainerEnum_ContainerCraftingOutputPreview      ContainerEnum = 14
 	ContainerEnum_ContainerRecipeConstruction         ContainerEnum = 15
 	ContainerEnum_ContainerRecipeNature               ContainerEnum = 16
-	// NetEase
+	// Netease
 	ContainerEnum_ContainerRecipeCustom                    ContainerEnum = 17
 	ContainerEnum_ContainerRecipeItems                     ContainerEnum = 18
 	ContainerEnum_ContainerRecipeSearch                    ContainerEnum = 19

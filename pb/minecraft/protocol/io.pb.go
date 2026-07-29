@@ -73,7 +73,7 @@ type IO struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	//	Go type: interface {
 	//		Protocol() int32
-	//		NetEase() bool
+	//		Netease() bool
 	//		Uint16(x *uint16)
 	//		Int16(x *int16)
 	//		Varint16(x *int16)
@@ -121,6 +121,7 @@ type IO struct {
 	//		ARGB(x *color.RGBA)
 	//		BEARGB(x *color.RGBA)
 	//		VarRGBA(x *color.RGBA)
+	//		Pixels(x *[]color.RGBA)
 	//		EntityMetadata(x *EntityMetadata)
 	//		Item(x *ItemStack)
 	//		ItemInstance(i *ItemInstance)
@@ -236,7 +237,7 @@ func (x *Marshaler) GetValue() *structpb.Value {
 
 // Int 描述 __tag NBT 在网络传输时可用的整数编码类型。
 //
-// Int describes integer encoding types used by NetEase __tag NBT network data.
+// Int describes integer encoding types used by Netease __tag NBT network data.
 type Int struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	//	Go type: interface {

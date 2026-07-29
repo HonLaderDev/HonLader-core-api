@@ -24,9 +24,9 @@ const (
 
 // ClientAdditionalReplaySaveData 是网易回放保存附加数据包。
 //
-// ClientAdditionalReplaySaveData is a NetEase replay save data packet.
+// ClientAdditionalReplaySaveData is a Netease replay save data packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type ClientAdditionalReplaySaveData struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Entries 是固定长度为 8 的附加回放保存数据列表。
@@ -90,9 +90,9 @@ var File_packet_client_additional_replay_save_data_proto protoreflect.FileDescri
 
 const file_packet_client_additional_replay_save_data_proto_rawDesc = "" +
 	"\n" +
-	"/packet/client_additional_replay_save_data.proto\x12Hmousetunnel.minecraft.protocol.packet.client_additional_replay_save_data\x1a\rnetease.proto\x1a\x14packet_options.proto\"\x9f\x01\n" +
-	"\x1eClientAdditionalReplaySaveData\x12\\\n" +
-	"\aEntries\x18\x01 \x03(\v2B.mousetunnel.minecraft.protocol.netease.ClientAdditionalReplayDataR\aEntries\x12\x18\n" +
+	"/packet/client_additional_replay_save_data.proto\x12Hmousetunnel.minecraft.protocol.packet.client_additional_replay_save_data\x1a\x14packet_options.proto\x1a\freplay.proto\"\x9e\x01\n" +
+	"\x1eClientAdditionalReplaySaveData\x12[\n" +
+	"\aEntries\x18\x01 \x03(\v2A.mousetunnel.minecraft.protocol.replay.ClientAdditionalReplayDataR\aEntries\x12\x18\n" +
 	"\aEnabled\x18\x02 \x01(\bR\aEnabled:\x05\xc0\xc8\x05\xd5\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
@@ -110,10 +110,10 @@ func file_packet_client_additional_replay_save_data_proto_rawDescGZIP() []byte {
 var file_packet_client_additional_replay_save_data_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_client_additional_replay_save_data_proto_goTypes = []any{
 	(*ClientAdditionalReplaySaveData)(nil),      // 0: mousetunnel.minecraft.protocol.packet.client_additional_replay_save_data.ClientAdditionalReplaySaveData
-	(*protocol.ClientAdditionalReplayData)(nil), // 1: mousetunnel.minecraft.protocol.netease.ClientAdditionalReplayData
+	(*protocol.ClientAdditionalReplayData)(nil), // 1: mousetunnel.minecraft.protocol.replay.ClientAdditionalReplayData
 }
 var file_packet_client_additional_replay_save_data_proto_depIdxs = []int32{
-	1, // 0: mousetunnel.minecraft.protocol.packet.client_additional_replay_save_data.ClientAdditionalReplaySaveData.Entries:type_name -> mousetunnel.minecraft.protocol.netease.ClientAdditionalReplayData
+	1, // 0: mousetunnel.minecraft.protocol.packet.client_additional_replay_save_data.ClientAdditionalReplaySaveData.Entries:type_name -> mousetunnel.minecraft.protocol.replay.ClientAdditionalReplayData
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

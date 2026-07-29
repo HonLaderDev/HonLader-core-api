@@ -5,13 +5,18 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 
 import "packet_options.proto";
 
-// NetEaseJson 是网易 JSON 载荷数据包。
+// NeteaseJson 是网易 JSON 载荷数据包。
 //
-// NetEaseJson is a NetEase JSON payload packet.
+// NeteaseJson is a Netease JSON payload packet.
 //
-// Added: NetEase.
-message NetEaseJson {
-  option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDNetEaseJson;
+// Added: Netease.
+message NeteaseJson {
+  option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDNeteaseJson;
+  // Data 是网易 JSON 载荷的原始字节。
+  //
+  // Data is the raw bytes of the Netease JSON payload.
+  //
+  // Added: Netease.
   // Go type: []byte
   bytes Data = 1;
 }

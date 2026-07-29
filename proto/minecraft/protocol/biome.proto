@@ -241,15 +241,15 @@ message BiomeDefinition {
   bool Rain = 13;
   // Dimension 是网易生物群系定义携带的维度 ID。
   //
-  // Dimension is the dimension ID carried by NetEase biome definitions.
+  // Dimension is the dimension ID carried by Netease biome definitions.
   //
-  // Added: NetEase.
+  // Added: Netease.
   int32 Dimension = 14;
   // Vanilla 是网易生物群系定义关联的原版生物群系名称。
   //
-  // Vanilla is the vanilla biome name associated with a NetEase biome definition.
+  // Vanilla is the vanilla biome name associated with a Netease biome definition.
   //
-  // Added: NetEase.
+  // Added: Netease.
   string Vanilla = 15;
   // Tags 是字符串列表中标签索引的列表，用于在生成等场景中对生物群系分组。
   //
@@ -828,24 +828,50 @@ message BiomeNoiseGradientSurface {
   // NonReplaceableBlocks is a list of block runtime IDs that may not be replaced.
   // Go type: []uint32
   repeated uint32 NonReplaceableBlocks = 1;
-  // GradientBlocks 是渐变使用的方块运行时 ID 列表。
+  // GradientBlocks 是渐变使用的噪声方块说明符列表。
   //
-  // GradientBlocks is a list of block runtime IDs used by the gradient.
-  // Go type: []uint32
-  repeated uint32 GradientBlocks = 2;
-  // NoiseSeedString 是渐变噪声使用的种子字符串。
+  // GradientBlocks is a list of noise block specifiers used by the gradient.
+  // Go type: []NoiseBlockSpecifier
+  repeated NoiseBlockSpecifier GradientBlocks = 2;
+  // Noise 是渐变使用的噪声描述符。
   //
-  // NoiseSeedString is the seed string used by the gradient noise.
-  string NoiseSeedString = 3;
-  // FirstOctave 是渐变噪声使用的第一个 octave。
-  //
-  // FirstOctave is the first octave used by the gradient noise.
-  int32 FirstOctave = 4;
-  // Amplitudes 是渐变噪声使用的振幅值列表。
-  //
-  // Amplitudes is a list of amplitude values used by the gradient noise.
+  // Noise is the noise descriptor used by the gradient.
+  NoiseDescriptor Noise = 3;
+}
+
+// FloatRange is an inclusive minimum/maximum pair of float32 values.
+message FloatRange {
+  // Min is the minimum value of the range.
+  // Go type: float32
+  float Min = 1;
+  // Max is the maximum value of the range.
+  // Go type: float32
+  float Max = 2;
+}
+
+// NoiseBlockSpecifier specifies a block placed by the gradient noise based on a threshold and
+// range.
+message NoiseBlockSpecifier {
+  // Noise is the noise name.
+  string Noise = 1;
+  // Threshold is the noise threshold above which the block is placed.
+  // Go type: float32
+  float Threshold = 2;
+  // Range is the noise range within which the block is placed.
+  FloatRange Range = 3;
+  // Block is the block runtime ID placed by this specifier.
+  uint32 Block = 4;
+}
+
+// NoiseDescriptor describes the gradient noise used by a BiomeNoiseGradientSurface.
+message NoiseDescriptor {
+  // Name is the string used to initialise the noise.
+  string Name = 1;
+  // FirstOctave is the first octave used by the noise.
+  int32 FirstOctave = 2;
+  // Amplitudes is a list of amplitude values used by the noise. It must contain between 1 and 100 entries.
   // Go type: []float32
-  repeated float Amplitudes = 5;
+  repeated float Amplitudes = 3;
 }
 
 // BiomeMesaSurface 指定恶地生物群系使用的材料。

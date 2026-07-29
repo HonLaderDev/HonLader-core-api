@@ -24,7 +24,7 @@ const (
 
 // PyRpc 是强类型的网易 Python RPC 载荷。
 //
-// PyRpc is a strongly typed NetEase Python RPC payload.
+// PyRpc is a strongly typed Netease Python RPC payload.
 type PyRpc struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	//	Go type: interface {

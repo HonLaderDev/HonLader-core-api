@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.tag;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocol";
+
+import "io.proto";
+
+// NameTagInfo 是可选的网易玩家列表条目。
+//
+// NameTagInfo is an optional Netease player list entry.
+//
+// Added: Netease.
+message NameTagInfo {
+  // Entry 是可选的网易玩家列表名称标签条目。
+  //
+  // Entry is the optional Netease player list name tag entry.
+  //
+  // Added: Netease.
+  // Go type: Optional[NameTagInfoEntry]
+  .mousetunnel.minecraft.protocol.Optional Entry = 1;
+}
+
+// NameTagInfoEntry 是网易玩家列表名称标签条目。
+//
+// NameTagInfoEntry is a Netease player list name tag entry.
+//
+// Added: Netease.
+message NameTagInfoEntry {
+  // Unknown1 是网易玩家列表条目中的额外标志，语义仍未知。
+  //
+  // Unknown1 is an extra flag in the Netease player list entry with unknown semantics.
+  bool Unknown1 = 1;
+  // Unknown2 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown2 is an extra string in the Netease player list entry with unknown semantics.
+  string Unknown2 = 2;
+  // Unknown3 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown3 is an extra string in the Netease player list entry with unknown semantics.
+  string Unknown3 = 3;
+  // Unknown4 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown4 is an extra string in the Netease player list entry with unknown semantics.
+  string Unknown4 = 4;
+  // Unknown5 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown5 is an extra string in the Netease player list entry with unknown semantics.
+  string Unknown5 = 5;
+  // Unknown6 是网易玩家列表条目中的额外字符串，语义仍未知。
+  //
+  // Unknown6 is an extra string in the Netease player list entry with unknown semantics.
+  string Unknown6 = 6;
+}
+

@@ -83,9 +83,9 @@ message Animate {
   uint32 SwingSource = 5;
   // AttackerEntityUniqueID 是暴击动画中发送的网易额外字段。
   //
-  // AttackerEntityUniqueID is an extra NetEase field sent for critical hit animations.
+  // AttackerEntityUniqueID is an extra Netease field sent for critical hit animations.
   //
-  // Added: NetEase.
+  // Added: Netease.
   int64 AttackerEntityUniqueID = 6;
 }
 

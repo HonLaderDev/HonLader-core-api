@@ -8,18 +8,48 @@ import "packet_options.proto";
 
 // LevelSoundEventV1 是网易声音事件数据包。
 //
-// LevelSoundEventV1 is a NetEase sound event packet.
+// LevelSoundEventV1 is a Netease sound event packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message LevelSoundEventV1 {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDLevelSoundEventV1;
+  // SoundType 是要播放的声音事件类型。
+  //
+  // SoundType is the sound event type to play.
+  //
+  // Added: Netease.
   // Go type: uint8
   uint32 SoundType = 1;
+  // Position 是声音事件发生的位置。
+  //
+  // Position is the position where the sound event occurs.
+  //
+  // Added: Netease.
   // Go type: mgl32.Vec3
   .mousetunnel.minecraft.protocol.mgl32.Vec3 Position = 2;
+  // ExtraData 是随声音事件发送的额外数据。
+  //
+  // ExtraData is extra data sent with the sound event.
+  //
+  // Added: Netease.
   int32 ExtraData = 3;
+  // Pitch 是声音事件的音高数据。
+  //
+  // Pitch is the pitch data of the sound event.
+  //
+  // Added: Netease.
   int32 Pitch = 4;
+  // IsBabyMob 指示声音事件是否来自幼年生物。
+  //
+  // IsBabyMob specifies if the sound event comes from a baby mob.
+  //
+  // Added: Netease.
   bool IsBabyMob = 5;
+  // IsGlobal 指示声音事件是否为全局声音。
+  //
+  // IsGlobal specifies if the sound event is global.
+  //
+  // Added: Netease.
   bool IsGlobal = 6;
 }
 

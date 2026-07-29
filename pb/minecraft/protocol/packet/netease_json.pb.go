@@ -21,33 +21,38 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// NetEaseJson 是网易 JSON 载荷数据包。
+// NeteaseJson 是网易 JSON 载荷数据包。
 //
-// NetEaseJson is a NetEase JSON payload packet.
+// NeteaseJson is a Netease JSON payload packet.
 //
-// Added: NetEase.
-type NetEaseJson struct {
+// Added: Netease.
+type NeteaseJson struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Data 是网易 JSON 载荷的原始字节。
+	//
+	// Data is the raw bytes of the Netease JSON payload.
+	//
+	// Added: Netease.
 	// Go type: []byte
 	Data          []byte `protobuf:"bytes,1,opt,name=Data,proto3" json:"Data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NetEaseJson) Reset() {
-	*x = NetEaseJson{}
+func (x *NeteaseJson) Reset() {
+	*x = NeteaseJson{}
 	mi := &file_packet_netease_json_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseJson) String() string {
+func (x *NeteaseJson) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseJson) ProtoMessage() {}
+func (*NeteaseJson) ProtoMessage() {}
 
-func (x *NetEaseJson) ProtoReflect() protoreflect.Message {
+func (x *NeteaseJson) ProtoReflect() protoreflect.Message {
 	mi := &file_packet_netease_json_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -59,12 +64,12 @@ func (x *NetEaseJson) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseJson.ProtoReflect.Descriptor instead.
-func (*NetEaseJson) Descriptor() ([]byte, []int) {
+// Deprecated: Use NeteaseJson.ProtoReflect.Descriptor instead.
+func (*NeteaseJson) Descriptor() ([]byte, []int) {
 	return file_packet_netease_json_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *NetEaseJson) GetData() []byte {
+func (x *NeteaseJson) GetData() []byte {
 	if x != nil {
 		return x.Data
 	}
@@ -76,7 +81,7 @@ var File_packet_netease_json_proto protoreflect.FileDescriptor
 const file_packet_netease_json_proto_rawDesc = "" +
 	"\n" +
 	"\x19packet/netease_json.proto\x122mousetunnel.minecraft.protocol.packet.netease_json\x1a\x14packet_options.proto\"(\n" +
-	"\vNetEaseJson\x12\x12\n" +
+	"\vNeteaseJson\x12\x12\n" +
 	"\x04Data\x18\x01 \x01(\fR\x04Data:\x05\xc0\xc8\x05\xcb\x01BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
@@ -93,7 +98,7 @@ func file_packet_netease_json_proto_rawDescGZIP() []byte {
 
 var file_packet_netease_json_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_netease_json_proto_goTypes = []any{
-	(*NetEaseJson)(nil), // 0: mousetunnel.minecraft.protocol.packet.netease_json.NetEaseJson
+	(*NeteaseJson)(nil), // 0: mousetunnel.minecraft.protocol.packet.netease_json.NeteaseJson
 }
 var file_packet_netease_json_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type

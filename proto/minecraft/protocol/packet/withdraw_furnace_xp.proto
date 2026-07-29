@@ -8,9 +8,9 @@ import "packet_options.proto";
 
 // WithdrawFurnaceXp 是网易熔炉经验提取数据包。
 //
-// WithdrawFurnaceXp is a NetEase furnace XP withdrawal packet.
+// WithdrawFurnaceXp is a Netease furnace XP withdrawal packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message WithdrawFurnaceXp {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDWithdrawFurnaceXp;
   .mousetunnel.minecraft.protocol.block_pos.BlockPos Position = 1;

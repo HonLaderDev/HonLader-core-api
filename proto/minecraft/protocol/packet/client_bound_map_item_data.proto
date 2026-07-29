@@ -5,7 +5,6 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 
 import "block_pos.proto";
 import "map.proto";
-import "map_pixels.proto";
 import "packet_options.proto";
 
 enum MapUpdateFlagEnum {
@@ -140,11 +139,5 @@ message ClientBoundMapItemData {
   // Changed: v1.19.20, flattened from a 2D slice to a single slice indexed as Pixels[y*height + x].
   // Go type: []color.RGBA
   repeated bytes Pixels = 14;
-  // NetEasePixels 是使用网易地图像素变体编码的地图像素数据。
-  //
-  // NetEasePixels is map pixel data encoded using NetEase's map pixel variants.
-  //
-  // Added: NetEase.
-  .mousetunnel.minecraft.protocol.map_pixels.MapPixels NetEasePixels = 15;
 }
 

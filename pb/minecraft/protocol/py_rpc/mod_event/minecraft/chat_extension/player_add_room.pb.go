@@ -34,9 +34,9 @@ type PlayerAddRoom struct {
 	DimID map[string]int64 `protobuf:"bytes,2,rep,name=DimID,proto3" json:"DimID,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
 	// UIDByRuntimeID 保存运行时 ID 到网易 UID 的映射。
 	//
-	// UIDByRuntimeID stores the mapping from runtime ID to NetEase UID.
-	// Go type: map[RuntimeID]NetEaseUserUID
-	UIDByRuntimeID map[string]*NetEaseUserUID `protobuf:"bytes,3,rep,name=UIDByRuntimeID,proto3" json:"UIDByRuntimeID,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// UIDByRuntimeID stores the mapping from runtime ID to Netease UID.
+	// Go type: map[RuntimeID]NeteaseUserUID
+	UIDByRuntimeID map[string]*NeteaseUserUID `protobuf:"bytes,3,rep,name=UIDByRuntimeID,proto3" json:"UIDByRuntimeID,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// PrefixInfo 保存运行时 ID 到前缀信息的映射。
 	//
 	// PrefixInfo stores the mapping from runtime ID to prefix information.
@@ -44,9 +44,9 @@ type PlayerAddRoom struct {
 	PrefixInfo map[string]*PrefixInfo `protobuf:"bytes,4,rep,name=PrefixInfo,proto3" json:"PrefixInfo,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// UID 保存加入房间的网易 UID 列表。
 	//
-	// UID stores the list of NetEase UIDs that joined the room.
-	// Go type: []NetEaseUserUID
-	UID           []*NetEaseUserUID `protobuf:"bytes,5,rep,name=UID,proto3" json:"UID,omitempty"`
+	// UID stores the list of Netease UIDs that joined the room.
+	// Go type: []NeteaseUserUID
+	UID           []*NeteaseUserUID `protobuf:"bytes,5,rep,name=UID,proto3" json:"UID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -95,7 +95,7 @@ func (x *PlayerAddRoom) GetDimID() map[string]int64 {
 	return nil
 }
 
-func (x *PlayerAddRoom) GetUIDByRuntimeID() map[string]*NetEaseUserUID {
+func (x *PlayerAddRoom) GetUIDByRuntimeID() map[string]*NeteaseUserUID {
 	if x != nil {
 		return x.UIDByRuntimeID
 	}
@@ -109,7 +109,7 @@ func (x *PlayerAddRoom) GetPrefixInfo() map[string]*PrefixInfo {
 	return nil
 }
 
-func (x *PlayerAddRoom) GetUID() []*NetEaseUserUID {
+func (x *PlayerAddRoom) GetUID() []*NeteaseUserUID {
 	if x != nil {
 		return x.UID
 	}
@@ -224,30 +224,30 @@ func (x *RuntimeID) GetValue() string {
 	return ""
 }
 
-// NetEaseUserUID 描述网易我的世界账号 UID。
+// NeteaseUserUID 描述网易我的世界账号 UID。
 //
-// NetEaseUserUID describes a NetEase Minecraft account UID.
-type NetEaseUserUID struct {
+// NeteaseUserUID describes a Netease Minecraft account UID.
+type NeteaseUserUID struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Value         string                 `protobuf:"bytes,1,opt,name=Value,proto3" json:"Value,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NetEaseUserUID) Reset() {
-	*x = NetEaseUserUID{}
+func (x *NeteaseUserUID) Reset() {
+	*x = NeteaseUserUID{}
 	mi := &file_py_rpc_mod_event_minecraft_chat_extension_player_add_room_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseUserUID) String() string {
+func (x *NeteaseUserUID) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseUserUID) ProtoMessage() {}
+func (*NeteaseUserUID) ProtoMessage() {}
 
-func (x *NetEaseUserUID) ProtoReflect() protoreflect.Message {
+func (x *NeteaseUserUID) ProtoReflect() protoreflect.Message {
 	mi := &file_py_rpc_mod_event_minecraft_chat_extension_player_add_room_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -259,12 +259,12 @@ func (x *NetEaseUserUID) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseUserUID.ProtoReflect.Descriptor instead.
-func (*NetEaseUserUID) Descriptor() ([]byte, []int) {
+// Deprecated: Use NeteaseUserUID.ProtoReflect.Descriptor instead.
+func (*NeteaseUserUID) Descriptor() ([]byte, []int) {
 	return file_py_rpc_mod_event_minecraft_chat_extension_player_add_room_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *NetEaseUserUID) GetValue() string {
+func (x *NeteaseUserUID) GetValue() string {
 	if x != nil {
 		return x.Value
 	}
@@ -283,14 +283,14 @@ const file_py_rpc_mod_event_minecraft_chat_extension_player_add_room_proto_rawDe
 	"\n" +
 	"PrefixInfo\x18\x04 \x03(\v2w.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.PrefixInfoEntryR\n" +
 	"PrefixInfo\x12z\n" +
-	"\x03UID\x18\x05 \x03(\v2h.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUIDR\x03UID\x1a8\n" +
+	"\x03UID\x18\x05 \x03(\v2h.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUIDR\x03UID\x1a8\n" +
 	"\n" +
 	"DimIDEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01\x1a\xab\x01\n" +
 	"\x13UIDByRuntimeIDEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12~\n" +
-	"\x05value\x18\x02 \x01(\v2h.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUIDR\x05value:\x028\x01\x1a\xa3\x01\n" +
+	"\x05value\x18\x02 \x01(\v2h.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUIDR\x05value:\x028\x01\x1a\xa3\x01\n" +
 	"\x0fPrefixInfoEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12z\n" +
 	"\x05value\x18\x02 \x01(\v2d.mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PrefixInfoR\x05value:\x028\x01\"F\n" +
@@ -300,7 +300,7 @@ const file_py_rpc_mod_event_minecraft_chat_extension_player_add_room_proto_rawDe
 	"\vPrefixColor\x18\x02 \x01(\tR\vPrefixColor\"!\n" +
 	"\tRuntimeID\x12\x14\n" +
 	"\x05Value\x18\x01 \x01(\tR\x05Value\"&\n" +
-	"\x0eNetEaseUserUID\x12\x14\n" +
+	"\x0eNeteaseUserUID\x12\x14\n" +
 	"\x05Value\x18\x01 \x01(\tR\x05ValueByZwgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/py_rpc/mod_event/minecraft/chat_extension;chat_extensionb\x06proto3"
 
 var (
@@ -320,7 +320,7 @@ var file_py_rpc_mod_event_minecraft_chat_extension_player_add_room_proto_goTypes
 	(*PlayerAddRoom)(nil),  // 0: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom
 	(*PrefixInfo)(nil),     // 1: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PrefixInfo
 	(*RuntimeID)(nil),      // 2: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.RuntimeID
-	(*NetEaseUserUID)(nil), // 3: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUID
+	(*NeteaseUserUID)(nil), // 3: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUID
 	nil,                    // 4: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.DimIDEntry
 	nil,                    // 5: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.UIDByRuntimeIDEntry
 	nil,                    // 6: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.PrefixInfoEntry
@@ -331,8 +331,8 @@ var file_py_rpc_mod_event_minecraft_chat_extension_player_add_room_proto_depIdxs
 	4, // 1: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.DimID:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.DimIDEntry
 	5, // 2: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.UIDByRuntimeID:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.UIDByRuntimeIDEntry
 	6, // 3: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.PrefixInfo:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.PrefixInfoEntry
-	3, // 4: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.UID:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUID
-	3, // 5: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.UIDByRuntimeIDEntry.value:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NetEaseUserUID
+	3, // 4: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.UID:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUID
+	3, // 5: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.UIDByRuntimeIDEntry.value:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.NeteaseUserUID
 	1, // 6: mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PlayerAddRoom.PrefixInfoEntry.value:type_name -> mousetunnel.minecraft.protocol.py_rpc.mod_event.minecraft.chat_extension.player_add_room.PrefixInfo
 	7, // [7:7] is the sub-list for method output_type
 	7, // [7:7] is the sub-list for method input_type

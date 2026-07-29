@@ -50,13 +50,20 @@ message InventorySlot {
   // Changed: v1.26.20, encoded as an optional full container name instead of a plain full container name.
   // Go type: protocol.Optional[protocol.FullContainerName]
   InventorySlotOptionalFullContainerName Container = 3;
+  // DynamicContainerSize 是动态容器的大小。
+  //
+  // DynamicContainerSize is the size of the container, if the container is dynamic.
+  //
+  // Added: v1.21.30
+  // Removed: v1.21.40
+  uint32 DynamicContainerSize = 4;
   // NetworkID 是写在物品实例之前的旧版堆叠网络 ID。
   //
   // NetworkID is the legacy stack network ID written before the item instance.
   //
   // Added: v1.16.0
   // Removed: v1.16.220
-  int32 NetworkID = 4;
+  int32 NetworkID = 5;
   // StorageItem 是作为该物品栏存储容器的物品。如果物品栏不是动态容器，
   // 该字段应保持为空。设置时，客户端只使用物品类型，不使用其他堆叠信息。
   //
@@ -67,13 +74,13 @@ message InventorySlot {
   // Added: v1.21.40
   // Changed: v1.26.20, encoded as an optional storage item instead of a plain item instance.
   // Go type: protocol.Optional[protocol.ItemInstance]
-  InventorySlotOptionalItemInstance StorageItem = 5;
+  InventorySlotOptionalItemInstance StorageItem = 6;
   // NewItem 是要放入 Slot 所指槽位的物品。它会覆盖该槽位中当前可能存在的任何物品。
   //
   // NewItem is the item to be put in the slot at Slot. It will overwrite any item that may currently
   // be present in that slot.
   //
   // Added: v1.11.1
-  .mousetunnel.minecraft.protocol.item.ItemInstance NewItem = 6;
+  .mousetunnel.minecraft.protocol.item.ItemInstance NewItem = 7;
 }
 

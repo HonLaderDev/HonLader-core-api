@@ -75,7 +75,7 @@ func (HeartBeatTypeEnum) EnumDescriptor() ([]byte, []int) {
 
 // HeartBeat 是网易心跳 PyRpc 载荷。
 //
-// HeartBeat is a NetEase heartbeat PyRpc payload.
+// HeartBeat is a Netease heartbeat PyRpc payload.
 type HeartBeat struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Type 选择 Name 返回 C2SHeartBeat 还是 S2CHeartBeat。
@@ -137,7 +137,7 @@ func (x *HeartBeat) GetContent() *HeartBeatContent {
 
 // HeartBeatContent 保存网易心跳数据。
 //
-// HeartBeatContent stores the NetEase heartbeat data.
+// HeartBeatContent stores the Netease heartbeat data.
 type HeartBeatContent struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Is64 是服务端请求的 64 位平台标记，客户端会回填实际检测结果。
@@ -161,7 +161,7 @@ type HeartBeatContent struct {
 	Memcheck string `protobuf:"bytes,4,opt,name=Memcheck,proto3" json:"Memcheck,omitempty"`
 	// T 是网易发送的心跳时间戳值。
 	//
-	// T is the heartbeat timestamp value sent by NetEase.
+	// T is the heartbeat timestamp value sent by Netease.
 	T             uint64 `protobuf:"varint,5,opt,name=T,proto3" json:"T,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

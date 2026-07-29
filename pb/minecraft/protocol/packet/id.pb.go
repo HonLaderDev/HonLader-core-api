@@ -48,7 +48,7 @@ const (
 	IDEnum_IDUpdateBlock                IDEnum = 21
 	IDEnum_IDAddPainting                IDEnum = 22
 	IDEnum_IDTickSync                   IDEnum = 23
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDLevelSoundEventV1           IDEnum = 24
 	IDEnum_IDLevelEvent                  IDEnum = 25
 	IDEnum_IDBlockEvent                  IDEnum = 26
@@ -144,7 +144,7 @@ const (
 	IDEnum_IDScriptCustomEvent           IDEnum = 117
 	IDEnum_IDSpawnParticleEffect         IDEnum = 118
 	IDEnum_IDAvailableActorIdentifiers   IDEnum = 119
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDLevelSoundEventV2                 IDEnum = 120
 	IDEnum_IDNetworkChunkPublisherUpdate       IDEnum = 121
 	IDEnum_IDBiomeDefinitionList               IDEnum = 122
@@ -223,63 +223,63 @@ const (
 	IDEnum_IDClientCheatAbility                IDEnum = 197
 	IDEnum_IDCameraPresets                     IDEnum = 198
 	IDEnum_IDUnlockedRecipes                   IDEnum = 199
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDPyRpc IDEnum = 200
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDChangeModel IDEnum = 201
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDStoreBuySucc IDEnum = 202
-	// NetEase 网易。
-	IDEnum_IDNetEaseJson IDEnum = 203
-	// NetEase 网易。
+	// Netease 网易。
+	IDEnum_IDNeteaseJson IDEnum = 203
+	// Netease 网易。
 	IDEnum_IDChangeModelTexture IDEnum = 204
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDChangeModelOffset IDEnum = 205
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDChangeModelBind IDEnum = 206
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDHungerAttr IDEnum = 207
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDSetDimensionLocalTime IDEnum = 208
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDWithdrawFurnaceXp IDEnum = 209
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDSetDimensionLocalWeather IDEnum = 210
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDRequestReplayRecordStatus IDEnum = 211
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDClientInputRecord IDEnum = 212
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDClientAdditionalReplaySaveData IDEnum = 213
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDClientLocalReplayOperations IDEnum = 214
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDCustomV1 IDEnum = 223
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDCombine IDEnum = 224
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDVConnection IDEnum = 225
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDTransport IDEnum = 226
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDCustomV2 IDEnum = 227
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDConfirmSkin IDEnum = 228
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDTransportNoCompress IDEnum = 229
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDModEffect IDEnum = 230
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDModBlockActorChanged IDEnum = 231
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDChangeActorMotion IDEnum = 232
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDAnimateEmoteEntity IDEnum = 233
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDChangeBiome IDEnum = 234
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDUpdateBiome IDEnum = 235
-	// NetEase 网易。
+	// Netease 网易。
 	IDEnum_IDSyncSkin                           IDEnum = 236
 	IDEnum_IDCameraInstruction                  IDEnum = 300
 	IDEnum_IDCompressedBiomeDefinitionList      IDEnum = 301
@@ -328,6 +328,9 @@ const (
 	IDEnum_IDClientBoundAttributeLayerSync      IDEnum = 345
 	IDEnum_IDServerStoreInfo                    IDEnum = 346
 	IDEnum_IDServerPresenceInfo                 IDEnum = 347
+	IDEnum_IDClientboundUpdateSoundData         IDEnum = 348
+	IDEnum_IDSendPartyDestinationCookie         IDEnum = 349
+	IDEnum_IDPartyDestinationCookieResponse     IDEnum = 350
 )
 
 // Enum value maps for IDEnum.
@@ -533,7 +536,7 @@ var (
 		200: "IDPyRpc",
 		201: "IDChangeModel",
 		202: "IDStoreBuySucc",
-		203: "IDNetEaseJson",
+		203: "IDNeteaseJson",
 		204: "IDChangeModelTexture",
 		205: "IDChangeModelOffset",
 		206: "IDChangeModelBind",
@@ -606,6 +609,9 @@ var (
 		345: "IDClientBoundAttributeLayerSync",
 		346: "IDServerStoreInfo",
 		347: "IDServerPresenceInfo",
+		348: "IDClientboundUpdateSoundData",
+		349: "IDSendPartyDestinationCookie",
+		350: "IDPartyDestinationCookieResponse",
 	}
 	IDEnum_value = map[string]int32{
 		"IDENUM_UNSPECIFIED":                   0,
@@ -808,7 +814,7 @@ var (
 		"IDPyRpc":                              200,
 		"IDChangeModel":                        201,
 		"IDStoreBuySucc":                       202,
-		"IDNetEaseJson":                        203,
+		"IDNeteaseJson":                        203,
 		"IDChangeModelTexture":                 204,
 		"IDChangeModelOffset":                  205,
 		"IDChangeModelBind":                    206,
@@ -881,6 +887,9 @@ var (
 		"IDClientBoundAttributeLayerSync":      345,
 		"IDServerStoreInfo":                    346,
 		"IDServerPresenceInfo":                 347,
+		"IDClientboundUpdateSoundData":         348,
+		"IDSendPartyDestinationCookie":         349,
+		"IDPartyDestinationCookieResponse":     350,
 	}
 )
 
@@ -915,7 +924,7 @@ var File_packet_id_proto protoreflect.FileDescriptor
 
 const file_packet_id_proto_rawDesc = "" +
 	"\n" +
-	"\x0fpacket/id.proto\x12(mousetunnel.minecraft.protocol.packet.id*\xb74\n" +
+	"\x0fpacket/id.proto\x12(mousetunnel.minecraft.protocol.packet.id*\xa45\n" +
 	"\x06IDEnum\x12\x16\n" +
 	"\x12IDENUM_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aIDLogin\x10\x01\x12\x10\n" +
@@ -1128,7 +1137,7 @@ const file_packet_id_proto_rawDesc = "" +
 	"\aIDPyRpc\x10\xc8\x01\x12\x12\n" +
 	"\rIDChangeModel\x10\xc9\x01\x12\x13\n" +
 	"\x0eIDStoreBuySucc\x10\xca\x01\x12\x12\n" +
-	"\rIDNetEaseJson\x10\xcb\x01\x12\x19\n" +
+	"\rIDNeteaseJson\x10\xcb\x01\x12\x19\n" +
 	"\x14IDChangeModelTexture\x10\xcc\x01\x12\x18\n" +
 	"\x13IDChangeModelOffset\x10\xcd\x01\x12\x16\n" +
 	"\x11IDChangeModelBind\x10\xce\x01\x12\x11\n" +
@@ -1205,7 +1214,10 @@ const file_packet_id_proto_rawDesc = "" +
 	"\x11IDSyncWorldClocks\x10\xd8\x02\x12$\n" +
 	"\x1fIDClientBoundAttributeLayerSync\x10\xd9\x02\x12\x16\n" +
 	"\x11IDServerStoreInfo\x10\xda\x02\x12\x19\n" +
-	"\x14IDServerPresenceInfo\x10\xdb\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x14IDServerPresenceInfo\x10\xdb\x02\x12!\n" +
+	"\x1cIDClientboundUpdateSoundData\x10\xdc\x02\x12!\n" +
+	"\x1cIDSendPartyDestinationCookie\x10\xdd\x02\x12%\n" +
+	" IDPartyDestinationCookieResponse\x10\xde\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_id_proto_rawDescOnce sync.Once

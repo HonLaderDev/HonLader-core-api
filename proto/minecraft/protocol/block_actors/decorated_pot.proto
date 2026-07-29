@@ -9,7 +9,7 @@ import "nbt_item.proto";
 
 // 饰纹陶罐
 message DecoratedPot {
-  // Should remove when NetEase support this block
+  // Should remove when Netease support this block
   .mousetunnel.minecraft.protocol.block_actors.general_actors.randomizable_block_actor.RandomizableBlockActor RandomizableBlockActor = 1;
   // TAG_List[TAG_Compound] (9[10]) = []
   // Go type: []any

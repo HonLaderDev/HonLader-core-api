@@ -23,9 +23,9 @@ const (
 
 // RequestReplayRecordStatus 是网易回放状态请求数据包。
 //
-// RequestReplayRecordStatus is a NetEase replay status request packet.
+// RequestReplayRecordStatus is a Netease replay status request packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type RequestReplayRecordStatus struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Operation 是请求的回放记录操作。

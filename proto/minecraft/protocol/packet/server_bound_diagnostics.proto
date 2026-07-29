@@ -107,5 +107,8 @@ message ServerBoundDiagnostics {
   // Added: v1.26.20
   // Go type: []protocol.SystemDiagnosticTimingInfo
   repeated .mousetunnel.minecraft.protocol.memory_category.SystemDiagnosticTimingInfo SystemDiagnostics = 12;
+  // WhiskerScopes is a list of whisker profiler scope diagnostic summaries sent by the client.
+  // Go type: []protocol.WhiskerScopeDataSummary
+  repeated .mousetunnel.minecraft.protocol.memory_category.WhiskerScopeDataSummary WhiskerScopes = 13;
 }
 

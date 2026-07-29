@@ -870,6 +870,7 @@ type UseItemTransactionData struct {
 	// prediction found in the constants above.
 	//
 	// Added: v1.21.20
+	// Go type: uint8
 	ClientPrediction uint32 `protobuf:"varint,13,opt,name=ClientPrediction,proto3" json:"ClientPrediction,omitempty"`
 	// ClientCooldownState 是客户端使用物品时的冷却状态，取值为上面的 ClientCooldownState 常量之一。
 	//
@@ -1033,7 +1034,7 @@ type UseItemOnEntityTransactionData struct {
 	// found in the constants above, and specifies the way the player interacted with the entity.
 	//
 	// Added: v1.16
-	ActionType uint32 `protobuf:"varint,2,opt,name=ActionType,proto3" json:"ActionType,omitempty"`
+	ActionType int32 `protobuf:"varint,2,opt,name=ActionType,proto3" json:"ActionType,omitempty"`
 	// HotBarSlot 是玩家点击实体时手持物品所在的快捷栏槽位。应使用它确保快捷栏槽位和手持物品
 	// 与服务端正确同步。
 	//
@@ -1105,7 +1106,7 @@ func (x *UseItemOnEntityTransactionData) GetTargetEntityRuntimeID() uint64 {
 	return 0
 }
 
-func (x *UseItemOnEntityTransactionData) GetActionType() uint32 {
+func (x *UseItemOnEntityTransactionData) GetActionType() int32 {
 	if x != nil {
 		return x.ActionType
 	}
@@ -1159,7 +1160,7 @@ type ReleaseItemTransactionData struct {
 	// it) or releasing a bow (to shoot an arrow) is essentially the same.
 	//
 	// Added: v1.16
-	ActionType uint32 `protobuf:"varint,1,opt,name=ActionType,proto3" json:"ActionType,omitempty"`
+	ActionType int32 `protobuf:"varint,1,opt,name=ActionType,proto3" json:"ActionType,omitempty"`
 	// HotBarSlot 是玩家释放物品时手持物品所在的快捷栏槽位。应使用它确保快捷栏槽位和手持物品
 	// 与服务端正确同步。
 	//
@@ -1217,7 +1218,7 @@ func (*ReleaseItemTransactionData) Descriptor() ([]byte, []int) {
 	return file_inventory_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *ReleaseItemTransactionData) GetActionType() uint32 {
+func (x *ReleaseItemTransactionData) GetActionType() int32 {
 	if x != nil {
 		return x.ActionType
 	}
@@ -1450,7 +1451,7 @@ const file_inventory_proto_rawDesc = "" +
 	"\x1eUseItemOnEntityTransactionData\x124\n" +
 	"\x15TargetEntityRuntimeID\x18\x01 \x01(\x04R\x15TargetEntityRuntimeID\x12\x1e\n" +
 	"\n" +
-	"ActionType\x18\x02 \x01(\rR\n" +
+	"ActionType\x18\x02 \x01(\x05R\n" +
 	"ActionType\x12\x1e\n" +
 	"\n" +
 	"HotBarSlot\x18\x03 \x01(\x05R\n" +
@@ -1460,7 +1461,7 @@ const file_inventory_proto_rawDesc = "" +
 	"\x0fClickedPosition\x18\x06 \x01(\v2*.mousetunnel.minecraft.protocol.mgl32.Vec3R\x0fClickedPosition\"\xfb\x01\n" +
 	"\x1aReleaseItemTransactionData\x12\x1e\n" +
 	"\n" +
-	"ActionType\x18\x01 \x01(\rR\n" +
+	"ActionType\x18\x01 \x01(\x05R\n" +
 	"ActionType\x12\x1e\n" +
 	"\n" +
 	"HotBarSlot\x18\x02 \x01(\x05R\n" +

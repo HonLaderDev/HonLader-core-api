@@ -354,34 +354,34 @@ func (x *PotionRecipe) GetOutputPotionMetadata() int32 {
 	return 0
 }
 
-// NetEaseRecipeModData 表示一个网易额外配方材料 mod 数据值。
+// RecipeModData 表示一个网易额外配方材料 mod 数据值。
 //
-// NetEaseRecipeModData represents one NetEase extra recipe ingredient mod data value.
-type NetEaseRecipeModData struct {
+// RecipeModData represents one Netease extra recipe ingredient mod data value.
+type RecipeModData struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	IngredientIndex uint32                 `protobuf:"varint,1,opt,name=IngredientIndex,proto3" json:"IngredientIndex,omitempty"`
-	NetEaseUnknown1 int32                  `protobuf:"varint,2,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	NetEaseUnknown2 int32                  `protobuf:"varint,3,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
-	NetEaseUnknown3 int32                  `protobuf:"varint,4,opt,name=NetEaseUnknown3,proto3" json:"NetEaseUnknown3,omitempty"`
+	NeteaseUnknown1 int32                  `protobuf:"varint,2,opt,name=NeteaseUnknown1,proto3" json:"NeteaseUnknown1,omitempty"`
+	NeteaseUnknown2 int32                  `protobuf:"varint,3,opt,name=NeteaseUnknown2,proto3" json:"NeteaseUnknown2,omitempty"`
+	NeteaseUnknown3 int32                  `protobuf:"varint,4,opt,name=NeteaseUnknown3,proto3" json:"NeteaseUnknown3,omitempty"`
 	ModDataName     string                 `protobuf:"bytes,5,opt,name=ModDataName,proto3" json:"ModDataName,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
-func (x *NetEaseRecipeModData) Reset() {
-	*x = NetEaseRecipeModData{}
+func (x *RecipeModData) Reset() {
+	*x = RecipeModData{}
 	mi := &file_recipe_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseRecipeModData) String() string {
+func (x *RecipeModData) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseRecipeModData) ProtoMessage() {}
+func (*RecipeModData) ProtoMessage() {}
 
-func (x *NetEaseRecipeModData) ProtoReflect() protoreflect.Message {
+func (x *RecipeModData) ProtoReflect() protoreflect.Message {
 	mi := &file_recipe_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -393,72 +393,72 @@ func (x *NetEaseRecipeModData) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseRecipeModData.ProtoReflect.Descriptor instead.
-func (*NetEaseRecipeModData) Descriptor() ([]byte, []int) {
+// Deprecated: Use RecipeModData.ProtoReflect.Descriptor instead.
+func (*RecipeModData) Descriptor() ([]byte, []int) {
 	return file_recipe_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *NetEaseRecipeModData) GetIngredientIndex() uint32 {
+func (x *RecipeModData) GetIngredientIndex() uint32 {
 	if x != nil {
 		return x.IngredientIndex
 	}
 	return 0
 }
 
-func (x *NetEaseRecipeModData) GetNetEaseUnknown1() int32 {
+func (x *RecipeModData) GetNeteaseUnknown1() int32 {
 	if x != nil {
-		return x.NetEaseUnknown1
+		return x.NeteaseUnknown1
 	}
 	return 0
 }
 
-func (x *NetEaseRecipeModData) GetNetEaseUnknown2() int32 {
+func (x *RecipeModData) GetNeteaseUnknown2() int32 {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.NeteaseUnknown2
 	}
 	return 0
 }
 
-func (x *NetEaseRecipeModData) GetNetEaseUnknown3() int32 {
+func (x *RecipeModData) GetNeteaseUnknown3() int32 {
 	if x != nil {
-		return x.NetEaseUnknown3
+		return x.NeteaseUnknown3
 	}
 	return 0
 }
 
-func (x *NetEaseRecipeModData) GetModDataName() string {
+func (x *RecipeModData) GetModDataName() string {
 	if x != nil {
 		return x.ModDataName
 	}
 	return ""
 }
 
-// NetEaseRecipeModDataEntry 表示 CraftingData 中单个配方的网易额外材料 mod 数据。
+// RecipeModDataEntry 表示 CraftingData 中单个配方的网易额外材料 mod 数据。
 //
-// NetEaseRecipeModDataEntry represents NetEase's extra recipe ingredient mod data for one recipe in CraftingData.
-type NetEaseRecipeModDataEntry struct {
+// RecipeModDataEntry represents Netease's extra recipe ingredient mod data for one recipe in CraftingData.
+type RecipeModDataEntry struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	RecipeIndex uint32                 `protobuf:"varint,1,opt,name=RecipeIndex,proto3" json:"RecipeIndex,omitempty"`
-	// Go type: []NetEaseRecipeModData
-	Entries       []*NetEaseRecipeModData `protobuf:"bytes,2,rep,name=Entries,proto3" json:"Entries,omitempty"`
+	// Go type: []RecipeModData
+	Entries       []*RecipeModData `protobuf:"bytes,2,rep,name=Entries,proto3" json:"Entries,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NetEaseRecipeModDataEntry) Reset() {
-	*x = NetEaseRecipeModDataEntry{}
+func (x *RecipeModDataEntry) Reset() {
+	*x = RecipeModDataEntry{}
 	mi := &file_recipe_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseRecipeModDataEntry) String() string {
+func (x *RecipeModDataEntry) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseRecipeModDataEntry) ProtoMessage() {}
+func (*RecipeModDataEntry) ProtoMessage() {}
 
-func (x *NetEaseRecipeModDataEntry) ProtoReflect() protoreflect.Message {
+func (x *RecipeModDataEntry) ProtoReflect() protoreflect.Message {
 	mi := &file_recipe_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -470,51 +470,51 @@ func (x *NetEaseRecipeModDataEntry) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseRecipeModDataEntry.ProtoReflect.Descriptor instead.
-func (*NetEaseRecipeModDataEntry) Descriptor() ([]byte, []int) {
+// Deprecated: Use RecipeModDataEntry.ProtoReflect.Descriptor instead.
+func (*RecipeModDataEntry) Descriptor() ([]byte, []int) {
 	return file_recipe_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *NetEaseRecipeModDataEntry) GetRecipeIndex() uint32 {
+func (x *RecipeModDataEntry) GetRecipeIndex() uint32 {
 	if x != nil {
 		return x.RecipeIndex
 	}
 	return 0
 }
 
-func (x *NetEaseRecipeModDataEntry) GetEntries() []*NetEaseRecipeModData {
+func (x *RecipeModDataEntry) GetEntries() []*RecipeModData {
 	if x != nil {
 		return x.Entries
 	}
 	return nil
 }
 
-// NetEaseRecipeAuxData 表示一个网易额外配方 aux 数据值。
+// RecipeAuxData 表示一个网易额外配方 aux 数据值。
 //
-// NetEaseRecipeAuxData represents one NetEase extra recipe aux data value.
-type NetEaseRecipeAuxData struct {
+// RecipeAuxData represents one Netease extra recipe aux data value.
+type RecipeAuxData struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	IngredientIndex uint32                 `protobuf:"varint,1,opt,name=IngredientIndex,proto3" json:"IngredientIndex,omitempty"`
-	NetEaseUnknown1 int32                  `protobuf:"varint,2,opt,name=NetEaseUnknown1,proto3" json:"NetEaseUnknown1,omitempty"`
-	NetEaseUnknown2 int32                  `protobuf:"varint,3,opt,name=NetEaseUnknown2,proto3" json:"NetEaseUnknown2,omitempty"`
+	NeteaseUnknown1 int32                  `protobuf:"varint,2,opt,name=NeteaseUnknown1,proto3" json:"NeteaseUnknown1,omitempty"`
+	NeteaseUnknown2 int32                  `protobuf:"varint,3,opt,name=NeteaseUnknown2,proto3" json:"NeteaseUnknown2,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
-func (x *NetEaseRecipeAuxData) Reset() {
-	*x = NetEaseRecipeAuxData{}
+func (x *RecipeAuxData) Reset() {
+	*x = RecipeAuxData{}
 	mi := &file_recipe_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseRecipeAuxData) String() string {
+func (x *RecipeAuxData) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseRecipeAuxData) ProtoMessage() {}
+func (*RecipeAuxData) ProtoMessage() {}
 
-func (x *NetEaseRecipeAuxData) ProtoReflect() protoreflect.Message {
+func (x *RecipeAuxData) ProtoReflect() protoreflect.Message {
 	mi := &file_recipe_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -526,58 +526,58 @@ func (x *NetEaseRecipeAuxData) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseRecipeAuxData.ProtoReflect.Descriptor instead.
-func (*NetEaseRecipeAuxData) Descriptor() ([]byte, []int) {
+// Deprecated: Use RecipeAuxData.ProtoReflect.Descriptor instead.
+func (*RecipeAuxData) Descriptor() ([]byte, []int) {
 	return file_recipe_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *NetEaseRecipeAuxData) GetIngredientIndex() uint32 {
+func (x *RecipeAuxData) GetIngredientIndex() uint32 {
 	if x != nil {
 		return x.IngredientIndex
 	}
 	return 0
 }
 
-func (x *NetEaseRecipeAuxData) GetNetEaseUnknown1() int32 {
+func (x *RecipeAuxData) GetNeteaseUnknown1() int32 {
 	if x != nil {
-		return x.NetEaseUnknown1
+		return x.NeteaseUnknown1
 	}
 	return 0
 }
 
-func (x *NetEaseRecipeAuxData) GetNetEaseUnknown2() int32 {
+func (x *RecipeAuxData) GetNeteaseUnknown2() int32 {
 	if x != nil {
-		return x.NetEaseUnknown2
+		return x.NeteaseUnknown2
 	}
 	return 0
 }
 
-// NetEaseRecipeAuxDataEntry 表示 CraftingData 中单个配方的网易额外 aux 数据。
+// RecipeAuxDataEntry 表示 CraftingData 中单个配方的网易额外 aux 数据。
 //
-// NetEaseRecipeAuxDataEntry represents NetEase's extra recipe aux data for one recipe in CraftingData.
-type NetEaseRecipeAuxDataEntry struct {
+// RecipeAuxDataEntry represents Netease's extra recipe aux data for one recipe in CraftingData.
+type RecipeAuxDataEntry struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	RecipeIndex uint32                 `protobuf:"varint,1,opt,name=RecipeIndex,proto3" json:"RecipeIndex,omitempty"`
-	// Go type: []NetEaseRecipeAuxData
-	Entries       []*NetEaseRecipeAuxData `protobuf:"bytes,2,rep,name=Entries,proto3" json:"Entries,omitempty"`
+	// Go type: []RecipeAuxData
+	Entries       []*RecipeAuxData `protobuf:"bytes,2,rep,name=Entries,proto3" json:"Entries,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NetEaseRecipeAuxDataEntry) Reset() {
-	*x = NetEaseRecipeAuxDataEntry{}
+func (x *RecipeAuxDataEntry) Reset() {
+	*x = RecipeAuxDataEntry{}
 	mi := &file_recipe_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NetEaseRecipeAuxDataEntry) String() string {
+func (x *RecipeAuxDataEntry) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NetEaseRecipeAuxDataEntry) ProtoMessage() {}
+func (*RecipeAuxDataEntry) ProtoMessage() {}
 
-func (x *NetEaseRecipeAuxDataEntry) ProtoReflect() protoreflect.Message {
+func (x *RecipeAuxDataEntry) ProtoReflect() protoreflect.Message {
 	mi := &file_recipe_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -589,19 +589,19 @@ func (x *NetEaseRecipeAuxDataEntry) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NetEaseRecipeAuxDataEntry.ProtoReflect.Descriptor instead.
-func (*NetEaseRecipeAuxDataEntry) Descriptor() ([]byte, []int) {
+// Deprecated: Use RecipeAuxDataEntry.ProtoReflect.Descriptor instead.
+func (*RecipeAuxDataEntry) Descriptor() ([]byte, []int) {
 	return file_recipe_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *NetEaseRecipeAuxDataEntry) GetRecipeIndex() uint32 {
+func (x *RecipeAuxDataEntry) GetRecipeIndex() uint32 {
 	if x != nil {
 		return x.RecipeIndex
 	}
 	return 0
 }
 
-func (x *NetEaseRecipeAuxDataEntry) GetEntries() []*NetEaseRecipeAuxData {
+func (x *RecipeAuxDataEntry) GetEntries() []*RecipeAuxData {
 	if x != nil {
 		return x.Entries
 	}
@@ -1911,23 +1911,23 @@ const file_recipe_proto_rawDesc = "" +
 	"\rReagentItemID\x18\x03 \x01(\x05R\rReagentItemID\x120\n" +
 	"\x13ReagentItemMetadata\x18\x04 \x01(\x05R\x13ReagentItemMetadata\x12&\n" +
 	"\x0eOutputPotionID\x18\x05 \x01(\x05R\x0eOutputPotionID\x122\n" +
-	"\x14OutputPotionMetadata\x18\x06 \x01(\x05R\x14OutputPotionMetadata\"\xe0\x01\n" +
-	"\x14NetEaseRecipeModData\x12(\n" +
+	"\x14OutputPotionMetadata\x18\x06 \x01(\x05R\x14OutputPotionMetadata\"\xd9\x01\n" +
+	"\rRecipeModData\x12(\n" +
 	"\x0fIngredientIndex\x18\x01 \x01(\rR\x0fIngredientIndex\x12(\n" +
-	"\x0fNetEaseUnknown1\x18\x02 \x01(\x05R\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\x03 \x01(\x05R\x0fNetEaseUnknown2\x12(\n" +
-	"\x0fNetEaseUnknown3\x18\x04 \x01(\x05R\x0fNetEaseUnknown3\x12 \n" +
-	"\vModDataName\x18\x05 \x01(\tR\vModDataName\"\x94\x01\n" +
-	"\x19NetEaseRecipeModDataEntry\x12 \n" +
-	"\vRecipeIndex\x18\x01 \x01(\rR\vRecipeIndex\x12U\n" +
-	"\aEntries\x18\x02 \x03(\v2;.mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataR\aEntries\"\x94\x01\n" +
-	"\x14NetEaseRecipeAuxData\x12(\n" +
+	"\x0fNeteaseUnknown1\x18\x02 \x01(\x05R\x0fNeteaseUnknown1\x12(\n" +
+	"\x0fNeteaseUnknown2\x18\x03 \x01(\x05R\x0fNeteaseUnknown2\x12(\n" +
+	"\x0fNeteaseUnknown3\x18\x04 \x01(\x05R\x0fNeteaseUnknown3\x12 \n" +
+	"\vModDataName\x18\x05 \x01(\tR\vModDataName\"\x86\x01\n" +
+	"\x12RecipeModDataEntry\x12 \n" +
+	"\vRecipeIndex\x18\x01 \x01(\rR\vRecipeIndex\x12N\n" +
+	"\aEntries\x18\x02 \x03(\v24.mousetunnel.minecraft.protocol.recipe.RecipeModDataR\aEntries\"\x8d\x01\n" +
+	"\rRecipeAuxData\x12(\n" +
 	"\x0fIngredientIndex\x18\x01 \x01(\rR\x0fIngredientIndex\x12(\n" +
-	"\x0fNetEaseUnknown1\x18\x02 \x01(\x05R\x0fNetEaseUnknown1\x12(\n" +
-	"\x0fNetEaseUnknown2\x18\x03 \x01(\x05R\x0fNetEaseUnknown2\"\x94\x01\n" +
-	"\x19NetEaseRecipeAuxDataEntry\x12 \n" +
-	"\vRecipeIndex\x18\x01 \x01(\rR\vRecipeIndex\x12U\n" +
-	"\aEntries\x18\x02 \x03(\v2;.mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataR\aEntries\"\x9a\x01\n" +
+	"\x0fNeteaseUnknown1\x18\x02 \x01(\x05R\x0fNeteaseUnknown1\x12(\n" +
+	"\x0fNeteaseUnknown2\x18\x03 \x01(\x05R\x0fNeteaseUnknown2\"\x86\x01\n" +
+	"\x12RecipeAuxDataEntry\x12 \n" +
+	"\vRecipeIndex\x18\x01 \x01(\rR\vRecipeIndex\x12N\n" +
+	"\aEntries\x18\x02 \x03(\v24.mousetunnel.minecraft.protocol.recipe.RecipeAuxDataR\aEntries\"\x9a\x01\n" +
 	"\x17RecipeUnlockRequirement\x12\x18\n" +
 	"\aContext\x18\x01 \x01(\rR\aContext\x12e\n" +
 	"\vIngredients\x18\x02 \x03(\v2C.mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCountR\vIngredients\"\xae\x03\n" +
@@ -2041,10 +2041,10 @@ var file_recipe_proto_goTypes = []any{
 	(RecipeEnum)(0),                     // 1: mousetunnel.minecraft.protocol.recipe.RecipeEnum
 	(*PotionContainerChangeRecipe)(nil), // 2: mousetunnel.minecraft.protocol.recipe.PotionContainerChangeRecipe
 	(*PotionRecipe)(nil),                // 3: mousetunnel.minecraft.protocol.recipe.PotionRecipe
-	(*NetEaseRecipeModData)(nil),        // 4: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModData
-	(*NetEaseRecipeModDataEntry)(nil),   // 5: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataEntry
-	(*NetEaseRecipeAuxData)(nil),        // 6: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxData
-	(*NetEaseRecipeAuxDataEntry)(nil),   // 7: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataEntry
+	(*RecipeModData)(nil),               // 4: mousetunnel.minecraft.protocol.recipe.RecipeModData
+	(*RecipeModDataEntry)(nil),          // 5: mousetunnel.minecraft.protocol.recipe.RecipeModDataEntry
+	(*RecipeAuxData)(nil),               // 6: mousetunnel.minecraft.protocol.recipe.RecipeAuxData
+	(*RecipeAuxDataEntry)(nil),          // 7: mousetunnel.minecraft.protocol.recipe.RecipeAuxDataEntry
 	(*RecipeUnlockRequirement)(nil),     // 8: mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement
 	(*ShapelessRecipe)(nil),             // 9: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe
 	(*ShulkerBoxRecipe)(nil),            // 10: mousetunnel.minecraft.protocol.recipe.ShulkerBoxRecipe
@@ -2062,8 +2062,8 @@ var file_recipe_proto_goTypes = []any{
 	(*ItemType)(nil),                    // 22: mousetunnel.minecraft.protocol.item.ItemType
 }
 var file_recipe_proto_depIdxs = []int32{
-	4,  // 0: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModDataEntry.Entries:type_name -> mousetunnel.minecraft.protocol.recipe.NetEaseRecipeModData
-	6,  // 1: mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxDataEntry.Entries:type_name -> mousetunnel.minecraft.protocol.recipe.NetEaseRecipeAuxData
+	4,  // 0: mousetunnel.minecraft.protocol.recipe.RecipeModDataEntry.Entries:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeModData
+	6,  // 1: mousetunnel.minecraft.protocol.recipe.RecipeAuxDataEntry.Entries:type_name -> mousetunnel.minecraft.protocol.recipe.RecipeAuxData
 	20, // 2: mousetunnel.minecraft.protocol.recipe.RecipeUnlockRequirement.Ingredients:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
 	20, // 3: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe.Input:type_name -> mousetunnel.minecraft.protocol.item_descriptor.ItemDescriptorCount
 	21, // 4: mousetunnel.minecraft.protocol.recipe.ShapelessRecipe.Output:type_name -> mousetunnel.minecraft.protocol.item.ItemStack

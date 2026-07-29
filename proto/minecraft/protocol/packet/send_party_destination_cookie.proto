@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package mousetunnel.minecraft.protocol.packet.send_party_destination_cookie;
+option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
+
+import "packet_options.proto";
+
+// SendPartyDestinationCookie 由服务器发送给客户端，携带队伍目标 cookie。
+//
+// SendPartyDestinationCookie is sent by the server to a client with a party destination cookie.
+//
+// Added: v1.26.30
+message SendPartyDestinationCookie {
+  option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDSendPartyDestinationCookie;
+  // Cookie 是不透明的队伍目标 cookie。
+  //
+  // Cookie is the opaque party destination cookie.
+  //
+  // Added: v1.26.30
+  string Cookie = 1;
+  // Intent 是该 cookie 的意图，应为 PartyDestinationCookieIntent 常量之一。
+  //
+  // Intent is the intent of the cookie. It is one of the PartyDestinationCookieIntent constants.
+  //
+  // Added: v1.26.30
+  string Intent = 2;
+  // DestinationName 是该 cookie 指向的目标名称。
+  //
+  // DestinationName is the name of the destination the cookie refers to.
+  //
+  // Added: v1.26.30
+  string DestinationName = 3;
+}
+

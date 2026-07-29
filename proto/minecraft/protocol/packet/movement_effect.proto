@@ -5,6 +5,12 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 
 import "packet_options.proto";
 
+enum MovementEffectTypeEnum {
+  MovementEffectTypeGlideBoost = 0;
+  MovementEffectTypeDolphinBoost = 1;
+  MovementEffectTypeGeyserBoost = 2;
+}
+
 // MovementEffect 由服务器发送给客户端，用于更新特定移动效果，使客户端能够预测自身移动。
 // 例如，滑翔时使用烟花会发送该数据包，告知客户端助推的准确持续时间。
 //

@@ -82,307 +82,28 @@ func (CommandPermissionLevelEnum) EnumDescriptor() ([]byte, []int) {
 type CommandArgEnumType int32
 
 const (
-	CommandArgEnumType_COMMANDARGENUMTYPE_UNSPECIFIED          CommandArgEnumType = 0
-	CommandArgEnumType_CommandArgValid                         CommandArgEnumType = 1048576
-	CommandArgEnumType_CommandArgEnum                          CommandArgEnumType = 2097152
-	CommandArgEnumType_CommandArgSuffixed                      CommandArgEnumType = 16777216
-	CommandArgEnumType_CommandArgSoftEnum                      CommandArgEnumType = 67108864
-	CommandArgEnumType_CommandArgTypeInt                       CommandArgEnumType = 5
-	CommandArgEnumType_CommandArgTypeFloat                     CommandArgEnumType = 6
-	CommandArgEnumType_CommandArgTypeValue                     CommandArgEnumType = 7
-	CommandArgEnumType_CommandArgTypeRValue                    CommandArgEnumType = 8
-	CommandArgEnumType_CommandArgTypeWildcardInt               CommandArgEnumType = 9
-	CommandArgEnumType_CommandArgTypeOperator                  CommandArgEnumType = 10
-	CommandArgEnumType_CommandArgTypeCompareOperator           CommandArgEnumType = 11
-	CommandArgEnumType_CommandArgTypeTarget                    CommandArgEnumType = 12
-	CommandArgEnumType_CommandArgTypeStandaloneTarget          CommandArgEnumType = 13
-	CommandArgEnumType_CommandArgTypeWildcardTarget            CommandArgEnumType = 14
-	CommandArgEnumType_CommandArgTypeNonIDTarget               CommandArgEnumType = 15
-	CommandArgEnumType_CommandArgTypeScoreArg                  CommandArgEnumType = 16
-	CommandArgEnumType_CommandArgTypeScoreArgs                 CommandArgEnumType = 17
-	CommandArgEnumType_CommandArgTypeScoreSelectParam          CommandArgEnumType = 18
-	CommandArgEnumType_CommandArgTypeScoreSelector             CommandArgEnumType = 19
-	CommandArgEnumType_CommandArgTypeTagSelector               CommandArgEnumType = 20
-	CommandArgEnumType_CommandArgTypeFilepath                  CommandArgEnumType = 21
-	CommandArgEnumType_CommandArgTypeFilePathVal               CommandArgEnumType = 22
-	CommandArgEnumType_CommandArgTypeFilePathCont              CommandArgEnumType = 23
-	CommandArgEnumType_CommandArgTypeIntRangeVal               CommandArgEnumType = 24
-	CommandArgEnumType_CommandArgTypeIntRangePostVal           CommandArgEnumType = 25
-	CommandArgEnumType_CommandArgTypeIntRange                  CommandArgEnumType = 26
-	CommandArgEnumType_CommandArgTypeIntegerRange              CommandArgEnumType = 27
-	CommandArgEnumType_CommandArgTypeRationalRangeVal          CommandArgEnumType = 28
-	CommandArgEnumType_CommandArgTypeRationalRangePostVal      CommandArgEnumType = 29
-	CommandArgEnumType_CommandArgTypeRationalRange             CommandArgEnumType = 30
-	CommandArgEnumType_CommandArgTypeRationalRangeFull         CommandArgEnumType = 31
-	CommandArgEnumType_CommandArgTypeSelectionArgs             CommandArgEnumType = 32
-	CommandArgEnumType_CommandArgTypeArgs                      CommandArgEnumType = 33
-	CommandArgEnumType_CommandArgTypeArg                       CommandArgEnumType = 34
-	CommandArgEnumType_CommandArgTypeMArg                      CommandArgEnumType = 35
-	CommandArgEnumType_CommandArgTypeMValue                    CommandArgEnumType = 36
-	CommandArgEnumType_CommandArgTypeName                      CommandArgEnumType = 37
-	CommandArgEnumType_CommandArgTypeType                      CommandArgEnumType = 38
-	CommandArgEnumType_CommandArgTypeFamily                    CommandArgEnumType = 39
-	CommandArgEnumType_CommandArgTypePermission                CommandArgEnumType = 40
-	CommandArgEnumType_CommandArgTypePermissions               CommandArgEnumType = 41
-	CommandArgEnumType_CommandArgTypePermissionSelector        CommandArgEnumType = 42
-	CommandArgEnumType_CommandArgTypePermissionElement         CommandArgEnumType = 43
-	CommandArgEnumType_CommandArgTypePermissionElements        CommandArgEnumType = 44
-	CommandArgEnumType_CommandArgTypeTag                       CommandArgEnumType = 45
-	CommandArgEnumType_CommandArgTypeHasItemElement            CommandArgEnumType = 46
-	CommandArgEnumType_CommandArgTypeHasItemElements           CommandArgEnumType = 47
-	CommandArgEnumType_CommandArgTypeHasItem                   CommandArgEnumType = 48
-	CommandArgEnumType_CommandArgTypeHasItems                  CommandArgEnumType = 49
-	CommandArgEnumType_CommandArgTypeHasItemSelector           CommandArgEnumType = 50
-	CommandArgEnumType_CommandArgTypeEquipmentSlots            CommandArgEnumType = 51
-	CommandArgEnumType_CommandArgTypePropertyValue             CommandArgEnumType = 52
-	CommandArgEnumType_CommandArgTypeHasPropertyParamValue     CommandArgEnumType = 53
-	CommandArgEnumType_CommandArgTypeHasPropertyParamEnumValue CommandArgEnumType = 54
-	CommandArgEnumType_CommandArgTypeHasPropertyArg            CommandArgEnumType = 55
-	CommandArgEnumType_CommandArgTypeHasPropertyArgs           CommandArgEnumType = 56
-	CommandArgEnumType_CommandArgTypeHasPropertyElement        CommandArgEnumType = 57
-	CommandArgEnumType_CommandArgTypeHasPropertyElements       CommandArgEnumType = 58
-	CommandArgEnumType_CommandArgTypeHasPropertySelector       CommandArgEnumType = 59
-	CommandArgEnumType_CommandArgTypeString                    CommandArgEnumType = 60
-	CommandArgEnumType_CommandArgTypeIDContinuation            CommandArgEnumType = 61
-	CommandArgEnumType_CommandArgTypeCoordXInt                 CommandArgEnumType = 62
-	CommandArgEnumType_CommandArgTypeCoordYInt                 CommandArgEnumType = 63
-	CommandArgEnumType_CommandArgTypeCoordZInt                 CommandArgEnumType = 64
-	CommandArgEnumType_CommandArgTypeCoordXFloat               CommandArgEnumType = 65
-	CommandArgEnumType_CommandArgTypeCoordYFloat               CommandArgEnumType = 66
-	CommandArgEnumType_CommandArgTypeCoordZFloat               CommandArgEnumType = 67
-	CommandArgEnumType_CommandArgTypeBlockPosition             CommandArgEnumType = 68
-	CommandArgEnumType_CommandArgTypePosition                  CommandArgEnumType = 69
-	CommandArgEnumType_CommandArgTypeMessageXP                 CommandArgEnumType = 70
-	CommandArgEnumType_CommandArgTypeMessage                   CommandArgEnumType = 71
-	CommandArgEnumType_CommandArgTypeMessageRoot               CommandArgEnumType = 72
-	CommandArgEnumType_CommandArgTypePostSelector              CommandArgEnumType = 73
-	CommandArgEnumType_CommandArgTypeRawText                   CommandArgEnumType = 74
-	CommandArgEnumType_CommandArgTypeTextContinuation          CommandArgEnumType = 75
-	CommandArgEnumType_CommandArgTypeJSONValue                 CommandArgEnumType = 76
-	CommandArgEnumType_CommandArgTypeJSONField                 CommandArgEnumType = 77
-	CommandArgEnumType_CommandArgTypeJSON                      CommandArgEnumType = 78
-	CommandArgEnumType_CommandArgTypeJSONObjectFields          CommandArgEnumType = 79
-	CommandArgEnumType_CommandArgTypeJSONObjectCont            CommandArgEnumType = 80
-	CommandArgEnumType_CommandArgTypeJSONArray                 CommandArgEnumType = 81
-	CommandArgEnumType_CommandArgTypeJSONArrayValues           CommandArgEnumType = 82
-	CommandArgEnumType_CommandArgTypeJSONArrayCont             CommandArgEnumType = 83
-	CommandArgEnumType_CommandArgTypeBlockState                CommandArgEnumType = 84
-	CommandArgEnumType_CommandArgTypeBlockStateKey             CommandArgEnumType = 85
-	CommandArgEnumType_CommandArgTypeBlockStateValue           CommandArgEnumType = 86
-	CommandArgEnumType_CommandArgTypeBlockStateValues          CommandArgEnumType = 87
-	CommandArgEnumType_CommandArgTypeBlockStates               CommandArgEnumType = 88
-	CommandArgEnumType_CommandArgTypeBlockStatesCont           CommandArgEnumType = 89
-	CommandArgEnumType_CommandArgTypeClockTimeMarker           CommandArgEnumType = 90
-	CommandArgEnumType_CommandArgTypeCommand                   CommandArgEnumType = 91
-	CommandArgEnumType_CommandArgTypeSlashCommand              CommandArgEnumType = 92
-	CommandArgEnumType_CommandArgTypeCodeBuilderArg            CommandArgEnumType = 93
-	CommandArgEnumType_CommandArgTypeCodeBuilderArgs           CommandArgEnumType = 94
-	CommandArgEnumType_CommandArgTypeCodeBuilderSelectParam    CommandArgEnumType = 95
-	CommandArgEnumType_CommandArgTypeCodeBuilderSelector       CommandArgEnumType = 96
-	CommandArgEnumType_CommandArgTypeChainedCommand            CommandArgEnumType = 134217728
+	CommandArgEnumType_COMMANDARGENUMTYPE_UNSPECIFIED CommandArgEnumType = 0
+	CommandArgEnumType_CommandArgValid                CommandArgEnumType = 1048576
+	CommandArgEnumType_CommandArgEnum                 CommandArgEnumType = 2097152
+	CommandArgEnumType_CommandArgSuffixed             CommandArgEnumType = 16777216
+	CommandArgEnumType_CommandArgSoftEnum             CommandArgEnumType = 67108864
 )
 
 // Enum value maps for CommandArgEnumType.
 var (
 	CommandArgEnumType_name = map[int32]string{
-		0:         "COMMANDARGENUMTYPE_UNSPECIFIED",
-		1048576:   "CommandArgValid",
-		2097152:   "CommandArgEnum",
-		16777216:  "CommandArgSuffixed",
-		67108864:  "CommandArgSoftEnum",
-		5:         "CommandArgTypeInt",
-		6:         "CommandArgTypeFloat",
-		7:         "CommandArgTypeValue",
-		8:         "CommandArgTypeRValue",
-		9:         "CommandArgTypeWildcardInt",
-		10:        "CommandArgTypeOperator",
-		11:        "CommandArgTypeCompareOperator",
-		12:        "CommandArgTypeTarget",
-		13:        "CommandArgTypeStandaloneTarget",
-		14:        "CommandArgTypeWildcardTarget",
-		15:        "CommandArgTypeNonIDTarget",
-		16:        "CommandArgTypeScoreArg",
-		17:        "CommandArgTypeScoreArgs",
-		18:        "CommandArgTypeScoreSelectParam",
-		19:        "CommandArgTypeScoreSelector",
-		20:        "CommandArgTypeTagSelector",
-		21:        "CommandArgTypeFilepath",
-		22:        "CommandArgTypeFilePathVal",
-		23:        "CommandArgTypeFilePathCont",
-		24:        "CommandArgTypeIntRangeVal",
-		25:        "CommandArgTypeIntRangePostVal",
-		26:        "CommandArgTypeIntRange",
-		27:        "CommandArgTypeIntegerRange",
-		28:        "CommandArgTypeRationalRangeVal",
-		29:        "CommandArgTypeRationalRangePostVal",
-		30:        "CommandArgTypeRationalRange",
-		31:        "CommandArgTypeRationalRangeFull",
-		32:        "CommandArgTypeSelectionArgs",
-		33:        "CommandArgTypeArgs",
-		34:        "CommandArgTypeArg",
-		35:        "CommandArgTypeMArg",
-		36:        "CommandArgTypeMValue",
-		37:        "CommandArgTypeName",
-		38:        "CommandArgTypeType",
-		39:        "CommandArgTypeFamily",
-		40:        "CommandArgTypePermission",
-		41:        "CommandArgTypePermissions",
-		42:        "CommandArgTypePermissionSelector",
-		43:        "CommandArgTypePermissionElement",
-		44:        "CommandArgTypePermissionElements",
-		45:        "CommandArgTypeTag",
-		46:        "CommandArgTypeHasItemElement",
-		47:        "CommandArgTypeHasItemElements",
-		48:        "CommandArgTypeHasItem",
-		49:        "CommandArgTypeHasItems",
-		50:        "CommandArgTypeHasItemSelector",
-		51:        "CommandArgTypeEquipmentSlots",
-		52:        "CommandArgTypePropertyValue",
-		53:        "CommandArgTypeHasPropertyParamValue",
-		54:        "CommandArgTypeHasPropertyParamEnumValue",
-		55:        "CommandArgTypeHasPropertyArg",
-		56:        "CommandArgTypeHasPropertyArgs",
-		57:        "CommandArgTypeHasPropertyElement",
-		58:        "CommandArgTypeHasPropertyElements",
-		59:        "CommandArgTypeHasPropertySelector",
-		60:        "CommandArgTypeString",
-		61:        "CommandArgTypeIDContinuation",
-		62:        "CommandArgTypeCoordXInt",
-		63:        "CommandArgTypeCoordYInt",
-		64:        "CommandArgTypeCoordZInt",
-		65:        "CommandArgTypeCoordXFloat",
-		66:        "CommandArgTypeCoordYFloat",
-		67:        "CommandArgTypeCoordZFloat",
-		68:        "CommandArgTypeBlockPosition",
-		69:        "CommandArgTypePosition",
-		70:        "CommandArgTypeMessageXP",
-		71:        "CommandArgTypeMessage",
-		72:        "CommandArgTypeMessageRoot",
-		73:        "CommandArgTypePostSelector",
-		74:        "CommandArgTypeRawText",
-		75:        "CommandArgTypeTextContinuation",
-		76:        "CommandArgTypeJSONValue",
-		77:        "CommandArgTypeJSONField",
-		78:        "CommandArgTypeJSON",
-		79:        "CommandArgTypeJSONObjectFields",
-		80:        "CommandArgTypeJSONObjectCont",
-		81:        "CommandArgTypeJSONArray",
-		82:        "CommandArgTypeJSONArrayValues",
-		83:        "CommandArgTypeJSONArrayCont",
-		84:        "CommandArgTypeBlockState",
-		85:        "CommandArgTypeBlockStateKey",
-		86:        "CommandArgTypeBlockStateValue",
-		87:        "CommandArgTypeBlockStateValues",
-		88:        "CommandArgTypeBlockStates",
-		89:        "CommandArgTypeBlockStatesCont",
-		90:        "CommandArgTypeClockTimeMarker",
-		91:        "CommandArgTypeCommand",
-		92:        "CommandArgTypeSlashCommand",
-		93:        "CommandArgTypeCodeBuilderArg",
-		94:        "CommandArgTypeCodeBuilderArgs",
-		95:        "CommandArgTypeCodeBuilderSelectParam",
-		96:        "CommandArgTypeCodeBuilderSelector",
-		134217728: "CommandArgTypeChainedCommand",
+		0:        "COMMANDARGENUMTYPE_UNSPECIFIED",
+		1048576:  "CommandArgValid",
+		2097152:  "CommandArgEnum",
+		16777216: "CommandArgSuffixed",
+		67108864: "CommandArgSoftEnum",
 	}
 	CommandArgEnumType_value = map[string]int32{
-		"COMMANDARGENUMTYPE_UNSPECIFIED":          0,
-		"CommandArgValid":                         1048576,
-		"CommandArgEnum":                          2097152,
-		"CommandArgSuffixed":                      16777216,
-		"CommandArgSoftEnum":                      67108864,
-		"CommandArgTypeInt":                       5,
-		"CommandArgTypeFloat":                     6,
-		"CommandArgTypeValue":                     7,
-		"CommandArgTypeRValue":                    8,
-		"CommandArgTypeWildcardInt":               9,
-		"CommandArgTypeOperator":                  10,
-		"CommandArgTypeCompareOperator":           11,
-		"CommandArgTypeTarget":                    12,
-		"CommandArgTypeStandaloneTarget":          13,
-		"CommandArgTypeWildcardTarget":            14,
-		"CommandArgTypeNonIDTarget":               15,
-		"CommandArgTypeScoreArg":                  16,
-		"CommandArgTypeScoreArgs":                 17,
-		"CommandArgTypeScoreSelectParam":          18,
-		"CommandArgTypeScoreSelector":             19,
-		"CommandArgTypeTagSelector":               20,
-		"CommandArgTypeFilepath":                  21,
-		"CommandArgTypeFilePathVal":               22,
-		"CommandArgTypeFilePathCont":              23,
-		"CommandArgTypeIntRangeVal":               24,
-		"CommandArgTypeIntRangePostVal":           25,
-		"CommandArgTypeIntRange":                  26,
-		"CommandArgTypeIntegerRange":              27,
-		"CommandArgTypeRationalRangeVal":          28,
-		"CommandArgTypeRationalRangePostVal":      29,
-		"CommandArgTypeRationalRange":             30,
-		"CommandArgTypeRationalRangeFull":         31,
-		"CommandArgTypeSelectionArgs":             32,
-		"CommandArgTypeArgs":                      33,
-		"CommandArgTypeArg":                       34,
-		"CommandArgTypeMArg":                      35,
-		"CommandArgTypeMValue":                    36,
-		"CommandArgTypeName":                      37,
-		"CommandArgTypeType":                      38,
-		"CommandArgTypeFamily":                    39,
-		"CommandArgTypePermission":                40,
-		"CommandArgTypePermissions":               41,
-		"CommandArgTypePermissionSelector":        42,
-		"CommandArgTypePermissionElement":         43,
-		"CommandArgTypePermissionElements":        44,
-		"CommandArgTypeTag":                       45,
-		"CommandArgTypeHasItemElement":            46,
-		"CommandArgTypeHasItemElements":           47,
-		"CommandArgTypeHasItem":                   48,
-		"CommandArgTypeHasItems":                  49,
-		"CommandArgTypeHasItemSelector":           50,
-		"CommandArgTypeEquipmentSlots":            51,
-		"CommandArgTypePropertyValue":             52,
-		"CommandArgTypeHasPropertyParamValue":     53,
-		"CommandArgTypeHasPropertyParamEnumValue": 54,
-		"CommandArgTypeHasPropertyArg":            55,
-		"CommandArgTypeHasPropertyArgs":           56,
-		"CommandArgTypeHasPropertyElement":        57,
-		"CommandArgTypeHasPropertyElements":       58,
-		"CommandArgTypeHasPropertySelector":       59,
-		"CommandArgTypeString":                    60,
-		"CommandArgTypeIDContinuation":            61,
-		"CommandArgTypeCoordXInt":                 62,
-		"CommandArgTypeCoordYInt":                 63,
-		"CommandArgTypeCoordZInt":                 64,
-		"CommandArgTypeCoordXFloat":               65,
-		"CommandArgTypeCoordYFloat":               66,
-		"CommandArgTypeCoordZFloat":               67,
-		"CommandArgTypeBlockPosition":             68,
-		"CommandArgTypePosition":                  69,
-		"CommandArgTypeMessageXP":                 70,
-		"CommandArgTypeMessage":                   71,
-		"CommandArgTypeMessageRoot":               72,
-		"CommandArgTypePostSelector":              73,
-		"CommandArgTypeRawText":                   74,
-		"CommandArgTypeTextContinuation":          75,
-		"CommandArgTypeJSONValue":                 76,
-		"CommandArgTypeJSONField":                 77,
-		"CommandArgTypeJSON":                      78,
-		"CommandArgTypeJSONObjectFields":          79,
-		"CommandArgTypeJSONObjectCont":            80,
-		"CommandArgTypeJSONArray":                 81,
-		"CommandArgTypeJSONArrayValues":           82,
-		"CommandArgTypeJSONArrayCont":             83,
-		"CommandArgTypeBlockState":                84,
-		"CommandArgTypeBlockStateKey":             85,
-		"CommandArgTypeBlockStateValue":           86,
-		"CommandArgTypeBlockStateValues":          87,
-		"CommandArgTypeBlockStates":               88,
-		"CommandArgTypeBlockStatesCont":           89,
-		"CommandArgTypeClockTimeMarker":           90,
-		"CommandArgTypeCommand":                   91,
-		"CommandArgTypeSlashCommand":              92,
-		"CommandArgTypeCodeBuilderArg":            93,
-		"CommandArgTypeCodeBuilderArgs":           94,
-		"CommandArgTypeCodeBuilderSelectParam":    95,
-		"CommandArgTypeCodeBuilderSelector":       96,
-		"CommandArgTypeChainedCommand":            134217728,
+		"COMMANDARGENUMTYPE_UNSPECIFIED": 0,
+		"CommandArgValid":                1048576,
+		"CommandArgEnum":                 2097152,
+		"CommandArgSuffixed":             16777216,
+		"CommandArgSoftEnum":             67108864,
 	}
 )
 
@@ -411,6 +132,328 @@ func (x CommandArgEnumType) Number() protoreflect.EnumNumber {
 // Deprecated: Use CommandArgEnumType.Descriptor instead.
 func (CommandArgEnumType) EnumDescriptor() ([]byte, []int) {
 	return file_command_proto_rawDescGZIP(), []int{1}
+}
+
+type CommandArgTypeEnum int32
+
+const (
+	CommandArgTypeEnum_COMMANDARGTYPEENUM_UNSPECIFIED          CommandArgTypeEnum = 0
+	CommandArgTypeEnum_CommandArgTypeInt                       CommandArgTypeEnum = 1
+	CommandArgTypeEnum_CommandArgTypeFloat                     CommandArgTypeEnum = 2
+	CommandArgTypeEnum_CommandArgTypeValue                     CommandArgTypeEnum = 3
+	CommandArgTypeEnum_CommandArgTypeRValue                    CommandArgTypeEnum = 4
+	CommandArgTypeEnum_CommandArgTypeWildcardInt               CommandArgTypeEnum = 5
+	CommandArgTypeEnum_CommandArgTypeOperator                  CommandArgTypeEnum = 6
+	CommandArgTypeEnum_CommandArgTypeCompareOperator           CommandArgTypeEnum = 7
+	CommandArgTypeEnum_CommandArgTypeTarget                    CommandArgTypeEnum = 8
+	CommandArgTypeEnum_CommandArgTypeStandaloneTarget          CommandArgTypeEnum = 9
+	CommandArgTypeEnum_CommandArgTypeWildcardTarget            CommandArgTypeEnum = 10
+	CommandArgTypeEnum_CommandArgTypeNonIDTarget               CommandArgTypeEnum = 11
+	CommandArgTypeEnum_CommandArgTypeScoreArg                  CommandArgTypeEnum = 12
+	CommandArgTypeEnum_CommandArgTypeScoreArgs                 CommandArgTypeEnum = 13
+	CommandArgTypeEnum_CommandArgTypeScoreSelectParam          CommandArgTypeEnum = 14
+	CommandArgTypeEnum_CommandArgTypeScoreSelector             CommandArgTypeEnum = 15
+	CommandArgTypeEnum_CommandArgTypeTagSelector               CommandArgTypeEnum = 16
+	CommandArgTypeEnum_CommandArgTypeFilepath                  CommandArgTypeEnum = 17
+	CommandArgTypeEnum_CommandArgTypeFilePathVal               CommandArgTypeEnum = 18
+	CommandArgTypeEnum_CommandArgTypeFilePathCont              CommandArgTypeEnum = 19
+	CommandArgTypeEnum_CommandArgTypeIntRangeVal               CommandArgTypeEnum = 20
+	CommandArgTypeEnum_CommandArgTypeIntRangePostVal           CommandArgTypeEnum = 21
+	CommandArgTypeEnum_CommandArgTypeIntRange                  CommandArgTypeEnum = 22
+	CommandArgTypeEnum_CommandArgTypeIntegerRange              CommandArgTypeEnum = 23
+	CommandArgTypeEnum_CommandArgTypeRationalRangeVal          CommandArgTypeEnum = 24
+	CommandArgTypeEnum_CommandArgTypeRationalRangePostVal      CommandArgTypeEnum = 25
+	CommandArgTypeEnum_CommandArgTypeRationalRange             CommandArgTypeEnum = 26
+	CommandArgTypeEnum_CommandArgTypeRationalRangeFull         CommandArgTypeEnum = 27
+	CommandArgTypeEnum_CommandArgTypeSelectionArgs             CommandArgTypeEnum = 28
+	CommandArgTypeEnum_CommandArgTypeArgs                      CommandArgTypeEnum = 29
+	CommandArgTypeEnum_CommandArgTypeArg                       CommandArgTypeEnum = 30
+	CommandArgTypeEnum_CommandArgTypeMArg                      CommandArgTypeEnum = 31
+	CommandArgTypeEnum_CommandArgTypeMValue                    CommandArgTypeEnum = 32
+	CommandArgTypeEnum_CommandArgTypeName                      CommandArgTypeEnum = 33
+	CommandArgTypeEnum_CommandArgTypeType                      CommandArgTypeEnum = 34
+	CommandArgTypeEnum_CommandArgTypeFamily                    CommandArgTypeEnum = 35
+	CommandArgTypeEnum_CommandArgTypePermission                CommandArgTypeEnum = 36
+	CommandArgTypeEnum_CommandArgTypePermissions               CommandArgTypeEnum = 37
+	CommandArgTypeEnum_CommandArgTypePermissionSelector        CommandArgTypeEnum = 38
+	CommandArgTypeEnum_CommandArgTypePermissionElement         CommandArgTypeEnum = 39
+	CommandArgTypeEnum_CommandArgTypePermissionElements        CommandArgTypeEnum = 40
+	CommandArgTypeEnum_CommandArgTypeTag                       CommandArgTypeEnum = 41
+	CommandArgTypeEnum_CommandArgTypeHasItemElement            CommandArgTypeEnum = 42
+	CommandArgTypeEnum_CommandArgTypeHasItemElements           CommandArgTypeEnum = 43
+	CommandArgTypeEnum_CommandArgTypeHasItem                   CommandArgTypeEnum = 44
+	CommandArgTypeEnum_CommandArgTypeHasItems                  CommandArgTypeEnum = 45
+	CommandArgTypeEnum_CommandArgTypeHasItemSelector           CommandArgTypeEnum = 46
+	CommandArgTypeEnum_CommandArgTypeEquipmentSlots            CommandArgTypeEnum = 47
+	CommandArgTypeEnum_CommandArgTypePropertyValue             CommandArgTypeEnum = 48
+	CommandArgTypeEnum_CommandArgTypeHasPropertyParamValue     CommandArgTypeEnum = 49
+	CommandArgTypeEnum_CommandArgTypeHasPropertyParamEnumValue CommandArgTypeEnum = 50
+	CommandArgTypeEnum_CommandArgTypeHasPropertyArg            CommandArgTypeEnum = 51
+	CommandArgTypeEnum_CommandArgTypeHasPropertyArgs           CommandArgTypeEnum = 52
+	CommandArgTypeEnum_CommandArgTypeHasPropertyElement        CommandArgTypeEnum = 53
+	CommandArgTypeEnum_CommandArgTypeHasPropertyElements       CommandArgTypeEnum = 54
+	CommandArgTypeEnum_CommandArgTypeHasPropertySelector       CommandArgTypeEnum = 55
+	CommandArgTypeEnum_CommandArgTypeString                    CommandArgTypeEnum = 56
+	CommandArgTypeEnum_CommandArgTypeIDContinuation            CommandArgTypeEnum = 57
+	CommandArgTypeEnum_CommandArgTypeCoordXInt                 CommandArgTypeEnum = 58
+	CommandArgTypeEnum_CommandArgTypeCoordYInt                 CommandArgTypeEnum = 59
+	CommandArgTypeEnum_CommandArgTypeCoordZInt                 CommandArgTypeEnum = 60
+	CommandArgTypeEnum_CommandArgTypeCoordXFloat               CommandArgTypeEnum = 61
+	CommandArgTypeEnum_CommandArgTypeCoordYFloat               CommandArgTypeEnum = 62
+	CommandArgTypeEnum_CommandArgTypeCoordZFloat               CommandArgTypeEnum = 63
+	CommandArgTypeEnum_CommandArgTypeBlockPosition             CommandArgTypeEnum = 64
+	CommandArgTypeEnum_CommandArgTypePosition                  CommandArgTypeEnum = 65
+	CommandArgTypeEnum_CommandArgTypeMessageXP                 CommandArgTypeEnum = 66
+	CommandArgTypeEnum_CommandArgTypeMessage                   CommandArgTypeEnum = 67
+	CommandArgTypeEnum_CommandArgTypeMessageRoot               CommandArgTypeEnum = 68
+	CommandArgTypeEnum_CommandArgTypePostSelector              CommandArgTypeEnum = 69
+	CommandArgTypeEnum_CommandArgTypeRawText                   CommandArgTypeEnum = 70
+	CommandArgTypeEnum_CommandArgTypeTextContinuation          CommandArgTypeEnum = 71
+	CommandArgTypeEnum_CommandArgTypeJSONValue                 CommandArgTypeEnum = 72
+	CommandArgTypeEnum_CommandArgTypeJSONField                 CommandArgTypeEnum = 73
+	CommandArgTypeEnum_CommandArgTypeJSON                      CommandArgTypeEnum = 74
+	CommandArgTypeEnum_CommandArgTypeJSONObjectFields          CommandArgTypeEnum = 75
+	CommandArgTypeEnum_CommandArgTypeJSONObjectCont            CommandArgTypeEnum = 76
+	CommandArgTypeEnum_CommandArgTypeJSONArray                 CommandArgTypeEnum = 77
+	CommandArgTypeEnum_CommandArgTypeJSONArrayValues           CommandArgTypeEnum = 78
+	CommandArgTypeEnum_CommandArgTypeJSONArrayCont             CommandArgTypeEnum = 79
+	CommandArgTypeEnum_CommandArgTypeBlockState                CommandArgTypeEnum = 80
+	CommandArgTypeEnum_CommandArgTypeBlockStateKey             CommandArgTypeEnum = 81
+	CommandArgTypeEnum_CommandArgTypeBlockStateValue           CommandArgTypeEnum = 82
+	CommandArgTypeEnum_CommandArgTypeBlockStateValues          CommandArgTypeEnum = 83
+	CommandArgTypeEnum_CommandArgTypeBlockStates               CommandArgTypeEnum = 84
+	CommandArgTypeEnum_CommandArgTypeBlockStatesCont           CommandArgTypeEnum = 85
+	CommandArgTypeEnum_CommandArgTypeClockTimeMarker           CommandArgTypeEnum = 86
+	CommandArgTypeEnum_CommandArgTypeCommand                   CommandArgTypeEnum = 87
+	CommandArgTypeEnum_CommandArgTypeSlashCommand              CommandArgTypeEnum = 88
+	CommandArgTypeEnum_CommandArgTypeCodeBuilderArg            CommandArgTypeEnum = 89
+	CommandArgTypeEnum_CommandArgTypeCodeBuilderArgs           CommandArgTypeEnum = 90
+	CommandArgTypeEnum_CommandArgTypeCodeBuilderSelectParam    CommandArgTypeEnum = 91
+	CommandArgTypeEnum_CommandArgTypeCodeBuilderSelector       CommandArgTypeEnum = 92
+	CommandArgTypeEnum_CommandArgTypeChainedCommand            CommandArgTypeEnum = 134217728
+)
+
+// Enum value maps for CommandArgTypeEnum.
+var (
+	CommandArgTypeEnum_name = map[int32]string{
+		0:         "COMMANDARGTYPEENUM_UNSPECIFIED",
+		1:         "CommandArgTypeInt",
+		2:         "CommandArgTypeFloat",
+		3:         "CommandArgTypeValue",
+		4:         "CommandArgTypeRValue",
+		5:         "CommandArgTypeWildcardInt",
+		6:         "CommandArgTypeOperator",
+		7:         "CommandArgTypeCompareOperator",
+		8:         "CommandArgTypeTarget",
+		9:         "CommandArgTypeStandaloneTarget",
+		10:        "CommandArgTypeWildcardTarget",
+		11:        "CommandArgTypeNonIDTarget",
+		12:        "CommandArgTypeScoreArg",
+		13:        "CommandArgTypeScoreArgs",
+		14:        "CommandArgTypeScoreSelectParam",
+		15:        "CommandArgTypeScoreSelector",
+		16:        "CommandArgTypeTagSelector",
+		17:        "CommandArgTypeFilepath",
+		18:        "CommandArgTypeFilePathVal",
+		19:        "CommandArgTypeFilePathCont",
+		20:        "CommandArgTypeIntRangeVal",
+		21:        "CommandArgTypeIntRangePostVal",
+		22:        "CommandArgTypeIntRange",
+		23:        "CommandArgTypeIntegerRange",
+		24:        "CommandArgTypeRationalRangeVal",
+		25:        "CommandArgTypeRationalRangePostVal",
+		26:        "CommandArgTypeRationalRange",
+		27:        "CommandArgTypeRationalRangeFull",
+		28:        "CommandArgTypeSelectionArgs",
+		29:        "CommandArgTypeArgs",
+		30:        "CommandArgTypeArg",
+		31:        "CommandArgTypeMArg",
+		32:        "CommandArgTypeMValue",
+		33:        "CommandArgTypeName",
+		34:        "CommandArgTypeType",
+		35:        "CommandArgTypeFamily",
+		36:        "CommandArgTypePermission",
+		37:        "CommandArgTypePermissions",
+		38:        "CommandArgTypePermissionSelector",
+		39:        "CommandArgTypePermissionElement",
+		40:        "CommandArgTypePermissionElements",
+		41:        "CommandArgTypeTag",
+		42:        "CommandArgTypeHasItemElement",
+		43:        "CommandArgTypeHasItemElements",
+		44:        "CommandArgTypeHasItem",
+		45:        "CommandArgTypeHasItems",
+		46:        "CommandArgTypeHasItemSelector",
+		47:        "CommandArgTypeEquipmentSlots",
+		48:        "CommandArgTypePropertyValue",
+		49:        "CommandArgTypeHasPropertyParamValue",
+		50:        "CommandArgTypeHasPropertyParamEnumValue",
+		51:        "CommandArgTypeHasPropertyArg",
+		52:        "CommandArgTypeHasPropertyArgs",
+		53:        "CommandArgTypeHasPropertyElement",
+		54:        "CommandArgTypeHasPropertyElements",
+		55:        "CommandArgTypeHasPropertySelector",
+		56:        "CommandArgTypeString",
+		57:        "CommandArgTypeIDContinuation",
+		58:        "CommandArgTypeCoordXInt",
+		59:        "CommandArgTypeCoordYInt",
+		60:        "CommandArgTypeCoordZInt",
+		61:        "CommandArgTypeCoordXFloat",
+		62:        "CommandArgTypeCoordYFloat",
+		63:        "CommandArgTypeCoordZFloat",
+		64:        "CommandArgTypeBlockPosition",
+		65:        "CommandArgTypePosition",
+		66:        "CommandArgTypeMessageXP",
+		67:        "CommandArgTypeMessage",
+		68:        "CommandArgTypeMessageRoot",
+		69:        "CommandArgTypePostSelector",
+		70:        "CommandArgTypeRawText",
+		71:        "CommandArgTypeTextContinuation",
+		72:        "CommandArgTypeJSONValue",
+		73:        "CommandArgTypeJSONField",
+		74:        "CommandArgTypeJSON",
+		75:        "CommandArgTypeJSONObjectFields",
+		76:        "CommandArgTypeJSONObjectCont",
+		77:        "CommandArgTypeJSONArray",
+		78:        "CommandArgTypeJSONArrayValues",
+		79:        "CommandArgTypeJSONArrayCont",
+		80:        "CommandArgTypeBlockState",
+		81:        "CommandArgTypeBlockStateKey",
+		82:        "CommandArgTypeBlockStateValue",
+		83:        "CommandArgTypeBlockStateValues",
+		84:        "CommandArgTypeBlockStates",
+		85:        "CommandArgTypeBlockStatesCont",
+		86:        "CommandArgTypeClockTimeMarker",
+		87:        "CommandArgTypeCommand",
+		88:        "CommandArgTypeSlashCommand",
+		89:        "CommandArgTypeCodeBuilderArg",
+		90:        "CommandArgTypeCodeBuilderArgs",
+		91:        "CommandArgTypeCodeBuilderSelectParam",
+		92:        "CommandArgTypeCodeBuilderSelector",
+		134217728: "CommandArgTypeChainedCommand",
+	}
+	CommandArgTypeEnum_value = map[string]int32{
+		"COMMANDARGTYPEENUM_UNSPECIFIED":          0,
+		"CommandArgTypeInt":                       1,
+		"CommandArgTypeFloat":                     2,
+		"CommandArgTypeValue":                     3,
+		"CommandArgTypeRValue":                    4,
+		"CommandArgTypeWildcardInt":               5,
+		"CommandArgTypeOperator":                  6,
+		"CommandArgTypeCompareOperator":           7,
+		"CommandArgTypeTarget":                    8,
+		"CommandArgTypeStandaloneTarget":          9,
+		"CommandArgTypeWildcardTarget":            10,
+		"CommandArgTypeNonIDTarget":               11,
+		"CommandArgTypeScoreArg":                  12,
+		"CommandArgTypeScoreArgs":                 13,
+		"CommandArgTypeScoreSelectParam":          14,
+		"CommandArgTypeScoreSelector":             15,
+		"CommandArgTypeTagSelector":               16,
+		"CommandArgTypeFilepath":                  17,
+		"CommandArgTypeFilePathVal":               18,
+		"CommandArgTypeFilePathCont":              19,
+		"CommandArgTypeIntRangeVal":               20,
+		"CommandArgTypeIntRangePostVal":           21,
+		"CommandArgTypeIntRange":                  22,
+		"CommandArgTypeIntegerRange":              23,
+		"CommandArgTypeRationalRangeVal":          24,
+		"CommandArgTypeRationalRangePostVal":      25,
+		"CommandArgTypeRationalRange":             26,
+		"CommandArgTypeRationalRangeFull":         27,
+		"CommandArgTypeSelectionArgs":             28,
+		"CommandArgTypeArgs":                      29,
+		"CommandArgTypeArg":                       30,
+		"CommandArgTypeMArg":                      31,
+		"CommandArgTypeMValue":                    32,
+		"CommandArgTypeName":                      33,
+		"CommandArgTypeType":                      34,
+		"CommandArgTypeFamily":                    35,
+		"CommandArgTypePermission":                36,
+		"CommandArgTypePermissions":               37,
+		"CommandArgTypePermissionSelector":        38,
+		"CommandArgTypePermissionElement":         39,
+		"CommandArgTypePermissionElements":        40,
+		"CommandArgTypeTag":                       41,
+		"CommandArgTypeHasItemElement":            42,
+		"CommandArgTypeHasItemElements":           43,
+		"CommandArgTypeHasItem":                   44,
+		"CommandArgTypeHasItems":                  45,
+		"CommandArgTypeHasItemSelector":           46,
+		"CommandArgTypeEquipmentSlots":            47,
+		"CommandArgTypePropertyValue":             48,
+		"CommandArgTypeHasPropertyParamValue":     49,
+		"CommandArgTypeHasPropertyParamEnumValue": 50,
+		"CommandArgTypeHasPropertyArg":            51,
+		"CommandArgTypeHasPropertyArgs":           52,
+		"CommandArgTypeHasPropertyElement":        53,
+		"CommandArgTypeHasPropertyElements":       54,
+		"CommandArgTypeHasPropertySelector":       55,
+		"CommandArgTypeString":                    56,
+		"CommandArgTypeIDContinuation":            57,
+		"CommandArgTypeCoordXInt":                 58,
+		"CommandArgTypeCoordYInt":                 59,
+		"CommandArgTypeCoordZInt":                 60,
+		"CommandArgTypeCoordXFloat":               61,
+		"CommandArgTypeCoordYFloat":               62,
+		"CommandArgTypeCoordZFloat":               63,
+		"CommandArgTypeBlockPosition":             64,
+		"CommandArgTypePosition":                  65,
+		"CommandArgTypeMessageXP":                 66,
+		"CommandArgTypeMessage":                   67,
+		"CommandArgTypeMessageRoot":               68,
+		"CommandArgTypePostSelector":              69,
+		"CommandArgTypeRawText":                   70,
+		"CommandArgTypeTextContinuation":          71,
+		"CommandArgTypeJSONValue":                 72,
+		"CommandArgTypeJSONField":                 73,
+		"CommandArgTypeJSON":                      74,
+		"CommandArgTypeJSONObjectFields":          75,
+		"CommandArgTypeJSONObjectCont":            76,
+		"CommandArgTypeJSONArray":                 77,
+		"CommandArgTypeJSONArrayValues":           78,
+		"CommandArgTypeJSONArrayCont":             79,
+		"CommandArgTypeBlockState":                80,
+		"CommandArgTypeBlockStateKey":             81,
+		"CommandArgTypeBlockStateValue":           82,
+		"CommandArgTypeBlockStateValues":          83,
+		"CommandArgTypeBlockStates":               84,
+		"CommandArgTypeBlockStatesCont":           85,
+		"CommandArgTypeClockTimeMarker":           86,
+		"CommandArgTypeCommand":                   87,
+		"CommandArgTypeSlashCommand":              88,
+		"CommandArgTypeCodeBuilderArg":            89,
+		"CommandArgTypeCodeBuilderArgs":           90,
+		"CommandArgTypeCodeBuilderSelectParam":    91,
+		"CommandArgTypeCodeBuilderSelector":       92,
+		"CommandArgTypeChainedCommand":            134217728,
+	}
+)
+
+func (x CommandArgTypeEnum) Enum() *CommandArgTypeEnum {
+	p := new(CommandArgTypeEnum)
+	*p = x
+	return p
+}
+
+func (x CommandArgTypeEnum) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CommandArgTypeEnum) Descriptor() protoreflect.EnumDescriptor {
+	return file_command_proto_enumTypes[2].Descriptor()
+}
+
+func (CommandArgTypeEnum) Type() protoreflect.EnumType {
+	return &file_command_proto_enumTypes[2]
+}
+
+func (x CommandArgTypeEnum) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CommandArgTypeEnum.Descriptor instead.
+func (CommandArgTypeEnum) EnumDescriptor() ([]byte, []int) {
+	return file_command_proto_rawDescGZIP(), []int{2}
 }
 
 type ParamOptionEnum int32
@@ -459,11 +502,11 @@ func (x ParamOptionEnum) String() string {
 }
 
 func (ParamOptionEnum) Descriptor() protoreflect.EnumDescriptor {
-	return file_command_proto_enumTypes[2].Descriptor()
+	return file_command_proto_enumTypes[3].Descriptor()
 }
 
 func (ParamOptionEnum) Type() protoreflect.EnumType {
-	return &file_command_proto_enumTypes[2]
+	return &file_command_proto_enumTypes[3]
 }
 
 func (x ParamOptionEnum) Number() protoreflect.EnumNumber {
@@ -472,7 +515,7 @@ func (x ParamOptionEnum) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ParamOptionEnum.Descriptor instead.
 func (ParamOptionEnum) EnumDescriptor() ([]byte, []int) {
-	return file_command_proto_rawDescGZIP(), []int{2}
+	return file_command_proto_rawDescGZIP(), []int{3}
 }
 
 type CommandEnumConstraintEnum int32
@@ -508,11 +551,11 @@ func (x CommandEnumConstraintEnum) String() string {
 }
 
 func (CommandEnumConstraintEnum) Descriptor() protoreflect.EnumDescriptor {
-	return file_command_proto_enumTypes[3].Descriptor()
+	return file_command_proto_enumTypes[4].Descriptor()
 }
 
 func (CommandEnumConstraintEnum) Type() protoreflect.EnumType {
-	return &file_command_proto_enumTypes[3]
+	return &file_command_proto_enumTypes[4]
 }
 
 func (x CommandEnumConstraintEnum) Number() protoreflect.EnumNumber {
@@ -521,7 +564,7 @@ func (x CommandEnumConstraintEnum) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CommandEnumConstraintEnum.Descriptor instead.
 func (CommandEnumConstraintEnum) EnumDescriptor() ([]byte, []int) {
-	return file_command_proto_rawDescGZIP(), []int{3}
+	return file_command_proto_rawDescGZIP(), []int{4}
 }
 
 type CommandOriginEnum int32
@@ -596,11 +639,11 @@ func (x CommandOriginEnum) String() string {
 }
 
 func (CommandOriginEnum) Descriptor() protoreflect.EnumDescriptor {
-	return file_command_proto_enumTypes[4].Descriptor()
+	return file_command_proto_enumTypes[5].Descriptor()
 }
 
 func (CommandOriginEnum) Type() protoreflect.EnumType {
-	return &file_command_proto_enumTypes[4]
+	return &file_command_proto_enumTypes[5]
 }
 
 func (x CommandOriginEnum) Number() protoreflect.EnumNumber {
@@ -609,7 +652,7 @@ func (x CommandOriginEnum) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CommandOriginEnum.Descriptor instead.
 func (CommandOriginEnum) EnumDescriptor() ([]byte, []int) {
-	return file_command_proto_rawDescGZIP(), []int{4}
+	return file_command_proto_rawDescGZIP(), []int{5}
 }
 
 // Command 保存客户端侧向玩家显示命令所需的数据。命令会使用这些数据出现在 /help 中，
@@ -1756,106 +1799,108 @@ const file_command_proto_rawDesc = "" +
 	"\x1bCommandPermissionLevelAdmin\x10\x02\x12\x1e\n" +
 	"\x1aCommandPermissionLevelHost\x10\x03\x12\x1f\n" +
 	"\x1bCommandPermissionLevelOwner\x10\x04\x12\"\n" +
-	"\x1eCommandPermissionLevelInternal\x10\x05*\xa3\x18\n" +
+	"\x1eCommandPermissionLevelInternal\x10\x05*\x9c\x01\n" +
 	"\x12CommandArgEnumType\x12\"\n" +
 	"\x1eCOMMANDARGENUMTYPE_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x0fCommandArgValid\x10\x80\x80@\x12\x15\n" +
 	"\x0eCommandArgEnum\x10\x80\x80\x80\x01\x12\x19\n" +
 	"\x12CommandArgSuffixed\x10\x80\x80\x80\b\x12\x19\n" +
-	"\x12CommandArgSoftEnum\x10\x80\x80\x80 \x12\x15\n" +
-	"\x11CommandArgTypeInt\x10\x05\x12\x17\n" +
-	"\x13CommandArgTypeFloat\x10\x06\x12\x17\n" +
-	"\x13CommandArgTypeValue\x10\a\x12\x18\n" +
-	"\x14CommandArgTypeRValue\x10\b\x12\x1d\n" +
-	"\x19CommandArgTypeWildcardInt\x10\t\x12\x1a\n" +
-	"\x16CommandArgTypeOperator\x10\n" +
-	"\x12!\n" +
-	"\x1dCommandArgTypeCompareOperator\x10\v\x12\x18\n" +
-	"\x14CommandArgTypeTarget\x10\f\x12\"\n" +
-	"\x1eCommandArgTypeStandaloneTarget\x10\r\x12 \n" +
-	"\x1cCommandArgTypeWildcardTarget\x10\x0e\x12\x1d\n" +
-	"\x19CommandArgTypeNonIDTarget\x10\x0f\x12\x1a\n" +
-	"\x16CommandArgTypeScoreArg\x10\x10\x12\x1b\n" +
-	"\x17CommandArgTypeScoreArgs\x10\x11\x12\"\n" +
-	"\x1eCommandArgTypeScoreSelectParam\x10\x12\x12\x1f\n" +
-	"\x1bCommandArgTypeScoreSelector\x10\x13\x12\x1d\n" +
-	"\x19CommandArgTypeTagSelector\x10\x14\x12\x1a\n" +
-	"\x16CommandArgTypeFilepath\x10\x15\x12\x1d\n" +
-	"\x19CommandArgTypeFilePathVal\x10\x16\x12\x1e\n" +
-	"\x1aCommandArgTypeFilePathCont\x10\x17\x12\x1d\n" +
-	"\x19CommandArgTypeIntRangeVal\x10\x18\x12!\n" +
-	"\x1dCommandArgTypeIntRangePostVal\x10\x19\x12\x1a\n" +
-	"\x16CommandArgTypeIntRange\x10\x1a\x12\x1e\n" +
-	"\x1aCommandArgTypeIntegerRange\x10\x1b\x12\"\n" +
-	"\x1eCommandArgTypeRationalRangeVal\x10\x1c\x12&\n" +
-	"\"CommandArgTypeRationalRangePostVal\x10\x1d\x12\x1f\n" +
-	"\x1bCommandArgTypeRationalRange\x10\x1e\x12#\n" +
-	"\x1fCommandArgTypeRationalRangeFull\x10\x1f\x12\x1f\n" +
-	"\x1bCommandArgTypeSelectionArgs\x10 \x12\x16\n" +
-	"\x12CommandArgTypeArgs\x10!\x12\x15\n" +
-	"\x11CommandArgTypeArg\x10\"\x12\x16\n" +
-	"\x12CommandArgTypeMArg\x10#\x12\x18\n" +
-	"\x14CommandArgTypeMValue\x10$\x12\x16\n" +
-	"\x12CommandArgTypeName\x10%\x12\x16\n" +
-	"\x12CommandArgTypeType\x10&\x12\x18\n" +
-	"\x14CommandArgTypeFamily\x10'\x12\x1c\n" +
-	"\x18CommandArgTypePermission\x10(\x12\x1d\n" +
-	"\x19CommandArgTypePermissions\x10)\x12$\n" +
-	" CommandArgTypePermissionSelector\x10*\x12#\n" +
-	"\x1fCommandArgTypePermissionElement\x10+\x12$\n" +
-	" CommandArgTypePermissionElements\x10,\x12\x15\n" +
-	"\x11CommandArgTypeTag\x10-\x12 \n" +
-	"\x1cCommandArgTypeHasItemElement\x10.\x12!\n" +
-	"\x1dCommandArgTypeHasItemElements\x10/\x12\x19\n" +
-	"\x15CommandArgTypeHasItem\x100\x12\x1a\n" +
-	"\x16CommandArgTypeHasItems\x101\x12!\n" +
-	"\x1dCommandArgTypeHasItemSelector\x102\x12 \n" +
-	"\x1cCommandArgTypeEquipmentSlots\x103\x12\x1f\n" +
-	"\x1bCommandArgTypePropertyValue\x104\x12'\n" +
-	"#CommandArgTypeHasPropertyParamValue\x105\x12+\n" +
-	"'CommandArgTypeHasPropertyParamEnumValue\x106\x12 \n" +
-	"\x1cCommandArgTypeHasPropertyArg\x107\x12!\n" +
-	"\x1dCommandArgTypeHasPropertyArgs\x108\x12$\n" +
-	" CommandArgTypeHasPropertyElement\x109\x12%\n" +
-	"!CommandArgTypeHasPropertyElements\x10:\x12%\n" +
-	"!CommandArgTypeHasPropertySelector\x10;\x12\x18\n" +
-	"\x14CommandArgTypeString\x10<\x12 \n" +
-	"\x1cCommandArgTypeIDContinuation\x10=\x12\x1b\n" +
-	"\x17CommandArgTypeCoordXInt\x10>\x12\x1b\n" +
-	"\x17CommandArgTypeCoordYInt\x10?\x12\x1b\n" +
-	"\x17CommandArgTypeCoordZInt\x10@\x12\x1d\n" +
-	"\x19CommandArgTypeCoordXFloat\x10A\x12\x1d\n" +
-	"\x19CommandArgTypeCoordYFloat\x10B\x12\x1d\n" +
-	"\x19CommandArgTypeCoordZFloat\x10C\x12\x1f\n" +
-	"\x1bCommandArgTypeBlockPosition\x10D\x12\x1a\n" +
-	"\x16CommandArgTypePosition\x10E\x12\x1b\n" +
-	"\x17CommandArgTypeMessageXP\x10F\x12\x19\n" +
-	"\x15CommandArgTypeMessage\x10G\x12\x1d\n" +
-	"\x19CommandArgTypeMessageRoot\x10H\x12\x1e\n" +
-	"\x1aCommandArgTypePostSelector\x10I\x12\x19\n" +
-	"\x15CommandArgTypeRawText\x10J\x12\"\n" +
-	"\x1eCommandArgTypeTextContinuation\x10K\x12\x1b\n" +
-	"\x17CommandArgTypeJSONValue\x10L\x12\x1b\n" +
-	"\x17CommandArgTypeJSONField\x10M\x12\x16\n" +
-	"\x12CommandArgTypeJSON\x10N\x12\"\n" +
-	"\x1eCommandArgTypeJSONObjectFields\x10O\x12 \n" +
-	"\x1cCommandArgTypeJSONObjectCont\x10P\x12\x1b\n" +
-	"\x17CommandArgTypeJSONArray\x10Q\x12!\n" +
-	"\x1dCommandArgTypeJSONArrayValues\x10R\x12\x1f\n" +
-	"\x1bCommandArgTypeJSONArrayCont\x10S\x12\x1c\n" +
-	"\x18CommandArgTypeBlockState\x10T\x12\x1f\n" +
-	"\x1bCommandArgTypeBlockStateKey\x10U\x12!\n" +
-	"\x1dCommandArgTypeBlockStateValue\x10V\x12\"\n" +
-	"\x1eCommandArgTypeBlockStateValues\x10W\x12\x1d\n" +
-	"\x19CommandArgTypeBlockStates\x10X\x12!\n" +
-	"\x1dCommandArgTypeBlockStatesCont\x10Y\x12!\n" +
-	"\x1dCommandArgTypeClockTimeMarker\x10Z\x12\x19\n" +
-	"\x15CommandArgTypeCommand\x10[\x12\x1e\n" +
-	"\x1aCommandArgTypeSlashCommand\x10\\\x12 \n" +
-	"\x1cCommandArgTypeCodeBuilderArg\x10]\x12!\n" +
-	"\x1dCommandArgTypeCodeBuilderArgs\x10^\x12(\n" +
-	"$CommandArgTypeCodeBuilderSelectParam\x10_\x12%\n" +
-	"!CommandArgTypeCodeBuilderSelector\x10`\x12#\n" +
+	"\x12CommandArgSoftEnum\x10\x80\x80\x80 *\xbf\x17\n" +
+	"\x12CommandArgTypeEnum\x12\"\n" +
+	"\x1eCOMMANDARGTYPEENUM_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11CommandArgTypeInt\x10\x01\x12\x17\n" +
+	"\x13CommandArgTypeFloat\x10\x02\x12\x17\n" +
+	"\x13CommandArgTypeValue\x10\x03\x12\x18\n" +
+	"\x14CommandArgTypeRValue\x10\x04\x12\x1d\n" +
+	"\x19CommandArgTypeWildcardInt\x10\x05\x12\x1a\n" +
+	"\x16CommandArgTypeOperator\x10\x06\x12!\n" +
+	"\x1dCommandArgTypeCompareOperator\x10\a\x12\x18\n" +
+	"\x14CommandArgTypeTarget\x10\b\x12\"\n" +
+	"\x1eCommandArgTypeStandaloneTarget\x10\t\x12 \n" +
+	"\x1cCommandArgTypeWildcardTarget\x10\n" +
+	"\x12\x1d\n" +
+	"\x19CommandArgTypeNonIDTarget\x10\v\x12\x1a\n" +
+	"\x16CommandArgTypeScoreArg\x10\f\x12\x1b\n" +
+	"\x17CommandArgTypeScoreArgs\x10\r\x12\"\n" +
+	"\x1eCommandArgTypeScoreSelectParam\x10\x0e\x12\x1f\n" +
+	"\x1bCommandArgTypeScoreSelector\x10\x0f\x12\x1d\n" +
+	"\x19CommandArgTypeTagSelector\x10\x10\x12\x1a\n" +
+	"\x16CommandArgTypeFilepath\x10\x11\x12\x1d\n" +
+	"\x19CommandArgTypeFilePathVal\x10\x12\x12\x1e\n" +
+	"\x1aCommandArgTypeFilePathCont\x10\x13\x12\x1d\n" +
+	"\x19CommandArgTypeIntRangeVal\x10\x14\x12!\n" +
+	"\x1dCommandArgTypeIntRangePostVal\x10\x15\x12\x1a\n" +
+	"\x16CommandArgTypeIntRange\x10\x16\x12\x1e\n" +
+	"\x1aCommandArgTypeIntegerRange\x10\x17\x12\"\n" +
+	"\x1eCommandArgTypeRationalRangeVal\x10\x18\x12&\n" +
+	"\"CommandArgTypeRationalRangePostVal\x10\x19\x12\x1f\n" +
+	"\x1bCommandArgTypeRationalRange\x10\x1a\x12#\n" +
+	"\x1fCommandArgTypeRationalRangeFull\x10\x1b\x12\x1f\n" +
+	"\x1bCommandArgTypeSelectionArgs\x10\x1c\x12\x16\n" +
+	"\x12CommandArgTypeArgs\x10\x1d\x12\x15\n" +
+	"\x11CommandArgTypeArg\x10\x1e\x12\x16\n" +
+	"\x12CommandArgTypeMArg\x10\x1f\x12\x18\n" +
+	"\x14CommandArgTypeMValue\x10 \x12\x16\n" +
+	"\x12CommandArgTypeName\x10!\x12\x16\n" +
+	"\x12CommandArgTypeType\x10\"\x12\x18\n" +
+	"\x14CommandArgTypeFamily\x10#\x12\x1c\n" +
+	"\x18CommandArgTypePermission\x10$\x12\x1d\n" +
+	"\x19CommandArgTypePermissions\x10%\x12$\n" +
+	" CommandArgTypePermissionSelector\x10&\x12#\n" +
+	"\x1fCommandArgTypePermissionElement\x10'\x12$\n" +
+	" CommandArgTypePermissionElements\x10(\x12\x15\n" +
+	"\x11CommandArgTypeTag\x10)\x12 \n" +
+	"\x1cCommandArgTypeHasItemElement\x10*\x12!\n" +
+	"\x1dCommandArgTypeHasItemElements\x10+\x12\x19\n" +
+	"\x15CommandArgTypeHasItem\x10,\x12\x1a\n" +
+	"\x16CommandArgTypeHasItems\x10-\x12!\n" +
+	"\x1dCommandArgTypeHasItemSelector\x10.\x12 \n" +
+	"\x1cCommandArgTypeEquipmentSlots\x10/\x12\x1f\n" +
+	"\x1bCommandArgTypePropertyValue\x100\x12'\n" +
+	"#CommandArgTypeHasPropertyParamValue\x101\x12+\n" +
+	"'CommandArgTypeHasPropertyParamEnumValue\x102\x12 \n" +
+	"\x1cCommandArgTypeHasPropertyArg\x103\x12!\n" +
+	"\x1dCommandArgTypeHasPropertyArgs\x104\x12$\n" +
+	" CommandArgTypeHasPropertyElement\x105\x12%\n" +
+	"!CommandArgTypeHasPropertyElements\x106\x12%\n" +
+	"!CommandArgTypeHasPropertySelector\x107\x12\x18\n" +
+	"\x14CommandArgTypeString\x108\x12 \n" +
+	"\x1cCommandArgTypeIDContinuation\x109\x12\x1b\n" +
+	"\x17CommandArgTypeCoordXInt\x10:\x12\x1b\n" +
+	"\x17CommandArgTypeCoordYInt\x10;\x12\x1b\n" +
+	"\x17CommandArgTypeCoordZInt\x10<\x12\x1d\n" +
+	"\x19CommandArgTypeCoordXFloat\x10=\x12\x1d\n" +
+	"\x19CommandArgTypeCoordYFloat\x10>\x12\x1d\n" +
+	"\x19CommandArgTypeCoordZFloat\x10?\x12\x1f\n" +
+	"\x1bCommandArgTypeBlockPosition\x10@\x12\x1a\n" +
+	"\x16CommandArgTypePosition\x10A\x12\x1b\n" +
+	"\x17CommandArgTypeMessageXP\x10B\x12\x19\n" +
+	"\x15CommandArgTypeMessage\x10C\x12\x1d\n" +
+	"\x19CommandArgTypeMessageRoot\x10D\x12\x1e\n" +
+	"\x1aCommandArgTypePostSelector\x10E\x12\x19\n" +
+	"\x15CommandArgTypeRawText\x10F\x12\"\n" +
+	"\x1eCommandArgTypeTextContinuation\x10G\x12\x1b\n" +
+	"\x17CommandArgTypeJSONValue\x10H\x12\x1b\n" +
+	"\x17CommandArgTypeJSONField\x10I\x12\x16\n" +
+	"\x12CommandArgTypeJSON\x10J\x12\"\n" +
+	"\x1eCommandArgTypeJSONObjectFields\x10K\x12 \n" +
+	"\x1cCommandArgTypeJSONObjectCont\x10L\x12\x1b\n" +
+	"\x17CommandArgTypeJSONArray\x10M\x12!\n" +
+	"\x1dCommandArgTypeJSONArrayValues\x10N\x12\x1f\n" +
+	"\x1bCommandArgTypeJSONArrayCont\x10O\x12\x1c\n" +
+	"\x18CommandArgTypeBlockState\x10P\x12\x1f\n" +
+	"\x1bCommandArgTypeBlockStateKey\x10Q\x12!\n" +
+	"\x1dCommandArgTypeBlockStateValue\x10R\x12\"\n" +
+	"\x1eCommandArgTypeBlockStateValues\x10S\x12\x1d\n" +
+	"\x19CommandArgTypeBlockStates\x10T\x12!\n" +
+	"\x1dCommandArgTypeBlockStatesCont\x10U\x12!\n" +
+	"\x1dCommandArgTypeClockTimeMarker\x10V\x12\x19\n" +
+	"\x15CommandArgTypeCommand\x10W\x12\x1e\n" +
+	"\x1aCommandArgTypeSlashCommand\x10X\x12 \n" +
+	"\x1cCommandArgTypeCodeBuilderArg\x10Y\x12!\n" +
+	"\x1dCommandArgTypeCodeBuilderArgs\x10Z\x12(\n" +
+	"$CommandArgTypeCodeBuilderSelectParam\x10[\x12%\n" +
+	"!CommandArgTypeCodeBuilderSelector\x10\\\x12#\n" +
 	"\x1cCommandArgTypeChainedCommand\x10\x80\x80\x80@*\x96\x01\n" +
 	"\x0fParamOptionEnum\x12\x1f\n" +
 	"\x1bPARAMOPTIONENUM_UNSPECIFIED\x10\x00\x12\x1b\n" +
@@ -1897,32 +1942,33 @@ func file_command_proto_rawDescGZIP() []byte {
 	return file_command_proto_rawDescData
 }
 
-var file_command_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_command_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
 var file_command_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_command_proto_goTypes = []any{
 	(CommandPermissionLevelEnum)(0), // 0: mousetunnel.minecraft.protocol.command.CommandPermissionLevelEnum
 	(CommandArgEnumType)(0),         // 1: mousetunnel.minecraft.protocol.command.CommandArgEnumType
-	(ParamOptionEnum)(0),            // 2: mousetunnel.minecraft.protocol.command.ParamOptionEnum
-	(CommandEnumConstraintEnum)(0),  // 3: mousetunnel.minecraft.protocol.command.CommandEnumConstraintEnum
-	(CommandOriginEnum)(0),          // 4: mousetunnel.minecraft.protocol.command.CommandOriginEnum
-	(*Command)(nil),                 // 5: mousetunnel.minecraft.protocol.command.Command
-	(*CommandContext)(nil),          // 6: mousetunnel.minecraft.protocol.command.CommandContext
-	(*CommandOverload)(nil),         // 7: mousetunnel.minecraft.protocol.command.CommandOverload
-	(*CommandOverloadContext)(nil),  // 8: mousetunnel.minecraft.protocol.command.CommandOverloadContext
-	(*CommandParameter)(nil),        // 9: mousetunnel.minecraft.protocol.command.CommandParameter
-	(*CommandEnum)(nil),             // 10: mousetunnel.minecraft.protocol.command.CommandEnum
-	(*CommandEnumContext)(nil),      // 11: mousetunnel.minecraft.protocol.command.CommandEnumContext
-	(*ChainedSubcommand)(nil),       // 12: mousetunnel.minecraft.protocol.command.ChainedSubcommand
-	(*ChainedSubcommandValue)(nil),  // 13: mousetunnel.minecraft.protocol.command.ChainedSubcommandValue
-	(*DynamicEnum)(nil),             // 14: mousetunnel.minecraft.protocol.command.DynamicEnum
-	(*CommandEnumConstraint)(nil),   // 15: mousetunnel.minecraft.protocol.command.CommandEnumConstraint
-	(*CommandOrigin)(nil),           // 16: mousetunnel.minecraft.protocol.command.CommandOrigin
-	(*CommandOutputMessage)(nil),    // 17: mousetunnel.minecraft.protocol.command.CommandOutputMessage
+	(CommandArgTypeEnum)(0),         // 2: mousetunnel.minecraft.protocol.command.CommandArgTypeEnum
+	(ParamOptionEnum)(0),            // 3: mousetunnel.minecraft.protocol.command.ParamOptionEnum
+	(CommandEnumConstraintEnum)(0),  // 4: mousetunnel.minecraft.protocol.command.CommandEnumConstraintEnum
+	(CommandOriginEnum)(0),          // 5: mousetunnel.minecraft.protocol.command.CommandOriginEnum
+	(*Command)(nil),                 // 6: mousetunnel.minecraft.protocol.command.Command
+	(*CommandContext)(nil),          // 7: mousetunnel.minecraft.protocol.command.CommandContext
+	(*CommandOverload)(nil),         // 8: mousetunnel.minecraft.protocol.command.CommandOverload
+	(*CommandOverloadContext)(nil),  // 9: mousetunnel.minecraft.protocol.command.CommandOverloadContext
+	(*CommandParameter)(nil),        // 10: mousetunnel.minecraft.protocol.command.CommandParameter
+	(*CommandEnum)(nil),             // 11: mousetunnel.minecraft.protocol.command.CommandEnum
+	(*CommandEnumContext)(nil),      // 12: mousetunnel.minecraft.protocol.command.CommandEnumContext
+	(*ChainedSubcommand)(nil),       // 13: mousetunnel.minecraft.protocol.command.ChainedSubcommand
+	(*ChainedSubcommandValue)(nil),  // 14: mousetunnel.minecraft.protocol.command.ChainedSubcommandValue
+	(*DynamicEnum)(nil),             // 15: mousetunnel.minecraft.protocol.command.DynamicEnum
+	(*CommandEnumConstraint)(nil),   // 16: mousetunnel.minecraft.protocol.command.CommandEnumConstraint
+	(*CommandOrigin)(nil),           // 17: mousetunnel.minecraft.protocol.command.CommandOrigin
+	(*CommandOutputMessage)(nil),    // 18: mousetunnel.minecraft.protocol.command.CommandOutputMessage
 }
 var file_command_proto_depIdxs = []int32{
-	7,  // 0: mousetunnel.minecraft.protocol.command.Command.Overloads:type_name -> mousetunnel.minecraft.protocol.command.CommandOverload
-	9,  // 1: mousetunnel.minecraft.protocol.command.CommandOverload.Parameters:type_name -> mousetunnel.minecraft.protocol.command.CommandParameter
-	13, // 2: mousetunnel.minecraft.protocol.command.ChainedSubcommand.Values:type_name -> mousetunnel.minecraft.protocol.command.ChainedSubcommandValue
+	8,  // 0: mousetunnel.minecraft.protocol.command.Command.Overloads:type_name -> mousetunnel.minecraft.protocol.command.CommandOverload
+	10, // 1: mousetunnel.minecraft.protocol.command.CommandOverload.Parameters:type_name -> mousetunnel.minecraft.protocol.command.CommandParameter
+	14, // 2: mousetunnel.minecraft.protocol.command.ChainedSubcommand.Values:type_name -> mousetunnel.minecraft.protocol.command.ChainedSubcommandValue
 	3,  // [3:3] is the sub-list for method output_type
 	3,  // [3:3] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name
@@ -1940,7 +1986,7 @@ func file_command_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_command_proto_rawDesc), len(file_command_proto_rawDesc)),
-			NumEnums:      5,
+			NumEnums:      6,
 			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,

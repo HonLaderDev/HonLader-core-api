@@ -618,15 +618,15 @@ type BiomeDefinition struct {
 	Rain bool `protobuf:"varint,13,opt,name=Rain,proto3" json:"Rain,omitempty"`
 	// Dimension 是网易生物群系定义携带的维度 ID。
 	//
-	// Dimension is the dimension ID carried by NetEase biome definitions.
+	// Dimension is the dimension ID carried by Netease biome definitions.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	Dimension int32 `protobuf:"varint,14,opt,name=Dimension,proto3" json:"Dimension,omitempty"`
 	// Vanilla 是网易生物群系定义关联的原版生物群系名称。
 	//
-	// Vanilla is the vanilla biome name associated with a NetEase biome definition.
+	// Vanilla is the vanilla biome name associated with a Netease biome definition.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	Vanilla string `protobuf:"bytes,15,opt,name=Vanilla,proto3" json:"Vanilla,omitempty"`
 	// Tags 是字符串列表中标签索引的列表，用于在生成等场景中对生物群系分组。
 	//
@@ -2172,24 +2172,15 @@ type BiomeNoiseGradientSurface struct {
 	// NonReplaceableBlocks is a list of block runtime IDs that may not be replaced.
 	// Go type: []uint32
 	NonReplaceableBlocks []uint32 `protobuf:"varint,1,rep,packed,name=NonReplaceableBlocks,proto3" json:"NonReplaceableBlocks,omitempty"`
-	// GradientBlocks 是渐变使用的方块运行时 ID 列表。
+	// GradientBlocks 是渐变使用的噪声方块说明符列表。
 	//
-	// GradientBlocks is a list of block runtime IDs used by the gradient.
-	// Go type: []uint32
-	GradientBlocks []uint32 `protobuf:"varint,2,rep,packed,name=GradientBlocks,proto3" json:"GradientBlocks,omitempty"`
-	// NoiseSeedString 是渐变噪声使用的种子字符串。
+	// GradientBlocks is a list of noise block specifiers used by the gradient.
+	// Go type: []NoiseBlockSpecifier
+	GradientBlocks []*NoiseBlockSpecifier `protobuf:"bytes,2,rep,name=GradientBlocks,proto3" json:"GradientBlocks,omitempty"`
+	// Noise 是渐变使用的噪声描述符。
 	//
-	// NoiseSeedString is the seed string used by the gradient noise.
-	NoiseSeedString string `protobuf:"bytes,3,opt,name=NoiseSeedString,proto3" json:"NoiseSeedString,omitempty"`
-	// FirstOctave 是渐变噪声使用的第一个 octave。
-	//
-	// FirstOctave is the first octave used by the gradient noise.
-	FirstOctave int32 `protobuf:"varint,4,opt,name=FirstOctave,proto3" json:"FirstOctave,omitempty"`
-	// Amplitudes 是渐变噪声使用的振幅值列表。
-	//
-	// Amplitudes is a list of amplitude values used by the gradient noise.
-	// Go type: []float32
-	Amplitudes    []float32 `protobuf:"fixed32,5,rep,packed,name=Amplitudes,proto3" json:"Amplitudes,omitempty"`
+	// Noise is the noise descriptor used by the gradient.
+	Noise         *NoiseDescriptor `protobuf:"bytes,3,opt,name=Noise,proto3" json:"Noise,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2231,28 +2222,211 @@ func (x *BiomeNoiseGradientSurface) GetNonReplaceableBlocks() []uint32 {
 	return nil
 }
 
-func (x *BiomeNoiseGradientSurface) GetGradientBlocks() []uint32 {
+func (x *BiomeNoiseGradientSurface) GetGradientBlocks() []*NoiseBlockSpecifier {
 	if x != nil {
 		return x.GradientBlocks
 	}
 	return nil
 }
 
-func (x *BiomeNoiseGradientSurface) GetNoiseSeedString() string {
+func (x *BiomeNoiseGradientSurface) GetNoise() *NoiseDescriptor {
 	if x != nil {
-		return x.NoiseSeedString
+		return x.Noise
+	}
+	return nil
+}
+
+// FloatRange is an inclusive minimum/maximum pair of float32 values.
+type FloatRange struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Min is the minimum value of the range.
+	// Go type: float32
+	Min float32 `protobuf:"fixed32,1,opt,name=Min,proto3" json:"Min,omitempty"`
+	// Max is the maximum value of the range.
+	// Go type: float32
+	Max           float32 `protobuf:"fixed32,2,opt,name=Max,proto3" json:"Max,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FloatRange) Reset() {
+	*x = FloatRange{}
+	mi := &file_biome_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FloatRange) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FloatRange) ProtoMessage() {}
+
+func (x *FloatRange) ProtoReflect() protoreflect.Message {
+	mi := &file_biome_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FloatRange.ProtoReflect.Descriptor instead.
+func (*FloatRange) Descriptor() ([]byte, []int) {
+	return file_biome_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *FloatRange) GetMin() float32 {
+	if x != nil {
+		return x.Min
+	}
+	return 0
+}
+
+func (x *FloatRange) GetMax() float32 {
+	if x != nil {
+		return x.Max
+	}
+	return 0
+}
+
+// NoiseBlockSpecifier specifies a block placed by the gradient noise based on a threshold and
+// range.
+type NoiseBlockSpecifier struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Noise is the noise name.
+	Noise string `protobuf:"bytes,1,opt,name=Noise,proto3" json:"Noise,omitempty"`
+	// Threshold is the noise threshold above which the block is placed.
+	// Go type: float32
+	Threshold float32 `protobuf:"fixed32,2,opt,name=Threshold,proto3" json:"Threshold,omitempty"`
+	// Range is the noise range within which the block is placed.
+	Range *FloatRange `protobuf:"bytes,3,opt,name=Range,proto3" json:"Range,omitempty"`
+	// Block is the block runtime ID placed by this specifier.
+	Block         uint32 `protobuf:"varint,4,opt,name=Block,proto3" json:"Block,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NoiseBlockSpecifier) Reset() {
+	*x = NoiseBlockSpecifier{}
+	mi := &file_biome_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NoiseBlockSpecifier) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NoiseBlockSpecifier) ProtoMessage() {}
+
+func (x *NoiseBlockSpecifier) ProtoReflect() protoreflect.Message {
+	mi := &file_biome_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NoiseBlockSpecifier.ProtoReflect.Descriptor instead.
+func (*NoiseBlockSpecifier) Descriptor() ([]byte, []int) {
+	return file_biome_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *NoiseBlockSpecifier) GetNoise() string {
+	if x != nil {
+		return x.Noise
 	}
 	return ""
 }
 
-func (x *BiomeNoiseGradientSurface) GetFirstOctave() int32 {
+func (x *NoiseBlockSpecifier) GetThreshold() float32 {
+	if x != nil {
+		return x.Threshold
+	}
+	return 0
+}
+
+func (x *NoiseBlockSpecifier) GetRange() *FloatRange {
+	if x != nil {
+		return x.Range
+	}
+	return nil
+}
+
+func (x *NoiseBlockSpecifier) GetBlock() uint32 {
+	if x != nil {
+		return x.Block
+	}
+	return 0
+}
+
+// NoiseDescriptor describes the gradient noise used by a BiomeNoiseGradientSurface.
+type NoiseDescriptor struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Name is the string used to initialise the noise.
+	Name string `protobuf:"bytes,1,opt,name=Name,proto3" json:"Name,omitempty"`
+	// FirstOctave is the first octave used by the noise.
+	FirstOctave int32 `protobuf:"varint,2,opt,name=FirstOctave,proto3" json:"FirstOctave,omitempty"`
+	// Amplitudes is a list of amplitude values used by the noise. It must contain between 1 and 100 entries.
+	// Go type: []float32
+	Amplitudes    []float32 `protobuf:"fixed32,3,rep,packed,name=Amplitudes,proto3" json:"Amplitudes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NoiseDescriptor) Reset() {
+	*x = NoiseDescriptor{}
+	mi := &file_biome_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NoiseDescriptor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NoiseDescriptor) ProtoMessage() {}
+
+func (x *NoiseDescriptor) ProtoReflect() protoreflect.Message {
+	mi := &file_biome_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NoiseDescriptor.ProtoReflect.Descriptor instead.
+func (*NoiseDescriptor) Descriptor() ([]byte, []int) {
+	return file_biome_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *NoiseDescriptor) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *NoiseDescriptor) GetFirstOctave() int32 {
 	if x != nil {
 		return x.FirstOctave
 	}
 	return 0
 }
 
-func (x *BiomeNoiseGradientSurface) GetAmplitudes() []float32 {
+func (x *NoiseDescriptor) GetAmplitudes() []float32 {
 	if x != nil {
 		return x.Amplitudes
 	}
@@ -2296,7 +2470,7 @@ type BiomeMesaSurface struct {
 
 func (x *BiomeMesaSurface) Reset() {
 	*x = BiomeMesaSurface{}
-	mi := &file_biome_proto_msgTypes[11]
+	mi := &file_biome_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2308,7 +2482,7 @@ func (x *BiomeMesaSurface) String() string {
 func (*BiomeMesaSurface) ProtoMessage() {}
 
 func (x *BiomeMesaSurface) ProtoReflect() protoreflect.Message {
-	mi := &file_biome_proto_msgTypes[11]
+	mi := &file_biome_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2321,7 +2495,7 @@ func (x *BiomeMesaSurface) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiomeMesaSurface.ProtoReflect.Descriptor instead.
 func (*BiomeMesaSurface) Descriptor() ([]byte, []int) {
-	return file_biome_proto_rawDescGZIP(), []int{11}
+	return file_biome_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *BiomeMesaSurface) GetClayMaterial() uint32 {
@@ -2400,7 +2574,7 @@ type BiomeCappedSurface struct {
 
 func (x *BiomeCappedSurface) Reset() {
 	*x = BiomeCappedSurface{}
-	mi := &file_biome_proto_msgTypes[12]
+	mi := &file_biome_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2412,7 +2586,7 @@ func (x *BiomeCappedSurface) String() string {
 func (*BiomeCappedSurface) ProtoMessage() {}
 
 func (x *BiomeCappedSurface) ProtoReflect() protoreflect.Message {
-	mi := &file_biome_proto_msgTypes[12]
+	mi := &file_biome_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2425,7 +2599,7 @@ func (x *BiomeCappedSurface) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiomeCappedSurface.ProtoReflect.Descriptor instead.
 func (*BiomeCappedSurface) Descriptor() ([]byte, []int) {
-	return file_biome_proto_rawDescGZIP(), []int{12}
+	return file_biome_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *BiomeCappedSurface) GetFloorBlocks() []int32 {
@@ -2525,7 +2699,7 @@ type BiomeOverworldRules struct {
 
 func (x *BiomeOverworldRules) Reset() {
 	*x = BiomeOverworldRules{}
-	mi := &file_biome_proto_msgTypes[13]
+	mi := &file_biome_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2537,7 +2711,7 @@ func (x *BiomeOverworldRules) String() string {
 func (*BiomeOverworldRules) ProtoMessage() {}
 
 func (x *BiomeOverworldRules) ProtoReflect() protoreflect.Message {
-	mi := &file_biome_proto_msgTypes[13]
+	mi := &file_biome_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2550,7 +2724,7 @@ func (x *BiomeOverworldRules) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiomeOverworldRules.ProtoReflect.Descriptor instead.
 func (*BiomeOverworldRules) Descriptor() ([]byte, []int) {
-	return file_biome_proto_rawDescGZIP(), []int{13}
+	return file_biome_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *BiomeOverworldRules) GetHillsTransformations() []*BiomeWeight {
@@ -2651,7 +2825,7 @@ type BiomeMultiNoiseRules struct {
 
 func (x *BiomeMultiNoiseRules) Reset() {
 	*x = BiomeMultiNoiseRules{}
-	mi := &file_biome_proto_msgTypes[14]
+	mi := &file_biome_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2663,7 +2837,7 @@ func (x *BiomeMultiNoiseRules) String() string {
 func (*BiomeMultiNoiseRules) ProtoMessage() {}
 
 func (x *BiomeMultiNoiseRules) ProtoReflect() protoreflect.Message {
-	mi := &file_biome_proto_msgTypes[14]
+	mi := &file_biome_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2676,7 +2850,7 @@ func (x *BiomeMultiNoiseRules) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiomeMultiNoiseRules.ProtoReflect.Descriptor instead.
 func (*BiomeMultiNoiseRules) Descriptor() ([]byte, []int) {
-	return file_biome_proto_rawDescGZIP(), []int{14}
+	return file_biome_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *BiomeMultiNoiseRules) GetTemperature() float32 {
@@ -2748,7 +2922,7 @@ type BiomeConditionalTransformation struct {
 
 func (x *BiomeConditionalTransformation) Reset() {
 	*x = BiomeConditionalTransformation{}
-	mi := &file_biome_proto_msgTypes[15]
+	mi := &file_biome_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2760,7 +2934,7 @@ func (x *BiomeConditionalTransformation) String() string {
 func (*BiomeConditionalTransformation) ProtoMessage() {}
 
 func (x *BiomeConditionalTransformation) ProtoReflect() protoreflect.Message {
-	mi := &file_biome_proto_msgTypes[15]
+	mi := &file_biome_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2773,7 +2947,7 @@ func (x *BiomeConditionalTransformation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiomeConditionalTransformation.ProtoReflect.Descriptor instead.
 func (*BiomeConditionalTransformation) Descriptor() ([]byte, []int) {
-	return file_biome_proto_rawDescGZIP(), []int{15}
+	return file_biome_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *BiomeConditionalTransformation) GetWeightedBiomes() []*BiomeWeight {
@@ -2823,7 +2997,7 @@ type BiomeWeight struct {
 
 func (x *BiomeWeight) Reset() {
 	*x = BiomeWeight{}
-	mi := &file_biome_proto_msgTypes[16]
+	mi := &file_biome_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2835,7 +3009,7 @@ func (x *BiomeWeight) String() string {
 func (*BiomeWeight) ProtoMessage() {}
 
 func (x *BiomeWeight) ProtoReflect() protoreflect.Message {
-	mi := &file_biome_proto_msgTypes[16]
+	mi := &file_biome_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2848,7 +3022,7 @@ func (x *BiomeWeight) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiomeWeight.ProtoReflect.Descriptor instead.
 func (*BiomeWeight) Descriptor() ([]byte, []int) {
-	return file_biome_proto_rawDescGZIP(), []int{16}
+	return file_biome_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *BiomeWeight) GetBiome() int32 {
@@ -2890,7 +3064,7 @@ type BiomeTemperatureWeight struct {
 
 func (x *BiomeTemperatureWeight) Reset() {
 	*x = BiomeTemperatureWeight{}
-	mi := &file_biome_proto_msgTypes[17]
+	mi := &file_biome_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2902,7 +3076,7 @@ func (x *BiomeTemperatureWeight) String() string {
 func (*BiomeTemperatureWeight) ProtoMessage() {}
 
 func (x *BiomeTemperatureWeight) ProtoReflect() protoreflect.Message {
-	mi := &file_biome_proto_msgTypes[17]
+	mi := &file_biome_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2915,7 +3089,7 @@ func (x *BiomeTemperatureWeight) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiomeTemperatureWeight.ProtoReflect.Descriptor instead.
 func (*BiomeTemperatureWeight) Descriptor() ([]byte, []int) {
-	return file_biome_proto_rawDescGZIP(), []int{17}
+	return file_biome_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *BiomeTemperatureWeight) GetTemperature() int32 {
@@ -2986,7 +3160,7 @@ type BiomeReplacementData struct {
 
 func (x *BiomeReplacementData) Reset() {
 	*x = BiomeReplacementData{}
-	mi := &file_biome_proto_msgTypes[18]
+	mi := &file_biome_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2998,7 +3172,7 @@ func (x *BiomeReplacementData) String() string {
 func (*BiomeReplacementData) ProtoMessage() {}
 
 func (x *BiomeReplacementData) ProtoReflect() protoreflect.Message {
-	mi := &file_biome_proto_msgTypes[18]
+	mi := &file_biome_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3011,7 +3185,7 @@ func (x *BiomeReplacementData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BiomeReplacementData.ProtoReflect.Descriptor instead.
 func (*BiomeReplacementData) Descriptor() ([]byte, []int) {
-	return file_biome_proto_rawDescGZIP(), []int{18}
+	return file_biome_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *BiomeReplacementData) GetBiome() int32 {
@@ -3180,14 +3354,25 @@ const file_biome_proto_rawDesc = "" +
 	"\rHasEndSurface\x18\x05 \x01(\bR\rHasEndSurface\x12J\n" +
 	"\vMesaSurface\x18\x06 \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\vMesaSurface\x12N\n" +
 	"\rCappedSurface\x18\a \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\rCappedSurface\x12\\\n" +
-	"\x14NoiseGradientSurface\x18\b \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x14NoiseGradientSurface\"\xe3\x01\n" +
+	"\x14NoiseGradientSurface\x18\b \x01(\v2(.mousetunnel.minecraft.protocol.OptionalR\x14NoiseGradientSurface\"\xff\x01\n" +
 	"\x19BiomeNoiseGradientSurface\x122\n" +
-	"\x14NonReplaceableBlocks\x18\x01 \x03(\rR\x14NonReplaceableBlocks\x12&\n" +
-	"\x0eGradientBlocks\x18\x02 \x03(\rR\x0eGradientBlocks\x12(\n" +
-	"\x0fNoiseSeedString\x18\x03 \x01(\tR\x0fNoiseSeedString\x12 \n" +
-	"\vFirstOctave\x18\x04 \x01(\x05R\vFirstOctave\x12\x1e\n" +
+	"\x14NonReplaceableBlocks\x18\x01 \x03(\rR\x14NonReplaceableBlocks\x12a\n" +
+	"\x0eGradientBlocks\x18\x02 \x03(\v29.mousetunnel.minecraft.protocol.biome.NoiseBlockSpecifierR\x0eGradientBlocks\x12K\n" +
+	"\x05Noise\x18\x03 \x01(\v25.mousetunnel.minecraft.protocol.biome.NoiseDescriptorR\x05Noise\"0\n" +
 	"\n" +
-	"Amplitudes\x18\x05 \x03(\x02R\n" +
+	"FloatRange\x12\x10\n" +
+	"\x03Min\x18\x01 \x01(\x02R\x03Min\x12\x10\n" +
+	"\x03Max\x18\x02 \x01(\x02R\x03Max\"\xa7\x01\n" +
+	"\x13NoiseBlockSpecifier\x12\x14\n" +
+	"\x05Noise\x18\x01 \x01(\tR\x05Noise\x12\x1c\n" +
+	"\tThreshold\x18\x02 \x01(\x02R\tThreshold\x12F\n" +
+	"\x05Range\x18\x03 \x01(\v20.mousetunnel.minecraft.protocol.biome.FloatRangeR\x05Range\x12\x14\n" +
+	"\x05Block\x18\x04 \x01(\rR\x05Block\"g\n" +
+	"\x0fNoiseDescriptor\x12\x12\n" +
+	"\x04Name\x18\x01 \x01(\tR\x04Name\x12 \n" +
+	"\vFirstOctave\x18\x02 \x01(\x05R\vFirstOctave\x12\x1e\n" +
+	"\n" +
+	"Amplitudes\x18\x03 \x03(\x02R\n" +
 	"Amplitudes\"\xa4\x01\n" +
 	"\x10BiomeMesaSurface\x12\"\n" +
 	"\fClayMaterial\x18\x01 \x01(\rR\fClayMaterial\x12*\n" +
@@ -3376,7 +3561,7 @@ func file_biome_proto_rawDescGZIP() []byte {
 }
 
 var file_biome_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_biome_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_biome_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_biome_proto_goTypes = []any{
 	(BiomeExpressionEnum)(0),                // 0: mousetunnel.minecraft.protocol.biome.BiomeExpressionEnum
 	(BiomeCoordinateEvaluationOrderEnum)(0), // 1: mousetunnel.minecraft.protocol.biome.BiomeCoordinateEvaluationOrderEnum
@@ -3392,56 +3577,62 @@ var file_biome_proto_goTypes = []any{
 	(*BiomeSurfaceMaterial)(nil),            // 11: mousetunnel.minecraft.protocol.biome.BiomeSurfaceMaterial
 	(*BiomeSurfaceBuilder)(nil),             // 12: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder
 	(*BiomeNoiseGradientSurface)(nil),       // 13: mousetunnel.minecraft.protocol.biome.BiomeNoiseGradientSurface
-	(*BiomeMesaSurface)(nil),                // 14: mousetunnel.minecraft.protocol.biome.BiomeMesaSurface
-	(*BiomeCappedSurface)(nil),              // 15: mousetunnel.minecraft.protocol.biome.BiomeCappedSurface
-	(*BiomeOverworldRules)(nil),             // 16: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules
-	(*BiomeMultiNoiseRules)(nil),            // 17: mousetunnel.minecraft.protocol.biome.BiomeMultiNoiseRules
-	(*BiomeConditionalTransformation)(nil),  // 18: mousetunnel.minecraft.protocol.biome.BiomeConditionalTransformation
-	(*BiomeWeight)(nil),                     // 19: mousetunnel.minecraft.protocol.biome.BiomeWeight
-	(*BiomeTemperatureWeight)(nil),          // 20: mousetunnel.minecraft.protocol.biome.BiomeTemperatureWeight
-	(*BiomeReplacementData)(nil),            // 21: mousetunnel.minecraft.protocol.biome.BiomeReplacementData
-	(*Optional)(nil),                        // 22: mousetunnel.minecraft.protocol.Optional
+	(*FloatRange)(nil),                      // 14: mousetunnel.minecraft.protocol.biome.FloatRange
+	(*NoiseBlockSpecifier)(nil),             // 15: mousetunnel.minecraft.protocol.biome.NoiseBlockSpecifier
+	(*NoiseDescriptor)(nil),                 // 16: mousetunnel.minecraft.protocol.biome.NoiseDescriptor
+	(*BiomeMesaSurface)(nil),                // 17: mousetunnel.minecraft.protocol.biome.BiomeMesaSurface
+	(*BiomeCappedSurface)(nil),              // 18: mousetunnel.minecraft.protocol.biome.BiomeCappedSurface
+	(*BiomeOverworldRules)(nil),             // 19: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules
+	(*BiomeMultiNoiseRules)(nil),            // 20: mousetunnel.minecraft.protocol.biome.BiomeMultiNoiseRules
+	(*BiomeConditionalTransformation)(nil),  // 21: mousetunnel.minecraft.protocol.biome.BiomeConditionalTransformation
+	(*BiomeWeight)(nil),                     // 22: mousetunnel.minecraft.protocol.biome.BiomeWeight
+	(*BiomeTemperatureWeight)(nil),          // 23: mousetunnel.minecraft.protocol.biome.BiomeTemperatureWeight
+	(*BiomeReplacementData)(nil),            // 24: mousetunnel.minecraft.protocol.biome.BiomeReplacementData
+	(*Optional)(nil),                        // 25: mousetunnel.minecraft.protocol.Optional
 }
 var file_biome_proto_depIdxs = []int32{
-	22, // 0: mousetunnel.minecraft.protocol.biome.BiomeDefinition.Tags:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 1: mousetunnel.minecraft.protocol.biome.BiomeDefinition.ChunkGeneration:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 2: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.Climate:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 3: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.ConsolidatedFeatures:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 4: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.MountainParameters:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 5: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.SurfaceMaterialAdjustments:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 6: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.SurfaceMaterials:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 7: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.MesaSurface:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 8: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.CappedSurface:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 9: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.OverworldRules:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 10: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.MultiNoiseRules:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 11: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.LegacyRules:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 12: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.ReplacementsData:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 13: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.VillageType:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 14: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.SurfaceBuilder:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 15: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.SubsurfaceBuilder:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 0: mousetunnel.minecraft.protocol.biome.BiomeDefinition.Tags:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 1: mousetunnel.minecraft.protocol.biome.BiomeDefinition.ChunkGeneration:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 2: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.Climate:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 3: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.ConsolidatedFeatures:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 4: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.MountainParameters:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 5: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.SurfaceMaterialAdjustments:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 6: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.SurfaceMaterials:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 7: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.MesaSurface:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 8: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.CappedSurface:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 9: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.OverworldRules:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 10: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.MultiNoiseRules:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 11: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.LegacyRules:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 12: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.ReplacementsData:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 13: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.VillageType:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 14: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.SurfaceBuilder:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 15: mousetunnel.minecraft.protocol.biome.BiomeChunkGeneration.SubsurfaceBuilder:type_name -> mousetunnel.minecraft.protocol.Optional
 	7,  // 16: mousetunnel.minecraft.protocol.biome.BiomeConsolidatedFeature.Scatter:type_name -> mousetunnel.minecraft.protocol.biome.BiomeScatterParameter
 	8,  // 17: mousetunnel.minecraft.protocol.biome.BiomeScatterParameter.Coordinates:type_name -> mousetunnel.minecraft.protocol.biome.BiomeCoordinate
 	11, // 18: mousetunnel.minecraft.protocol.biome.BiomeElementData.AdjustedMaterials:type_name -> mousetunnel.minecraft.protocol.biome.BiomeSurfaceMaterial
-	22, // 19: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder.SurfaceMaterials:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 20: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder.MesaSurface:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 21: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder.CappedSurface:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 22: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder.NoiseGradientSurface:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 23: mousetunnel.minecraft.protocol.biome.BiomeCappedSurface.SeaBlock:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 24: mousetunnel.minecraft.protocol.biome.BiomeCappedSurface.FoundationBlock:type_name -> mousetunnel.minecraft.protocol.Optional
-	22, // 25: mousetunnel.minecraft.protocol.biome.BiomeCappedSurface.BeachBlock:type_name -> mousetunnel.minecraft.protocol.Optional
-	19, // 26: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.HillsTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
-	19, // 27: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.MutateTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
-	19, // 28: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.RiverTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
-	19, // 29: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.ShoreTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
-	18, // 30: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.PreHillsEdgeTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeConditionalTransformation
-	18, // 31: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.PostShoreEdgeTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeConditionalTransformation
-	20, // 32: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.ClimateTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeTemperatureWeight
-	19, // 33: mousetunnel.minecraft.protocol.biome.BiomeConditionalTransformation.WeightedBiomes:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
-	34, // [34:34] is the sub-list for method output_type
-	34, // [34:34] is the sub-list for method input_type
-	34, // [34:34] is the sub-list for extension type_name
-	34, // [34:34] is the sub-list for extension extendee
-	0,  // [0:34] is the sub-list for field type_name
+	25, // 19: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder.SurfaceMaterials:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 20: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder.MesaSurface:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 21: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder.CappedSurface:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 22: mousetunnel.minecraft.protocol.biome.BiomeSurfaceBuilder.NoiseGradientSurface:type_name -> mousetunnel.minecraft.protocol.Optional
+	15, // 23: mousetunnel.minecraft.protocol.biome.BiomeNoiseGradientSurface.GradientBlocks:type_name -> mousetunnel.minecraft.protocol.biome.NoiseBlockSpecifier
+	16, // 24: mousetunnel.minecraft.protocol.biome.BiomeNoiseGradientSurface.Noise:type_name -> mousetunnel.minecraft.protocol.biome.NoiseDescriptor
+	14, // 25: mousetunnel.minecraft.protocol.biome.NoiseBlockSpecifier.Range:type_name -> mousetunnel.minecraft.protocol.biome.FloatRange
+	25, // 26: mousetunnel.minecraft.protocol.biome.BiomeCappedSurface.SeaBlock:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 27: mousetunnel.minecraft.protocol.biome.BiomeCappedSurface.FoundationBlock:type_name -> mousetunnel.minecraft.protocol.Optional
+	25, // 28: mousetunnel.minecraft.protocol.biome.BiomeCappedSurface.BeachBlock:type_name -> mousetunnel.minecraft.protocol.Optional
+	22, // 29: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.HillsTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
+	22, // 30: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.MutateTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
+	22, // 31: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.RiverTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
+	22, // 32: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.ShoreTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
+	21, // 33: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.PreHillsEdgeTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeConditionalTransformation
+	21, // 34: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.PostShoreEdgeTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeConditionalTransformation
+	23, // 35: mousetunnel.minecraft.protocol.biome.BiomeOverworldRules.ClimateTransformations:type_name -> mousetunnel.minecraft.protocol.biome.BiomeTemperatureWeight
+	22, // 36: mousetunnel.minecraft.protocol.biome.BiomeConditionalTransformation.WeightedBiomes:type_name -> mousetunnel.minecraft.protocol.biome.BiomeWeight
+	37, // [37:37] is the sub-list for method output_type
+	37, // [37:37] is the sub-list for method input_type
+	37, // [37:37] is the sub-list for extension type_name
+	37, // [37:37] is the sub-list for extension extendee
+	0,  // [0:37] is the sub-list for field type_name
 }
 
 func init() { file_biome_proto_init() }
@@ -3456,7 +3647,7 @@ func file_biome_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_biome_proto_rawDesc), len(file_biome_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   19,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

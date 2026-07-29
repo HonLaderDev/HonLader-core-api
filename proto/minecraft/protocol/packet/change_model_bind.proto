@@ -7,9 +7,9 @@ import "packet_options.proto";
 
 // ChangeModelBind 是网易模型绑定数据包。
 //
-// ChangeModelBind is a NetEase model bind packet.
+// ChangeModelBind is a Netease model bind packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ChangeModelBind {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeModelBind;
   // ActorUniqueID 是要绑定模型的实体唯一 ID。

@@ -65,9 +65,9 @@ type CommandRequest struct {
 	Version string `protobuf:"bytes,4,opt,name=Version,proto3" json:"Version,omitempty"`
 	// UnLimited 是网易额外的命令请求标志。
 	//
-	// UnLimited is an extra NetEase command request flag.
+	// UnLimited is an extra Netease command request flag.
 	//
-	// Added: NetEase.
+	// Added: Netease.
 	UnLimited     bool `protobuf:"varint,5,opt,name=UnLimited,proto3" json:"UnLimited,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -42,7 +42,7 @@ type ResourcePackChunkRequest struct {
 	// incremented for each resource pack data chunk requested.
 	//
 	// Added: v1.11.1
-	ChunkIndex    uint32 `protobuf:"varint,2,opt,name=ChunkIndex,proto3" json:"ChunkIndex,omitempty"`
+	ChunkIndex    int32 `protobuf:"varint,2,opt,name=ChunkIndex,proto3" json:"ChunkIndex,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -84,7 +84,7 @@ func (x *ResourcePackChunkRequest) GetUUID() string {
 	return ""
 }
 
-func (x *ResourcePackChunkRequest) GetChunkIndex() uint32 {
+func (x *ResourcePackChunkRequest) GetChunkIndex() int32 {
 	if x != nil {
 		return x.ChunkIndex
 	}
@@ -99,7 +99,7 @@ const file_packet_resource_pack_chunk_request_proto_rawDesc = "" +
 	"\x18ResourcePackChunkRequest\x12\x12\n" +
 	"\x04UUID\x18\x01 \x01(\tR\x04UUID\x12\x1e\n" +
 	"\n" +
-	"ChunkIndex\x18\x02 \x01(\rR\n" +
+	"ChunkIndex\x18\x02 \x01(\x05R\n" +
 	"ChunkIndex:\x04\xc0\xc8\x05TBNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (

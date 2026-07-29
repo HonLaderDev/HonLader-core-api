@@ -7,9 +7,9 @@ import "packet_options.proto";
 
 // ChangeActorMotion 是网易实体运动变更数据包。
 //
-// ChangeActorMotion is a NetEase actor motion change packet.
+// ChangeActorMotion is a Netease actor motion change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ChangeActorMotion {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeActorMotion;
   // ActorUniqueID 是要变更运动状态的实体唯一 ID。

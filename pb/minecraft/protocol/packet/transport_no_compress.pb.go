@@ -23,12 +23,22 @@ const (
 
 // TransportNoCompress 是网易未压缩传输载荷数据包。
 //
-// TransportNoCompress is a NetEase uncompressed transport payload packet.
+// TransportNoCompress is a Netease uncompressed transport payload packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type TransportNoCompress struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	Unknown1 int32                  `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Unknown1 是网易未压缩传输载荷前的未知大端 32 位整数。
+	//
+	// Unknown1 is an unknown big-endian 32-bit integer before the Netease uncompressed transport payload.
+	//
+	// Added: Netease.
+	Unknown1 int32 `protobuf:"varint,1,opt,name=Unknown1,proto3" json:"Unknown1,omitempty"`
+	// Unknown2 是网易未压缩传输载荷的原始字节数据。
+	//
+	// Unknown2 is the raw byte data of the Netease uncompressed transport payload.
+	//
+	// Added: Netease.
 	// Go type: []byte
 	Unknown2      []byte `protobuf:"bytes,2,opt,name=Unknown2,proto3" json:"Unknown2,omitempty"`
 	unknownFields protoimpl.UnknownFields

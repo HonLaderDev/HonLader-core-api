@@ -24,19 +24,44 @@ const (
 
 // SyncSkin 是网易皮肤同步数据包。
 //
-// SyncSkin is a NetEase skin sync packet.
+// SyncSkin is a Netease skin sync packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type SyncSkin struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Go type: []protocol.NetEasePlayerData
-	PlayerData []*protocol.NetEasePlayerData `protobuf:"bytes,1,rep,name=PlayerData,proto3" json:"PlayerData,omitempty"`
+	// PlayerData 是要同步皮肤的网易玩家数据列表。
+	//
+	// PlayerData is the Netease player data list whose skins should be synced.
+	//
+	// Added: Netease.
+	// Go type: []protocol.PlayerData
+	PlayerData []*protocol.PlayerData `protobuf:"bytes,1,rep,name=PlayerData,proto3" json:"PlayerData,omitempty"`
+	// PlayerUIDs 是与 PlayerData 一一对应的玩家 UID 列表。
+	//
+	// PlayerUIDs is the player UID list aligned with PlayerData.
+	//
+	// Added: Netease.
 	// Go type: []string
 	PlayerUIDs []string `protobuf:"bytes,2,rep,name=PlayerUIDs,proto3" json:"PlayerUIDs,omitempty"`
+	// Unknown 是与 PlayerData 一一对应的未知字符串列表。
+	//
+	// Unknown is an unknown string list aligned with PlayerData.
+	//
+	// Added: Netease.
 	// Go type: []string
 	Unknown []string `protobuf:"bytes,3,rep,name=Unknown,proto3" json:"Unknown,omitempty"`
+	// SkinItemIDs 是与 PlayerData 一一对应的皮肤物品 ID 列表。
+	//
+	// SkinItemIDs is the skin item ID list aligned with PlayerData.
+	//
+	// Added: Netease.
 	// Go type: []string
-	SkinItemIDs   []string       `protobuf:"bytes,4,rep,name=SkinItemIDs,proto3" json:"SkinItemIDs,omitempty"`
+	SkinItemIDs []string `protobuf:"bytes,4,rep,name=SkinItemIDs,proto3" json:"SkinItemIDs,omitempty"`
+	// Skin 是要同步的皮肤数据。
+	//
+	// Skin is the skin data to sync.
+	//
+	// Added: Netease.
 	Skin          *protocol.Skin `protobuf:"bytes,5,opt,name=Skin,proto3" json:"Skin,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -72,7 +97,7 @@ func (*SyncSkin) Descriptor() ([]byte, []int) {
 	return file_packet_sync_skin_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *SyncSkin) GetPlayerData() []*protocol.NetEasePlayerData {
+func (x *SyncSkin) GetPlayerData() []*protocol.PlayerData {
 	if x != nil {
 		return x.PlayerData
 	}
@@ -111,11 +136,11 @@ var File_packet_sync_skin_proto protoreflect.FileDescriptor
 
 const file_packet_sync_skin_proto_rawDesc = "" +
 	"\n" +
-	"\x16packet/sync_skin.proto\x12/mousetunnel.minecraft.protocol.packet.sync_skin\x1a\rnetease.proto\x1a\x14packet_options.proto\x1a\n" +
-	"skin.proto\"\x87\x02\n" +
-	"\bSyncSkin\x12Y\n" +
+	"\x16packet/sync_skin.proto\x12/mousetunnel.minecraft.protocol.packet.sync_skin\x1a\x14packet_options.proto\x1a\fplayer.proto\x1a\n" +
+	"skin.proto\"\xff\x01\n" +
+	"\bSyncSkin\x12Q\n" +
 	"\n" +
-	"PlayerData\x18\x01 \x03(\v29.mousetunnel.minecraft.protocol.netease.NetEasePlayerDataR\n" +
+	"PlayerData\x18\x01 \x03(\v21.mousetunnel.minecraft.protocol.player.PlayerDataR\n" +
 	"PlayerData\x12\x1e\n" +
 	"\n" +
 	"PlayerUIDs\x18\x02 \x03(\tR\n" +
@@ -138,12 +163,12 @@ func file_packet_sync_skin_proto_rawDescGZIP() []byte {
 
 var file_packet_sync_skin_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_sync_skin_proto_goTypes = []any{
-	(*SyncSkin)(nil),                   // 0: mousetunnel.minecraft.protocol.packet.sync_skin.SyncSkin
-	(*protocol.NetEasePlayerData)(nil), // 1: mousetunnel.minecraft.protocol.netease.NetEasePlayerData
-	(*protocol.Skin)(nil),              // 2: mousetunnel.minecraft.protocol.skin.Skin
+	(*SyncSkin)(nil),            // 0: mousetunnel.minecraft.protocol.packet.sync_skin.SyncSkin
+	(*protocol.PlayerData)(nil), // 1: mousetunnel.minecraft.protocol.player.PlayerData
+	(*protocol.Skin)(nil),       // 2: mousetunnel.minecraft.protocol.skin.Skin
 }
 var file_packet_sync_skin_proto_depIdxs = []int32{
-	1, // 0: mousetunnel.minecraft.protocol.packet.sync_skin.SyncSkin.PlayerData:type_name -> mousetunnel.minecraft.protocol.netease.NetEasePlayerData
+	1, // 0: mousetunnel.minecraft.protocol.packet.sync_skin.SyncSkin.PlayerData:type_name -> mousetunnel.minecraft.protocol.player.PlayerData
 	2, // 1: mousetunnel.minecraft.protocol.packet.sync_skin.SyncSkin.Skin:type_name -> mousetunnel.minecraft.protocol.skin.Skin
 	2, // [2:2] is the sub-list for method output_type
 	2, // [2:2] is the sub-list for method input_type

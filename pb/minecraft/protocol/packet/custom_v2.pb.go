@@ -23,11 +23,16 @@ const (
 
 // CustomV2 是网易自定义载荷数据包。
 //
-// CustomV2 is a NetEase custom payload packet.
+// CustomV2 is a Netease custom payload packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type CustomV2 struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Data 是网易自定义载荷的原始数据。
+	//
+	// Data is the raw data of the Netease custom payload.
+	//
+	// Added: Netease.
 	// Go type: []byte
 	Data          []byte `protobuf:"bytes,1,opt,name=Data,proto3" json:"Data,omitempty"`
 	unknownFields protoimpl.UnknownFields

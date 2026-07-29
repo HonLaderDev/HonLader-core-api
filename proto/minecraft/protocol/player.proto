@@ -53,6 +53,27 @@ enum PlayerMovementModeEnum {
   PlayerMovementModeServerWithRewind = 2;
 }
 
+// PlayerData 是网易皮肤数据包使用的玩家元数据。
+//
+// PlayerData is player metadata used by Netease skin packets.
+//
+// Added: Netease.
+message PlayerData {
+  // Unknown1 是网易玩家数据中的额外标志，语义仍未知。
+  //
+  // Unknown1 is an extra flag in Netease player data with unknown semantics.
+  bool Unknown1 = 1;
+  // UUID 是该网易玩家数据关联的玩家 UUID。
+  //
+  // UUID is the player UUID associated with this Netease player data.
+  // Go type: uuid.UUID
+  string UUID = 2;
+  // Unknown2 是网易玩家数据中的额外字符串，语义仍未知。
+  //
+  // Unknown2 is an extra string in Netease player data with unknown semantics.
+  string Unknown2 = 3;
+}
+
 // PlayerListEntry 是 PlayerList 数据包中的条目。它使用条目中的 UUID 表示单个玩家，
 // 并包含皮肤等多个属性。
 //
@@ -86,6 +107,20 @@ message PlayerListEntry {
   //
   // Added: v1.16
   string Username = 3;
+  // ThirdPartyName 是旧协议中玩家的第三方名称。
+  //
+  // ThirdPartyName is the third-party name of the player in legacy protocols.
+  //
+  // Added: v1.2.13
+  // Removed: v1.7.0
+  string ThirdPartyName = 4;
+  // ThirdPartyID 是旧协议中玩家的第三方 ID。
+  //
+  // ThirdPartyID is the third-party ID of the player in legacy protocols.
+  //
+  // Added: v1.2.13
+  // Removed: v1.7.0
+  int32 ThirdPartyID = 5;
   // XUID 是玩家的 XBOX Live 用户 ID。只要玩家使用该 XBOX Live 帐户登录，
   // 它就会保持一致。
   //
@@ -93,7 +128,7 @@ message PlayerListEntry {
   // logged in with the XBOX Live account.
   //
   // Added: v1.16
-  string XUID = 4;
+  string XUID = 6;
   // PlatformChatID 是聊天时仅为特定平台设置的标识符（推测仅用于 Nintendo Switch）。
   // 否则它为空字符串，并用于决定哪些玩家可以互相聊天。
   //
@@ -102,39 +137,39 @@ message PlayerListEntry {
   // chat with each other.
   //
   // Added: v1.16
-  string PlatformChatID = 5;
+  string PlatformChatID = 7;
   // BuildPlatform 是该玩家在 Login 数据包中发送的玩家平台。
   //
   // BuildPlatform is the platform of the player as sent by that player in the Login packet.
   //
   // Added: v1.16
-  int32 BuildPlatform = 6;
+  int32 BuildPlatform = 8;
   // Skin 是应添加到玩家列表的玩家皮肤。一旦在这里发送，就不必再次发送。
   //
   // Skin is the skin of the player that should be added to the player list. Once sent here, it will not
   // have to be sent again.
   //
   // Added: v1.16
-  .mousetunnel.minecraft.protocol.skin.Skin Skin = 7;
+  .mousetunnel.minecraft.protocol.skin.Skin Skin = 9;
   // Teacher 是 Minecraft: Education Edition 字段，用于指定要添加到玩家列表的玩家是否为教师。
   //
   // Teacher is a Minecraft: Education Edition field. It specifies if the player to be added to the player
   // list is a teacher.
   //
   // Added: v1.16
-  bool Teacher = 8;
+  bool Teacher = 10;
   // Host 指定添加到玩家列表的玩家是否为游戏房主。
   //
   // Host specifies if the player that is added to the player list is the host of the game.
   //
   // Added: v1.16
-  bool Host = 9;
+  bool Host = 11;
   // SubClient 指定添加到玩家列表的玩家是否为另一个玩家的子客户端。
   //
   // SubClient specifies if the player that is added to the player list is a sub-client of another player.
   //
   // Added: v1.20.60
-  bool SubClient = 10;
+  bool SubClient = 12;
   // PlayerColour 是 UI 元素中显示的玩家颜色，目前仅用于玩家定位栏。
   //
   // PlayerColour is the colour of the player that is shown in UI elements, currently only used for the
@@ -142,7 +177,7 @@ message PlayerListEntry {
   //
   // Added: v1.21.80
   // Go type: color.RGBA
-  bytes PlayerColour = 11;
+  bytes PlayerColour = 13;
 }
 
 // PlayerMovementSettings 表示不同的服务器权威移动设置。

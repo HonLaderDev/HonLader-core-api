@@ -7,12 +7,22 @@ import "packet_options.proto";
 
 // TransportNoCompress 是网易未压缩传输载荷数据包。
 //
-// TransportNoCompress is a NetEase uncompressed transport payload packet.
+// TransportNoCompress is a Netease uncompressed transport payload packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message TransportNoCompress {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDTransportNoCompress;
+  // Unknown1 是网易未压缩传输载荷前的未知大端 32 位整数。
+  //
+  // Unknown1 is an unknown big-endian 32-bit integer before the Netease uncompressed transport payload.
+  //
+  // Added: Netease.
   int32 Unknown1 = 1;
+  // Unknown2 是网易未压缩传输载荷的原始字节数据。
+  //
+  // Unknown2 is the raw byte data of the Netease uncompressed transport payload.
+  //
+  // Added: Netease.
   // Go type: []byte
   bytes Unknown2 = 2;
 }

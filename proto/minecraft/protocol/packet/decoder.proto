@@ -4,6 +4,7 @@ package mousetunnel.minecraft.protocol.packet.decoder;
 option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packet";
 
 import "packet/compression.proto";
+import "packet/transport.proto";
 
 // Decoder 处理通过 io.Reader 发送的 Minecraft 数据包解码。
 // 这些数据包内部又包含多个压缩数据包。

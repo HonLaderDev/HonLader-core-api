@@ -185,3 +185,17 @@ message SystemDiagnosticTimingInfo {
   uint32 PercentOfTotal = 4;
 }
 
+// WhiskerScopeDataSummary represents a whisker profiler scope diagnostic summary.
+message WhiskerScopeDataSummary {
+  // Label is the label of the whisker scope.
+  string Label = 1;
+  // Indentation is the indentation string of the whisker scope within the profiler hierarchy.
+  string Indentation = 2;
+  // TotalHighCostNS is the total time, in nanoseconds, spent in the high-cost portion of the scope.
+  uint64 TotalHighCostNS = 3;
+  // TotalMidCostNS is the total time, in nanoseconds, spent in the mid-cost portion of the scope.
+  uint64 TotalMidCostNS = 4;
+  // TotalLowCostNS is the total time, in nanoseconds, spent in the low-cost portion of the scope.
+  uint64 TotalLowCostNS = 5;
+}
+

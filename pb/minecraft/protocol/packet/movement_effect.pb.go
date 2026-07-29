@@ -21,6 +21,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type MovementEffectTypeEnum int32
+
+const (
+	MovementEffectTypeEnum_MovementEffectTypeGlideBoost   MovementEffectTypeEnum = 0
+	MovementEffectTypeEnum_MovementEffectTypeDolphinBoost MovementEffectTypeEnum = 1
+	MovementEffectTypeEnum_MovementEffectTypeGeyserBoost  MovementEffectTypeEnum = 2
+)
+
+// Enum value maps for MovementEffectTypeEnum.
+var (
+	MovementEffectTypeEnum_name = map[int32]string{
+		0: "MovementEffectTypeGlideBoost",
+		1: "MovementEffectTypeDolphinBoost",
+		2: "MovementEffectTypeGeyserBoost",
+	}
+	MovementEffectTypeEnum_value = map[string]int32{
+		"MovementEffectTypeGlideBoost":   0,
+		"MovementEffectTypeDolphinBoost": 1,
+		"MovementEffectTypeGeyserBoost":  2,
+	}
+)
+
+func (x MovementEffectTypeEnum) Enum() *MovementEffectTypeEnum {
+	p := new(MovementEffectTypeEnum)
+	*p = x
+	return p
+}
+
+func (x MovementEffectTypeEnum) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MovementEffectTypeEnum) Descriptor() protoreflect.EnumDescriptor {
+	return file_packet_movement_effect_proto_enumTypes[0].Descriptor()
+}
+
+func (MovementEffectTypeEnum) Type() protoreflect.EnumType {
+	return &file_packet_movement_effect_proto_enumTypes[0]
+}
+
+func (x MovementEffectTypeEnum) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MovementEffectTypeEnum.Descriptor instead.
+func (MovementEffectTypeEnum) EnumDescriptor() ([]byte, []int) {
+	return file_packet_movement_effect_proto_rawDescGZIP(), []int{0}
+}
+
 // MovementEffect 由服务器发送给客户端，用于更新特定移动效果，使客户端能够预测自身移动。
 // 例如，滑翔时使用烟花会发送该数据包，告知客户端助推的准确持续时间。
 //
@@ -128,7 +177,11 @@ const file_packet_movement_effect_proto_rawDesc = "" +
 	"\x0fEntityRuntimeID\x18\x01 \x01(\x04R\x0fEntityRuntimeID\x12\x12\n" +
 	"\x04Type\x18\x02 \x01(\x05R\x04Type\x12\x1a\n" +
 	"\bDuration\x18\x03 \x01(\x05R\bDuration\x12\x12\n" +
-	"\x04Tick\x18\x04 \x01(\x04R\x04Tick:\x05\xc0\xc8\x05\xbe\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x04Tick\x18\x04 \x01(\x04R\x04Tick:\x05\xc0\xc8\x05\xbe\x02*\x81\x01\n" +
+	"\x16MovementEffectTypeEnum\x12 \n" +
+	"\x1cMovementEffectTypeGlideBoost\x10\x00\x12\"\n" +
+	"\x1eMovementEffectTypeDolphinBoost\x10\x01\x12!\n" +
+	"\x1dMovementEffectTypeGeyserBoost\x10\x02BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_movement_effect_proto_rawDescOnce sync.Once
@@ -142,9 +195,11 @@ func file_packet_movement_effect_proto_rawDescGZIP() []byte {
 	return file_packet_movement_effect_proto_rawDescData
 }
 
+var file_packet_movement_effect_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_packet_movement_effect_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_packet_movement_effect_proto_goTypes = []any{
-	(*MovementEffect)(nil), // 0: mousetunnel.minecraft.protocol.packet.movement_effect.MovementEffect
+	(MovementEffectTypeEnum)(0), // 0: mousetunnel.minecraft.protocol.packet.movement_effect.MovementEffectTypeEnum
+	(*MovementEffect)(nil),      // 1: mousetunnel.minecraft.protocol.packet.movement_effect.MovementEffect
 }
 var file_packet_movement_effect_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -165,13 +220,14 @@ func file_packet_movement_effect_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_packet_movement_effect_proto_rawDesc), len(file_packet_movement_effect_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_packet_movement_effect_proto_goTypes,
 		DependencyIndexes: file_packet_movement_effect_proto_depIdxs,
+		EnumInfos:         file_packet_movement_effect_proto_enumTypes,
 		MessageInfos:      file_packet_movement_effect_proto_msgTypes,
 	}.Build()
 	File_packet_movement_effect_proto = out.File

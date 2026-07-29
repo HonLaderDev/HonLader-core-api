@@ -7,9 +7,9 @@ import "packet_options.proto";
 
 // ChangeModelTexture 是网易模型纹理变更数据包。
 //
-// ChangeModelTexture is a NetEase model texture change packet.
+// ChangeModelTexture is a Netease model texture change packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ChangeModelTexture {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDChangeModelTexture;
   // ActorUniqueID 是要变更纹理的实体唯一 ID。

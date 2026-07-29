@@ -22,6 +22,58 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type ContainerOpenOptionalString struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Present       bool                   `protobuf:"varint,1,opt,name=Present,proto3" json:"Present,omitempty"`
+	Value         string                 `protobuf:"bytes,2,opt,name=Value,proto3" json:"Value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ContainerOpenOptionalString) Reset() {
+	*x = ContainerOpenOptionalString{}
+	mi := &file_packet_container_open_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ContainerOpenOptionalString) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContainerOpenOptionalString) ProtoMessage() {}
+
+func (x *ContainerOpenOptionalString) ProtoReflect() protoreflect.Message {
+	mi := &file_packet_container_open_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContainerOpenOptionalString.ProtoReflect.Descriptor instead.
+func (*ContainerOpenOptionalString) Descriptor() ([]byte, []int) {
+	return file_packet_container_open_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *ContainerOpenOptionalString) GetPresent() bool {
+	if x != nil {
+		return x.Present
+	}
+	return false
+}
+
+func (x *ContainerOpenOptionalString) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
 // ContainerOpen 由服务器发送，用于在客户端侧打开一个容器。该容器必须真实存在于世界中，
 // 数据包才会生效。与 Java 版不同，基岩版要求箱子等容器必须存在且在范围内才能打开其物品栏。
 //
@@ -67,37 +119,32 @@ type ContainerOpen struct {
 	//
 	// Added: v1.11.1
 	ContainerEntityUniqueID int64 `protobuf:"varint,4,opt,name=ContainerEntityUniqueID,proto3" json:"ContainerEntityUniqueID,omitempty"`
-	// HasCustomWindowName 指定是否存在网易自定义窗口名。
+	// WindowName 是可选的网易客户端从窗口名初始化的字符串。
 	//
-	// HasCustomWindowName specifies if a NetEase custom window name is present.
+	// WindowName is the optional string initialised from the window name by the Netease client.
 	//
-	// Added: NetEase.
-	HasCustomWindowName bool `protobuf:"varint,5,opt,name=HasCustomWindowName,proto3" json:"HasCustomWindowName,omitempty"`
-	// WindowName 是网易客户端从窗口名初始化的字符串。
-	//
-	// WindowName is the string initialised from the window name by the NetEase client.
-	//
-	// Added: NetEase.
-	WindowName string `protobuf:"bytes,6,opt,name=WindowName,proto3" json:"WindowName,omitempty"`
+	// Added: Netease.
+	// Go type: protocol.Optional[string]
+	WindowName *ContainerOpenOptionalString `protobuf:"bytes,5,opt,name=WindowName,proto3" json:"WindowName,omitempty"`
 	// FilteredWindowName 是网易客户端从窗口名初始化的过滤后字符串。
 	//
-	// FilteredWindowName is the filtered string initialised from the window name by the NetEase client.
+	// FilteredWindowName is the filtered string initialised from the window name by the Netease client.
 	//
-	// Added: NetEase.
-	FilteredWindowName string `protobuf:"bytes,7,opt,name=FilteredWindowName,proto3" json:"FilteredWindowName,omitempty"`
+	// Added: Netease.
+	FilteredWindowName string `protobuf:"bytes,6,opt,name=FilteredWindowName,proto3" json:"FilteredWindowName,omitempty"`
 	// ServerInitiated 是网易额外的容器打开标志。
 	//
-	// ServerInitiated is an extra NetEase container open flag.
+	// ServerInitiated is an extra Netease container open flag.
 	//
-	// Added: NetEase.
-	ServerInitiated bool `protobuf:"varint,8,opt,name=ServerInitiated,proto3" json:"ServerInitiated,omitempty"`
+	// Added: Netease.
+	ServerInitiated bool `protobuf:"varint,7,opt,name=ServerInitiated,proto3" json:"ServerInitiated,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ContainerOpen) Reset() {
 	*x = ContainerOpen{}
-	mi := &file_packet_container_open_proto_msgTypes[0]
+	mi := &file_packet_container_open_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -109,7 +156,7 @@ func (x *ContainerOpen) String() string {
 func (*ContainerOpen) ProtoMessage() {}
 
 func (x *ContainerOpen) ProtoReflect() protoreflect.Message {
-	mi := &file_packet_container_open_proto_msgTypes[0]
+	mi := &file_packet_container_open_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -122,7 +169,7 @@ func (x *ContainerOpen) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContainerOpen.ProtoReflect.Descriptor instead.
 func (*ContainerOpen) Descriptor() ([]byte, []int) {
-	return file_packet_container_open_proto_rawDescGZIP(), []int{0}
+	return file_packet_container_open_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ContainerOpen) GetWindowID() uint32 {
@@ -153,18 +200,11 @@ func (x *ContainerOpen) GetContainerEntityUniqueID() int64 {
 	return 0
 }
 
-func (x *ContainerOpen) GetHasCustomWindowName() bool {
-	if x != nil {
-		return x.HasCustomWindowName
-	}
-	return false
-}
-
-func (x *ContainerOpen) GetWindowName() string {
+func (x *ContainerOpen) GetWindowName() *ContainerOpenOptionalString {
 	if x != nil {
 		return x.WindowName
 	}
-	return ""
+	return nil
 }
 
 func (x *ContainerOpen) GetFilteredWindowName() string {
@@ -185,18 +225,20 @@ var File_packet_container_open_proto protoreflect.FileDescriptor
 
 const file_packet_container_open_proto_rawDesc = "" +
 	"\n" +
-	"\x1bpacket/container_open.proto\x124mousetunnel.minecraft.protocol.packet.container_open\x1a\x0fblock_pos.proto\x1a\x14packet_options.proto\"\x9f\x03\n" +
+	"\x1bpacket/container_open.proto\x124mousetunnel.minecraft.protocol.packet.container_open\x1a\x0fblock_pos.proto\x1a\x14packet_options.proto\"M\n" +
+	"\x1bContainerOpenOptionalString\x12\x18\n" +
+	"\aPresent\x18\x01 \x01(\bR\aPresent\x12\x14\n" +
+	"\x05Value\x18\x02 \x01(\tR\x05Value\"\xc0\x03\n" +
 	"\rContainerOpen\x12\x1a\n" +
 	"\bWindowID\x18\x01 \x01(\rR\bWindowID\x12$\n" +
 	"\rContainerType\x18\x02 \x01(\rR\rContainerType\x12`\n" +
 	"\x11ContainerPosition\x18\x03 \x01(\v22.mousetunnel.minecraft.protocol.block_pos.BlockPosR\x11ContainerPosition\x128\n" +
-	"\x17ContainerEntityUniqueID\x18\x04 \x01(\x03R\x17ContainerEntityUniqueID\x120\n" +
-	"\x13HasCustomWindowName\x18\x05 \x01(\bR\x13HasCustomWindowName\x12\x1e\n" +
+	"\x17ContainerEntityUniqueID\x18\x04 \x01(\x03R\x17ContainerEntityUniqueID\x12q\n" +
 	"\n" +
-	"WindowName\x18\x06 \x01(\tR\n" +
+	"WindowName\x18\x05 \x01(\v2Q.mousetunnel.minecraft.protocol.packet.container_open.ContainerOpenOptionalStringR\n" +
 	"WindowName\x12.\n" +
-	"\x12FilteredWindowName\x18\a \x01(\tR\x12FilteredWindowName\x12(\n" +
-	"\x0fServerInitiated\x18\b \x01(\bR\x0fServerInitiated:\x04\xc0\xc8\x05.BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\x12FilteredWindowName\x18\x06 \x01(\tR\x12FilteredWindowName\x12(\n" +
+	"\x0fServerInitiated\x18\a \x01(\bR\x0fServerInitiated:\x04\xc0\xc8\x05.BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_container_open_proto_rawDescOnce sync.Once
@@ -210,18 +252,20 @@ func file_packet_container_open_proto_rawDescGZIP() []byte {
 	return file_packet_container_open_proto_rawDescData
 }
 
-var file_packet_container_open_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_packet_container_open_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_packet_container_open_proto_goTypes = []any{
-	(*ContainerOpen)(nil),     // 0: mousetunnel.minecraft.protocol.packet.container_open.ContainerOpen
-	(*protocol.BlockPos)(nil), // 1: mousetunnel.minecraft.protocol.block_pos.BlockPos
+	(*ContainerOpenOptionalString)(nil), // 0: mousetunnel.minecraft.protocol.packet.container_open.ContainerOpenOptionalString
+	(*ContainerOpen)(nil),               // 1: mousetunnel.minecraft.protocol.packet.container_open.ContainerOpen
+	(*protocol.BlockPos)(nil),           // 2: mousetunnel.minecraft.protocol.block_pos.BlockPos
 }
 var file_packet_container_open_proto_depIdxs = []int32{
-	1, // 0: mousetunnel.minecraft.protocol.packet.container_open.ContainerOpen.ContainerPosition:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 0: mousetunnel.minecraft.protocol.packet.container_open.ContainerOpen.ContainerPosition:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	0, // 1: mousetunnel.minecraft.protocol.packet.container_open.ContainerOpen.WindowName:type_name -> mousetunnel.minecraft.protocol.packet.container_open.ContainerOpenOptionalString
+	2, // [2:2] is the sub-list for method output_type
+	2, // [2:2] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_packet_container_open_proto_init() }
@@ -236,7 +280,7 @@ func file_packet_container_open_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_packet_container_open_proto_rawDesc), len(file_packet_container_open_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

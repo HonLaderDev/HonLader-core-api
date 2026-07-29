@@ -7,12 +7,22 @@ import "packet_options.proto";
 
 // ClientLocalReplayOperations 是网易本地回放操作数据包。
 //
-// ClientLocalReplayOperations is a NetEase local replay operations packet.
+// ClientLocalReplayOperations is a Netease local replay operations packet.
 //
-// Added: NetEase.
+// Added: Netease.
 message ClientLocalReplayOperations {
   option (mousetunnel.minecraft.protocol.packet_options.packet_id) = IDClientLocalReplayOperations;
+  // Unknown1 是网易本地回放操作的未知 varuint32 值。
+  //
+  // Unknown1 is an unknown varuint32 value for Netease local replay operations.
+  //
+  // Added: Netease.
   uint32 Unknown1 = 1;
+  // Unknown2 是网易本地回放操作的未知字符串载荷。
+  //
+  // Unknown2 is an unknown string payload for Netease local replay operations.
+  //
+  // Added: Netease.
   string Unknown2 = 2;
 }
 

@@ -54,6 +54,13 @@ type InventoryContent struct {
 	// Added: v1.21.30
 	// Changed: v1.21.40, replaced the DynamicWindowID field layout introduced in v1.21.20.
 	Container *protocol.FullContainerName `protobuf:"bytes,3,opt,name=Container,proto3" json:"Container,omitempty"`
+	// DynamicContainerSize 是动态容器的大小。
+	//
+	// DynamicContainerSize is the size of the container, if the container is dynamic.
+	//
+	// Added: v1.21.30
+	// Removed: v1.21.40
+	DynamicContainerSize uint32 `protobuf:"varint,4,opt,name=DynamicContainerSize,proto3" json:"DynamicContainerSize,omitempty"`
 	// StorageItem 是作为该物品栏存储容器的物品。如果物品栏不是动态容器，
 	// 该字段应保持为空。设置时，客户端只使用物品类型，不使用其他堆叠信息。
 	//
@@ -63,7 +70,7 @@ type InventoryContent struct {
 	//
 	// Added: v1.21.40
 	// Changed: v1.21.40, replaced the DynamicContainerSize field introduced in v1.21.30.
-	StorageItem   *protocol.ItemInstance `protobuf:"bytes,4,opt,name=StorageItem,proto3" json:"StorageItem,omitempty"`
+	StorageItem   *protocol.ItemInstance `protobuf:"bytes,5,opt,name=StorageItem,proto3" json:"StorageItem,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -119,6 +126,13 @@ func (x *InventoryContent) GetContainer() *protocol.FullContainerName {
 	return nil
 }
 
+func (x *InventoryContent) GetDynamicContainerSize() uint32 {
+	if x != nil {
+		return x.DynamicContainerSize
+	}
+	return 0
+}
+
 func (x *InventoryContent) GetStorageItem() *protocol.ItemInstance {
 	if x != nil {
 		return x.StorageItem
@@ -131,12 +145,13 @@ var File_packet_inventory_content_proto protoreflect.FileDescriptor
 const file_packet_inventory_content_proto_rawDesc = "" +
 	"\n" +
 	"\x1epacket/inventory_content.proto\x127mousetunnel.minecraft.protocol.packet.inventory_content\x1a\x0fcontainer.proto\x1a\n" +
-	"item.proto\x1a\x14packet_options.proto\"\xb1\x02\n" +
+	"item.proto\x1a\x14packet_options.proto\"\xe5\x02\n" +
 	"\x10InventoryContent\x12\x1a\n" +
 	"\bWindowID\x18\x01 \x01(\rR\bWindowID\x12K\n" +
 	"\aContent\x18\x02 \x03(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\aContent\x12Y\n" +
-	"\tContainer\x18\x03 \x01(\v2;.mousetunnel.minecraft.protocol.container.FullContainerNameR\tContainer\x12S\n" +
-	"\vStorageItem\x18\x04 \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\vStorageItem:\x04\xc0\xc8\x051BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\tContainer\x18\x03 \x01(\v2;.mousetunnel.minecraft.protocol.container.FullContainerNameR\tContainer\x122\n" +
+	"\x14DynamicContainerSize\x18\x04 \x01(\rR\x14DynamicContainerSize\x12S\n" +
+	"\vStorageItem\x18\x05 \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\vStorageItem:\x04\xc0\xc8\x051BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_inventory_content_proto_rawDescOnce sync.Once

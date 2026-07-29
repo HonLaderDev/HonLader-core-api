@@ -593,6 +593,88 @@ func (x *SystemDiagnosticTimingInfo) GetPercentOfTotal() uint32 {
 	return 0
 }
 
+// WhiskerScopeDataSummary represents a whisker profiler scope diagnostic summary.
+type WhiskerScopeDataSummary struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Label is the label of the whisker scope.
+	Label string `protobuf:"bytes,1,opt,name=Label,proto3" json:"Label,omitempty"`
+	// Indentation is the indentation string of the whisker scope within the profiler hierarchy.
+	Indentation string `protobuf:"bytes,2,opt,name=Indentation,proto3" json:"Indentation,omitempty"`
+	// TotalHighCostNS is the total time, in nanoseconds, spent in the high-cost portion of the scope.
+	TotalHighCostNS uint64 `protobuf:"varint,3,opt,name=TotalHighCostNS,proto3" json:"TotalHighCostNS,omitempty"`
+	// TotalMidCostNS is the total time, in nanoseconds, spent in the mid-cost portion of the scope.
+	TotalMidCostNS uint64 `protobuf:"varint,4,opt,name=TotalMidCostNS,proto3" json:"TotalMidCostNS,omitempty"`
+	// TotalLowCostNS is the total time, in nanoseconds, spent in the low-cost portion of the scope.
+	TotalLowCostNS uint64 `protobuf:"varint,5,opt,name=TotalLowCostNS,proto3" json:"TotalLowCostNS,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *WhiskerScopeDataSummary) Reset() {
+	*x = WhiskerScopeDataSummary{}
+	mi := &file_memory_category_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WhiskerScopeDataSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WhiskerScopeDataSummary) ProtoMessage() {}
+
+func (x *WhiskerScopeDataSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_memory_category_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WhiskerScopeDataSummary.ProtoReflect.Descriptor instead.
+func (*WhiskerScopeDataSummary) Descriptor() ([]byte, []int) {
+	return file_memory_category_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *WhiskerScopeDataSummary) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *WhiskerScopeDataSummary) GetIndentation() string {
+	if x != nil {
+		return x.Indentation
+	}
+	return ""
+}
+
+func (x *WhiskerScopeDataSummary) GetTotalHighCostNS() uint64 {
+	if x != nil {
+		return x.TotalHighCostNS
+	}
+	return 0
+}
+
+func (x *WhiskerScopeDataSummary) GetTotalMidCostNS() uint64 {
+	if x != nil {
+		return x.TotalMidCostNS
+	}
+	return 0
+}
+
+func (x *WhiskerScopeDataSummary) GetTotalLowCostNS() uint64 {
+	if x != nil {
+		return x.TotalLowCostNS
+	}
+	return 0
+}
+
 var File_memory_category_proto protoreflect.FileDescriptor
 
 const file_memory_category_proto_rawDesc = "" +
@@ -610,7 +692,13 @@ const file_memory_category_proto_rawDesc = "" +
 	"\vDisplayName\x18\x01 \x01(\tR\vDisplayName\x12 \n" +
 	"\vSystemIndex\x18\x02 \x01(\x04R\vSystemIndex\x12$\n" +
 	"\rDurationNanos\x18\x03 \x01(\x04R\rDurationNanos\x12&\n" +
-	"\x0ePercentOfTotal\x18\x04 \x01(\rR\x0ePercentOfTotal*\xd3\x19\n" +
+	"\x0ePercentOfTotal\x18\x04 \x01(\rR\x0ePercentOfTotal\"\xcb\x01\n" +
+	"\x17WhiskerScopeDataSummary\x12\x14\n" +
+	"\x05Label\x18\x01 \x01(\tR\x05Label\x12 \n" +
+	"\vIndentation\x18\x02 \x01(\tR\vIndentation\x12(\n" +
+	"\x0fTotalHighCostNS\x18\x03 \x01(\x04R\x0fTotalHighCostNS\x12&\n" +
+	"\x0eTotalMidCostNS\x18\x04 \x01(\x04R\x0eTotalMidCostNS\x12&\n" +
+	"\x0eTotalLowCostNS\x18\x05 \x01(\x04R\x0eTotalLowCostNS*\xd3\x19\n" +
 	"\x12MemoryCategoryEnum\x12\x19\n" +
 	"\x15MemoryCategoryUnknown\x10\x00\x12$\n" +
 	" MemoryCategoryInvalidSizeUnknown\x10\x01\x12\x17\n" +
@@ -719,12 +807,13 @@ func file_memory_category_proto_rawDescGZIP() []byte {
 }
 
 var file_memory_category_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_memory_category_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_memory_category_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_memory_category_proto_goTypes = []any{
 	(MemoryCategoryEnum)(0),            // 0: mousetunnel.minecraft.protocol.memory_category.MemoryCategoryEnum
 	(*MemoryCategoryCounter)(nil),      // 1: mousetunnel.minecraft.protocol.memory_category.MemoryCategoryCounter
 	(*EntityDiagnosticTimingInfo)(nil), // 2: mousetunnel.minecraft.protocol.memory_category.EntityDiagnosticTimingInfo
 	(*SystemDiagnosticTimingInfo)(nil), // 3: mousetunnel.minecraft.protocol.memory_category.SystemDiagnosticTimingInfo
+	(*WhiskerScopeDataSummary)(nil),    // 4: mousetunnel.minecraft.protocol.memory_category.WhiskerScopeDataSummary
 }
 var file_memory_category_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -745,7 +834,7 @@ func file_memory_category_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_memory_category_proto_rawDesc), len(file_memory_category_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

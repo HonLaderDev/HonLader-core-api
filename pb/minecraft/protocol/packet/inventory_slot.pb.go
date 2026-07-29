@@ -159,13 +159,20 @@ type InventorySlot struct {
 	// Changed: v1.26.20, encoded as an optional full container name instead of a plain full container name.
 	// Go type: protocol.Optional[protocol.FullContainerName]
 	Container *InventorySlotOptionalFullContainerName `protobuf:"bytes,3,opt,name=Container,proto3" json:"Container,omitempty"`
+	// DynamicContainerSize 是动态容器的大小。
+	//
+	// DynamicContainerSize is the size of the container, if the container is dynamic.
+	//
+	// Added: v1.21.30
+	// Removed: v1.21.40
+	DynamicContainerSize uint32 `protobuf:"varint,4,opt,name=DynamicContainerSize,proto3" json:"DynamicContainerSize,omitempty"`
 	// NetworkID 是写在物品实例之前的旧版堆叠网络 ID。
 	//
 	// NetworkID is the legacy stack network ID written before the item instance.
 	//
 	// Added: v1.16.0
 	// Removed: v1.16.220
-	NetworkID int32 `protobuf:"varint,4,opt,name=NetworkID,proto3" json:"NetworkID,omitempty"`
+	NetworkID int32 `protobuf:"varint,5,opt,name=NetworkID,proto3" json:"NetworkID,omitempty"`
 	// StorageItem 是作为该物品栏存储容器的物品。如果物品栏不是动态容器，
 	// 该字段应保持为空。设置时，客户端只使用物品类型，不使用其他堆叠信息。
 	//
@@ -176,14 +183,14 @@ type InventorySlot struct {
 	// Added: v1.21.40
 	// Changed: v1.26.20, encoded as an optional storage item instead of a plain item instance.
 	// Go type: protocol.Optional[protocol.ItemInstance]
-	StorageItem *InventorySlotOptionalItemInstance `protobuf:"bytes,5,opt,name=StorageItem,proto3" json:"StorageItem,omitempty"`
+	StorageItem *InventorySlotOptionalItemInstance `protobuf:"bytes,6,opt,name=StorageItem,proto3" json:"StorageItem,omitempty"`
 	// NewItem 是要放入 Slot 所指槽位的物品。它会覆盖该槽位中当前可能存在的任何物品。
 	//
 	// NewItem is the item to be put in the slot at Slot. It will overwrite any item that may currently
 	// be present in that slot.
 	//
 	// Added: v1.11.1
-	NewItem       *protocol.ItemInstance `protobuf:"bytes,6,opt,name=NewItem,proto3" json:"NewItem,omitempty"`
+	NewItem       *protocol.ItemInstance `protobuf:"bytes,7,opt,name=NewItem,proto3" json:"NewItem,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -239,6 +246,13 @@ func (x *InventorySlot) GetContainer() *InventorySlotOptionalFullContainerName {
 	return nil
 }
 
+func (x *InventorySlot) GetDynamicContainerSize() uint32 {
+	if x != nil {
+		return x.DynamicContainerSize
+	}
+	return 0
+}
+
 func (x *InventorySlot) GetNetworkID() int32 {
 	if x != nil {
 		return x.NetworkID
@@ -271,14 +285,15 @@ const file_packet_inventory_slot_proto_rawDesc = "" +
 	"\x05Value\x18\x02 \x01(\v2;.mousetunnel.minecraft.protocol.container.FullContainerNameR\x05Value\"\x86\x01\n" +
 	"!InventorySlotOptionalItemInstance\x12\x18\n" +
 	"\aPresent\x18\x01 \x01(\bR\aPresent\x12G\n" +
-	"\x05Value\x18\x02 \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\x05Value\"\xa7\x03\n" +
+	"\x05Value\x18\x02 \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\x05Value\"\xdb\x03\n" +
 	"\rInventorySlot\x12\x1a\n" +
 	"\bWindowID\x18\x01 \x01(\rR\bWindowID\x12\x12\n" +
 	"\x04Slot\x18\x02 \x01(\rR\x04Slot\x12z\n" +
-	"\tContainer\x18\x03 \x01(\v2\\.mousetunnel.minecraft.protocol.packet.inventory_slot.InventorySlotOptionalFullContainerNameR\tContainer\x12\x1c\n" +
-	"\tNetworkID\x18\x04 \x01(\x05R\tNetworkID\x12y\n" +
-	"\vStorageItem\x18\x05 \x01(\v2W.mousetunnel.minecraft.protocol.packet.inventory_slot.InventorySlotOptionalItemInstanceR\vStorageItem\x12K\n" +
-	"\aNewItem\x18\x06 \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\aNewItem:\x04\xc0\xc8\x052BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\tContainer\x18\x03 \x01(\v2\\.mousetunnel.minecraft.protocol.packet.inventory_slot.InventorySlotOptionalFullContainerNameR\tContainer\x122\n" +
+	"\x14DynamicContainerSize\x18\x04 \x01(\rR\x14DynamicContainerSize\x12\x1c\n" +
+	"\tNetworkID\x18\x05 \x01(\x05R\tNetworkID\x12y\n" +
+	"\vStorageItem\x18\x06 \x01(\v2W.mousetunnel.minecraft.protocol.packet.inventory_slot.InventorySlotOptionalItemInstanceR\vStorageItem\x12K\n" +
+	"\aNewItem\x18\a \x01(\v21.mousetunnel.minecraft.protocol.item.ItemInstanceR\aNewItem:\x04\xc0\xc8\x052BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_inventory_slot_proto_rawDescOnce sync.Once

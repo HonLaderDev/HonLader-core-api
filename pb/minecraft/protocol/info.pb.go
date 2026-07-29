@@ -28,7 +28,7 @@ type Profile struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Protocol      int32                  `protobuf:"varint,1,opt,name=Protocol,proto3" json:"Protocol,omitempty"`
 	Version       string                 `protobuf:"bytes,2,opt,name=Version,proto3" json:"Version,omitempty"`
-	NetEase       bool                   `protobuf:"varint,3,opt,name=NetEase,proto3" json:"NetEase,omitempty"`
+	Netease       bool                   `protobuf:"varint,3,opt,name=Netease,proto3" json:"Netease,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -77,9 +77,9 @@ func (x *Profile) GetVersion() string {
 	return ""
 }
 
-func (x *Profile) GetNetEase() bool {
+func (x *Profile) GetNetease() bool {
 	if x != nil {
-		return x.NetEase
+		return x.Netease
 	}
 	return false
 }
@@ -93,7 +93,7 @@ const file_info_proto_rawDesc = "" +
 	"\aProfile\x12\x1a\n" +
 	"\bProtocol\x18\x01 \x01(\x05R\bProtocol\x12\x18\n" +
 	"\aVersion\x18\x02 \x01(\tR\aVersion\x12\x18\n" +
-	"\aNetEase\x18\x03 \x01(\bR\aNetEaseBIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
+	"\aNetease\x18\x03 \x01(\bR\aNeteaseBIZGgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol;protocolb\x06proto3"
 
 var (
 	file_info_proto_rawDescOnce sync.Once

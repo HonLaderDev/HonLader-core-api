@@ -46,12 +46,19 @@ type PlayerHotBar struct {
 	// Added: v1.11.1
 	// Go type: byte
 	WindowID uint32 `protobuf:"varint,2,opt,name=WindowID,proto3" json:"WindowID,omitempty"`
+	// LegacyUnknown 是 v1.2.10 中 WindowID 后额外编码的未知字段。
+	//
+	// LegacyUnknown is an unknown field encoded after WindowID in v1.2.10.
+	//
+	// Added: v1.2.10
+	// Removed: v1.2.13
+	LegacyUnknown uint32 `protobuf:"varint,3,opt,name=LegacyUnknown,proto3" json:"LegacyUnknown,omitempty"`
 	// SelectHotBarSlot 指定客户端是否应实际切换到已选快捷栏槽位。
 	//
 	// SelectHotBarSlot specifies if the client should actually switch to the selected hotbar slot.
 	//
 	// Added: v1.11.1
-	SelectHotBarSlot bool `protobuf:"varint,3,opt,name=SelectHotBarSlot,proto3" json:"SelectHotBarSlot,omitempty"`
+	SelectHotBarSlot bool `protobuf:"varint,4,opt,name=SelectHotBarSlot,proto3" json:"SelectHotBarSlot,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -100,6 +107,13 @@ func (x *PlayerHotBar) GetWindowID() uint32 {
 	return 0
 }
 
+func (x *PlayerHotBar) GetLegacyUnknown() uint32 {
+	if x != nil {
+		return x.LegacyUnknown
+	}
+	return 0
+}
+
 func (x *PlayerHotBar) GetSelectHotBarSlot() bool {
 	if x != nil {
 		return x.SelectHotBarSlot
@@ -111,11 +125,12 @@ var File_packet_player_hot_bar_proto protoreflect.FileDescriptor
 
 const file_packet_player_hot_bar_proto_rawDesc = "" +
 	"\n" +
-	"\x1bpacket/player_hot_bar.proto\x124mousetunnel.minecraft.protocol.packet.player_hot_bar\x1a\x14packet_options.proto\"\x8c\x01\n" +
+	"\x1bpacket/player_hot_bar.proto\x124mousetunnel.minecraft.protocol.packet.player_hot_bar\x1a\x14packet_options.proto\"\xb2\x01\n" +
 	"\fPlayerHotBar\x12.\n" +
 	"\x12SelectedHotBarSlot\x18\x01 \x01(\rR\x12SelectedHotBarSlot\x12\x1a\n" +
-	"\bWindowID\x18\x02 \x01(\rR\bWindowID\x12*\n" +
-	"\x10SelectHotBarSlot\x18\x03 \x01(\bR\x10SelectHotBarSlot:\x04\xc0\xc8\x050BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
+	"\bWindowID\x18\x02 \x01(\rR\bWindowID\x12$\n" +
+	"\rLegacyUnknown\x18\x03 \x01(\rR\rLegacyUnknown\x12*\n" +
+	"\x10SelectHotBarSlot\x18\x04 \x01(\bR\x10SelectHotBarSlot:\x04\xc0\xc8\x050BNZLgithub.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/packet;packetb\x06proto3"
 
 var (
 	file_packet_player_hot_bar_proto_rawDescOnce sync.Once

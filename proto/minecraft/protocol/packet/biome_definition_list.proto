@@ -20,7 +20,7 @@ message BiomeDefinitionList {
   //
   // BiomeDefinitions is a list of biomes that are available on the server.
   //
-  // Added: v1.21.110.26
+  // Added: v1.12
   // Go type: []protocol.BiomeDefinition
   repeated .mousetunnel.minecraft.protocol.biome.BiomeDefinition BiomeDefinitions = 1;
   // StringList 是 Mojang 为尝试减小整体数据包体积而创建的临时字典实现。
@@ -30,7 +30,7 @@ message BiomeDefinitionList {
   // overall packet. It is a list of common strings that are used in the biome definitions, such as
   // biome names, float values or query expressions.
   //
-  // Added: v1.21.110.26
+  // Added: v1.12
   // Go type: []string
   repeated string StringList = 2;
 }

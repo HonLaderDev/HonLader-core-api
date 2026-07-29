@@ -26,9 +26,9 @@ message DimensionDefinition {
   //
   // Added: v1.18.30
   string Name = 1;
-  // Range 是维度的高度范围，第一个值为最小高度，第二个值为最大高度。
+  // Range 是维度的高度范围，第一个值为排他最大高度，第二个值为包含最小高度。
   //
-  // Range is the height range of the dimension, where the first value is the minimum and the second is the maximum.
+  // Range is the height range of the dimension, where the first value is the exclusive maximum and the second is the inclusive minimum.
   //
   // Added: v1.18.30
   // Go type: [2]int32

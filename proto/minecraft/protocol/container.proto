@@ -23,7 +23,7 @@ enum ContainerEnum {
   ContainerCraftingOutputPreview = 14;
   ContainerRecipeConstruction = 15;
   ContainerRecipeNature = 16;
-  // NetEase
+  // Netease
   ContainerRecipeCustom = 17;
   ContainerRecipeItems = 18;
   ContainerRecipeSearch = 19;

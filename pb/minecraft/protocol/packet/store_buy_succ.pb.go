@@ -23,11 +23,16 @@ const (
 
 // StoreBuySucc 是网易商店购买成功数据包。
 //
-// StoreBuySucc is a NetEase store purchase success packet.
+// StoreBuySucc is a Netease store purchase success packet.
 //
-// Added: NetEase.
+// Added: Netease.
 type StoreBuySucc struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// Data 是网易商店购买成功返回的原始载荷。
+	//
+	// Data is the raw payload returned for a Netease store purchase success.
+	//
+	// Added: Netease.
 	// Go type: []byte
 	Data          []byte `protobuf:"bytes,1,opt,name=Data,proto3" json:"Data,omitempty"`
 	unknownFields protoimpl.UnknownFields
