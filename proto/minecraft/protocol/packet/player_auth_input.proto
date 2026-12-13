@@ -176,7 +176,8 @@ message PlayerAuthInput {
   // constants that may be found above.
   //
   // Added: v1.20.80
-  uint32 InteractionModel = 9;
+  // Changed: v1.26.50, encoded as a varint32 instead of a varuint32.
+  int32 InteractionModel = 9;
   // InteractPitch 和 InteractYaw 是玩家准备用于交互的视角旋转。
   // 它们只会在 VR 或使用自定义相机等情况下不同于 Pitch 和 Yaw。
   //

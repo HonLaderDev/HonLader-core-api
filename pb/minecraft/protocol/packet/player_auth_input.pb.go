@@ -495,7 +495,8 @@ type PlayerAuthInput struct {
 	// constants that may be found above.
 	//
 	// Added: v1.20.80
-	InteractionModel uint32 `protobuf:"varint,9,opt,name=InteractionModel,proto3" json:"InteractionModel,omitempty"`
+	// Changed: v1.26.50, encoded as a varint32 instead of a varuint32.
+	InteractionModel int32 `protobuf:"varint,9,opt,name=InteractionModel,proto3" json:"InteractionModel,omitempty"`
 	// InteractPitch 和 InteractYaw 是玩家准备用于交互的视角旋转。
 	// 它们只会在 VR 或使用自定义相机等情况下不同于 Pitch 和 Yaw。
 	//
@@ -717,7 +718,7 @@ func (x *PlayerAuthInput) GetPlayMode() uint32 {
 	return 0
 }
 
-func (x *PlayerAuthInput) GetInteractionModel() uint32 {
+func (x *PlayerAuthInput) GetInteractionModel() int32 {
 	if x != nil {
 		return x.InteractionModel
 	}
@@ -866,7 +867,7 @@ const file_packet_player_auth_input_proto_rawDesc = "" +
 	"\tInputData\x18\x06 \x01(\v2-.mousetunnel.minecraft.protocol.bitset.BitsetR\tInputData\x12\x1c\n" +
 	"\tInputMode\x18\a \x01(\rR\tInputMode\x12\x1a\n" +
 	"\bPlayMode\x18\b \x01(\rR\bPlayMode\x12*\n" +
-	"\x10InteractionModel\x18\t \x01(\rR\x10InteractionModel\x12$\n" +
+	"\x10InteractionModel\x18\t \x01(\x05R\x10InteractionModel\x12$\n" +
 	"\rInteractPitch\x18\n" +
 	" \x01(\x02R\rInteractPitch\x12 \n" +
 	"\vInteractYaw\x18\v \x01(\x02R\vInteractYaw\x12\x12\n" +

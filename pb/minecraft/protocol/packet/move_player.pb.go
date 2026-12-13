@@ -7,6 +7,7 @@
 package packet
 
 import (
+	protocol "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol"
 	mgl32 "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/protocol/mgl32"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -204,26 +205,19 @@ type MovePlayer struct {
 	//
 	// Added: v1.11.1
 	RiddenEntityRuntimeID uint64 `protobuf:"varint,8,opt,name=RiddenEntityRuntimeID,proto3" json:"RiddenEntityRuntimeID,omitempty"`
-	// TeleportCause 仅在 Mode 为 MoveModeTeleport 时写入，用于指定传送原因，
-	// 应为上方常量之一。
-	//
-	// TeleportCause is written only if Mode is MoveModeTeleport. It specifies the cause of the teleportation,
-	// which is one of the constants above.
-	//
-	// Added: v1.11.1
-	TeleportCause int32 `protobuf:"varint,9,opt,name=TeleportCause,proto3" json:"TeleportCause,omitempty"`
-	// TeleportSourceEntityType 是导致传送的实体类型，例如末影珍珠。
-	//
-	// TeleportSourceEntityType is the entity type that caused the teleportation, for example an ender pearl.
-	//
-	// Added: v1.11.1
-	TeleportSourceEntityType int32 `protobuf:"varint,10,opt,name=TeleportSourceEntityType,proto3" json:"TeleportSourceEntityType,omitempty"`
 	// Tick 是发送该数据包时的服务器刻。它与 CorrectPlayerMovePrediction 相关联使用。
 	//
 	// Tick is the server tick at which the packet was sent. It is used in relation to CorrectPlayerMovePrediction.
 	//
 	// Added: v1.16.100
-	Tick          uint64 `protobuf:"varint,11,opt,name=Tick,proto3" json:"Tick,omitempty"`
+	Tick uint64 `protobuf:"varint,11,opt,name=Tick,proto3" json:"Tick,omitempty"`
+	// TeleportData 是可选的传送数据，仅在 Mode 为 MoveModeTeleport 时存在。
+	//
+	// TeleportData is the optional teleport data, present only when Mode is MoveModeTeleport.
+	//
+	// Added: v1.26.40
+	// Go type: protocol.Optional[protocol.TeleportData]
+	TeleportData  *MovePlayerOptionalTeleportData `protobuf:"bytes,12,opt,name=TeleportData,proto3" json:"TeleportData,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -314,20 +308,6 @@ func (x *MovePlayer) GetRiddenEntityRuntimeID() uint64 {
 	return 0
 }
 
-func (x *MovePlayer) GetTeleportCause() int32 {
-	if x != nil {
-		return x.TeleportCause
-	}
-	return 0
-}
-
-func (x *MovePlayer) GetTeleportSourceEntityType() int32 {
-	if x != nil {
-		return x.TeleportSourceEntityType
-	}
-	return 0
-}
-
 func (x *MovePlayer) GetTick() uint64 {
 	if x != nil {
 		return x.Tick
@@ -335,11 +315,73 @@ func (x *MovePlayer) GetTick() uint64 {
 	return 0
 }
 
+func (x *MovePlayer) GetTeleportData() *MovePlayerOptionalTeleportData {
+	if x != nil {
+		return x.TeleportData
+	}
+	return nil
+}
+
+// MovePlayerOptionalTeleportData 是 TeleportData 的 Optional 包装。
+//
+// MovePlayerOptionalTeleportData wraps TeleportData as an Optional value.
+type MovePlayerOptionalTeleportData struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Present       bool                   `protobuf:"varint,1,opt,name=Present,proto3" json:"Present,omitempty"`
+	Value         *protocol.TeleportData `protobuf:"bytes,2,opt,name=Value,proto3" json:"Value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MovePlayerOptionalTeleportData) Reset() {
+	*x = MovePlayerOptionalTeleportData{}
+	mi := &file_packet_move_player_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MovePlayerOptionalTeleportData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MovePlayerOptionalTeleportData) ProtoMessage() {}
+
+func (x *MovePlayerOptionalTeleportData) ProtoReflect() protoreflect.Message {
+	mi := &file_packet_move_player_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MovePlayerOptionalTeleportData.ProtoReflect.Descriptor instead.
+func (*MovePlayerOptionalTeleportData) Descriptor() ([]byte, []int) {
+	return file_packet_move_player_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *MovePlayerOptionalTeleportData) GetPresent() bool {
+	if x != nil {
+		return x.Present
+	}
+	return false
+}
+
+func (x *MovePlayerOptionalTeleportData) GetValue() *protocol.TeleportData {
+	if x != nil {
+		return x.Value
+	}
+	return nil
+}
+
 var File_packet_move_player_proto protoreflect.FileDescriptor
 
 const file_packet_move_player_proto_rawDesc = "" +
 	"\n" +
-	"\x18packet/move_player.proto\x121mousetunnel.minecraft.protocol.packet.move_player\x1a\vmgl32.proto\x1a\x14packet_options.proto\"\xa2\x03\n" +
+	"\x18packet/move_player.proto\x121mousetunnel.minecraft.protocol.packet.move_player\x1a\vmgl32.proto\x1a\x14packet_options.proto\x1a\fplayer.proto\"\xc3\x03\n" +
 	"\n" +
 	"MovePlayer\x12(\n" +
 	"\x0fEntityRuntimeID\x18\x01 \x01(\x04R\x0fEntityRuntimeID\x12F\n" +
@@ -349,11 +391,14 @@ const file_packet_move_player_proto_rawDesc = "" +
 	"\aHeadYaw\x18\x05 \x01(\x02R\aHeadYaw\x12\x12\n" +
 	"\x04Mode\x18\x06 \x01(\rR\x04Mode\x12\x1a\n" +
 	"\bOnGround\x18\a \x01(\bR\bOnGround\x124\n" +
-	"\x15RiddenEntityRuntimeID\x18\b \x01(\x04R\x15RiddenEntityRuntimeID\x12$\n" +
-	"\rTeleportCause\x18\t \x01(\x05R\rTeleportCause\x12:\n" +
-	"\x18TeleportSourceEntityType\x18\n" +
-	" \x01(\x05R\x18TeleportSourceEntityType\x12\x12\n" +
-	"\x04Tick\x18\v \x01(\x04R\x04Tick:\x04\xc0\xc8\x05\x13*a\n" +
+	"\x15RiddenEntityRuntimeID\x18\b \x01(\x04R\x15RiddenEntityRuntimeID\x12\x12\n" +
+	"\x04Tick\x18\v \x01(\x04R\x04Tick\x12u\n" +
+	"\fTeleportData\x18\f \x01(\v2Q.mousetunnel.minecraft.protocol.packet.move_player.MovePlayerOptionalTeleportDataR\fTeleportData:\x04\xc0\xc8\x05\x13J\x04\b\t\x10\n" +
+	"J\x04\b\n" +
+	"\x10\v\"\x85\x01\n" +
+	"\x1eMovePlayerOptionalTeleportData\x12\x18\n" +
+	"\aPresent\x18\x01 \x01(\bR\aPresent\x12I\n" +
+	"\x05Value\x18\x02 \x01(\v23.mousetunnel.minecraft.protocol.player.TeleportDataR\x05Value*a\n" +
 	"\fMoveModeEnum\x12\x12\n" +
 	"\x0eMoveModeNormal\x10\x00\x12\x11\n" +
 	"\rMoveModeReset\x10\x01\x12\x14\n" +
@@ -379,20 +424,24 @@ func file_packet_move_player_proto_rawDescGZIP() []byte {
 }
 
 var file_packet_move_player_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_packet_move_player_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_packet_move_player_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_packet_move_player_proto_goTypes = []any{
-	(MoveModeEnum)(0),      // 0: mousetunnel.minecraft.protocol.packet.move_player.MoveModeEnum
-	(TeleportCauseEnum)(0), // 1: mousetunnel.minecraft.protocol.packet.move_player.TeleportCauseEnum
-	(*MovePlayer)(nil),     // 2: mousetunnel.minecraft.protocol.packet.move_player.MovePlayer
-	(*mgl32.Vec3)(nil),     // 3: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(MoveModeEnum)(0),                      // 0: mousetunnel.minecraft.protocol.packet.move_player.MoveModeEnum
+	(TeleportCauseEnum)(0),                 // 1: mousetunnel.minecraft.protocol.packet.move_player.TeleportCauseEnum
+	(*MovePlayer)(nil),                     // 2: mousetunnel.minecraft.protocol.packet.move_player.MovePlayer
+	(*MovePlayerOptionalTeleportData)(nil), // 3: mousetunnel.minecraft.protocol.packet.move_player.MovePlayerOptionalTeleportData
+	(*mgl32.Vec3)(nil),                     // 4: mousetunnel.minecraft.protocol.mgl32.Vec3
+	(*protocol.TeleportData)(nil),          // 5: mousetunnel.minecraft.protocol.player.TeleportData
 }
 var file_packet_move_player_proto_depIdxs = []int32{
-	3, // 0: mousetunnel.minecraft.protocol.packet.move_player.MovePlayer.Position:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	4, // 0: mousetunnel.minecraft.protocol.packet.move_player.MovePlayer.Position:type_name -> mousetunnel.minecraft.protocol.mgl32.Vec3
+	3, // 1: mousetunnel.minecraft.protocol.packet.move_player.MovePlayer.TeleportData:type_name -> mousetunnel.minecraft.protocol.packet.move_player.MovePlayerOptionalTeleportData
+	5, // 2: mousetunnel.minecraft.protocol.packet.move_player.MovePlayerOptionalTeleportData.Value:type_name -> mousetunnel.minecraft.protocol.player.TeleportData
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_packet_move_player_proto_init() }
@@ -407,7 +456,7 @@ func file_packet_move_player_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_packet_move_player_proto_rawDesc), len(file_packet_move_player_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

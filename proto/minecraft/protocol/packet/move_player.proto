@@ -5,6 +5,7 @@ option go_package = "github.com/HonLaderDev/HonLader-core-api/pb/minecraft/proto
 
 import "mgl32.proto";
 import "packet_options.proto";
+import "player.proto";
 
 enum MoveModeEnum {
   MoveModeNormal = 0;
@@ -96,25 +97,31 @@ message MovePlayer {
   //
   // Added: v1.11.1
   uint64 RiddenEntityRuntimeID = 8;
-  // TeleportCause 仅在 Mode 为 MoveModeTeleport 时写入，用于指定传送原因，
-  // 应为上方常量之一。
+  // 1.26.40 起传送原因收进可选 TeleportData，原内联字段 9/10 已移除并保留字段号。
   //
-  // TeleportCause is written only if Mode is MoveModeTeleport. It specifies the cause of the teleportation,
-  // which is one of the constants above.
-  //
-  // Added: v1.11.1
-  int32 TeleportCause = 9;
-  // TeleportSourceEntityType 是导致传送的实体类型，例如末影珍珠。
-  //
-  // TeleportSourceEntityType is the entity type that caused the teleportation, for example an ender pearl.
-  //
-  // Added: v1.11.1
-  int32 TeleportSourceEntityType = 10;
+  // As of 1.26.40 the teleport cause is wrapped in optional TeleportData; the old inline fields 9/10
+  // were removed and their numbers are reserved.
+  reserved 9, 10;
   // Tick 是发送该数据包时的服务器刻。它与 CorrectPlayerMovePrediction 相关联使用。
   //
   // Tick is the server tick at which the packet was sent. It is used in relation to CorrectPlayerMovePrediction.
   //
   // Added: v1.16.100
   uint64 Tick = 11;
+  // TeleportData 是可选的传送数据，仅在 Mode 为 MoveModeTeleport 时存在。
+  //
+  // TeleportData is the optional teleport data, present only when Mode is MoveModeTeleport.
+  //
+  // Added: v1.26.40
+  // Go type: protocol.Optional[protocol.TeleportData]
+  MovePlayerOptionalTeleportData TeleportData = 12;
+}
+
+// MovePlayerOptionalTeleportData 是 TeleportData 的 Optional 包装。
+//
+// MovePlayerOptionalTeleportData wraps TeleportData as an Optional value.
+message MovePlayerOptionalTeleportData {
+  bool Present = 1;
+  .mousetunnel.minecraft.protocol.player.TeleportData Value = 2;
 }
 

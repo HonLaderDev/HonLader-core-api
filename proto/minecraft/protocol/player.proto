@@ -261,3 +261,23 @@ message PlayerArmourDamageEntry {
   int32 Damage = 2;
 }
 
+
+// TeleportData 持有伴随 MovePlayer 传送的附加信息。
+//
+// TeleportData holds the additional information accompanying a MovePlayer teleport.
+//
+// Added: v1.26.40
+message TeleportData {
+  // TeleportCause 指定传送发生的原因，见 packet 包中的 TeleportCause 常量。
+  //
+  // TeleportCause specifies why the teleport occurred. See the TeleportCause constants in the packet package.
+  //
+  // Added: v1.11.1
+  int32 TeleportCause = 1;
+  // TeleportSourceEntityType 是导致传送的实体类型，例如末影珍珠。
+  //
+  // TeleportSourceEntityType is the entity type that caused the teleportation, for example an ender pearl.
+  //
+  // Added: v1.11.1
+  int32 TeleportSourceEntityType = 2;
+}

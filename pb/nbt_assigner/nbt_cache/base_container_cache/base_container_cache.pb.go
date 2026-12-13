@@ -587,18 +587,18 @@ func file_nbt_assigner_nbt_cache_base_container_cache_proto_rawDescGZIP() []byte
 
 var file_nbt_assigner_nbt_cache_base_container_cache_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_nbt_assigner_nbt_cache_base_container_cache_proto_goTypes = []any{
-	(*BaseContainer)(nil),                       // 0: honlader.nbt_assigner.nbt_cache.base_container_cache.BaseContainer
-	(*StructureBaseContainer)(nil),              // 1: honlader.nbt_assigner.nbt_cache.base_container_cache.StructureBaseContainer
-	(*CheckCacheRequest)(nil),                   // 2: honlader.nbt_assigner.nbt_cache.base_container_cache.CheckCacheRequest
-	(*CheckCacheResponse)(nil),                  // 3: honlader.nbt_assigner.nbt_cache.base_container_cache.CheckCacheResponse
-	(*LoadCacheRequest)(nil),                    // 4: honlader.nbt_assigner.nbt_cache.base_container_cache.LoadCacheRequest
-	(*LoadCacheResponse)(nil),                   // 5: honlader.nbt_assigner.nbt_cache.base_container_cache.LoadCacheResponse
-	(*StoreCacheRequest)(nil),                   // 6: honlader.nbt_assigner.nbt_cache.base_container_cache.StoreCacheRequest
-	(*StoreCacheResponse)(nil),                  // 7: honlader.nbt_assigner.nbt_cache.base_container_cache.StoreCacheResponse
-	(*CleanCacheRequest)(nil),                   // 8: honlader.nbt_assigner.nbt_cache.base_container_cache.CleanCacheRequest
-	(*CleanCacheResponse)(nil),                  // 9: honlader.nbt_assigner.nbt_cache.base_container_cache.CleanCacheResponse
-	nil,                                         // 10: honlader.nbt_assigner.nbt_cache.base_container_cache.CheckCacheRequest.StatesEntry
-	nil,                                         // 11: honlader.nbt_assigner.nbt_cache.base_container_cache.LoadCacheRequest.StatesEntry
+	(*BaseContainer)(nil),          // 0: honlader.nbt_assigner.nbt_cache.base_container_cache.BaseContainer
+	(*StructureBaseContainer)(nil), // 1: honlader.nbt_assigner.nbt_cache.base_container_cache.StructureBaseContainer
+	(*CheckCacheRequest)(nil),      // 2: honlader.nbt_assigner.nbt_cache.base_container_cache.CheckCacheRequest
+	(*CheckCacheResponse)(nil),     // 3: honlader.nbt_assigner.nbt_cache.base_container_cache.CheckCacheResponse
+	(*LoadCacheRequest)(nil),       // 4: honlader.nbt_assigner.nbt_cache.base_container_cache.LoadCacheRequest
+	(*LoadCacheResponse)(nil),      // 5: honlader.nbt_assigner.nbt_cache.base_container_cache.LoadCacheResponse
+	(*StoreCacheRequest)(nil),      // 6: honlader.nbt_assigner.nbt_cache.base_container_cache.StoreCacheRequest
+	(*StoreCacheResponse)(nil),     // 7: honlader.nbt_assigner.nbt_cache.base_container_cache.StoreCacheResponse
+	(*CleanCacheRequest)(nil),      // 8: honlader.nbt_assigner.nbt_cache.base_container_cache.CleanCacheRequest
+	(*CleanCacheResponse)(nil),     // 9: honlader.nbt_assigner.nbt_cache.base_container_cache.CleanCacheResponse
+	nil,                            // 10: honlader.nbt_assigner.nbt_cache.base_container_cache.CheckCacheRequest.StatesEntry
+	nil,                            // 11: honlader.nbt_assigner.nbt_cache.base_container_cache.LoadCacheRequest.StatesEntry
 	(*block_helper.ContainerBlockOpenInfo)(nil), // 12: honlader.nbt_assigner.block_helper.ContainerBlockOpenInfo
 	(*structpb.Value)(nil),                      // 13: google.protobuf.Value
 }

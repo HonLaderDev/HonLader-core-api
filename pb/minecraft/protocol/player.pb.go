@@ -765,6 +765,73 @@ func (x *PlayerArmourDamageEntry) GetDamage() int32 {
 	return 0
 }
 
+// TeleportData 持有伴随 MovePlayer 传送的附加信息。
+//
+// TeleportData holds the additional information accompanying a MovePlayer teleport.
+//
+// Added: v1.26.40
+type TeleportData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// TeleportCause 指定传送发生的原因，见 packet 包中的 TeleportCause 常量。
+	//
+	// TeleportCause specifies why the teleport occurred. See the TeleportCause constants in the packet package.
+	//
+	// Added: v1.11.1
+	TeleportCause int32 `protobuf:"varint,1,opt,name=TeleportCause,proto3" json:"TeleportCause,omitempty"`
+	// TeleportSourceEntityType 是导致传送的实体类型，例如末影珍珠。
+	//
+	// TeleportSourceEntityType is the entity type that caused the teleportation, for example an ender pearl.
+	//
+	// Added: v1.11.1
+	TeleportSourceEntityType int32 `protobuf:"varint,2,opt,name=TeleportSourceEntityType,proto3" json:"TeleportSourceEntityType,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *TeleportData) Reset() {
+	*x = TeleportData{}
+	mi := &file_player_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TeleportData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TeleportData) ProtoMessage() {}
+
+func (x *TeleportData) ProtoReflect() protoreflect.Message {
+	mi := &file_player_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TeleportData.ProtoReflect.Descriptor instead.
+func (*TeleportData) Descriptor() ([]byte, []int) {
+	return file_player_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *TeleportData) GetTeleportCause() int32 {
+	if x != nil {
+		return x.TeleportCause
+	}
+	return 0
+}
+
+func (x *TeleportData) GetTeleportSourceEntityType() int32 {
+	if x != nil {
+		return x.TeleportSourceEntityType
+	}
+	return 0
+}
+
 var File_player_proto protoreflect.FileDescriptor
 
 const file_player_proto_rawDesc = "" +
@@ -803,7 +870,10 @@ const file_player_proto_rawDesc = "" +
 	"\n" +
 	"ArmourSlot\x18\x01 \x01(\x05R\n" +
 	"ArmourSlot\x12\x16\n" +
-	"\x06Damage\x18\x02 \x01(\x05R\x06Damage*\xa1\t\n" +
+	"\x06Damage\x18\x02 \x01(\x05R\x06Damage\"p\n" +
+	"\fTeleportData\x12$\n" +
+	"\rTeleportCause\x18\x01 \x01(\x05R\rTeleportCause\x12:\n" +
+	"\x18TeleportSourceEntityType\x18\x02 \x01(\x05R\x18TeleportSourceEntityType*\xa1\t\n" +
 	"\x10PlayerActionEnum\x12\x1a\n" +
 	"\x16PlayerActionStartBreak\x10\x00\x12\x1a\n" +
 	"\x16PlayerActionAbortBreak\x10\x01\x12\x19\n" +
@@ -862,7 +932,7 @@ func file_player_proto_rawDescGZIP() []byte {
 }
 
 var file_player_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_player_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_player_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_player_proto_goTypes = []any{
 	(PlayerActionEnum)(0),           // 0: mousetunnel.minecraft.protocol.player.PlayerActionEnum
 	(PlayerMovementModeEnum)(0),     // 1: mousetunnel.minecraft.protocol.player.PlayerMovementModeEnum
@@ -871,12 +941,13 @@ var file_player_proto_goTypes = []any{
 	(*PlayerMovementSettings)(nil),  // 4: mousetunnel.minecraft.protocol.player.PlayerMovementSettings
 	(*PlayerBlockAction)(nil),       // 5: mousetunnel.minecraft.protocol.player.PlayerBlockAction
 	(*PlayerArmourDamageEntry)(nil), // 6: mousetunnel.minecraft.protocol.player.PlayerArmourDamageEntry
-	(*Skin)(nil),                    // 7: mousetunnel.minecraft.protocol.skin.Skin
-	(*BlockPos)(nil),                // 8: mousetunnel.minecraft.protocol.block_pos.BlockPos
+	(*TeleportData)(nil),            // 7: mousetunnel.minecraft.protocol.player.TeleportData
+	(*Skin)(nil),                    // 8: mousetunnel.minecraft.protocol.skin.Skin
+	(*BlockPos)(nil),                // 9: mousetunnel.minecraft.protocol.block_pos.BlockPos
 }
 var file_player_proto_depIdxs = []int32{
-	7, // 0: mousetunnel.minecraft.protocol.player.PlayerListEntry.Skin:type_name -> mousetunnel.minecraft.protocol.skin.Skin
-	8, // 1: mousetunnel.minecraft.protocol.player.PlayerBlockAction.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
+	8, // 0: mousetunnel.minecraft.protocol.player.PlayerListEntry.Skin:type_name -> mousetunnel.minecraft.protocol.skin.Skin
+	9, // 1: mousetunnel.minecraft.protocol.player.PlayerBlockAction.BlockPos:type_name -> mousetunnel.minecraft.protocol.block_pos.BlockPos
 	2, // [2:2] is the sub-list for method output_type
 	2, // [2:2] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
@@ -897,7 +968,7 @@ func file_player_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_player_proto_rawDesc), len(file_player_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
